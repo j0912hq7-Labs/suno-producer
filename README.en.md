@@ -114,12 +114,6 @@ You can also start from music instead of words: it can write chords and melody a
 
 <br>
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/no-en-dark.svg"><img width="846" src="docs/readme/no-en-light.svg" alt="Some things it will not do"></picture></h3>
-
-<p align="center">No captcha bypass<br>No reading or exporting cookies<br>No removing Suno's watermark<br>No unofficial APIs; audio comes from official downloads only<br>Create is clicked once, and it asks before spending credits<br>Sign-in, payment and terms always stay with you</p>
-
-<br>
-
 <a id="install"></a>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/install-en-dark.svg"><img width="846" src="docs/readme/install-en-light.svg" alt="Three steps to install"></picture></h3>

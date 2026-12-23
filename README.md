@@ -114,12 +114,6 @@ Dry front-room vocal, long plate tail on the last word.
 
 <br>
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/no-zh-dark.svg"><img width="846" src="docs/readme/no-zh-light.svg" alt="有些事，它不做"></picture></h3>
-
-<p align="center">不绕过验证码<br>不读取、不导出 Cookie<br>不去掉 Suno 的水印<br>不接来路不明的接口，音频只走官方下载<br>创建只点一次，花积分之前先问你<br>登录、付费、条款，全都交还给你</p>
-
-<br>
-
 <a id="install"></a>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/install-zh-dark.svg"><img width="846" src="docs/readme/install-zh-light.svg" alt="装好它，三步"></picture></h3>

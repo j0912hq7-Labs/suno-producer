@@ -114,12 +114,6 @@ Dry front-room vocal, long plate tail on the last word.
 
 <br>
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/no-ko-dark.svg"><img width="846" src="docs/readme/no-ko-light.svg" alt="하지 않는 일도 있습니다"></picture></h3>
-
-<p align="center">캡차를 우회하지 않습니다<br>쿠키를 읽거나 내보내지 않습니다<br>Suno 워터마크를 지우지 않습니다<br>비공식 API를 쓰지 않고, 음원은 공식 다운로드로만 받습니다<br>만들기는 한 번만 누르고, 크레딧을 쓰기 전에 먼저 묻습니다<br>로그인, 결제, 약관은 언제나 여러분 몫입니다</p>
-
-<br>
-
 <a id="install"></a>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/install-ko-dark.svg"><img width="846" src="docs/readme/install-ko-light.svg" alt="설치는 세 단계"></picture></h3>

@@ -53,7 +53,7 @@ E.setStems(window.STEMS);
 const DIM = I18N.dims, KO_EN = !root.lang.startsWith('zh'), counts = ATOMS.map((a) => a.length);
 const over = $('.over'), add = (cls, html) => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; over.append(e); return e; };
 const MARK = [[-.62, .30], [-.30, -.60], [.12, .66], [.50, -.36], [.78, .30]];
-const axis = DIM.map((d) => add('axis', d)), lanes = I18N.stems.map((d) => add('lane', d)), tag = add('tag', ''), marks = MARK.map((_, i) => add('mark', `<b>${i + 1}</b>`)), checks = $$('.meas li');
+const axis = DIM.map((d) => add('axis', d)), lanes = I18N.stems.map((d) => add('lane', d)), tag = add('tag', ''), marks = MARK.map((_, i) => add('mark', `<b>${i + 1}</b>`)), checks = $$('.meas li'), splitText = $$('.split .pin > div');
 let atomL = null, laneL = null, picked = -1;
 const px2 = (x, y) => [(x * Math.min(VW, VH) + VW) / 2, (VH - y * Math.min(VW, VH)) / 2];
 function layout() {
@@ -63,11 +63,10 @@ function layout() {
   atomL = E.layoutAtoms(counts, p ? {x0: -.96, x1: .96, y0: .10 * M, y1: .84 * M} : {x0: -m * .13, x1: m - g, y0: -.80, y1: .62});
   laneL = E.layoutLanes(p ? {x0: -.74, x1: .96, y0: .10 * M, y1: .80 * M} : {x0: -m + g + .26, x1: m - g, y0: -.90, y1: .18}, [0, 1, 2, 3, 4, 5, 6]);
   axis.forEach((e, i) => { const [x, y] = px2(atomL.bars[i][0], (p ? .10 * M : -.80)); e.style.transform = p && I18N.dims.join('').length > 34 ? `translate(${x - 5}px,${y + 8}px) rotate(38deg)` : `translate(calc(${x}px - 50%),${y + 12}px)`; e.style.transformOrigin = '0 0'; });
-  const q1 = $('.lines h2'), q2 = $('.lines ul'); lineY = (VH - (q1.offsetTop + q1.offsetHeight + q2.offsetTop)) / Math.min(VW, VH);
   lanes.forEach((e, i) => { const [x, y] = px2(p ? -.96 : -m + g, laneL.rows[i]); e.style.transform = `translate(${x}px,calc(${y}px - 50%))`; });
 }
 const fitDiscs = () => { fit = {}; flow = {}; if (!portrait()) return; for (const n of ['write', 'pick', 'sketch', 'split', 'fix', 'join', 'measure', 'together']) { const p = $('.pin', secs[ix[n]]), b = $('.brow', p), t = b.getBoundingClientRect().top - p.getBoundingClientRect().top - 14, a = 62, s = Math.min(.90, (t - a) / VW / .95); fit[n] = {scale: Math.max(.28, s), y: (VH - (t + a)) / VW}; flow[n] = getComputedStyle(p).position === 'relative'; } };
-let qual = 1, lineY = .1, tail = 0;
+let qual = 1, tail = 0;
 
 // camera helper: where a point of the disc lands on screen, and the way back
 const proj = (s, X, Z) => { const c = Math.cos(s.pitch), n = Math.sin(s.pitch), D = s.dist, y = s.thick || .05, qz = -(n * (y - n * D)) - c * (Z - c * D), qx = X, qy = c * (y - n * D) - n * (Z - c * D), k = D / qz; return [qx * k * s.scale + s.x, qy * k * s.scale + s.y]; };
@@ -86,7 +85,6 @@ const R = {
   join: (h) => ({pitch: 1.30, scale: at((a) => Math.min(.72, .36 * a), () => .74), x: at((a) => .03 * a, () => 0), y: at(() => -.03, (a) => .50 * a), a: 'metal', b: 'metal', spin: 4.2 + h * 1.2, env: h * .9, play: .1 + h * .8, heat: 1.2}),
   measure: (h) => { const k = h * 3, i = Math.min(2, Math.floor(k)), L = ['metal', 'dither', 'contour', 'metal'], f = ss(.12, .88, k - i); return {pitch: 1.02, scale: at(() => .90, () => .90), x: at((a) => -.54 * a, () => 0), y: at(() => -.02, (a) => .43 * a), a: L[i], b: L[i + 1], mask: 'scan', mix: f, spin: 5.4, env: .3 + h * .3}; },
   together: (h) => ({pitch: .98, scale: at(() => .92, () => .90), x: at((a) => .54 * a, () => 0), y: at(() => -.02, (a) => .43 * a), a: 'metal', b: 'metal', wedge: ss(.05, .55, h), draw: ss(.12, .8, h), spin: 5.55 + h * .12, env: -.2 + h * .3}),
-  lines: (h) => ({pitch: .035, scale: at((a) => 1.25 * Math.min(1.25, a / 1.6), () => .92), x: 0, y: lineY, a: 'metal', b: 'metal', spin: 6, env: h * 1.6, hot: 1.6, gain: 1.7, bloom: 1.6, wedge: 0}),
   start: (h) => ({pitch: .50, scale: at(() => lerp(1.30, .84, tail), () => lerp(1.02, .92, tail)), x: 0, y: at(() => lerp(-1.10, .42, tail), (a) => lerp(-.90, .22, tail) * a), amp: .05, groove: 0, spin: 6.2, env: 0}),
 };
 const D0 = {pitch: .6, dist: 3.4, scale: .9, x: 0, y: 0, amp: 0, groove: 1, thick: .05, spin: 0, gain: 1, env: 0, hot: 1, heat: 1, bloom: 1, fade: 1, bits: 0, wedge: 0, draw: 1, play: .3, lr: .4, a: 'metal', b: 'metal', mask: 'fade', mix: 0, s0: 'home', s1: 'home', p: 0, swirl: 0, stag: .7, warp: 0};
@@ -103,8 +101,7 @@ const X = {
   fix: (t) => ({a: 'xray', b: 'metal', mask: 'vortex', mix: clamp((t - .28) / .62), warp: 1.1 * Math.sin(Math.PI * clamp((t - .05) / .9)) ** 1.5}),
   join: () => ({a: 'metal', b: 'metal', mix: 0}),
   measure: () => ({a: 'metal', b: 'metal', mix: 0}),
-  together: (t) => ({wedge: 1 - ss(0, .45, t), a: 'metal', b: 'metal', mix: 0}),
-  lines: (t) => ({groove: 1 - ss(.35, .9, t), amp: .05 * ss(.6, 1, t)}),
+  together: (t) => ({wedge: 1 - ss(0, .45, t), a: 'metal', b: 'metal', mix: 0, groove: 1 - ss(.35, .9, t), amp: .05 * ss(.6, 1, t), fade: 1 - .88 * ss(.10, .36, t) * (1 - ss(.74, .99, t))}),
 };
 const ease = (t) => t * t * (3 - 2 * t);
 function where(y) { let i = 0; for (let k = 0; k < tops.length; k++) if (y >= tops[k][0]) i = k; const [t, h] = tops[i], hold = Math.max(1, h - VH), last = i === tops.length - 1; return {i, h: clamp((y - t) / hold), t: last ? 0 : clamp((y - t - hold) / VH)}; }
@@ -141,6 +138,7 @@ function overlay(w, s) {
   const n = names[w.i], vis = (name, a = .6, b = .25) => n === name ? 1 - ss(0, b, w.t) : names[w.i + 1] === name ? ss(a, 1, w.t) : 0;
   const a = vis('pick', .85); axis.forEach((e) => { e.style.opacity = a; });
   if (a > .5) { let k = -1; if (has && fine.matches) { let bd = atomL.step * 1.4; atomL.pos.forEach((q, i) => { const d = Math.hypot(q[0] - mx, q[1] - my); if (d < bd) { bd = d; k = i; } }); } if (k < 0) { if (clock - autoT > 1.5) { autoT = clock; autoK = Math.random() * atomL.pos.length | 0; } k = autoK; } showTag(k, 1); } else showTag(-1, 0);
+  const c = n === 'split' ? ss(.14, .34, w.h) : w.i > ix.split ? 1 : 0; splitText.forEach((e) => { e.style.opacity = c; });          // these words wait until the dust has settled
   const l = n === 'split' ? ss(.36, .50, w.h) * (1 - ss(0, .15, w.t)) : 0; lanes.forEach((e, i) => { e.style.opacity = l; e.style.color = i ? '' : '#ff7a33'; });
   marks.forEach((e, i) => { const k = n === 'measure' ? w.h * 3 : -1, pass = (MARK[i][0] + 1.02) / 2.04, seen = ss(pass * .8 + .08, pass * .8 + .16, k); checks[i].classList.toggle('on', seen > .5 || w.i > ix.measure); if (n !== 'measure') { e.style.opacity = 0; return; } const [x, y] = proj(s, ...MARK[i]), [u, v] = px2(x, y); e.style.opacity = seen * (1 - ss(0, .3, w.t)); e.style.transform = `translate(${u - 22}px,${v - 22}px) scale(${lerp(1.9, 1, seen)})`; });
 }
