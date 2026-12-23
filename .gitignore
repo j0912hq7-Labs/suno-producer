@@ -1,0 +1,30 @@
+# 安装器和工具生成的东西
+.venv/
+.venv-*/
+.models-*/
+/tools/
+env-report.json
+studio-tools.json
+studio-tools.yaml
+deploy-*.txt
+
+# 你的歌、素材和账本：不要提交
+/projects/
+/_backup/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.mid
+!/docs/**
+
+# 只属于这台电脑的设置
+.claude/settings.local.json
+.claude/privacy-patterns.txt
+
+# 缓存
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

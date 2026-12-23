@@ -1,0 +1,41 @@
+name: 问题或建议 / Bug or idea / 문제 또는 제안
+description: 报错、装不上、想要的功能 / errors, install trouble, feature ideas / 오류, 설치 문제, 기능 제안
+body:
+  - type: markdown
+    attributes:
+      value: |
+        贴日志前请删掉用户名、账号、密钥。不要上传没有权利公开的音频或歌词。
+        Remove user names, accounts and keys from logs. Do not upload audio or lyrics you have no right to share.
+        로그에서 사용자 이름, 계정, 키를 지워 주세요. 공개할 권리가 없는 음원이나 가사는 올리지 마세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型 / Type / 유형
+      options:
+        - 装不上 / Cannot install / 설치가 안 됨
+        - 命令报错 / A command fails / 명령 오류
+        - 提示词或歌词检查判错 / Wrong prompt or lyric check / 프롬프트·가사 검사 오류
+        - Suno 页面变了 / Suno page changed / Suno 화면 변경
+        - 想要的功能 / Feature idea / 기능 제안
+        - 想改代码，先商量 / I want to change code, let's talk first / 코드를 고치고 싶어 먼저 상의
+        - 其他 / Other / 기타
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么，你想要什么 / What happened, what you expected / 무슨 일이 있었고 무엇을 기대했나요
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 命令和输出 / Command and output / 명령과 출력
+      description: "例如 / For example / 예: sp.py check-input <song>"
+      render: text
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境 / Environment / 환경
+      description: "装不上时贴 `install.cmd -NoDownload` 的输出，其他问题贴 `sp.py env` 的输出 / For install trouble paste the output of `install.cmd -NoDownload`, otherwise the output of `sp.py env` / 설치 문제는 `install.cmd -NoDownload` 출력, 그 밖에는 `sp.py env` 출력을 붙여 주세요"
+      render: text

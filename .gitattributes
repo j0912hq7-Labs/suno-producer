@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cmd -text
+*.ps1 -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.avif binary
+*.woff2 binary
+*.mp4 binary
+.claude/skills/suno-producer/scripts/vendor/** linguist-vendored
+.claude/skills/suno-producer/references/** linguist-documentation
+docs/** linguist-documentation
