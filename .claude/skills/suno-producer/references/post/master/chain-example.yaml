@@ -1,0 +1,16 @@
+# 母带可选链的写法示例：sp.py master <整曲.wav> --out <目录> --chain <这个文件的副本>
+# 不写 --chain、模板里也没有 master.chain 时，这些都不启用。环节名用 sp.py fx list 查，参数用 sp.py fx show <名字> 查。
+# 顺序：去直流 → EQ → 动态 EQ、抑制谐振 → 左右声道 → 压缩 → 饱和 → 段落增益 → 削波（只能放最后）→ 限幅（固定在链外）
+schema: 1
+chain:
+  - {fx: dc_remove}
+  - {fx: linear_phase_eq, params: {bands: [{type: peak, freq: 245, gain_db: -1.0, q: 0.9}]}}
+  - {fx: dynamic_eq, params: {freq_hz: 3200, q: 1.2, mode: cut_above, threshold_mode: relative, threshold_db: -12, ratio: 2, range_db: 2}}
+  - {fx: mono_below, params: {freq_hz: 120}}
+  - {fx: multiband_comp, params: {crossovers_hz: [200, 5000], threshold_db: -20, ratio: 1.5, attack_ms: 30, release_ms: 150, range_db: 4}}
+  - {fx: saturate, params: {kind: tape, drive_db: 4, mix: 0.15}}
+  # 段落增益：名字对 project.json 的 sections，写 Verse 就管 Verse 1、Verse 2
+  - {fx: sections, params: {gains_db: {Verse: -0.5, Chorus: 0.3}, ramp_ms: 400}}
+  # 目标曲线：family（按流派族）、curves.yaml 里的 id；要匹配参考曲就删掉 target，命令行加 --match-reference <文件>
+  - {fx: match_eq, params: {target: family}, bypass: true}
+  - {fx: clipper, params: {max_shave_db: 1.0}}

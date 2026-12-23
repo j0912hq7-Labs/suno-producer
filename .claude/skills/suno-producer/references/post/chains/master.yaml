@@ -1,0 +1,66 @@
+# 母带的链预设。正式出片走 sp.py master（响度、真峰值、抖动和自检都在里面）；这里是同样的事写成后期原子，
+# 给混音引擎和对比试听用。限幅永远在最后，抖动只在存 16-bit 时点名做。
+role: master
+name: 母带
+bus: null
+families:
+  default:
+    steps:
+      - MST.check.dense-source
+      - PRE.dc.mean
+      - PRE.gain.headroom
+      - MST.prep.dc-subsonic
+      - REP.click.isolated
+      - REP.ring.notch
+      - REP.ring.comb
+      - MST.eq.band-sub
+      - MST.eq.band-bass
+      - MST.eq.band-low-mid
+      - MST.eq.band-mid
+      - MST.eq.band-upper-mid
+      - MST.eq.band-presence
+      - MST.eq.band-high
+      - MST.eq.band-air
+      - MST.eq.tilt
+      - MST.dyn.deess
+      - MST.dyn.harsh
+      - MST.dyn.low-band
+      - MST.dyn.multiband
+      - MST.dyn.upward
+      - MST.exciter.air
+      - BAS.low.mono
+      - BUS.music.side-lift
+      - MST.stereo.fold-band
+      - REP.tail.fade
+      - MST.clip.soft
+      - MST.loud.target
+      - MST.limit.true-peak
+      - MST.check.codec
+      - MST.check.overlimited
+  pop:
+    extends: default
+  rap:
+    extends: default
+    set:
+      MST.limit.true-peak: {preset: punch}
+  rock:
+    extends: default
+    set:
+      MST.limit.true-peak: {preset: punch}
+  edm:
+    extends: default
+    set:
+      MST.limit.true-peak: {preset: punch}
+  ballad:
+    extends: default
+    set:
+      MST.limit.true-peak: {preset: acoustic}
+  jazz_acoustic:
+    extends: default
+    why: 不削、不激励，限幅放得慢
+    remove: [MST.clip.soft, MST.exciter.air, BUS.music.side-lift]
+    set:
+      MST.limit.true-peak: {preset: acoustic}
+  cinematic:
+    extends: jazz_acoustic
+    remove: [MST.dyn.multiband]

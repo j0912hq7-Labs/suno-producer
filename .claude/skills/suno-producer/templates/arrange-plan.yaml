@@ -1,0 +1,56 @@
+# 编配计划示例（2026-12-22）：和声之外，把钢琴排列、织体、贝斯型、鼓、过门、人性化也写进 MIDI。
+# 用法: sp.py midi templates/arrange-plan.yaml --out <项目>/03_suno_inputs/midi
+# 每个字段都可选，写在顶层 = 全曲默认，写在段里 = 覆盖；不写就和 harmony-plan.yaml 的老写法一样。
+# 只要和弦和低音、不想管鼓时，用 harmony-plan.yaml 就够。
+# Suno 认不认上传 MIDI 里第 10 通道的鼓，没有实测过：先当“给自己听的示意”和 REAPER 里换音色的底子。
+
+title: arranged sketch
+bpm: 96
+meter: 4/4
+key: Eb
+mode: major
+
+voicing: close          # close / open / drop2 / drop3 / rootless / shell / block；写了就默认声部级进连接
+piano_range: [C3, G5]
+approach: auto          # 换和弦前，贝斯用半音、级进或属音靠过去
+humanize: 0.3           # 0–1；seed 固定，每次渲染一样
+seed: 7
+programs: {piano: 4, bass: 33, melody: 73, pad: 89}
+
+sections:
+  - name: Verse 1
+    bars: 8
+    chords: [Imaj9, vi7, IVmaj7, "ii7 V7sus4"]
+    comp: charleston          # 主歌留空：一小节两下
+    bass: root
+    drums: {from_atom: R.kit.boom-bap}
+    swing: 57
+    fill: last-bar
+
+  - name: Pre-Chorus
+    bars: 4
+    chords: ["IV V", "iii vi", "IV V", V7sus4]
+    comp: quarter
+    bass: pulse
+    drums: none
+    fill: stop                # 最后一拍全停，把落点让出来
+
+  - name: Chorus
+    bars: 8
+    chords: [IVmaj9, V, iii7, vi7]
+    voicing: open             # 副歌换开放排列，靠音区拉开
+    comp: push
+    bass: syncopated
+    drums: backbeat
+    crash: true
+    pad: true
+    melody: "G5:1.5 F5:0.5 Eb5:2 F5:1 G5:1 Bb5:2 G5:1.5 F5:0.5 Eb5:2 r:1 C5:1 Eb5:2 G5:1.5 F5:0.5 Eb5:2 F5:1 G5:1 Bb5:2 C6:3 Bb5:1 G5:4"
+    counter: "r:4 Bb4:4 r:4 G4:4 r:4 Bb4:4 r:4 C5:4"
+
+  - name: Outro
+    bars: 4
+    chords: [IVmaj7, iv6, Imaj9, Imaj9]
+    comp: arp-up
+    bass: root
+    drums: none
+    bpm_end: 80               # 渐慢到 80

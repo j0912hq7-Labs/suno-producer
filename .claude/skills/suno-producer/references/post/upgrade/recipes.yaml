@@ -1,0 +1,220 @@
+# 伴奏升级的配方：每一层在什么时候建议、怎么做、电平多少。sp.py upgrade 按它写 upgrade-plan.yaml，计划里每个数都能改。
+#
+# 触发线不在这里写第二遍：trigger: atom 表示用同名后期原子的 when（references/post/atoms/），request 表示点名才做。
+# 验收也用原子的 verify，再加 guards 里这几条。所有数都是待确认假设，没有盲听过。
+version: 1
+updated: 2026-12-22
+status: assumption
+
+# 每一层都要过的几条；不过就先减电平，还不过就退回（不写进清单）
+guards:
+  max_lufs_rise_lu: {value: 1.0, source: r13 第 6.5 节：叠完整条轨最多响 1 LU}
+  min_below_source_lu: {value: 8.0, source: r13 第 6.5 节：重演层至少比原轨低 8 LU}
+  max_band_loss_db: {value: 0.3, source: 自拟：折成单声道后，层所在频段不能比原来少（容差是测量误差）}
+  max_align_ms: {value: 1.0, source: 任务要求：击打层和原轨起音差 1 毫秒以内；重演层看下面的 replay_align_ms}
+  replay_align_ms: {value: 12.0, source: 自拟：重演层起音差的中位数上限；键盘两层差 10 毫秒左右开始听得出两下}
+
+# 低频不稳的判据：每个音的基频比这个音整体低多少 dB，取各音的 10%–90% 分位差
+sub_unstable_db: {value: 10.0, min_notes: 12, source: 自拟；只有一个实测参照：一条稳的合成贝斯是 2.6 dB}
+
+layers:
+  # ---------------------------------------------------------------- 贝斯
+  - id: sub
+    what: bass
+    kind: sub
+    roles: [bass]
+    atom: UPG.bass.sub-follow
+    trigger: atom
+    also_unstable: true
+    name: 跟着贝斯基频走的低音正弦
+    params:
+      wave: sine            # sine / triangle
+      mode: follow          # follow 整体加一条；fill 只补基频弱的音
+      rise_db: 3.0          # 30–100 Hz 抬高多少；实际按“离触发线还差多少”在 1.5 到 max_rise_db 之间取
+      max_rise_db: 6.0
+      octave_above_hz: 90   # 基频比这个高的音改用低八度
+      octave_down_db: -6.0
+      lowpass_hz: 100
+      attack_ms: 8
+      release_ms: 60
+      duck_db: 0            # 底鼓响的时候往下让多少；混音链里已经有侧链避让，默认不重复做
+    replaces_atoms: [BAS.eq.sub-lift]   # 补的是同一个缺口，轨上不再补第二次
+    source: r13 第 3 节（35–90 Hz 用基频本身；起音 8 毫秒、释音 60 毫秒；低通 90–100 Hz、24 dB/oct）
+  - id: sub-octave
+    what: bass
+    kind: sub
+    roles: [bass]
+    atom: UPG.bass.sub-octave
+    trigger: request
+    name: 低八度正弦
+    params: {wave: sine, mode: follow, rise_db: 3.5, max_rise_db: 6.0, octave_above_hz: 0, octave_down_db: 0.0, lowpass_hz: 90, attack_ms: 8, release_ms: 60, duck_db: 0}
+    source: r13 第 3 节
+  - id: harmonics
+    what: bass
+    kind: harmonics
+    roles: [bass]
+    atom: BAS.sat.small-speaker
+    trigger: atom
+    name: 小喇叭听得见的贝斯谐波
+    params: {}              # 空的就用原子的默认参数
+    replaces_atoms: [BAS.sat.small-speaker]
+    source: r08 第 3.6 节；fx_core.sub_harmonic
+  - id: di
+    what: replay
+    kind: replay
+    roles: [bass]
+    atom: UPG.bass.di-double
+    trigger: atom
+    name: 采样贝斯垫底
+    instrument: bass-growl
+    params: {level_lu: -9, band_hz: [80, 1200], mono: true, rotate: true}
+    replaces_atoms: [BAS.sat.grit, BAS.eq.growl]   # 补的是同一个缺口，轨上不再补第二次
+    source: r13 第 6.5 节（80–800 Hz、低 8–12 LU）；上限提到 1.2 kHz、换成中频多的琴：触发条件就是 400 Hz–1 kHz 太空
+
+  # ---------------------------------------------------------------- 鼓
+  - id: kick-click
+    what: drums
+    kind: hits
+    roles: [drums]
+    atom: UPG.kick.click-top
+    trigger: atom
+    name: 底鼓点头层
+    params: {piece: kick, sample: kick-mic, band_hz: [1800, 12000], level_db: -8, length_ms: 60, follow: 0.7, phase_ms: 0}
+    replaces_atoms: [DRM.env.attack, DRM.eq.attack]   # 补的是同一个缺口，轨上不再补第二次
+    source: r13 第 4.4 节（高通 1.5–2 kHz，低 6–10 dB）
+  - id: kick-body
+    what: drums
+    kind: hits
+    roles: [drums]
+    atom: UPG.kick.body
+    trigger: atom
+    name: 底鼓身体层
+    params: {piece: kick, sample: synth, band_hz: [40, 120], level_db: -6, length_ms: 260, follow: 0.7, phase_ms: 2}
+    replaces_atoms: [DRM.eq.kick-weight]   # 补的是同一个缺口，轨上不再补第二次
+    source: r13 第 4.4 节（50–120 Hz；原轨够就不加）；合成的可以调到原来的音高
+  - id: snare-crack
+    what: drums
+    kind: hits
+    roles: [drums]
+    atom: UPG.snare.crack
+    trigger: request
+    name: 军鼓响弦层
+    params: {piece: snare, sample: snare-mic, band_hz: [1500, 14000], level_db: -10, length_ms: 160, follow: 0.7, phase_ms: 0}
+    source: r13 第 4.4 节（低 8–12 dB）；高通从 150 Hz 提到 1.5 kHz，只加响弦，不叠第二个鼓身
+  - id: clap
+    what: drums
+    kind: hits
+    roles: [drums]
+    atom: null
+    trigger: request
+    name: 军鼓上叠拍手
+    params: {piece: snare, sample: synth-clap, band_hz: [800, 12000], level_db: -10, length_ms: 180, follow: 0.7, phase_ms: 0}
+    source: r07 鼓的部分
+  - id: own-kick
+    what: drums
+    kind: hits
+    roles: [drums]
+    atom: UPG.drum.own-oneshots
+    trigger: request
+    name: 用这首歌自己最干净的底鼓加强
+    params: {piece: kick, sample: own, band_hz: [40, 8000], level_db: -9, length_ms: 160, follow: 0.4, phase_ms: 1}
+    source: r13 第 4 节
+  - id: punch
+    what: drums
+    kind: fx
+    roles: [drums, percussion]
+    atom: null
+    trigger: request
+    name: 只加强起音（不叠采样）
+    params: {chain: [{fx: transient_shaper, params: {attack_db: 4, sustain_db: 0}}], take: difference, level_db: 0}
+    source: 待确认假设；混音链里已经有鼓的瞬态和压缩，走混音引擎时不要再开这一层
+  - id: parallel
+    what: drums
+    kind: fx
+    roles: [drums, percussion]
+    atom: null
+    trigger: request
+    name: 并联压缩（不叠采样）
+    params: {chain: [{fx: compressor, params: {threshold_db: -34, ratio: 8, attack_ms: 1, release_ms: 80, lookahead_ms: 0}}], take: wet, level_lu: -10}
+    source: 待确认假设；同上
+  - id: kit
+    what: replay
+    kind: replay
+    roles: [drums]
+    atom: UPG.drum.rebuild
+    trigger: request
+    name: 采样鼓组照 MIDI 重打一遍，垫在下面
+    instrument: kit-basic
+    params: {level_lu: -10, band_hz: [40, 16000], mono: false, rotate: false}
+    source: r13 第 4 节；这里只当垫底层，不替换原鼓
+
+  # ---------------------------------------------------------------- 其他乐器的重演
+  - id: piano
+    what: replay
+    kind: replay
+    roles: [keys]
+    atom: UPG.keys.double
+    trigger: atom
+    name: 采样钢琴垫底
+    instrument: piano-natural
+    params: {level_lu: -12, band_hz: [200, 6000], mono: false, rotate: false}
+    replaces_atoms: [MUS.env.pick]   # 补的是同一个缺口，轨上不再补第二次
+    source: r13 第 6.5 节（200 Hz–6 kHz、低 10–15 LU）
+  - id: section
+    what: replay
+    kind: replay
+    roles: [strings]
+    atom: UPG.strings.section-layer
+    trigger: request
+    name: 大提琴采样垫底
+    instrument: cello-bowed
+    params: {level_lu: -10, band_hz: [150, 6000], mono: false, rotate: false}
+    source: r13 第 6.5 节（低 9–12 LU）；高声部可以改成 sf-strings-ensemble
+  - id: double
+    what: replay
+    kind: replay
+    roles: [guitar]
+    atom: UPG.guitar.double-track
+    trigger: request
+    name: 吉他再弹两遍，左右各一
+    instrument: guitar-clean
+    params: {level_lu: -8, band_hz: [150, 6000], mono: false, rotate: false, double: true, spread: 1.0, jitter_ms: 8}
+    source: r13 第 6.5 节；左右两遍的时间和力度各自随机错开
+  - id: pad
+    what: replay
+    kind: replay
+    roles: [synth]
+    atom: UPG.pad.rebuild
+    trigger: request
+    name: 铺底音色垫底
+    instrument: sf-pad-warm
+    params: {level_lu: -10, band_hz: [300, 8000], mono: false, rotate: false}
+    source: r13 第 6.5 节（300 Hz 以上、低 9–12 LU）
+  - id: octave
+    what: replay
+    kind: replay
+    roles: [synth, winds, strings, guitar]
+    atom: UPG.lead.octave
+    trigger: request
+    name: 高八度跟一遍
+    instrument: sf-flute
+    params: {level_lu: -15, band_hz: [500, 9000], mono: false, rotate: false, transpose: 12}
+    source: r13 第 6.5 节（低 12–18 LU）
+
+  # ---------------------------------------------------------------- 频宽
+  - id: air
+    what: bandwidth
+    kind: hf
+    roles: [bass, drums, percussion, keys, guitar, strings, winds, synth, fx]
+    atom: REP.hf.extend
+    trigger: cutoff
+    name: 补被截断的高频
+    params: {}
+    replaces_atoms: [REP.hf.extend, MUS.sat.exciter-top]   # 补的是同一个缺口，轨上不再补第二次
+    source: r10 第 6、8 节；只在 fx_space.find_cutoff 测到陡截断时做
+
+# 音质修复：每条轨用自己处理链里 stage: repair 的那几步（references/post/chains/），一步一验。这里只写两条额外规则
+repair:
+  roles: [bass, drums, percussion, keys, guitar, strings, winds, synth, fx]
+  skip: [REP.hf.extend]      # 频宽在上面单独做
+  bleed_advice_db: {value: -6, source: REP.bleed.reseparate 的触发线}

@@ -1,0 +1,89 @@
+# 后期目标与触发阈值：通用（所有流派族都先读这一份，再用自己的文件覆盖）
+# 读法见 references/post/README.md 的“测量”一节；格式由 post_measure.load_targets 检查。
+# 每个数都是待确认假设（status: assumption）。source 写“推定”的没有外部依据，等盲听和更多本机素材再改。
+# 触发只表示“越过了这条线，值得看一眼”，不表示坏。
+schema: 1
+family: default
+name: 通用
+genres: []
+
+# 频带形状：每倍频程的能量（dB），减去 150 Hz–10 kHz 五段的均值。tol 是和 value 之差的允许范围，超出就触发。
+band_target:
+  status: assumption
+  source: 逐频点每倍频程约 -5 dB（100 Hz–4 kHz，Pestana 等 AES 135，2013 正文），换成每倍频程带是 -2 dB；4 kHz 以上更陡、60 Hz 以下变少取自同文的描述，具体数是推定
+  bands:
+    sub: {value: 5.0, tol: [-7.0, 6.0]}
+    bass: {value: 7.5, tol: [-5.0, 4.0]}
+    low_mid: {value: 4.9, tol: [-4.0, 4.0]}
+    mid: {value: 2.2, tol: [-4.0, 4.0]}
+    upper_mid: {value: -0.1, tol: [-3.5, 3.5]}
+    presence: {value: -2.3, tol: [-3.5, 3.5]}
+    high: {value: -4.7, tol: [-4.0, 4.0]}
+    air: {value: -9.0, tol: [-6.0, 6.0]}
+
+rules:
+  # ---- 瑕疵：先修这些，再谈别的
+  - {id: dc, metric: dc_offset, op: ">", value: 0.001, unit: 线性, roles: [any], suggest: 先去直流（减均值或 20 Hz 高通），再做别的, status: assumption, source: common.DEFAULT_QC dc_offset_max}
+  - {id: clip, metric: clip_runs, op: ">", value: 0, unit: 段, roles: [any], suggest: 位置在 detail.clip_times_s：先修削波再压缩、提亮；源文件就削了的，先看有没有更干净的 take, status: assumption, source: r03 第 4.1 节、r18 第 2.3 节}
+  - {id: click, metric: click_count, op: ">", value: 10, unit: 个, roles: [any], suggest: 位置在 detail.click_times_s：在原处修，不要整条过滤, status: assumption, source: 推定（本机三首整曲量到 0–6 个、分轨最多 6 个，没有逐个核对是不是真咔哒）}
+  - {id: subsonic, metric: subsonic_share_db, op: ">", value: -25.0, unit: dB, roles: [any], suggest: 20–30 Hz 高通, status: assumption, source: 推定（本机三首整曲是 -34 到 -37）}
+  - {id: tail, metric: tail_rms_dbfs, op: ">", value: -50.0, unit: dBFS, roles: [whole], suggest: 结尾没收住：做淡出，或核对文件是不是被截断了, status: assumption, source: common.DEFAULT_QC tail_rms_max}
+  - {id: lead_in, metric: lead_silence_s, op: ">", value: 1.5, unit: s, roles: [whole], suggest: 开头静音太长：剪短, status: assumption, source: common.DEFAULT_QC lead_silence_max}
+  - {id: vocal_gap, metric: gap_level_db, op: ">", value: -20.0, unit: dB, roles: [lead_vocals], suggest: 停顿处还很响：听一下是混响尾、串音还是噪声，再选门限、降噪或串音清理, status: assumption, source: 推定}
+  - {id: hf_missing, metric: hf_cutoff_hz, op: "<", value: 15000, unit: Hz, roles: [whole, lead_vocals], suggest: 源里这个频率以上没有东西：不要硬提高频架；要亮就用谐波激励，并听有没有毛刺, status: assumption, source: 推定（本机 Suno 整曲都到 20 kHz）}
+
+  # ---- 动态和电平
+  - {id: tp, metric: true_peak_dbtp, op: ">", value: -1.0, unit: dBTP, roles: [whole], suggest: 进母带前先降增益留余量, status: assumption, source: SOP 第 3 节（真峰值不高于 -1.0 dBTP）}
+  - {id: plr_low, metric: plr_db, op: "<", value: 8.0, unit: dB, roles: [whole], suggest: 已经压得很密：母带少压、少限, status: assumption, source: common.DEFAULT_QC plr}
+  - {id: lra_low, metric: lra_lu, op: "<", value: 3.0, unit: LU, roles: [whole], suggest: 全曲一样响：在混音里把主歌和副歌的音量或密度拉开, status: assumption, source: common.DEFAULT_QC lra}
+  - {id: psr_low, metric: psr_min_db, op: "<", value: 7.0, unit: dB, roles: [whole], suggest: 最响的地方被压扁了：那一段少压, status: assumption, source: 推定（本机三首整曲是 8.8–9.8）}
+  - {id: vocal_range, metric: lra_lu, op: ">", value: 9.0, unit: LU, roles: [lead_vocals], suggest: 句和句响度差得多：先逐句拉平音量，再压缩, status: assumption, source: r12 第 6 节短时响度范围的上限加 1（那里的定义略有不同）}
+  - {id: vocal_ride, metric: momentary_spread_lu, op: ">", value: 10.0, unit: LU, roles: [lead_vocals], suggest: 逐字起伏大：先做音量骑行（正负 2–4 dB）再压缩, status: assumption, source: r12 第 7 节骑行后不超过 8（抒情 10）}
+  - {id: vocal_crest, metric: crest_db, op: ">", value: 16.0, unit: dB, roles: [lead_vocals], suggest: 峰值突出：先用快的轻压缩接住峰，再用慢的做平均, status: assumption, source: r12 第 7 节处理后 10–14 dB，上浮 2}
+  - {id: vocal_overcomp, metric: crest_db, op: "<", value: 8.0, unit: dB, roles: [lead_vocals], suggest: 已经压过头：不要再压, status: assumption, source: r12 第 7 节}
+  - {id: soft_drums, metric: transient_index_db, op: "<", value: 8.0, unit: dB, roles: [rhythm], suggest: 起音不突出：瞬态整形加起音 1–3 dB，或缩短余音, status: assumption, source: 推定（本机鼓轨 12、打击乐 13）}
+
+  # ---- 人声
+  - {id: sibilance, metric: sibilance_ratio_db, op: ">", value: -14.0, unit: dB, roles: [vocals], suggest: 去齿音：在 detail.vocal.sibilance_peaks 列的频率附近动态压 3–6 dB，辅音损失不超过 1.5 dB, status: assumption, source: 阈值取自 upgrade-spec 第 3 节的示例，推定（本机主唱 -16.2、和声 -17.0）}
+  - {id: ess_loud, metric: ess_to_vowel_db, op: ">", value: -3.0, unit: dB, roles: [lead_vocals], suggest: 齿音整体偏响：先逐个拉低齿音的音量，再考虑去齿音器, status: assumption, source: r12 第 6 节（-10 到 -4 为常见，高于 -3 刺耳）}
+  - {id: plosive, metric: plosive_count, op: ">", value: 3, unit: 次, roles: [vocals], suggest: 只在 detail.vocal.plosive_times_s 那几处压 100 Hz 以下，或整条 80 Hz 高通, status: assumption, source: 推定}
+  - {id: breath_loud, metric: breath_level_db, op: ">", value: -10.0, unit: dB, roles: [lead_vocals], suggest: 气口偏响：压低到比唱词低 12–18 dB，不要删光, status: assumption, source: r12 第 7 节（-18 到 -10）}
+  - {id: vocal_wet, metric: reverb_level_db, op: ">", value: -6.0, unit: dB, roles: [lead_vocals], suggest: 源里自带的混响多：少加混响，或先去混响, status: assumption, source: 推定（本机主唱 -8.6）}
+  - {id: vocal_res, metric: resonance_max_db, op: ">", value: 6.0, unit: dB, roles: [lead_vocals, rhythm], suggest: 固定频率的突起：用窄的动态均衡压 2–4 dB，位置在 detail.resonances；先排除一直反复的音, status: assumption, source: 推定（本机主唱 3.7、鼓 1.7、打击乐 4.5）}
+  - {id: hf_ring, metric: hf_ring_count, op: ">", value: 0, unit: 条, roles: [lead_vocals, whole], suggest: 高频有固定的细线：窄陷波，或换 take；位置在 detail.hf_rings, status: assumption, source: r08 M15（6 dB 自拟）}
+
+  # ---- 立体声
+  - {id: low_mono, metric: low_corr, op: "<", value: 0.9, unit: "-1–1", roles: [whole, bass, drums], suggest: 120 Hz 以下收成单声道, status: assumption, source: r18 第 3 节}
+  - {id: fold, metric: mono_fold_loss_db, op: ">", value: 1.5, unit: dB, roles: [whole, lead_vocals, bass, drums], suggest: 折单声道掉得多：收窄侧声道，或查哪条轨左右反相, status: assumption, source: r18 第 3 节}
+  - {id: fold_band, metric: mono_fold_worst_db, op: ">", value: 3.0, unit: dB, roles: [whole], suggest: 某个倍频程折叠后掉得多：只收窄那一段, status: assumption, source: common.DEFAULT_QC mono_loss_warn}
+  - {id: stem_fold, metric: mono_fold_loss_db, op: ">", value: 3.0, unit: dB, roles: [music], suggest: 左右基本不相关或反相：单声道播放时这条轨会变小，收窄或换一种展宽, status: assumption, source: 3.01 dB 是左右完全不相关的理论值}
+  - {id: lr_lag, metric: lr_lag_ms, op: "abs>", value: 0.5, unit: ms, roles: [any], suggest: 延迟式展宽：不要再加宽，折单声道会有梳状滤波, status: assumption, source: r18 第 3 节}
+  - {id: balance, metric: balance_db, op: "abs>", value: 1.5, unit: dB, roles: [whole, lead_vocals, bass], suggest: 左右不平：查是编曲还是电平，主唱和贝斯应居中, status: assumption, source: 推定}
+
+  # ---- 分轨之间
+  - {id: vocal_level, metric: vocal_to_inst_db, op: outside, value: [-1.5, 6.5], unit: dB, suggest: 主唱对伴奏的响度差越出区间：先看 vocals_to_inst_db 是不是和声占了位置，再动主唱推子, status: assumption, source: r12 第 6 节和第 9.1 节（Gerdes 和 Siedenburg 2023，流派均值 -3.1 到 +3.9），各流派区间并起来再放宽 1.5}
+  - {id: vocal_level_section, scope: section, metric: vocal_to_inst_db, op: "<", value: -3.0, unit: dB, suggest: 这一段主唱偏低：这一段推子抬 1–2 dB，或伴奏在 2–5 kHz 让位, status: assumption, source: 整曲下限再低 1.5，推定}
+  - {id: masking, metric: vocal_masked_ratio, op: ">", value: 0.4, unit: "0–1", suggest: 伴奏在 2–5 kHz 盖住主唱：伴奏做动态让位 2–3 dB, status: assumption, source: 推定；让位的量出自 r12 第 3.13 节}
+  - {id: masking_section, scope: section, metric: vocal_masked_ratio, op: ">", value: 0.5, unit: "0–1", suggest: 这一段主唱有一半时间被盖住：只在这一段让伴奏让位, status: assumption, source: 推定}
+  - {id: bgv_level, metric: bgv_to_lead_db, op: ">", value: 0.0, unit: dB, suggest: 和声不比主唱小：压和声，或把和声往两边放, status: assumption, source: 推定}
+  - {id: kick_bass, metric: kick_masked_ratio, op: ">", value: 0.5, unit: "0–1", suggest: 底鼓响时贝斯也占着低频：贝斯随底鼓让 2–4 dB，或各让一个频段, status: assumption, source: 推定；做法见 r08 的低频部分}
+  - {id: kick_in_bass, metric: kick_bass_env_corr, op: ">", value: 0.6, unit: "-1–1", suggest: 贝斯轨里可能有底鼓：先看 shared_db，再决定要不要对贝斯做瞬态抑制, status: assumption, source: r08 AI-BL-01}
+  - {id: low_polarity, metric: low_pair_sum_gain_db, op: "<", value: -1.0, unit: dB, suggest: 这两条轨在低频互相抵消（哪两条看 detail.low_pairs）：把其中一条反相再听, status: assumption, source: r08 M13}
+  - {id: other_take, metric: stems_residual_db, op: ">", value: -10.0, unit: dB, suggest: 分轨不是这个整曲逐样本拆出来的：不要拿分轨和整曲相减，也不要混着用, status: assumption, source: common.DEFAULT_QC stems_mix_residual_warn}
+  - {id: stems_lag, metric: stems_lag_ms, op: "abs>", value: 1.0, unit: ms, suggest: 分轨和整曲没对齐：先整体平移, status: assumption, source: 推定}
+  - {id: wrong_song, metric: stems_chroma_corr, op: "<", value: 0.3, unit: "-1–1", suggest: 和声内容对不上：核对分轨是不是这首歌的, status: assumption, source: common.DEFAULT_QC chroma_corr_min}
+  - {id: bleed, metric: bleed_db, op: ">", value: -20.0, unit: dB, roles: [stems], suggest: 这条轨里有别的轨的声音：单独提亮、加宽、加混响时会带着它；高于 -10 多半是同一个声音被拆成两条，一起处理, status: assumption, source: 推定}
+  - {id: stem_polarity, metric: mix_corr, op: "<", value: -0.1, unit: "-1–1", roles: [stems], suggest: 和整曲极性相反：翻转这条轨, status: assumption, source: r18 第 3 节，数是推定}
+  - {id: stem_lag, metric: mix_lag_ms, op: "abs>", value: 1.0, unit: ms, roles: [stems], suggest: 和整曲没对齐：先平移, status: assumption, source: 推定}
+  - {id: drum_level, metric: stem_rel_lu, op: outside, value: [-11.0, -4.0], unit: LU, roles: [drums], suggest: 鼓对整首的响度越出常见区间, status: assumption, source: r08 规则 DR-06（-6.5 到 -8.5，真乐器摇滚流行的统计），两头放宽 2.5}
+  - {id: bass_level, metric: stem_rel_lu, op: outside, value: [-12.0, -5.0], unit: LU, roles: [bass], suggest: 贝斯对整首的响度越出常见区间, status: assumption, source: r08 规则 LF-07（-8 到 -9），两头放宽 3}
+
+  # ---- 处理前后（compare_versions）。单轨指标写在这里时，比的是处理后减处理前
+  - {id: cmp_consonant, scope: compare, metric: consonant_loss_db, op: ">=", value: 1.5, unit: dB, roles: [vocals], suggest: 辅音掉得多：减小处理量, status: assumption, source: upgrade-spec 第 3 节的示例}
+  - {id: cmp_midband, scope: compare, metric: midband_loss_db, op: ">", value: 2.0, unit: dB, roles: [any], suggest: 1–4 kHz 掉得多：减小处理量, status: assumption, source: r12 第 7 节}
+  - {id: cmp_lag, scope: compare, metric: align_lag_samples, op: "abs>", value: 0, unit: 样本, roles: [any], suggest: 处理引入了没补偿的延时, status: assumption, source: 自拟}
+  - {id: cmp_clip, scope: compare, metric: clip_runs, op: ">", value: 0, unit: 段, roles: [any], suggest: 处理引入了削波：降输入电平, status: assumption, source: 自拟}
+  - {id: cmp_click, scope: compare, metric: click_count, op: ">", value: 2, unit: 个, roles: [any], suggest: 处理引入了咔哒：查分段接缝, status: assumption, source: 自拟}
+  - {id: cmp_fold, scope: compare, metric: mono_fold_loss_db, op: ">", value: 1.0, unit: dB, roles: [any], suggest: 折单声道比处理前多掉了：减小宽度, status: assumption, source: 推定}
+  - {id: cmp_hf, scope: compare, metric: hf_cutoff_hz, op: "<", value: -1000, unit: Hz, roles: [any], suggest: 高频上沿变低了：查处理里有没有降采样或低通, status: assumption, source: 自拟}
+  - {id: cmp_crest, scope: compare, metric: crest_db, op: "<", value: -6.0, unit: dB, roles: [any], suggest: 峰均比一次掉了 6 dB 以上：分两级做，或减小压缩量, status: assumption, source: 推定}

@@ -1,0 +1,48 @@
+# sp.py gates 的阈值。全部只给 PASS / WARN / INFO，不阻断；主版本的响度和真峰值由 qc_gate 判，这里不重复立规矩。
+# 每个数都是待确认假设（status: assumption），source 是它的来路；写“推定”的没有外部依据。
+schema: 1
+status: assumption
+
+# 编码再解码。ffmpeg 自带的 AAC 不是 Apple 的编码器，数字只作参考
+codecs:
+  - {id: aac_256, name: AAC 256 kbps, ext: m4a, args: ["-c:a", "aac", "-b:a", "256k"]}
+  - {id: mp3_320, name: MP3 320 kbps, ext: mp3, args: ["-c:a", "libmp3lame", "-b:a", "320k"]}
+  - {id: opus_160, name: Opus 160 kbps, ext: opus, args: ["-c:a", "libopus", "-b:a", "160k"]}
+
+# level 是越线时给的结果。op 的写法和 post/targets 一样，满足 op 就是越线
+checks:
+  codec_true_peak:   {op: ">", value: -0.5, unit: dBTP, level: WARN, hint: 编码后峰值太高，在用户设备上可能削波：把母带的真峰值上限再降 0.5–1 dB, source: r18 第 6 节、r09 M14}
+  codec_over_fs:     {op: ">", value: 0, unit: 样本, level: WARN, hint: 解码后有样本超过满刻度：降真峰值上限, source: r09 第 4.10 节}
+  lead_short:        {op: "<", value: 20, unit: ms, level: INFO, hint: 开头几乎没有留白，个别播放器会吃掉第一个音, source: r18 第 12.2 节}
+  lead_long:         {op: ">", value: 1500, unit: ms, level: WARN, hint: 开头静音太长, source: common.DEFAULT_QC lead_silence_max_s}
+  start_step:        {op: ">", value: -40, unit: dBFS, level: WARN, hint: 第一个样本就不在零附近，会有一声咔：开头加 5 ms 淡入, source: 推定}
+  tail_level:        {op: ">", value: -60, unit: dBFS, level: WARN, hint: 最后 50 毫秒还有声音，尾巴像是被截断的：核对源文件，或加淡出, source: r18 第 12.2 节}
+  tail_step:         {op: ">", value: -60, unit: dBFS, level: WARN, hint: 最后一个样本不在零附近, source: r18 第 12.2 节}
+  tail_silence_long: {op: ">", value: 2.0, unit: s, level: INFO, hint: 结尾静音偏长, source: r18 第 12.2 节（0.3–2.0 秒）}
+  dc:                {op: ">", value: 0.001, unit: 线性, level: WARN, hint: 有直流偏移, source: common.DEFAULT_QC dc_offset_max}
+  clicks:            {op: ">", value: 10, unit: 个, level: WARN, hint: 位置在 where 里，先听那几处, source: post/targets/default.yaml 的 click（推定）}
+  new_clicks:        {op: ">", value: 2, unit: 个, level: WARN, hint: 母带比母带前多出咔哒：查处理的接缝, source: post/targets/default.yaml 的 cmp_click}
+  digital_silence:   {op: ">", value: 0, unit: 处, level: WARN, hint: 中间有整段的零（不短于 min_s）：核对是编曲留白还是掉了数据, min_s: 0.05, source: 推定}
+  mono_fold:         {op: ">", value: 1.5, unit: dB, level: WARN, hint: 折单声道掉得多, source: r18 第 3 节}
+  mono_fold_band:    {op: ">", value: 3.0, unit: dB, level: WARN, hint: 某个倍频程折叠后掉得多, source: common.DEFAULT_QC mono_loss_warn_db}
+  low_corr:          {op: "<", value: 0.9, unit: "-1–1", level: WARN, hint: 120 Hz 以下左右不一致, source: r18 第 3 节}
+  # 和母带前比（等响以后）
+  psr_drop:          {op: "<", value: -3.0, unit: dB, level: WARN, hint: 瞬态比母带前平了很多, source: 推定}
+  plr_drop:          {op: "<", value: -4.0, unit: dB, level: WARN, hint: 峰值余量比母带前少了很多：限幅或压缩偏重, source: 推定}
+  width_change:      {op: "abs>", value: 1.5, unit: dB, level: WARN, hint: 声场宽度变了, source: 推定}
+  band_shift:        {op: "abs>", value: 1.5, unit: dB, level: WARN, hint: 有频段比母带前偏了：看 detail 里是哪一段, source: r08（总线 EQ 正负 2 dB 以内），收紧到 1.5 是推定}
+  low_corr_drop:     {op: "<", value: -0.05, unit: "", level: WARN, hint: 低频左右相关变差, source: 推定}
+  midband_loss:      {op: ">", value: 1.5, unit: dB, level: WARN, hint: 1–4 kHz 掉了, source: r12 第 7 节是 2 dB，收紧是推定}
+  align_lag:         {op: "abs>", value: 0, unit: 样本, level: WARN, hint: 母带比母带前整体挪了位置, source: 自拟}
+  # 小喇叭：200 Hz–8 kHz、单声道
+  small_loudness:    {op: "<", value: -6.0, unit: LU, level: WARN, hint: 小喇叭上整体会小很多：能量压在低频，给低音加谐波比加电平有用, source: 推定（两首实测完整版母带是 -3.3 和 -4.8，一首伴奏是 -8.8）}
+  small_vocal:       {op: "<", value: -6.0, unit: dB, level: WARN, hint: 小喇叭上主唱比伴奏低得多, source: 推定（r12 第 6 节全频段的下限是 -3 上下）}
+  small_vocal_drop:  {op: "<", value: -3.0, unit: dB, level: WARN, hint: 主唱在小喇叭上比全频段时更吃亏, source: 推定}
+  # 平台回放
+  loud_true_peak:    {op: ">", value: -2.0, unit: dBTP, level: WARN, hint: 母带比 -14 响时，Spotify 建议真峰值低于 -2 dBTP, louder_than: -13.5, source: Spotify 帮助页（r09 第 5 节）}
+  # 版本之间
+  length_diff:       {op: "abs>", value: 1.0, unit: ms, level: WARN, hint: 和主版本长度不一样：换轨、对画面会错位, source: r18 第 12.2 节要求帧数相等；放宽到 1 毫秒是因为 Suno 整曲和分轨本来差几十个样本}
+  version_lag:       {op: "abs>", value: 1.0, unit: ms, level: WARN, hint: 和主版本没对齐, source: 推定}
+
+small_speaker: {lo_hz: 200, hi_hz: 8000, slope_order: 4, source: 推定（手机、笔记本喇叭大致的可用范围）}
+fade: {floor_db: -60, min_s: 1.0, source: 推定}

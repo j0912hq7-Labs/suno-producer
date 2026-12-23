@@ -1,0 +1,23 @@
+# 抒情慢歌。没写的条目沿用 default.yaml
+schema: 1
+family: ballad
+name: 抒情
+extends: default
+genres: []
+band_target:
+  status: assumption
+  source: 推定。以 default 为底，60 Hz 以下少 4 dB、150–1000 Hz 多 1 dB、10 kHz 以上少 2 dB
+  bands:
+    sub: {value: 1.0, tol: [-8.0, 6.0]}
+    bass: {value: 6.5, tol: [-5.0, 4.0]}
+    low_mid: {value: 5.9, tol: [-4.0, 4.0]}
+    mid: {value: 3.0, tol: [-4.0, 4.0]}
+    upper_mid: {value: -0.3, tol: [-3.5, 3.5]}
+    presence: {value: -3.0, tol: [-3.5, 3.5]}
+    high: {value: -5.6, tol: [-4.0, 4.0]}
+    air: {value: -11.0, tol: [-6.0, 7.0]}
+rules:
+  - {id: vocal_level, metric: vocal_to_inst_db, op: outside, value: [1.5, 6.5], unit: dB, suggest: 主唱对伴奏的响度差越出区间：先看 vocals_to_inst_db 是不是和声占了位置，再动主唱推子, status: assumption, source: r12 第 6 节 +3.0 到 +5.0，两头放宽 1.5}
+  - {id: vocal_level_section, scope: section, metric: vocal_to_inst_db, op: "<", value: 0.0, unit: dB, suggest: 这一段主唱偏低：这一段推子抬 1–2 dB，或伴奏在 2–5 kHz 让位, status: assumption, source: 整曲下限再低 1.5，推定}
+  - {id: vocal_range, metric: lra_lu, op: ">", value: 10.0, unit: LU, roles: [lead_vocals], suggest: 句和句响度差得多：先逐句拉平音量，再压缩；主歌副歌的强弱差要留着, status: assumption, source: r12 第 6 节抒情 6–9 LU，上浮 1}
+  - {id: soft_drums, metric: transient_index_db, op: "<", value: 5.0, unit: dB, roles: [rhythm], suggest: 起音不突出：先确认是不是有意用刷子和软鼓，再动瞬态, status: assumption, source: 推定}

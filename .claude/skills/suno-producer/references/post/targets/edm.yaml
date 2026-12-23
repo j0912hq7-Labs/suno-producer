@@ -1,0 +1,23 @@
+# 舞曲、电子、trot 舞曲。没写的条目沿用 default.yaml
+schema: 1
+family: edm
+name: 舞曲电子
+extends: default
+genres: [dance-pop-house, dark-edm-cover-remix, trot-dj-multigenre-remix, trot-edm-oneshot, kr-rap-jersey-club-dj-remix]
+band_target:
+  status: assumption
+  source: 推定。以 default 为底，60 Hz 以下多 3 dB、5 kHz 以上多 1–2 dB（电子低频多、偏平，排序取自 r09 第 9.1 节，数是推定）
+  bands:
+    sub: {value: 8.0, tol: [-6.0, 5.0]}
+    bass: {value: 9.0, tol: [-5.0, 4.0]}
+    low_mid: {value: 3.8, tol: [-4.0, 4.0]}
+    mid: {value: 1.5, tol: [-4.0, 4.0]}
+    upper_mid: {value: -0.3, tol: [-3.5, 3.5]}
+    presence: {value: -1.4, tol: [-3.5, 3.5]}
+    high: {value: -3.6, tol: [-4.0, 4.0]}
+    air: {value: -7.0, tol: [-6.0, 6.0]}
+rules:
+  - {id: vocal_level, metric: vocal_to_inst_db, op: outside, value: [-1.0, 4.5], unit: dB, suggest: 主唱对伴奏的响度差越出区间：先看 vocals_to_inst_db 是不是和声占了位置，再动主唱推子, status: assumption, source: 推定。没有舞曲的数，取流行和摇滚之间}
+  - {id: vocal_level_section, scope: section, metric: vocal_to_inst_db, op: "<", value: -2.5, unit: dB, suggest: 这一段主唱偏低：这一段推子抬 1–2 dB，或伴奏在 2–5 kHz 让位；drop 段的切片人声可以不管, status: assumption, source: 整曲下限再低 1.5，推定}
+  - {id: lra_low, metric: lra_lu, op: "<", value: 2.0, unit: LU, roles: [whole], suggest: 全曲一样响：在混音里把铺垫段和 drop 的音量或密度拉开, status: assumption, source: 推定。舞曲比 default 放宽 1 LU}
+  - {id: duck, metric: bass_duck_db, op: ">", value: -2.0, unit: dB, if: [{metric: kick_masked_ratio, op: ">", value: 0.3}], suggest: 底鼓响时贝斯让得不够：侧链压 3–6 dB, status: assumption, source: 推定}

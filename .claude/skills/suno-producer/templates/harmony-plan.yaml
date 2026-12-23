@@ -1,0 +1,52 @@
+# 和声计划示例（scripts/midi_sketch.py 读取；格式说明见该脚本开头）
+# 用法: sp.py midi <本文件> --out <项目>/03_suno_inputs/midi
+# 产出 MIDI（钢琴 / 贝斯 / 旋律）与预听 WAV。MIDI 起歌、Cover 上传都由你本人在 Suno 页面操作（升级设计稿 6.7、D2）。
+# 级数和调式只写在这里和 brief 里；Style 框默认不写调式、不写转调（D1）。
+
+title: harmony sketch
+bpm: 92
+meter: 4/4
+key: A
+mode: minor
+
+sections:
+  - name: Intro
+    bars: 4
+    chords: [i, i, VI, VI]
+    bass: none
+
+  - name: Verse 1
+    bars: 8
+    chords: [i, VI, III, VII]        # 主歌一小节一个和弦
+    bass: root
+
+  - name: Pre-Chorus
+    bars: 4
+    chords: [iv, iv, V7, V7]          # 大写 V7 = 大三和弦加小七：在小调里就是和声小调的属七（E G# B D）
+    bass: pulse
+
+  - name: Chorus
+    bars: 8
+    chords: ["VI VII", "i v", "VI VII", "i i"]   # 副歌两拍一和弦，和声节奏比主歌密
+    bass: eighths
+    melody: "E5:1 C5:1 B4:1 A4:1 C5:2 B4:2 A4:1 G4:1 A4:2 r:2 E5:1 C5:1 B4:1 A4:1 G4:3 r:1 A4:4"
+
+  - name: Bridge
+    bars: 8
+    mode: dorian                       # 调式换色：同主音 A dorian（IV 是大三和弦 D）
+    chords: [i, IV, i, IV, bVII, IV, i, i]
+    bass: fifths
+    velocity: 80
+
+  - name: Final Chorus
+    bars: 8
+    key: B                             # 末段转调（在 MIDI 里写；Style 默认不写 key change）
+    mode: minor
+    chords: ["VI VII", "i v", "VI VII", "i i"]
+    bass: eighths
+
+  - name: Outro
+    bars: 4
+    key: A
+    chords: [i, VI, i, i]
+    bass: root

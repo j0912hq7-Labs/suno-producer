@@ -1,0 +1,344 @@
+# 伴奏升级用的音色映射。sp.py upgrade 按 id 取；sp.py upgrade --list-instruments 列出来。
+#
+# 每条：id、role（后期层的角色）、bus（进哪条总线）、path_key（studio_tools 的键，不写绝对路径）、file（相对这个键的路径）、license、
+#   octave（这个库把每个键发出来的音比 MIDI 标准高几个八度：-1 表示发 40 出来的是 28；渲染时自动补偿）、
+#   range（能发声的实际音高，MIDI 号，已经算上 octave）、band_hz 和 level_lu（叠层时的频段、比原轨低多少 LU，来源 r13 第 6.5 节，待确认假设）、
+#   status: ok 能用 / partial 能用但缺功能（unknown 里的 SFZ 指令渲染器不认识，多是颤音、滤波微调）/ broken 不能用。
+# measured 是 2026-12-22 用 sfizz 1.2.3 逐键试渲染的结果（sampler_render.py probe，48 kHz，每键 1 秒，力度 100）：
+#   cents 整体偏音准多少音分，spread 各键偏差的 90% 分位，onset_ms 起音延迟的中位数，dyn_db 力度 20 到 120 差多少 dB。
+# 许可：八个 SFZ 库的 LICENSE 都是 CC0 1.0；SoundFont 是 MIT，成品说明里要带署名。许可以库里自带的文件为准。
+version: 1
+updated: 2026-12-22
+engine: sfizz 1.2.3（dll 接口，32-bit float）；SoundFont 用 FluidSynth
+status: assumption
+
+instruments:
+  - id: piano-natural
+    role: keys
+    bus: music_bus
+    name: 立式钢琴（自然）
+    path_key: sfz_library
+    file: "Osiris_Piano/Programs/01-natural.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [21, 108]
+    band_hz: [200, 6000]
+    level_lu: -12
+    status: partial
+    unknown: [ampeg_release_shape, offset_curvecc73]
+    measured: {regions: 3160, load_s: 1.66, cents: 1.6, spread: 8.9, onset_ms: 2.6, dyn_db: 14.3, holes: 0}
+  - id: piano-warm
+    role: keys
+    bus: music_bus
+    name: 立式钢琴（暖）
+    path_key: sfz_library
+    file: "Osiris_Piano/Programs/02-warm.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [21, 108]
+    band_hz: [200, 5000]
+    level_lu: -12
+    status: partial
+    unknown: [ampeg_release_shape, offset_curvecc73]
+    measured: {regions: 3136, load_s: 1.49, cents: 2.1, spread: 8.7, onset_ms: 3.1, dyn_db: 14.4, holes: 0}
+  - id: bass-pluck
+    role: bass
+    bus: bass_bus
+    name: 电贝斯，指弹
+    path_key: sfz_library
+    file: "karoryfer.black-and-blue-basses/Programs/05-darkblack_pluck.sfz"
+    license: CC0-1.0
+    octave: -1
+    range: [23, 64]
+    band_hz: [80, 800]
+    level_lu: -10
+    status: partial
+    unknown: [offset_curvecc25, lfo02_freq_lfo01_oncc117, lfo02_freq_lfo01_oncc112, lfo03_freq_lfo2_oncc117, var02_cutoff, var02_mod, var02_oncc90, var02_curvecc90, var02_oncc133, var02_curvecc133, var01_cutoff, var01_mod, var01_oncc131, var01_oncc92, fileg_depthcc93]
+    measured: {regions: 4200, load_s: 2.34, cents: -1.3, spread: 16.1, onset_ms: 25.9, dyn_db: 13.3, holes: 0}
+  - id: bass-pluck-warm
+    role: bass
+    bus: bass_bus
+    name: 电贝斯，指弹偏暗
+    path_key: sfz_library
+    file: "karoryfer.black-and-blue-basses/Programs/06-darkblack_pluck_warm.sfz"
+    license: CC0-1.0
+    octave: -1
+    range: [23, 64]
+    band_hz: [80, 800]
+    level_lu: -10
+    status: partial
+    unknown: [offset_curvecc25, lfo02_freq_lfo01_oncc117, lfo02_freq_lfo01_oncc112, lfo03_freq_lfo2_oncc117, var02_cutoff, var02_mod, var02_oncc90, var02_curvecc90, var02_oncc133, var02_curvecc133, var01_cutoff, var01_mod, var01_oncc131, var01_oncc92, fileg_depthcc93]
+    measured: {regions: 2184, load_s: 0.6, cents: -4.4, spread: 12.2, onset_ms: 26.2, dyn_db: 13.5, holes: 0}
+  - id: bass-low
+    role: bass
+    bus: bass_bus
+    name: 电贝斯，低音弦
+    path_key: sfz_library
+    file: "karoryfer.black-and-blue-basses/Programs/03-babyblue_all.sfz"
+    license: CC0-1.0
+    octave: -1
+    range: [16, 63]
+    band_hz: [80, 800]
+    level_lu: -10
+    status: partial
+    unknown: [offset_curvecc25, var02_cutoff, var02_mod, var02_oncc90, var02_curvecc90, var02_oncc133, var02_curvecc133, var01_cutoff, var01_mod, var01_oncc131, var01_oncc92, fileg_depthcc93, lfo02_freq_lfo01_oncc117, lfo02_freq_lfo01_oncc112, lfo03_freq_lfo2_oncc117]
+    measured: {regions: 5088, load_s: 3.43, cents: -2.8, spread: 20.5, onset_ms: 22.7, dyn_db: 12.4, holes: 0}
+  - id: bass-growl
+    role: bass
+    bus: bass_bus
+    name: 电贝斯，中频突出
+    path_key: sfz_library
+    file: "karoryfer.growlybass/growlybass_clean.sfz"
+    license: CC0-1.0
+    octave: -1
+    range: [21, 72]
+    band_hz: [80, 1200]
+    level_lu: -10
+    status: ok
+    measured: {regions: 240, load_s: 0.13, cents: 5.1, spread: 10.6, onset_ms: 0.7, dyn_db: 22.5, holes: 1}
+  - id: bass-growl-dirty
+    role: bass
+    bus: bass_bus
+    name: 电贝斯，带失真
+    path_key: sfz_library
+    file: "karoryfer.growlybass/growlybass_dirty.sfz"
+    license: CC0-1.0
+    octave: -1
+    range: [21, 72]
+    band_hz: [80, 1500]
+    level_lu: -12
+    status: ok
+    measured: {regions: 310, load_s: 0.09, cents: 4.7, spread: 10.7, onset_ms: 0.7, dyn_db: 22.5, holes: 1}
+  - id: upright-pizz
+    role: bass
+    bus: bass_bus
+    name: 低音提琴，拨弦
+    path_key: sfz_library
+    file: "dsmolken.double-bass/d_smolken_rubner_bass_pizz.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [21, 108]
+    band_hz: [80, 1500]
+    level_lu: -10
+    status: ok
+    measured: {regions: 181, load_s: 0.14, cents: 3, spread: 13.3, onset_ms: 1.3, dyn_db: 18, holes: 17}
+  - id: upright-arco
+    role: bass
+    bus: bass_bus
+    name: 低音提琴，拉弦
+    path_key: sfz_library
+    file: "dsmolken.double-bass/d_smolken_rubner_bass_arco.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [21, 107]
+    band_hz: [80, 1500]
+    level_lu: -12
+    status: ok
+    measured: {regions: 210, load_s: 0.17, cents: -1.6, spread: 18.7, onset_ms: 52.2, dyn_db: 15.5, holes: 11}
+    note: 起音慢（中位数 52 毫秒），只适合长音
+  - id: cello-bowed
+    role: strings
+    bus: music_bus
+    name: 大提琴，拉弦
+    path_key: sfz_library
+    file: "karoryfer-bigcat.cello/Programs/01- Bowed (velocity layer).sfz"
+    license: CC0-1.0
+    octave: 1
+    range: [36, 120]
+    band_hz: [150, 6000]
+    level_lu: -10
+    status: partial
+    unknown: [lfo2_freq_lfo1_oncc119]
+    measured: {regions: 2446, load_s: 0.7, cents: 1, spread: 9.5, onset_ms: 11, dyn_db: 17.2, holes: 6}
+  - id: cello-bowed-cc1
+    role: strings
+    bus: music_bus
+    name: 大提琴，拉弦（调制轮管强弱）
+    path_key: sfz_library
+    file: "karoryfer-bigcat.cello/Programs/02- Bowed (mod wheel).sfz"
+    license: CC0-1.0
+    octave: 1
+    range: [36, 120]
+    band_hz: [150, 6000]
+    level_lu: -10
+    cc: {1: 90}
+    status: partial
+    unknown: [lfo2_freq_lfo1_oncc119]
+    measured: {regions: 1834, load_s: 0.61, cents: 1.6, spread: 5, onset_ms: 11.2, dyn_db: 0, holes: 6}
+    note: 力度不起作用，强弱用 CC1；写在 cc 里
+  - id: cello-plucked
+    role: strings
+    bus: music_bus
+    name: 大提琴，拨弦
+    path_key: sfz_library
+    file: "karoryfer-bigcat.cello/Programs/03- Plucked.sfz"
+    license: CC0-1.0
+    octave: 1
+    range: [36, 95]
+    band_hz: [150, 5000]
+    level_lu: -12
+    status: partial
+    unknown: [lfo2_freq_lfo1_oncc119]
+    measured: {regions: 617, load_s: 0.11, cents: -0.4, spread: 11.7, onset_ms: 0.7, dyn_db: 31.1, holes: 4}
+  - id: guitar-clean
+    role: guitar
+    bus: music_bus
+    name: 电吉他，清音
+    path_key: sfz_library
+    file: "karoryfer.emilyguitar/emily_clean.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [33, 96]
+    band_hz: [150, 6000]
+    level_lu: -10
+    status: ok
+    measured: {regions: 251, load_s: 0.06, cents: 2.9, spread: 5.8, onset_ms: 1.6, dyn_db: 19.7, holes: 1}
+  - id: guitar-basic
+    role: guitar
+    bus: music_bus
+    name: 电吉他，清音加杂音采样
+    path_key: sfz_library
+    file: "karoryfer.emilyguitar/emily_basic.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [33, 96]
+    band_hz: [150, 6000]
+    level_lu: -10
+    status: ok
+    measured: {regions: 323, load_s: 0.15, cents: 2.9, spread: 5.8, onset_ms: 1.6, dyn_db: 19.7, holes: 1}
+  - id: kit-basic
+    role: drums
+    bus: drum_bus
+    name: 爵士鼓，近中话筒混好
+    path_key: sfz_library
+    file: "virtuosity_drums/Programs/01-basic-kit.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [35, 59]
+    band_hz: [40, 16000]
+    level_lu: -10
+    status: ok
+    measured: {regions: 1676, load_s: 1.68, onset_ms: 4.8, dyn_db: 20.8, holes: 0}
+  - id: kit-full
+    role: drums
+    bus: drum_bus
+    name: 爵士鼓，全部话筒
+    path_key: sfz_library
+    file: "virtuosity_drums/Programs/02-full-kit.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [35, 59]
+    band_hz: [40, 16000]
+    level_lu: -10
+    status: ok
+    measured: {regions: 8902, load_s: 5.86, onset_ms: 4.8, dyn_db: 20.8, holes: 1}
+    note: 8902 个分区，加载比 kit-basic 慢
+  - id: kick-mic
+    role: drums
+    bus: drum_bus
+    name: 底鼓话筒
+    path_key: sfz_library
+    file: "virtuosity_drums/Programs/03-kick-mic.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [35, 59]
+    band_hz: [40, 8000]
+    level_lu: -8
+    status: ok
+    measured: {regions: 645, load_s: 0.48, onset_ms: 6.7, dyn_db: 21.6, holes: 4}
+    note: 单发来源：键 36
+  - id: snare-mic
+    role: drums
+    bus: drum_bus
+    name: 军鼓话筒
+    path_key: sfz_library
+    file: "virtuosity_drums/Programs/04-snare-mic.sfz"
+    license: CC0-1.0
+    octave: 0
+    range: [35, 59]
+    band_hz: [150, 12000]
+    level_lu: -10
+    status: ok
+    measured: {regions: 973, load_s: 0.41, onset_ms: 4.7, dyn_db: 21.5, holes: 2}
+    note: 单发来源：键 38
+
+  # SoundFont 音色：没有对应的 SFZ 采样时用。program 是 GM 音色号（从 0 数）。
+  # 2026-12-22 用 FluidSynth 在 C2、C3、C4、C5、C6 五个键试过：都响，音准在 ±8 音分内；风琴有多排音管，测不出单一音高。range 按乐器常识写。
+  - {id: sf-strings-ensemble, role: strings, bus: music_bus, name: 弦乐合奏, path_key: soundfonts, program: 48, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [28, 103], band_hz: [150, 8000], level_lu: -10, status: ok}
+  - {id: sf-epiano, role: keys, bus: music_bus, name: 电钢琴, path_key: soundfonts, program: 4, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [28, 103], band_hz: [200, 6000], level_lu: -12, status: ok}
+  - {id: sf-organ, role: keys, bus: music_bus, name: 风琴, path_key: soundfonts, program: 16, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [36, 96], band_hz: [200, 6000], level_lu: -14, status: ok}
+  - {id: sf-pad-warm, role: synth, bus: music_bus, name: 暖铺底, path_key: soundfonts, program: 89, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [36, 96], band_hz: [300, 8000], level_lu: -10, status: ok}
+  - {id: sf-synth-lead, role: synth, bus: music_bus, name: 锯齿主奏, path_key: soundfonts, program: 81, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [36, 108], band_hz: [500, 9000], level_lu: -15, status: ok}
+  - {id: sf-brass-section, role: winds, bus: music_bus, name: 铜管组, path_key: soundfonts, program: 61, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [36, 96], band_hz: [200, 8000], level_lu: -12, status: ok}
+  - {id: sf-flute, role: winds, bus: music_bus, name: 长笛, path_key: soundfonts, program: 73, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [60, 96], band_hz: [400, 9000], level_lu: -12, status: ok}
+  - {id: sf-nylon-guitar, role: guitar, bus: music_bus, name: 尼龙弦吉他, path_key: soundfonts, program: 24, license: "MIT（MuseScore_General，要署名）", octave: 0, range: [40, 88], band_hz: [150, 6000], level_lu: -12, status: ok}
+
+# 不能用的
+broken:
+  - file: karoryfer.black-and-green-guitars（11 个程序全部）
+    symptom: 能加载、有声音，但渲出来是宽带噪声，测不到音高
+    cause: 库里的 .gitattributes 写着 `* text eol=crlf`，检出时 git 把 WAV 当文本，每个 0A 字节前都插了 0D。1776 个 WAV 的文件长度全都对不上 RIFF 头，其中 121 个连打开都不行
+    fix: 用不转换行符的方式重新取一次（例如下载压缩包，或检出前在 .git/info/attributes 里写 `* -text`）。把 0D0A 换回 0A 只有 579 个能对上原长度，不能当修复用
+    found: 2026-12-22
+  - file: karoryfer.emilyguitar/emily_chords.sfz、emily_chords_wide.sfz
+    symptom: 正常发声，但一个键出一个和弦，不能拿来重演单音
+    cause: 库的设计如此
+    fix: 不用于重演
+  - file: karoryfer.growlybass/growlybass_strange.sfz、black-and-blue-basses/Programs/07、08（ghost）
+    symptom: 正常发声，音高偏差超过 100 音分
+    cause: 前者只有释音采样，后两个是闷音（本来就没有清楚的音高）
+    fix: 不用于重演
+
+# 逐个试过的 51 个 SFZ 程序。range 是键位（没有折算八度）；exe 是同一套音符用 sfizz_render.exe（16-bit）能响的键数和 dll 差几个。
+programs:
+  - {file: "dsmolken.double-bass/d_smolken_rubner_bass_arco.sfz", status: ok, regions: 210, range: [21, 107], octave: 0, cents: -1.6, onset_ms: 52.2, unknown: 0, exe: +0}
+  - {file: "dsmolken.double-bass/d_smolken_rubner_bass_pizz.sfz", status: ok, regions: 181, range: [21, 108], octave: 0, cents: 3, onset_ms: 1.3, unknown: 0, exe: +0}
+  - {file: "dsmolken.double-bass/d_smolken_rubner_bass_switched.sfz", status: ok, regions: 388, range: [21, 69], octave: 0, cents: -1.6, onset_ms: 55.8, unknown: 0, exe: +0}
+  - {file: "karoryfer-bigcat.cello/Programs/01- Bowed (velocity layer).sfz", status: partial, regions: 2446, range: [24, 108], octave: 1, cents: 1, onset_ms: 11, unknown: 1, exe: +0}
+  - {file: "karoryfer-bigcat.cello/Programs/02- Bowed (mod wheel).sfz", status: partial, regions: 1834, range: [24, 108], octave: 1, cents: 1.6, onset_ms: 11.2, unknown: 1, exe: +0}
+  - {file: "karoryfer-bigcat.cello/Programs/03- Plucked.sfz", status: partial, regions: 617, range: [24, 83], octave: 1, cents: -0.4, onset_ms: 0.7, unknown: 1, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/01-darkblack_keysw.sfz", status: partial, regions: 8448, range: [35, 76], octave: -1, cents: -1.3, onset_ms: 25.9, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/02-darkblack_keysw_warm.sfz", status: partial, regions: 3192, range: [35, 76], octave: -1, cents: -4.4, onset_ms: 26.2, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/03-babyblue_all.sfz", status: partial, regions: 5088, range: [28, 75], octave: -1, cents: -2.8, onset_ms: 22.7, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/04-babyblue_warm.sfz", status: partial, regions: 2544, range: [28, 75], octave: -1, cents: -2.5, onset_ms: 22.2, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/05-darkblack_pluck.sfz", status: partial, regions: 4200, range: [35, 76], octave: -1, cents: -1.3, onset_ms: 25.9, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/06-darkblack_pluck_warm.sfz", status: partial, regions: 2184, range: [35, 76], octave: -1, cents: -4.4, onset_ms: 26.2, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/07-darkblack_ghost.sfz", status: partial, regions: 2016, range: [35, 76], octave: -1, cents: -121.1, onset_ms: 25.5, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/08-darkblack_ghost_warm.sfz", status: partial, regions: 1008, range: [35, 76], octave: -1, cents: -100.8, onset_ms: 25.2, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/09-darkblack_stac.sfz", status: partial, regions: 1008, range: [35, 76], octave: -1, cents: -2.7, onset_ms: 26.1, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/10-darkblack_btb.sfz", status: partial, regions: 1008, range: [35, 76], octave: -1, cents: -1, onset_ms: 24.6, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-blue-basses/Programs/11-darkblack_btb_open.sfz", status: partial, regions: 216, range: [35, 84], octave: -1, cents: 6.2, onset_ms: 21.3, unknown: 15, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/01-green_keyswitch.sfz", status: broken, regions: 5520, range: [40, 86], octave: null, cents: null, onset_ms: 1.8, unknown: 5, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/02-black_keyswitch.sfz", status: broken, regions: 5332, range: [40, 72], octave: null, cents: null, onset_ms: 2.8, unknown: 4, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/03-combo_keyswitch.sfz", status: broken, regions: 3608, range: [40, 86], octave: null, cents: null, onset_ms: 1.7, unknown: 4, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/04-green_twang.sfz", status: broken, regions: 3408, range: [40, 86], octave: null, cents: null, onset_ms: 3.1, unknown: 5, exe: -5}
+  - {file: "karoryfer.black-and-green-guitars/Programs/05-green_staccato.sfz", status: broken, regions: 1128, range: [40, 86], octave: null, cents: null, onset_ms: 1.9, unknown: 4, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/06-green_hammer-on.sfz", status: broken, regions: 984, range: [40, 86], octave: null, cents: null, onset_ms: 1.8, unknown: 5, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/07-black_twang.sfz", status: broken, regions: 3408, range: [40, 86], octave: null, cents: null, onset_ms: 2.6, unknown: 4, exe: +2}
+  - {file: "karoryfer.black-and-green-guitars/Programs/08-black_staccato.sfz", status: broken, regions: 1128, range: [40, 86], octave: null, cents: null, onset_ms: 1.8, unknown: 3, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/09-black_behind_the_bridge.sfz", status: broken, regions: 420, range: [40, 72], octave: null, cents: null, onset_ms: 2.8, unknown: 4, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/10-combo_twang.sfz", status: broken, regions: 2856, range: [40, 86], octave: null, cents: null, onset_ms: 2.4, unknown: 4, exe: +0}
+  - {file: "karoryfer.black-and-green-guitars/Programs/11-combo_staccato.sfz", status: broken, regions: 752, range: [40, 86], octave: null, cents: null, onset_ms: 1.7, unknown: 3, exe: +0}
+  - {file: "karoryfer.emilyguitar/emily_basic.sfz", status: ok, regions: 323, range: [33, 96], octave: 0, cents: 2.9, onset_ms: 1.6, unknown: 0, exe: +0}
+  - {file: "karoryfer.emilyguitar/emily_chords.sfz", status: ok, regions: 1429, range: [36, 65], octave: -1, cents: 5.2, onset_ms: 1.8, unknown: 0, exe: +0}
+  - {file: "karoryfer.emilyguitar/emily_chords_wide.sfz", status: ok, regions: 1429, range: [36, 65], octave: -1, cents: 5.3, onset_ms: 1.8, unknown: 0, exe: +0}
+  - {file: "karoryfer.emilyguitar/emily_clean.sfz", status: ok, regions: 251, range: [33, 96], octave: 0, cents: 2.9, onset_ms: 1.6, unknown: 0, exe: +0}
+  - {file: "karoryfer.emilyguitar/emily_five_voice.sfz", status: ok, regions: 828, range: [33, 72], octave: 0, cents: 4.7, onset_ms: 1.4, unknown: 0, exe: +0}
+  - {file: "karoryfer.emilyguitar/emily_three_voice.sfz", status: ok, regions: 237, range: [33, 96], octave: 0, cents: 1.6, onset_ms: 1.1, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_angry.sfz", status: ok, regions: 388, range: [33, 84], octave: -1, cents: 5.4, onset_ms: 0.1, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_clean.sfz", status: ok, regions: 240, range: [33, 84], octave: -1, cents: 5.1, onset_ms: 0.7, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_dirty.sfz", status: ok, regions: 310, range: [33, 84], octave: -1, cents: 4.7, onset_ms: 0.7, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_excessive.sfz", status: ok, regions: 294, range: [33, 79], octave: -1, cents: 4.7, onset_ms: 0, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_shifty.sfz", status: ok, regions: 592, range: [33, 72], octave: -1, cents: 3.1, onset_ms: 0.4, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_strange.sfz", status: ok, regions: 86, range: [33, 84], octave: 0, cents: -238.8, onset_ms: 0, unknown: 0, exe: +0}
+  - {file: "karoryfer.growlybass/growlybass_vicious.sfz", status: ok, regions: 86, range: [33, 84], octave: -1, cents: 7.8, onset_ms: 0.1, unknown: 0, exe: +0}
+  - {file: "Osiris_Piano/Programs/01-natural.sfz", status: partial, regions: 3160, range: [21, 108], octave: 0, cents: 1.6, onset_ms: 2.6, unknown: 2, exe: +0}
+  - {file: "Osiris_Piano/Programs/02-warm.sfz", status: partial, regions: 3136, range: [21, 108], octave: 0, cents: 2.1, onset_ms: 3.1, unknown: 2, exe: +0}
+  - {file: "virtuosity_drums/Programs/01-basic-kit.sfz", status: ok, regions: 1676, range: [35, 59], octave: null, cents: null, onset_ms: 4.8, unknown: 0, exe: +0}
+  - {file: "virtuosity_drums/Programs/02-full-kit.sfz", status: ok, regions: 8902, range: [35, 59], octave: null, cents: null, onset_ms: 4.8, unknown: 0, exe: +1}
+  - {file: "virtuosity_drums/Programs/03-kick-mic.sfz", status: ok, regions: 645, range: [35, 59], octave: null, cents: null, onset_ms: 6.7, unknown: 0, exe: +1}
+  - {file: "virtuosity_drums/Programs/04-snare-mic.sfz", status: ok, regions: 973, range: [35, 59], octave: null, cents: null, onset_ms: 4.7, unknown: 0, exe: +0}
+  - {file: "virtuosity_drums/Programs/05-oh-mic.sfz", status: ok, regions: 2118, range: [35, 59], octave: null, cents: null, onset_ms: 5.3, unknown: 0, exe: +1}
+  - {file: "virtuosity_drums/Programs/06-mid-mic.sfz", status: ok, regions: 1938, range: [35, 59], octave: null, cents: null, onset_ms: 8.2, unknown: 0, exe: +0}
+  - {file: "virtuosity_drums/Programs/07-room-mic.sfz", status: ok, regions: 1938, range: [35, 59], octave: null, cents: null, onset_ms: 11.3, unknown: 0, exe: +1}
+  - {file: "virtuosity_drums/Programs/08-vintage-mic.sfz", status: ok, regions: 1290, range: [35, 59], octave: null, cents: null, onset_ms: 7.9, unknown: 0, exe: +0}

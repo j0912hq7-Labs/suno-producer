@@ -1,0 +1,130 @@
+# 主唱的链预设。写法见 ../README.md“链预设”；步骤都是“先测量、触发才做”，没触发的跳过。
+# 阈值和参数都是待确认假设。看展开结果：sp.py post-atoms chain lead_vocals --family pop
+role: lead_vocals
+name: 主唱
+bus: vocal_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.split.lead-backing
+      - PRE.dc.mean
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.new-take
+      - REP.clip.declip
+      - {atom: REP.click.isolated, params: {threshold: 16}, why: 爆破音和舌音容易被当成咔哒}
+      - REP.hum.mains
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.res.dynamic
+      - REP.gap.expand
+      - REP.plosive.local
+      - REP.room.light
+      - REP.stereo.comb-narrow
+      - REP.stereo.fold-narrow
+      - REP.hf.extend
+      - VOC.tune.global-offset
+      - VOC.tune.light
+      - VOC.hpf.body
+      - VOC.eq.mud
+      - VOC.eq.box
+      - VOC.eq.nasal
+      - VOC.eq.chest
+      - VOC.dyneq.proximity
+      - VOC.deess.split-band
+      - VOC.deess.wide
+      - VOC.breath.tame
+      - VOC.ride.phrase
+      - VOC.ride.word
+      - VOC.comp.fast-peak
+      - VOC.comp.slow-level
+      - VOC.comp.parallel
+      - VOC.comp.upward
+      - VOC.env.articulate
+      - VOC.eq.presence
+      - VOC.eq.air
+      - VOC.eq.bright-tame
+      - VOC.eq.warm-tilt
+      - VOC.dyneq.harsh
+      - VOC.sat.tape
+      - VOC.exciter.air
+      - VOC.deess.after-tone
+      - VOC.stereo.lead-center
+      - VOC.double.adt
+      - PRE.gain.restore-level
+      - VOC.level.lead
+      - VOC.level.section
+    sends:
+      - {to: plate, level_db: -15, skip_if: [{metric: reverb_level_db, op: ">", value: -4}], why: 源里已经很湿就不再加}
+      - {to: echo, level_db: -22}
+  pop:
+    extends: default
+    set_sends:
+      plate: {level_db: -14}
+      echo: {level_db: -21}
+  rap:
+    extends: default
+    why: 说唱歌里唱的那条 hook；念的那条用 rap_vocal
+    set:
+      VOC.tune.light: {preset: tight}
+      VOC.double.adt: {preset: wide}
+    set_sends:
+      plate: {level_db: -17}
+      echo: {level_db: -20}
+  rnb:
+    extends: default
+    why: 滑音多，修音要慢；底子暗一点、尾巴长一点
+    set:
+      VOC.tune.light: {params: {strength: 0.4, speed_ms: 110, keep_slides: 0.9}}
+      VOC.sat.tape: {preset: tube}
+    set_sends:
+      plate: {level_db: -13}
+      echo: {level_db: -19}
+  rock:
+    extends: default
+    set:
+      VOC.comp.fast-peak: {params: {ratio: 6, range_db: 8}}
+      VOC.sat.tape: {preset: tube}
+    set_sends:
+      plate: {level_db: -18}
+      echo: null
+      slap: {level_db: -17}
+  edm:
+    extends: default
+    set:
+      VOC.tune.light: {preset: tight}
+      VOC.double.adt: {preset: wide}
+    set_sends:
+      plate: {level_db: -15}
+      echo: {level_db: -17}
+  ballad:
+    extends: default
+    why: 气口和强弱是表情的一部分，压得少、混响长
+    set:
+      VOC.breath.tame: {preset: ballad}
+      VOC.comp.slow-level: {params: {ratio: 2, range_db: 4}}
+      VOC.comp.fast-peak: {params: {ratio: 3, range_db: 4}}
+    set_sends:
+      plate: null
+      hall: {level_db: -15, skip_if: [{metric: reverb_level_db, op: ">", value: -4}]}
+      echo: {level_db: -24}
+  jazz_acoustic:
+    extends: default
+    why: 留住动态和真实的房间
+    remove: [VOC.double.adt, VOC.exciter.air]
+    set:
+      VOC.breath.tame: {preset: ballad}
+      VOC.comp.fast-peak: {params: {ratio: 3, range_db: 3}}
+      VOC.comp.slow-level: {params: {ratio: 2, range_db: 3}}
+    set_sends:
+      plate: null
+      echo: null
+      chamber: {level_db: -18, skip_if: [{metric: reverb_level_db, op: ">", value: -6}]}
+  cinematic:
+    extends: ballad
+    set_sends:
+      hall: {level_db: -12}

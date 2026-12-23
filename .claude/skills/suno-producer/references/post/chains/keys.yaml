@@ -1,0 +1,67 @@
+# 键盘和钢琴的链预设。
+role: keys
+name: 键盘与钢琴
+bus: music_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.dc.mean
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.low-pair
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.declip
+      - REP.click.isolated
+      - REP.hum.mains
+      - REP.ring.cut-empty
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.noise.gap
+      - REP.noise.hiss-quiet
+      - REP.bleed.expand
+      - REP.stereo.comb-narrow
+      - {atom: REP.stereo.fold-narrow, when: {metric: mono_fold_loss_db, op: ">", value: 3, rule: stem_fold}}
+      - {atom: MUS.hpf.clear, preset: keys}
+      - {atom: MUS.eq.mud, preset: keys}
+      - MUS.eq.honk
+      - MUS.eq.vocal-slot
+      - MUS.eq.presence
+      - MUS.eq.air
+      - MUS.eq.harsh-dip
+      - MUS.comp.even
+      - MUS.env.pick
+      - MUS.sat.exciter-top
+      - MUS.width.open
+      - PRE.gain.restore-level
+      - UPG.keys.double
+    sends:
+      - {to: short-room, level_db: -18}
+  pop:
+    extends: default
+  rap:
+    extends: default
+    set_sends:
+      short-room: {level_db: -22}
+  ballad:
+    extends: default
+    why: 钢琴常常独自撑着，低频和尾音留着
+    set:
+      MUS.hpf.clear: {preset: piano-solo}
+    set_sends:
+      short-room: null
+      hall: {level_db: -15}
+  jazz_acoustic:
+    extends: default
+    set:
+      MUS.hpf.clear: {preset: piano-solo}
+    remove: [MUS.sat.exciter-top]
+    set_sends:
+      short-room: null
+      chamber: {level_db: -18}
+  cinematic:
+    extends: ballad
+    set_sends:
+      hall: {level_db: -11}

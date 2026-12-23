@@ -1,0 +1,18 @@
+# 各平台播放时的响度处理，给 sp.py gates 推算“放出来是多响、峰值多高”
+# 核对日期 2026-12-22，出处见 r09 第 5 节（references 之外的调研记录），这里写到原始出处。平台会改，用之前再核一遍。
+# turn_up: none = 只降不升；headroom = 往上抬，但真峰值不超过 -headroom_db；limiter = 往上抬，超出的用限幅器压；unknown = 不知道
+schema: 1
+checked: 2026-12-22
+status: assumption
+platforms:
+  - {id: spotify, name: Spotify（Normal）, target_lufs: -14, turn_up: headroom, headroom_db: 1.0, scope: 单曲播放按单曲，专辑按整张, confidence: 原文, source: support.spotify.com/artists/article/loudness-normalization}
+  - {id: spotify_loud, name: Spotify（Loud）, target_lufs: -11, turn_up: limiter, headroom_db: 1.0, scope: 听众自选, confidence: 原文, source: 同上}
+  - {id: spotify_quiet, name: Spotify（Quiet）, target_lufs: -19, turn_up: headroom, headroom_db: 1.0, scope: 听众自选, confidence: 原文, source: 同上}
+  - {id: apple, name: Apple Music（Sound Check）, target_lufs: -16, turn_up: headroom, headroom_db: 0.0, scope: 单曲或专辑, confidence: 二手, source: iZotope 2025-07-23；余量建议出自 Apple Digital Masters PDF（2021-04）}
+  - {id: youtube, name: YouTube, target_lufs: -14, turn_up: none, scope: 单曲, confidence: 二手, source: iZotope；RecordJet FAQ 2024-10-29}
+  - {id: tidal, name: Tidal, target_lufs: -14, turn_up: none, scope: 按专辑, confidence: 二手, source: iZotope}
+  - {id: amazon, name: Amazon Music, target_lufs: -14, turn_up: none, scope: 单曲, confidence: 二手且互相矛盾, source: iZotope；另一说 -9 到 -13}
+  - {id: deezer, name: Deezer, target_lufs: -15, turn_up: unknown, scope: 单曲, confidence: 社区, source: 官方帮助页没给数字}
+  - {id: soundcloud, name: SoundCloud, target_lufs: null, turn_up: none, scope: 无, confidence: 二手且互相矛盾, source: iZotope 说不归一；r18 查到约 -14 的说法}
+  - {id: tiktok, name: TikTok / 抖音, target_lufs: null, turn_up: unknown, scope: 不知道, confidence: 没有官方数字, source: 第三方说法从 -9 到 -16}
+  - {id: cn_kr, name: 网易云 / QQ 音乐 / Melon, target_lufs: null, turn_up: unknown, scope: 不知道, confidence: 没找到官方数字, source: r09 第 5 节}

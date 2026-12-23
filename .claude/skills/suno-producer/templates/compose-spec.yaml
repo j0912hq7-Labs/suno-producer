@@ -1,0 +1,22 @@
+# 原子组合生成器的输入（sp.py compose <项目>）。放在项目的 02_brief/compose-spec.yaml。方案：设计稿 第 4 节。
+# 开关 atoms 打开后 sp.py new 会建出它；关着时可以手动复制过来试。生成器只给候选，选哪张、连贯度怎么打由 Claude 在 brief 里写。
+
+seed: 20261121                 # 同一个种子、同一份 spec、同一版原子库，出同样的候选
+concept:                       # ① 概念主轴（设计稿 4.1）：先定原型，再翻成一句声音隐喻和三个感官靶子
+  spine: ""                    # 例：远处电台的信号，越来越弱
+  targets: {material: [], space: [], motion: []}
+  keywords: []                 # 8–14 个，中英都写：中文用两个字以上的词（单字命中太多），英文按整词匹配（ice 不会命中 voice）
+view: null                     # 锚定的流派视图 id（references/genre-views/ 的文件名）；用户没指定曲风就写 null
+locks: []                      # 用户明确要的、必须保留的原子 id（曲风身份、人声性别、点名的乐器……）
+lock_dims: [L]                 # 整维锁定：歌词由作词承担，默认 [L]；被别的 skill 调用时歌词、标题、签名句都锁
+anchors: []                    # ② 锚点 2–4 个：脉冲锚（R）、人声锚（V 或 M，tension ≤ 1）、调性中心（H）；空着就从视图身份里各取一个
+exclude_atoms: []              # 这首不要的原子
+tempo: null                    # 定了速度就写数字（按半速、倍速等价过滤 tempo_band）
+tonal: null                    # major / minor / modal:dorian …；null 不过滤
+vocal: true                    # 纯器乐写 false（不抽 V 维，也不带人声锚）
+vocal_gender: null             # female / male / duet：只把人声声部的候选限制在这个性别里，不替你选死音域
+language: null                 # zh / ko / ja / en / vi …，混语写 ko+en：写进配方交给编译器；别的语言的歌词原子不补锚点、不进抽样（P7）
+dims: [H, M, R, T, X, F, E, V, P]
+per_dim: {R: 2, T: 3, V: 2}    # 每维的总数，包含锁定和锚点（没写的默认 1）
+# tier_bands: {A: [0.50, 0.64], B: [0.62, 0.76], C: [0.76, 0.92]}   # 新颖度区间：设计假设，盲听后下调过一次
+# weights: {a: 1.0, b: 1.0, c: 1.0, d: 1.0}                          # 典型度、最近用量、可执行度、主轴相关度的指数

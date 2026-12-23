@@ -1,0 +1,123 @@
+# 人声链（sp.py vocal）、混音（sp.py mix）、后期总流程（sp.py post）用的默认值和判定线。
+# 读这份文件的是 scripts/vocal_chain.py、mix_engine.py、post_run.py。改数改这里，不改代码。
+# 每个数都是待确认假设（status: assumption），没有盲听过；出处写在 source。阈值只用来提示和推荐，不拦任何命令。
+# 主唱、鼓、贝斯的响度区间不在这里，在 targets/<族>.yaml（规则 vocal_level、vocal_level_section、drum_level、bass_level、masking_section）。
+schema: suno-mix-defaults/1
+version: 2026-12-22
+
+# ---------------------------------------------------------------- 修音三档（sp.py vocal --tune）
+# 前三项是 pitch_correct 的参数。off 是默认：量出来再偏也不自动修，只在报告里写偏了多少。
+tune:
+  natural:
+    atom: VOC.tune.light
+    params: {strength: 0.7, speed_ms: 60, keep_vibrato: 1.0, max_shift_cents: 80, tolerance_cents: 20, keep_slides: 0.7}
+    what: 只拉偏差超过 20 音分、并且站住的音；颤音不动，滑音留七成
+    source: r12 第 2.3 节（时间常数 40–80 ms、强度 0.6–0.8、容差 15–30 音分）
+    status: assumption
+  polished:
+    atom: VOC.tune.light
+    params: {strength: 0.95, speed_ms: 30, keep_vibrato: 0.85, max_shift_cents: 100, tolerance_cents: 12, keep_slides: 0.4}
+    what: 流行唱片那种收得比较紧的修音
+    source: r12 第 2.3 节（时间常数 20–40 ms、强度 0.9–1、容差 10–15 音分）
+    status: assumption
+  hard:
+    atom: VOC.tune.hard
+    params: {strength: 1.0, speed_ms: 0, keep_vibrato: 0, max_shift_cents: 200, tolerance_cents: 0, keep_slides: 0}
+    what: 音高直接跳到最近的音，台阶感就是效果
+    source: r12 第 2.3 节（时间常数 0–10 ms、颤音 0、容差 0）
+    status: assumption
+tune_report:
+  off_cents: {value: 30, unit: cent, what: 偏差超过它的音算“偏了”, source: r12 第 2.3 节（容差上限）, status: assumption}
+  global_agree_cents: {value: 10, unit: cent, what: 整条偏差和逐音偏差的中位数差不到这么多，才信“整条都偏了”, source: 推定（2026-12-22 自测里一高一低的音会估出假的整体偏差）, status: assumption}
+  global_same_side: {value: 0.8, unit: 无, what: 至少这么多的音偏在同一边，才整条平移, source: 推定, status: assumption}
+  redo_over_50_share: {value: 0.15, unit: 无, what: 偏 50 音分以上的音占比超过它，提示换一个 take 而不是硬修, source: r12 第 2.3 节, status: assumption}
+
+# ---------------------------------------------------------------- 用主唱合成和声（sp.py vocal --make-harmony；默认不做）
+harmony:
+  steps: {3rd-above: 2, 3rd-below: -2, 5th-above: 4}   # 在调内音级上走几级
+  voices:            # 一条和声做成左右两份
+    - {pan: -0.55, delay_ms: 14, cents: -6}
+    - {pan: 0.55, delay_ms: 23, cents: 7}
+  level_db: {value: -9, unit: dB, what: 两份合起来相对主唱的响度, source: r12 第 3.12 节（比主唱低 6–12 dB）, status: assumption}
+  hpf_hz: {value: 180, unit: Hz, source: r12 第 3.12 节（150–200 Hz）, status: assumption}
+  keep_vibrato: {value: 0.7, unit: 倍, source: r12 第 3.12 节（0.6–0.8）, status: assumption}
+  unvoiced_db: {value: -8, unit: dB, what: 清音（s、t、气口）压低多少，免得齿音叠成两层, source: 推定, status: assumption}
+  max_ratio_semitones: {value: 7.5, unit: 半音, what: 移调超过它就不做这个音, source: fx_space 移调的范围, status: assumption}
+
+# ---------------------------------------------------------------- 引擎
+engine:
+  align_ms: {value: 1.0, unit: ms, what: 分轨和整曲差这么多毫秒以上才整体挪, source: targets 规则 stems_lag；r08 AI-IN-02, status: assumption}
+  # 分轨链里先做本轨的处理，再做时间轴手法，然后才动电平和按别的轨闪避；这两组按原子号认
+  late_atoms: ['\.level\.', '\.duck\.', '\.ride\.follow']
+  never_auto: [PRE.time.all-stems, PRE.time.stem-align, PRE.polarity.stem]   # 在标准化阶段统一做，链里不再做一次
+
+# ---------------------------------------------------------------- 以原整曲为底（anchor）能不能用
+# 量法：把整曲写成各条分轨的线性组合，用互谱求最小二乘增益。增益接近 1，说明这条分轨在整曲里就是原样，叠差值等于真的处理了它；
+# 离 1 越远，差值照 1 叠就越抵消不干净，所以按实测的增益叠。2026-12-22 在一首真实歌上量过：全按 1 相加，250–630 Hz 和整曲的误差约 −11 dB，
+# 按每条轨的实测增益相加约 −15 dB；再分频段拟合几乎没有更好。2.5 kHz 以上怎么叠都只有 −3 到 −5 dB（Suno 的分轨高频是重做的），高频动得多的处理用 rebuild 更干净。
+anchor:
+  min_corr: {value: 0.8, unit: 无, what: 分轨相加和整曲的波形相关低于它，不建议 anchor, source: r08 AI-IN-02、AI-IN-03 的分档, status: assumption}
+  max_lag_ms: {value: 0.1, unit: ms, what: 挪完以后剩下的时间差超过它就有梳状, source: 10 kHz 半个周期是 0.05 ms；推定, status: assumption}
+  gain_snap: {value: 0.1, unit: 倍, what: 一条轨的实测增益离 1 不超过它就当 1；其余按实测增益叠差值, source: 推定（实测增益本身有几个百分点的误差）, status: assumption}
+  gain_max: {value: 1.25, unit: 倍, what: 按实测增益叠时最多乘这么多, source: 推定, status: assumption}
+  gain_low: {value: 0.4, unit: 倍, what: 低于它这条轨不叠差值（保持整曲原样）, source: 推定, status: assumption}
+  duplicate_gain_db: {value: 1.0, unit: dB, what: 增益低于 gain_low 的轨，去掉以后分轨相加和整曲的误差能小这么多，就当成“别的轨里已经有了”，默认不用, source: 2026-12-22 一首真实歌上量到和声轨 0.04、去掉后误差小 3.7 dB；线是推定, status: assumption}
+  comb_db: {value: 2.0, unit: dB, what: 叠完以后各三分之一倍频程的变化和分轨自己的变化差这么多就报梳状, source: 推定, status: assumption}
+  comb_hz: [125, 10000]
+
+# ---------------------------------------------------------------- 段落推子
+automation:
+  ramp_s: {value: 0.35, unit: s, what: 段落之间推子走多久, source: r08 AU-01（不要让人听出推子在走）；推定, status: assumption}
+  vocal_section: {max_db: 2.0, margin_db: 0.5, what: 某一段主唱低于 vocal_level_section，就把主唱抬到线上 0.5 dB，最多 2 dB, source: r08 AU-01（句级 ±2 LU）, status: assumption}
+  music_yield: {db: -1.5, what: 某一段主唱被盖住的时间超过 masking_section，这一段伴奏让 1.5 dB, source: r08 AU-02、GS-08（1–2 dB）, status: assumption}
+  chorus_lift: {db: 0.8, what: 整曲响度范围太小时，副歌伴奏抬 0.8 dB, source: r08 AU-02（+0.5 到 +1.5 dB）, status: assumption}
+  section_arc: {keep: 1.0, max_db: 2.5, min_lost_db: 0.3, what: 压缩让段落之间的强弱差小了 min_lost_db 以上，就按原整曲把差还回去；keep 是还多少，最多动 max_db, source: r08 AU-02；数值推定, status: assumption}
+  verse_width: {width: 0.85, what: 点名 BUS.auto.width-lift 时，非副歌段的侧声道乘 0.85（约 −1.4 dB）, source: r08 AU-04（1–3 dB）, status: assumption}
+  effects_ride: {db: -4, what: 点名 BUS.auto.effects-ride 时，非副歌段的混响和延迟返回低 4 dB, source: r08 AU-03, status: assumption}
+  solo_lift: {db: 1.5, what: 点名 BUS.auto.solo-lift 时，独奏段那条乐器抬 1.5 dB, source: r08 AU-05（1–2 dB）, status: assumption}
+
+# ---------------------------------------------------------------- 声像（点名 BUS.pan.layout、VOC.pan.stack 才做）
+pan:
+  max_width_to_pan_db: {value: -14, unit: dB, what: 侧声道比中间低这么多以上的轨才平移；已经是宽立体声的轨平移会丢一边, source: r08 SW-05, status: assumption}
+  layout: {guitar: -0.25, keyboard: 0.2, percussion: -0.2, woodwinds: 0.25, brass: -0.2}
+  backing_stack: {width: 0.6, what: 和声轨原来是居中的单声道时，用去相关展宽铺到两边, source: r12 第 3.12 节, status: assumption}
+
+# ---------------------------------------------------------------- 返回
+returns:
+  total_rel_lu: {value: -14, unit: LU, what: 全部混响和延迟返回合起来，比整曲低这么多以上；超了就一起降, source: r08 RV-06（混响总量 −14 LU）, status: assumption}
+  vocal_wet_rel_db: {value: -10, unit: dB, what: 人声的返回比主唱本身低这么多以上, source: r12 第 7 节（−18 到 −10 dB）, status: assumption}
+  # Suno 的分轨多半已经带着混响。量到的混响电平高于这条线，这条轨的混响返回再减 extra_db（anchor 和 rebuild 都一样）。
+  already_wet: {reverb_level_db: -12, extra_db: -6, source: targets 规则 vocal_wet（−6）往前留一档；推定, status: assumption}
+  delays: [echo, slap, dub]     # 这些返回算“延迟”，其余算“混响”
+
+# ---------------------------------------------------------------- sp.py post：重混版和原整曲母带版比，哪些数算倒退
+# metric 前面写 delta. 的取等响以后“重混版 − 原整曲版”；cmp. 取两版对比的那一组；其余是重混版自己的数（value 是绝对线）。
+# fix 是下一次可以试的一个改动，写进报告；一次只改一个。
+# 任何一条成立就标出来；weight: hard 的有一条、或 soft 的有两条，就推荐用原整曲母带版。
+regressions:
+  - {id: true_peak_over, metric: true_peak_dbtp, op: ">", value: -1.0, unit: dBTP, weight: hard, what: 真峰值超过上限, source: SOP 第 3 节, status: confirmed}
+  - {id: mono_fold, metric: delta.mono_fold_loss_db, op: ">", value: 0.5, unit: dB, weight: soft, what: 折成单声道掉得更多, source: r03 第 4.2 节；references/post/master/master.yaml, status: assumption, fix: "--skip DRM.width.overheads，或别点 BUS.auto.width-lift、BUS.pan.layout"}
+  - {id: mono_fold_band, metric: delta.mono_fold_worst_db, op: ">", value: 1.5, unit: dB, weight: soft, what: 某个频段折成单声道掉得更多, source: r03 第 4.2 节, status: assumption, fix: "--skip DRM.width.overheads，或别点 BUS.auto.width-lift、BUS.pan.layout"}
+  - {id: vocal_clarity, metric: vocal_masked_change, op: ">", value: 0.03, unit: 0–1, weight: hard, what: 主唱唱着的时间里，2–5 kHz 被伴奏盖住的占比变大, source: targets 规则 masking；线是推定, status: assumption, fix: "计划里把 music_bus 的 gain_db 减 1，或 vocal_bus 加 1"}
+  - {id: consonant, metric: vocal_consonant_loss_db, op: ">=", value: 1.5, unit: dB, weight: hard, what: 主唱辅音（2–5 kHz）比原来轻, source: targets 规则 cmp_consonant, status: assumption, fix: "--skip VOC.comp.fast-peak,BUS.vocal.glue"}
+  - {id: midband, metric: cmp.midband_loss_db, op: ">", value: 1.5, unit: dB, weight: hard, what: 1–4 kHz 掉得多，整体发闷, source: references/post/master/master.yaml, status: assumption, fix: "看 mix-report 里哪一步的 midband_loss_db 最大，跳过它"}
+  - {id: low_corr, metric: delta.low_corr, op: "<", value: -0.05, unit: 无, weight: soft, what: 低频左右更不一致, source: r08 LF-04, status: assumption, fix: "--layers none，或把贝斯那一层的 use 改成 false"}
+  - {id: noise, metric: delta.noise_floor_dbfs, op: ">", value: 2.0, unit: dB, weight: soft, what: 最安静那几处的电平更高（底噪，或者压缩把弱的声音抬起来了）, source: 推定, status: assumption, fix: "这一行量的是全曲最轻的几处，不只是底噪；压缩做多了会抬起来。--skip VOC.ride.word,BUS.music.glue,MIX.comp.glue"}
+  - {id: lra, metric: delta.lra_lu, op: "<", value: -2.5, unit: LU, weight: soft, what: 全曲的响度起伏变小（主歌和副歌更一样响）, source: 推定, status: assumption, fix: "--skip VOC.ride.word,BUS.music.glue,MIX.comp.glue"}
+  - {id: psr, metric: delta.psr_db, op: "<", value: -1.5, unit: dB, weight: soft, what: 瞬态余量变小（更扁）, source: references/post/master/master.yaml（−2）收紧一档, status: assumption, fix: "--skip MIX.comp.glue,DRM.comp.parallel"}
+  - {id: sibilance, metric: vocal_sibilance_change_db, op: ">", value: 1.0, unit: dB, weight: soft, what: 主唱齿音那些帧里，整曲 5–10 kHz 比原来更突出, source: targets 规则 sibilance；推定, status: assumption, fix: "主唱抬高以后齿音跟着上来。--want VOC.deess.split-band"}
+  - {id: clip, metric: delta.clip_runs, op: ">", value: 0, unit: 处, weight: hard, what: 多出来的削波, source: targets 规则 cmp_clip, status: assumption}
+  - {id: click, metric: delta.click_count, op: ">", value: 5, unit: 个, weight: soft, what: 多出来的咔哒, source: targets 规则 cmp_click（2）放宽：整曲里鼓点会误判, status: assumption, fix: "先听 post-report 里写的位置；是鼓点就不用管"}
+  - {id: hf, metric: delta.hf_cutoff_hz, op: "<", value: -1000, unit: Hz, weight: soft, what: 高频上沿变低, source: targets 规则 cmp_hf, status: assumption}
+  - {id: lag, metric: cmp.align_lag_samples, op: "abs>", value: 0, unit: 样本, weight: soft, what: 和原整曲差了样本，歌词时间轴要跟着挪, source: references/post/master/master.yaml, status: assumption}
+  - {id: comb, metric: comb_max_db, op: ">", value: 2.0, unit: dB, weight: hard, what: 叠差值造成的梳状（只有 anchor 有）, source: 见 anchor.comb_db, status: assumption, fix: "改用 --mode rebuild 或 --mode master-only"}
+  - {id: tonal_shift, metric: tonal_shift_max_db, op: ">", value: 3.0, unit: dB, weight: soft, what: 某个三分之一倍频程和原整曲差得多（重混改了整体音色）, source: 推定, status: assumption, fix: "改用 --mode anchor；已经是 anchor 就看 mix-report 里哪条轨动得最多"}
+recommend: {hard: 1, soft: 2}
+
+# ---------------------------------------------------------------- 等响听题（最多 3 个选项）
+listen:
+  clip_s: 20
+  questions:       # X、Y 两个片段不写是哪版；答案在 listen/ab-key.json
+    - {id: vocal, where: Chorus, question: 主唱的字哪个更清楚, options: [X 更清楚, 分不出, Y 更清楚]}
+    - {id: body, where: Verse, question: 主歌里的人声和伴奏哪个更贴, options: [X 更贴, 分不出, Y 更贴]}
+    - {id: odd, where: Chorus, question: 有没有怪声（发空、发飘、重影、忽大忽小）, options: [X 里有, 都没有, Y 里有]}

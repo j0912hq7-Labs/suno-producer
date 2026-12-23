@@ -1,0 +1,99 @@
+# 后期原子、链预设、旁表的格式（后期层，2026-12-22）
+# 读这份文件的只有 scripts/post_atoms.py。后期原子是“生成之后在本地对声音做的一个动作”，和 references/atoms/ 的十维音乐原子
+# 分开：不进 Style，不参与抽样，也不进账本。两边靠 references/atoms/local-post.yaml 对上。
+schema: 1
+version: 2026-12-22
+
+# ---- 阶段。order 是大致的先后；一条链里真正的先后由链文件的列表决定，同一阶段内按原子的 order 从小到大排。
+stages:
+  prep:    {order: 10, prefix: PRE, name: 准备, what: 核对来源、对齐、极性、直流、工作电平}
+  repair:  {order: 20, prefix: REP, name: 修复, what: 咔哒、削波、串音、底噪、固定细线、自带混响、收尾}
+  vocal:   {order: 30, prefix: VOC, name: 人声, what: 修音、高通、去齿音、骑行、压缩、音色、叠声}
+  drums:   {order: 31, prefix: DRM, name: 鼓和打击乐, what: 起音、尾音、频段、并联、削峰}
+  bass:    {order: 32, prefix: BAS, name: 贝斯和低频, what: 和底鼓分工、匀音符、小喇叭上听得见、低频收中}
+  music:   {order: 33, prefix: MUS, name: 其余乐器和音色效果, what: 让频段、调制、限带、失真；效果类也能用在别的轨上}
+  space:   {order: 40, prefix: SPC, name: 空间, what: 混响和延迟的返回链、发送前后的处理}
+  bus:     {order: 50, prefix: BUS, name: 总线, what: 组压缩、给人声让位、段落自动化、声像}
+  mixbus:  {order: 60, prefix: MIX, name: 混音总线, what: 整首混音上的小修和取舍}
+  master:  {order: 70, prefix: MST, name: 母带, what: 频段小修、动态、软削、响度、真峰值、抖动}
+  deliver: {order: 80, prefix: DLV, name: 交付, what: 各种版本、格式、标签、歌词时间轴、存档}
+  upgrade: {order: 90, prefix: UPG, name: 伴奏升级, what: 用自己的音色重演、叠层、对齐}
+
+# ---- 角色。measure_as 是 post_measure 里对应的轨名（量人声那一组指标、对阈值都用它）。
+roles:
+  lead_vocals:    {name: 主唱, measure_as: [lead_vocals], kind: track}
+  rap_vocal:      {name: 说唱主唱, measure_as: [lead_vocals], kind: track}
+  backing_vocals: {name: 和声与垫声, measure_as: [backing_vocals], kind: track}
+  drums:          {name: 鼓, measure_as: [drums], kind: track}
+  percussion:     {name: 打击乐, measure_as: [percussion], kind: track}
+  bass:           {name: 贝斯, measure_as: [bass], kind: track}
+  keys:           {name: 键盘与钢琴, measure_as: [keyboard], kind: track}
+  guitar:         {name: 吉他, measure_as: [guitar], kind: track}
+  strings:        {name: 弦乐, measure_as: [strings], kind: track}
+  winds:          {name: 铜管与木管, measure_as: [woodwinds, brass], kind: track}
+  synth:          {name: 合成器与铺底, measure_as: [synth], kind: track}
+  fx:             {name: 音效, measure_as: [fx], kind: track}
+  vocal_bus:      {name: 人声总线, measure_as: [vocals], kind: bus}
+  drum_bus:       {name: 鼓总线, measure_as: [drums], kind: bus}
+  bass_bus:       {name: 低频总线, measure_as: [bass], kind: bus}
+  music_bus:      {name: 乐器总线, measure_as: [instrumental], kind: bus}
+  returns:        {name: 混响和延迟的返回, measure_as: [fx], kind: return}
+  mixbus:         {name: 混音总线, measure_as: [mix], kind: whole}
+  master:         {name: 母带, measure_as: [master, mix], kind: whole}
+role_groups:
+  any: [lead_vocals, rap_vocal, backing_vocals, drums, percussion, bass, keys, guitar, strings, winds, synth, fx, vocal_bus, drum_bus, bass_bus, music_bus, returns, mixbus, master]
+  stems: [lead_vocals, rap_vocal, backing_vocals, drums, percussion, bass, keys, guitar, strings, winds, synth, fx]
+  music: [keys, guitar, strings, winds, synth, fx, music_bus]
+
+families: [default, pop, rap, rnb, rock, edm, ballad, jazz_acoustic, cinematic]   # 和 targets/ 的文件名一致
+
+# ---- 参数。每个参数写 {value, unit, range} 或 {value, choices}；开关写 {value: true/false}；列表写 {value: [...]}。
+# 单位要和适配器登记的一致（fx_registry 里没有单位的数写“无”）。range 是推荐范围，必须落在适配器的范围里。
+# from：不写死，展开时从量到的数里取。{metric, scale, offset}：值 = 数 × scale + offset，再夹回 range。
+#       metric 换成 detail 时从测量结果的 detail 里取（点号隔开，如 hf_rings.0.hz）；offset 写 edge 表示拉到触发区间内侧。
+#       列表参数（多段 EQ）写 {detail, grid_hz, tol_hz, q}：量到的细线里，落在 grid_hz 整数倍 ± tol_hz 的每条生成一段陷波；一条都没有就跳过这一步。
+#       raw: true 表示用原始测量值；不写时，绝对电平类的数会自动加上“工作电平”那一步的增益。
+units: [dB, dBFS, dBTP, LUFS, Hz, ms, s, dB/oct, dB/s, 采样, cent, 半音, 倍, 倍频程, oct, deg, bit, 个, 无]
+
+# ---- 触发。always = 恒做；request = 用户或音乐原子点名才做（效果类）；其余写 {metric, op, value, also: [...]}，全部成立才做。
+# rule：对应 targets/ 里的规则号（频带用 band.<名字>），展开时按流派族换成那一族的数；这里写的是 default 的数，check 会核对两边一致。
+# of: mix：条件看整曲的单轨指标，不看这条轨。of: source：只给返回链用，看送进来的那条轨（resolve 时用 --source 点名）。scope: section：看各段落的数，有一段成立就算触发。
+# skip_if：任何一条成立就跳过（写在 when 旁边）。needs：展开时要另外给的东西。
+when_words: [always, request]
+when_ops: [">", ">=", "<", "<=", "abs>", outside, inside]
+context_keys:
+  key: 调的主音（C、C#、…），来自 project.json
+  scale: 音阶名，来自 project.json
+  bpm: 速度，来自 project.json
+  reference: 参考曲音频（你合法持有的）
+  ir_path: 冲激响应文件
+  low_pair_pick: 低频互相抵消的那一对里较轻的一条就是这条轨（post_atoms.metrics_for 会算）
+
+# ---- 验收。三种写法：
+#   {metric, op, value, basis, also: [...]}   basis: after（处理后的数，默认）/ delta（处理后减处理前）/ toward（离 value 更近，至少近 by）
+#   {ear: true}                                量不出来，用 ear 里的选择题问用户
+#   {check: 文字}                              不是声音的交付件，写清核对什么；只给 adapter: none 用
+# basis: chain 表示拿整条链的输入和输出比，不是这一步的前后；verify 要另给 chain_compare，没给就是判不了。
+verify_ops: [">", ">=", "<", "<=", "abs>", "abs<=", outside, inside]
+verify_basis: [after, delta, toward, chain]
+
+# ---- 没过怎么办：bypass 旁路；halve 把 amount 里的参数减半再试一次，还不过就旁路（没过是因为动得不够时，不减半，直接旁路）；revert 退回这一步之前的文件，不再试；没过的是 basis: chain 的，退回整条链的输入文件（verify 返回 revert_to: chain）。
+fallbacks: [bypass, halve, revert]
+level_params: [level_db, amount_db]      # 这几个是电平，减半 = 再低 6 dB；width 朝 1 走一半；其余乘 0.5
+
+uses: [insert, return]                   # return 的适配器带 mix 参数时必须是 1
+statuses: [assumption, source, confirmed]
+# adapter: none 的必须写 tool，只能是下面几种开头
+tool_prefixes: ["sp.py ", 没有命令, 用户操作]   # “没有命令”后面写手工怎么做
+planned_commands: []   # 写进计划、还没登记的命令
+
+fields:
+  required: [id, name, what, stage, roles, adapter, params, when, verify, fallback, order, conflicts, source, status]
+  optional: [family, ear, notes, tool, use, skip_if, needs, key_from, presets, amount, recheck]
+# key_from：侧链键控用哪条轨。recheck：列出会改变触发数的前序原子；其中有一条要跑时，这一步先不定，跑到这里重新量再决定。
+# presets：{名字: {参数: 值}}，同一个动作的几档常用参数；链里写 preset 选一档。
+# family：只写适用的流派族；不写就是都适用。
+key_sources: [lead_vocals, drums, bass, music_bus, dry]
+
+# 出现就报错的用途。后期层只为音质和制作意图服务（SKILL.md 铁律 7、8）。
+banned: [去水印, 除水印, 水印移除, 抹水印, 躲检测, 躲避检测, 绕过检测, 规避检测, 过检测, 反检测, 掩盖来源, 隐藏来源, 去除AI痕迹, 去AI痕迹, 去 AI 痕迹, 降低AI率, watermark removal, remove watermark, undetectable, evade detection, bypass detection]

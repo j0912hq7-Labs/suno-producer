@@ -1,0 +1,220 @@
+# 总线结构和返回（混响、延迟）的链。写法和角色的链一样，多出 members（哪些轨进来）和 to（送到哪）。
+# 分轨 → 各自的总线 → 混音总线 → 母带。返回收各轨的发送，出来直接进混音总线。
+# 返回链上的混响和延迟都是 mix = 1（只出湿声）；送多少写在各角色的 sends 里，return_db 是返回推子。
+buses:
+  vocal_bus:
+    name: 人声总线
+    members: [lead_vocals, rap_vocal, backing_vocals]
+    to: mixbus
+    families:
+      default:
+        steps:
+          - PRE.gain.work-level
+          - VOC.eq.bright-tame
+          - VOC.eq.warm-tilt
+          - BUS.vocal.glue
+          - PRE.gain.restore-level
+          - VOC.level.vocal-bus
+      jazz_acoustic:
+        extends: default
+        remove: [BUS.vocal.glue]
+  drum_bus:
+    name: 鼓总线
+    members: [drums, percussion]
+    to: mixbus
+    families:
+      default:
+        steps:
+          - PRE.gain.work-level
+          - BUS.drum.glue
+          - BAS.low.mono
+          - PRE.gain.restore-level
+      jazz_acoustic:
+        extends: default
+        remove: [BUS.drum.glue]
+  bass_bus:
+    name: 低频总线
+    members: [bass]
+    to: mixbus
+    families:
+      default:
+        steps:
+          - BAS.low.mono
+  music_bus:
+    name: 乐器总线
+    members: [keys, guitar, strings, winds, synth, fx]
+    to: mixbus
+    families:
+      default:
+        steps:
+          - BUS.pan.layout
+          - PRE.gain.work-level
+          - BUS.music.glue
+          - BUS.music.side-lift
+          - PRE.gain.restore-level
+          - BUS.music.duck-presence
+          - BUS.music.mid-scoop
+          - BUS.auto.chorus-lift
+          - BUS.auto.vocal-section-yield
+      rock:
+        extends: default
+        set:
+          BUS.music.duck-presence: {preset: mid}
+      jazz_acoustic:
+        extends: default
+        remove: [BUS.music.glue]
+      cinematic:
+        extends: default
+        remove: [BUS.music.glue, BUS.auto.chorus-lift]
+returns:
+  short-room:
+    name: 短房间
+    to: mixbus
+    return_db: 0
+    why: 大家共用的一个小空间，把几条轨粘在一起
+    families:
+      default:
+        steps:
+          - SPC.send.soften
+          - SPC.room.glue
+      rap:
+        extends: default
+        set:
+          SPC.room.glue: {preset: tight}
+      rock:
+        extends: default
+        set:
+          SPC.room.glue: {preset: drum}
+  plate:
+    name: 人声板式
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - SPC.plate.vocal
+          - SPC.return.duck
+      rap:
+        extends: default
+        set:
+          SPC.plate.vocal: {preset: short}
+      rock:
+        extends: default
+        set:
+          SPC.plate.vocal: {preset: short}
+      rnb:
+        extends: default
+        set:
+          SPC.plate.vocal: {preset: long}
+  hall:
+    name: 大厅
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - SPC.hall.wide
+          - SPC.return.duck
+      cinematic:
+        extends: default
+        set:
+          SPC.hall.wide: {preset: strings}
+  chamber:
+    name: 混响室
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - SPC.chamber.mid
+          - SPC.return.duck
+  slap:
+    name: 单次短回声
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - SPC.echo.slap
+  echo:
+    name: 同步延迟
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - {atom: SPC.echo.sync, preset: quarter}
+      rap:
+        extends: default
+        set:
+          SPC.echo.sync: {preset: eighth}
+      rnb:
+        extends: default
+        set:
+          SPC.echo.sync: {preset: dotted}
+      edm:
+        extends: default
+        set:
+          SPC.echo.sync: {preset: pingpong}
+  # 下面几条平时没有轨送过来，旁表或用户点名时才用
+  spring:
+    name: 弹簧
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - {atom: SPC.spring.retro, when: always}
+          - {atom: SPC.return.eq, preset: narrow}
+  cathedral:
+    name: 长尾
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - {atom: SPC.long.cathedral, when: always}
+          - SPC.return.duck
+  dub:
+    name: 磁带回声
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - {atom: SPC.echo.dub, when: always}
+  gated:
+    name: 门限混响
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - {atom: SPC.plate.vocal, params: {decay_s: 2, predelay_ms: 15}}
+          - {atom: SPC.gate.return, when: always}
+  rumble:
+    name: 底鼓拖出来的低频轰隆
+    to: bass_bus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - {atom: SPC.rumble.body, when: always}
+          - {atom: BUS.duck.pump, when: always, preset: hard}
+  ir:
+    name: 自备冲激响应
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - {atom: SPC.ir.custom, when: always}
+          - SPC.return.duck

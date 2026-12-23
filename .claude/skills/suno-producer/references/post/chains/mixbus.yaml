@@ -1,0 +1,53 @@
+# 混音总线的链预设：先判断能不能重混，再修瑕疵，最后才是很轻的胶水。频段的偏差回到分轨上修。
+role: mixbus
+name: 混音总线
+bus: null
+families:
+  default:
+    steps:
+      - PRE.check.wrong-song
+      - PRE.check.other-take
+      - PRE.check.lossy-source
+      - MIX.strategy.side-by-side
+      - MIX.strategy.delta
+      - PRE.dc.mean
+      - PRE.balance.center
+      - REP.dropout.redo
+      - REP.squash.new-take
+      - REP.clip.new-take
+      - REP.clip.declip
+      - REP.click.isolated
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.stereo.comb-narrow
+      - REP.stereo.fold-narrow
+      - REP.hf.extend
+      - REP.model.bandwidth
+      - REP.tail.rebuild
+      - REP.head.trim
+      - MIX.comp.glue
+      - MIX.stereo.mid-lift
+      - MIX.sat.tape
+      - BUS.auto.chorus-lift
+      - BAS.low.mono
+      - MIX.level.headroom
+  pop:
+    extends: default
+  rock:
+    extends: default
+    set:
+      MIX.comp.glue: {params: {ratio: 2, range_db: 3}}
+  edm:
+    extends: default
+    set:
+      MIX.comp.glue: {params: {release_ms: 120}}
+  ballad:
+    extends: default
+    why: 起伏是内容，总线上不压
+    remove: [MIX.comp.glue]
+  jazz_acoustic:
+    extends: ballad
+    remove: [MIX.sat.tape]
+  cinematic:
+    extends: jazz_acoustic
+    remove: [BUS.auto.chorus-lift]

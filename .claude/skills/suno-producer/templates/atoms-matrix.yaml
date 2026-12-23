@@ -1,0 +1,68 @@
+# 段落 × 维度矩阵（原子化升级 P4）。放在项目的 02_brief/atoms-matrix.yaml；sp.py compile 读它出输入卡，check-input 的原子层也读它。
+# 方案：设计稿 4.6、4.7。原子从 02_brief/atoms-recipe.yaml（sp.py compose --pick）来；矩阵决定每段用哪些、段与段换了哪几维。
+# 不规定“副歌要更大”：段与段换哪几维、换几维，由这首的组合决定。数值都是待校准的设计假设。
+
+template: true            # 这是模板：按这首写好以后删掉这一行（留着时 sp.py compile 不编译，check-input 报“段落矩阵没填”）
+
+tempo: null               # 全曲一个速度，写数字，如 96（Style 里只写这一个 BPM）；自由速度的歌留 null
+key: null                 # 主音，如 A（也可以写 A minor）；写在 brief 和和声计划里
+mode: null                # major / minor / dorian ...（和 sp.py midi 的写法一样）
+key_in_style: false       # true 时 Style 写 “in A minor”；调式词（dorian 等）进 Style 要用户要求（D1）
+meter: 4/4                # 和声计划用；Style 里拍号只写感觉词（来自 R 维原子）
+language: null            # zh / ko / ja / en / vi / yue / es / fr …（也认 Korean、ko-KR 这类写法）；空着就用配方里的 language
+language_in_style: true   # 人声句前面加语言词（Mandarin、Korean …）
+title: null               # 空着就用项目名
+genre: null               # 一段英文流派词，如 "vocal house and dance-pop"、"minimal Korean trap rap"（P7b）：编译器把它和速度写成一句，紧跟人声句（Style 前 20 个词里）；不写时编译报告和 check-input（AM-11）提醒；写了整段 style 时不用它
+target_length: null       # 如 "3:30"；只作目标时长记录，不再决定 Max Mode
+model: v6.1               # v6.1-wild 只有用户原话要求时（brief-creative 的 user_requests）
+max_mode: on              # on / off / auto（auto 和 on 一样是开）；2026-12-18 起默认开（本项目约定），只有写 off 才关
+weirdness: 50             # 首轮 50 / 50（实验对照，不是审美公式）
+style_influence: 50
+midi: false               # 只有用户说“这首要做和声”时写 true（Q4）：编译出 02_brief/harmony-plan.yaml，由用户本人在 Simple 模式上传
+
+# 文字管不住、只在 brief 里设计的维度（AF05：H、M 至少要有原子或这里的一句设计）
+design:
+  H: ""
+  M: ""
+
+# 每个原子打中主轴哪个靶子，或者写“锚”（AF10）。没写理由的原子，check-input 会列出来
+reasons: {}
+#  R.meter.6-8-sway: 运动：摇晃（脉冲锚）
+
+returns: null             # 全曲“回来”的那个原子（设计稿 4.6），以什么形式回来写在 returns_how；P7b：它在 Style 里那一句排第一个，前奏里有它时前奏的提示先点它的名字
+returns_how: ""
+
+# 可选：每个原子在 Style 里用哪句话（不写就由编译器从原子的 suno.text 里挑最合这首的一句：性别、声部、乐器、鼓、调、速度都对得上）
+phrases: {}
+
+# 可选：一句情绪和走向（情绪不是原子，由你按主轴写，如 flirty and confident, cooling off by the end）；编译器放在制作句前面
+mood: null
+
+# 可选：你润色好的 Style（不写就由编译器写成整句的草稿，P7c；写了原样用，也会核对文字通道的原子是不是都在）
+style: null
+
+# 可选：Exclude 裸词 2–4 个（不写就由编译器从视图的滑坡原子推，并避开 Style 里写了的、视图身份里的词）
+exclude: null
+
+# 可选：歌词从哪里来（不写就用现有 03_suno_inputs/suno-input.md 的 Lyrics，再没有就读 02_brief/lyrics.md）。段落名要和下面 sections 的 name 对上
+lyrics: null
+
+# 全曲都在的原子（速度、拍感、人声音色、制作年代、曲式整体……）
+global: []
+
+# 每段一项，按演唱顺序。atoms = 这一段自己的原子（不含 global）；或者用 add / drop 在上一段的基础上增减；都不写 = 和上一段一样。
+# energy 0–10；vocal 不写时前奏、尾奏、器乐段算不唱；cue 是你写的段落提示（1–2 个词，只写和上一段的差别），不写就由编译器按增减起草。
+# midi 为 true 时可以写 chords / bars / melody（格式同 templates/harmony-plan.yaml），不写就用和声原子的 midi_example 铺满。
+sections:
+  - name: Intro
+    atoms: []
+    energy: 2
+  - name: Verse 1
+    add: []
+    energy: 3
+  - name: Chorus
+    add: []
+    energy: 5
+  - name: Outro
+    drop: []
+    energy: 2

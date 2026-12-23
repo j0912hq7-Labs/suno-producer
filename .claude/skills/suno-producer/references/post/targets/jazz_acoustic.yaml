@@ -1,0 +1,24 @@
+# 爵士、民谣、原声小编制。没写的条目沿用 default.yaml
+schema: 1
+family: jazz_acoustic
+name: 爵士与原声
+extends: default
+genres: []
+band_target:
+  status: assumption
+  source: 推定。爵士、民谣的谱最陡（排序取自 r09 第 9.1 节），以 default 为底，60 Hz 以下少 6 dB、10 kHz 以上少 4 dB
+  bands:
+    sub: {value: -1.0, tol: [-9.0, 7.0]}
+    bass: {value: 6.5, tol: [-5.0, 4.0]}
+    low_mid: {value: 6.6, tol: [-4.0, 4.0]}
+    mid: {value: 3.4, tol: [-4.0, 4.0]}
+    upper_mid: {value: -0.4, tol: [-3.5, 3.5]}
+    presence: {value: -3.5, tol: [-4.0, 4.0]}
+    high: {value: -6.1, tol: [-5.0, 5.0]}
+    air: {value: -13.0, tol: [-7.0, 8.0]}
+rules:
+  - {id: vocal_level, metric: vocal_to_inst_db, op: outside, value: [1.5, 7.0], unit: dB, suggest: 主唱对伴奏的响度差越出区间：先看 vocals_to_inst_db 是不是和声占了位置，再动主唱推子, status: assumption, source: 推定。参照 r12 第 6 节抒情和论文乡村均值 +3.9}
+  - {id: vocal_level_section, scope: section, metric: vocal_to_inst_db, op: "<", value: 0.0, unit: dB, suggest: 这一段主唱偏低：这一段推子抬 1–2 dB, status: assumption, source: 整曲下限再低 1.5，推定}
+  - {id: plr_low, metric: plr_db, op: "<", value: 10.0, unit: dB, roles: [whole], suggest: 对原声小编制来说压得偏密：母带少压、少限, status: assumption, source: 推定。比 default 高 2 dB}
+  - {id: vocal_range, metric: lra_lu, op: ">", value: 10.0, unit: LU, roles: [lead_vocals], suggest: 句和句响度差得多：只拉最突出的几句，不要压平, status: assumption, source: 推定，按抒情}
+  - {id: soft_drums, metric: transient_index_db, op: "<", value: 4.0, unit: dB, roles: [rhythm], suggest: 起音不突出：先确认是不是刷子，再动瞬态, status: assumption, source: 推定}

@@ -1,0 +1,76 @@
+# master.py v2 的默认值、--auto 建议规则、链前后的倒退判定
+# 每个数都是待确认假设（status: assumption），没有盲听过。改数改这里，不改代码。
+schema: 1
+
+limiter:
+  mode: tp                 # tp = fx_core 的真峰值限幅（带保持段）；legacy = 2026-12-22 以前的算法，逐样本一致
+  lookahead_ms: 5.0
+  hold_ms: 20.0            # 前视加保持 25 ms，盖住 20 Hz 的半个周期，低频不跟着波形抖
+  release_ms: 150.0        # 模板的 limiter_release_ms 优先
+  slow_release_ms: 600.0
+  slow_mix: 0.0            # 大于 0 时加一条慢释放
+  guard_db: 0.3            # 天花板比交付上限低这么多，和以前相同
+  status: assumption
+  source: r09 第 3.1–3.2 节；fx_core.limit_true_peak 的默认值；guard_db 沿用旧版
+
+match_eq_defaults:         # 链里的 match_eq 没写这几项时用它
+  strength: 0.5
+  max_boost_db: 2.0
+  max_cut_db: 2.0
+  status: assumption
+  source: r09 第 8 节；母带上单段修正不超过正负 2 dB（r08 总线 EQ 上限）
+
+sections:                  # 按段落增益（链里的 fx sections）
+  max_abs_db: 2.0          # 一段最多加减多少，超过报错
+  ramp_ms: 400.0           # 斜坡在段落开始之前走完
+  status: assumption
+  source: 推定
+
+auto:                      # sp.py master --auto：只建议，--apply-auto 才执行
+  max_eq_db: 2.0           # 单段 EQ 上限；几段叠加后的整条曲线也不超过它
+  eq_strength: 0.4         # 只修偏差的这个比例
+  max_avg_gr_db: 2.0       # 多段压缩任何一段的平均衰减上限
+  fit_avg_gr_db: 1.0       # 定阈值时瞄准的平均衰减
+  status: assumption
+  source: 自定的保守上限（单段正负 2 dB、平均衰减 2 dB，和 r08、r09 的总线建议一致）；比例和瞄准值是推定
+  eq_bands:                # 频带 -> 用什么段修。max_boost 是往上提的上限，比往下压更小
+    sub:       {type: low_shelf,  freq: 45,    q: 0.7, max_boost: 0.5}
+    bass:      {type: peak,       freq: 95,    q: 0.9, max_boost: 1.5}
+    low_mid:   {type: peak,       freq: 245,   q: 0.9, max_boost: 1.0}
+    mid:       {type: peak,       freq: 630,   q: 0.9, max_boost: 1.0}
+    upper_mid: {type: peak,       freq: 1400,  q: 1.0, max_boost: 1.0}
+    presence:  {type: peak,       freq: 3200,  q: 0.9, max_boost: 1.5}
+    high:      {type: peak,       freq: 7000,  q: 0.9, max_boost: 1.5}
+    air:       {type: high_shelf, freq: 11000, q: 0.7, max_boost: 1.5}
+  no_boost_above_cutoff_hz: 15000   # hf_cutoff_hz 低于它时不提 high、air：源里没有东西，提上来只有底噪
+  # 触发 -> 环节。metric 是 post_measure 的整曲指标，或 master.py 另算的 predicted_gr_db、section_contrast_lu
+  rules:
+    - {id: dc, metric: dc_offset, op: ">", value: 0.001, unit: 线性, action: dc_remove, status: assumption, source: common.DEFAULT_QC dc_offset_max}
+    - {id: resonance, metric: resonance_max_db, op: ">", value: 6.0, unit: dB, action: resonance, params: {threshold_db: 4.0, amount: 0.5, max_cut_db: 3.0}, status: assumption, source: post/targets/default.yaml 的 vocal_res，借到整曲上是推定}
+    - {id: low_mono, metric: low_corr, op: "<", value: 0.9, unit: "-1–1", action: mono_below, params: {freq_hz: 120}, status: assumption, source: r18 第 3 节}
+    - {id: fold, metric: mono_fold_loss_db, op: ">", value: 1.5, unit: dB, action: narrow, params: {width: 0.85}, status: assumption, source: r18 第 3 节；收窄量是推定}
+    - {id: too_dynamic, metric: plr_db, op: ">", value: 15.0, unit: dB, action: multiband, params: {crossovers_hz: [200, 5000], ratio: 1.5, attack_ms: 30, release_ms: 150, range_db: 4.0}, status: assumption, source: r08 MB-01、r09 第 4.4 节；15 dB 是推定（本机三首整曲 13 上下）}
+    - {id: limiter_work, metric: predicted_gr_db, op: ">", value: 4.0, unit: dB, action: clipper, params: {max_shave_db: 1.0, knee: 0.2}, status: assumption, source: r09 第 3.4 节；4 dB 是推定（QC 在 6 dB 警告）}
+    - {id: flat_sections, metric: section_contrast_lu, op: "<", value: 1.0, unit: LU, action: sections, params: {verse_db: -0.75}, status: assumption, source: 推定；副歌和主歌的响度差（副歌减主歌）}
+  # 只提醒、不给链的情况
+  manual:
+    - {id: already_dense, metric: plr_db, op: "<", value: 9.0, unit: dB, suggest: 已经压得很密：不要再加压缩、饱和和削波, status: assumption, source: r08 MB-01（PLR 低于 9 不上总线压缩）}
+    - {id: hf_ring, metric: hf_ring_count, op: ">", value: 0, unit: 条, suggest: 高频有固定的细线：位置在 detail.hf_rings，要窄陷波或换 take；母带的小幅度 EQ 修不掉, status: assumption, source: r08 M15}
+    - {id: clip, metric: clip_runs, op: ">", value: 0, unit: 段, suggest: 源里已经削波：母带修不掉，先看有没有更干净的 take, status: assumption, source: r18 第 2.3 节}
+    - {id: click, metric: click_count, op: ">", value: 10, unit: 个, suggest: 位置在 detail.click_times_s：先在原处修，再做母带, status: assumption, source: post/targets/default.yaml}
+
+# 用了链以后和默认链比（两版同一响度目标、同一限幅器）。越线时正式输出自动回到默认链那版，带链的另存一份给人比；
+# 听过还是要带链的，加 --force-chain
+regressions:
+  - {id: consonant, metric: consonant_loss_db, op: ">=", value: 1.5, unit: dB, what: 主唱的辅音段掉了（要项目里有主唱分轨才量得到）, status: assumption, source: upgrade-spec 第 3 节}
+  - {id: midband, metric: midband_loss_db, op: ">", value: 1.5, unit: dB, what: 1–4 kHz 掉了, status: assumption, source: r12 第 7 节是 2 dB，母带收紧到 1.5 是推定}
+  - {id: true_peak, metric: true_peak_over_db, op: ">", value: 0.0, unit: dB, what: 真峰值超过上限, status: assumption, source: SOP 第 3 节}
+  - {id: fold, metric: delta.mono_fold_loss_db, op: ">", value: 0.5, unit: dB, what: 折单声道多掉了, status: assumption, source: 推定}
+  - {id: fold_band, metric: delta.mono_fold_worst_db, op: ">", value: 1.0, unit: dB, what: 某个倍频程折单声道多掉了, status: assumption, source: 推定}
+  - {id: low_corr, metric: delta.low_corr, op: "<", value: -0.05, unit: "", what: 低频左右相关变差, status: assumption, source: 推定}
+  - {id: psr, metric: delta.psr_db, op: "<", value: -2.0, unit: dB, what: 瞬态被压平, status: assumption, source: 推定}
+  - {id: limiter, metric: limiter_gr_change_db, op: ">", value: 1.5, unit: dB, what: 限幅器比默认链多干了活, status: assumption, source: 推定}
+  - {id: clip, metric: delta.clip_runs, op: ">", value: 0, unit: 段, what: 多出削波, status: assumption, source: 自拟}
+  - {id: click, metric: delta.click_count, op: ">", value: 2, unit: 个, what: 多出咔哒, status: assumption, source: 自拟}
+  - {id: hf, metric: delta.hf_cutoff_hz, op: "<", value: -1000, unit: Hz, what: 高频上沿变低, status: assumption, source: 自拟}
+  - {id: lag, metric: align_lag_samples, op: "abs>", value: 0, unit: 样本, what: 有没补偿的延时, status: assumption, source: 自拟}

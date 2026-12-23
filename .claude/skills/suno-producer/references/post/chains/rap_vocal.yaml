@@ -1,0 +1,67 @@
+# 说唱主唱的链预设：近、干、字清楚，压得比唱的重。
+role: rap_vocal
+name: 说唱主唱
+bus: vocal_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.split.lead-backing
+      - PRE.dc.mean
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.new-take
+      - REP.clip.declip
+      - {atom: REP.click.isolated, params: {threshold: 16}}
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.res.dynamic
+      - {atom: REP.gap.expand, params: {range_db: 12}, why: 说唱要干净的停顿}
+      - REP.plosive.local
+      - REP.room.light
+      - REP.stereo.comb-narrow
+      - REP.stereo.fold-narrow
+      - {atom: VOC.hpf.body, preset: steep}
+      - VOC.eq.mud
+      - VOC.eq.box
+      - VOC.eq.nasal
+      - VOC.dyneq.proximity
+      - VOC.deess.split-band
+      - VOC.deess.wide
+      - {atom: VOC.breath.tame, preset: rap}
+      - VOC.ride.word
+      - {atom: VOC.comp.fast-peak, preset: rap, when: {metric: crest_db, op: ">", value: 13}, why: 说唱要更平，比唱的早触发}
+      - VOC.comp.slow-level
+      - VOC.comp.parallel
+      - VOC.env.articulate
+      - VOC.eq.presence
+      - VOC.eq.bright-tame
+      - VOC.dyneq.harsh
+      - {atom: VOC.sat.tape, preset: tube}
+      - VOC.deess.after-tone
+      - VOC.stereo.lead-center
+      - PRE.gain.restore-level
+      - VOC.level.lead
+      - VOC.level.section
+    sends:
+      - {to: short-room, level_db: -20}
+      - {to: slap, level_db: -24}
+  rap:
+    extends: default
+  pop:
+    extends: default
+    sends:
+      - {to: plate, level_db: -20}
+      - {to: echo, level_db: -24}
+  rnb:
+    extends: default
+    sends:
+      - {to: plate, level_db: -18}
+      - {to: echo, level_db: -22}
+  edm:
+    extends: default
+    set_sends:
+      echo: {level_db: -20}

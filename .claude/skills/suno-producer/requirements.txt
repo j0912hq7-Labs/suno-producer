@@ -1,0 +1,15 @@
+# suno-producer — Python 3.12（在 Windows 11 + Python 3.12 上测过）。install.ps1 先装“必需”，再装“推荐”和“可选”；后两组装不上不影响主流程。
+# 必需
+numpy==2.5.4
+scipy==1.18.1
+soundfile==0.14.0
+pyloudnorm==0.2.0
+PyYAML==6.0.3
+# 推荐：高质量重采样；装不上或被拦时自动改用 scipy
+soxr==1.1.0
+# 可选：finish --reference 的母带对标。它会顺带装上 statsmodels、pandas、resampy、numba，
+# 但脚本经 sac_compat 导入，不会加载 pandas、resampy、numba（见 references/software-stack.md）
+matchering==2.0.6
+# 段落定位与咬字候选：sp.py transcribe 使用（模型要自己下载，见 INSTALL.md）
+faster-whisper==1.2.1
+# 不再需要（Windows 智能应用控制常拦截它们的原生模块，代码已经不用）：librosa、pedalboard，以及作为直接依赖的 numba、pandas

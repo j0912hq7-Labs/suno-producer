@@ -1,0 +1,43 @@
+# 铜管和木管的链预设。Suno 把铜管、木管分成两条轨，都用这一条；量哪一条用 resolve 的 --track 写。
+role: winds
+name: 铜管与木管
+bus: music_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.dc.mean
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.declip
+      - REP.click.isolated
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.noise.gap
+      - REP.noise.hiss-quiet
+      - REP.bleed.expand
+      - REP.stereo.comb-narrow
+      - {atom: REP.stereo.fold-narrow, when: {metric: mono_fold_loss_db, op: ">", value: 3, rule: stem_fold}}
+      - REP.hf.extend
+      - {atom: MUS.hpf.clear, preset: strings}
+      - MUS.eq.honk
+      - MUS.eq.vocal-slot
+      - MUS.eq.presence
+      - MUS.eq.air
+      - MUS.eq.bow-harsh
+      - MUS.eq.body
+      - MUS.comp.even
+      - PRE.gain.restore-level
+    sends:
+      - {to: chamber, level_db: -16}
+  jazz_acoustic:
+    extends: default
+    remove: [MUS.comp.even]
+  cinematic:
+    extends: default
+    set_sends:
+      chamber: null
+      hall: {level_db: -10}

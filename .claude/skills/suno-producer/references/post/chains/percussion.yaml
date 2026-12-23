@@ -1,0 +1,49 @@
+# 打击乐的链预设。很稀、峰均比很大（本机一首量到 30 dB），绝对阈值的压缩默认不做。
+role: percussion
+name: 打击乐
+bus: drum_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.dc.mean
+      - PRE.hpf.subsonic
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.declip
+      - {atom: REP.click.isolated, params: {threshold: 20}}
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.res.static
+      - REP.bleed.expand
+      - REP.stereo.comb-narrow
+      - {atom: REP.stereo.fold-narrow, when: {metric: mono_fold_loss_db, op: ">", value: 3, rule: stem_fold}}
+      - DRM.hpf.percussion
+      - DRM.perc.presence
+      - DRM.perc.mid-dip
+      - DRM.env.attack
+      - DRM.comp.percussion
+      - DRM.sat.tape
+      - PRE.gain.restore-level
+      - DRM.duck.cymbal-for-vocal
+    sends:
+      - {to: short-room, level_db: -16}
+  rap:
+    extends: default
+    set_sends:
+      short-room: {level_db: -22}
+  edm:
+    extends: default
+    set_sends:
+      short-room: {level_db: -20}
+  jazz_acoustic:
+    extends: default
+    remove: [DRM.sat.tape, DRM.env.attack]
+  cinematic:
+    extends: default
+    set_sends:
+      short-room: null
+      hall: {level_db: -11}

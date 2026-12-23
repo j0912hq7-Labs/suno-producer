@@ -1,0 +1,47 @@
+# sp.py deliver 的规格。数都是待确认假设；写“推定”的没有外部依据
+schema: 1
+status: assumption
+
+folder: 07_release              # 在 08_delivery 里新建；已经有了就用 07_release_2、_3……，不覆盖
+
+tags:
+  artist_placeholder: 待填艺人    # 没给 --meta 时写这个，清单里会列成“要你填”
+  formats:                      # 哪个版本出哪些带标签的文件
+    main: [wav, flac, mp3, m4a]
+    instrumental: [flac, mp3]
+    tv: [flac, mp3]
+  mp3: {bitrate: 320k}
+  m4a: {bitrate: 256k}          # ffmpeg 自带的 AAC 编码器，试听和留档用；平台自己会从 WAV 再编
+  cover_max_px: 1000            # 嵌进 MP3 和 M4A 的封面缩到这么大；FLAC 放原图
+  source: r18 第 8 节
+
+clips:
+  lengths_s: [30, 60]
+  max_over_s: 0.5               # 按整小节取长度，比目标最多长这么多，再长就少一小节
+  fade_in_ms: 8
+  fade_out_ms: 150
+  source: r18 第 5.10 节（从母带直接切，不单独归一；开头淡入 5–10 毫秒，结尾 50–200 毫秒）
+
+cd:                             # 只有用户点名要 CD 规格（--cd）才做
+  sample_rate: 44100
+  bits: 16
+  ceiling_dbtp: -1.0
+  source: r18 第 7.2 节；铁律 11：默认不重采样
+
+lyrics:
+  min_match: 0.6                # 一行里至少这么多字对上转写，才给时间（和 transcribe.LINE_MATCH_MIN 一样）
+  max_backdate_tokens: 3        # 行首没对上的字不超过这么多，按每字时长往前推；再多就用第一个对上的字
+  min_show_s: 0.8               # 字幕一行至少显示这么久，不够就往后延，但不碰下一行
+  gap_s: 0.02                   # 相邻两行之间留的空
+  vocal_onset_below_peak_db: 35 # 主唱分轨比它自己的响处（99 分位）低这么多以内，算“开口了”；用来修正转写标早了的行首
+  coverage_warn: 0.95           # 有时间的行少于这个比例就提醒
+  source: r18 第 9.4 节；数是推定
+
+isrc:                           # 每个版本要不要自己的编码；编码一律留空，不编造
+  main: 要一个
+  instrumental: 要单独一个
+  tv: 要单独一个
+  acapella: 单独发行时要单独一个
+  clip: 单独发行或单独授权时要单独一个；只当宣传片段用时问发行商
+  cd: 和主版本是同一个录音，用同一个
+  source: r18 第 5 节转述的 ISRC 手册

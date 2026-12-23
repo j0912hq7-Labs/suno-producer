@@ -1,0 +1,86 @@
+# 技术档案（2026-12-22）：genre-templates 的 12 份配方只覆盖做过的几种歌，摇滚、抒情、爵士、民谣、影视这些没有对应的 qc、master 区间。
+# 这里只有技术区间，没有配方：曲风的词走原子库和流派视图。`sp.py new <歌名> --genre <这里的 id 或视图 id> --atoms`；
+# 写视图 id（例如 darkwave、k-pop）时按下面 views 找到档案，compose-spec 的 view 会自动填上。
+# 数值全是待确认假设（按流派的动态习惯推定，没有在成品上校准）；没写的字段用 common.DEFAULT_QC / DEFAULT_MASTER。响度目标一律 −14 LUFS、真峰值 −1 dBTP，不在这里改。
+# family 是 references/post/targets/ 的流派族（后期测量用哪套目标）。速度不写区间：有段落矩阵的歌按矩阵的速度判。
+version: 2026-12-22
+status: assumption
+profiles:
+  pop-band:
+    label: 流行（乐队或合成器编制）
+    family: pop
+    views: [pop, k-pop, kpop-jpop, mandopop-guofeng, sophisti-pop, thai-pop, turkish-pop, schlager, twee-pop, swamp-pop, kids-jingle-ad]
+    qc: {lra_lu: [3.5, 10.0], duration_s: [120.0, 300.0]}
+    master: {limiter_release_ms: 140.0}
+  ballad:
+    label: 抒情（钢琴、弦乐，主副歌落差大）
+    family: ballad
+    views: []
+    qc: {lra_lu: [6.0, 16.0], duration_s: [170.0, 340.0], tail_rms_max_db: -48.0}
+    master: {limiter_release_ms: 200.0}
+  rnb-soul:
+    label: R&B、灵魂乐
+    family: rnb
+    views: [rnb-soul, gospel-worship]
+    qc: {lra_lu: [3.5, 11.0], duration_s: [140.0, 320.0]}
+    master: {limiter_release_ms: 150.0}
+  hiphop-trap:
+    label: 说唱、trap、phonk、memphis
+    family: rap
+    views: [hip-hop, phonk, memphis-rap]
+    qc: {lra_lu: [2.0, 8.5], duration_s: [100.0, 270.0], spectral_tol_low_db: 5.0}
+    master: {limiter_release_ms: 110.0}
+  club-electronic:
+    label: 俱乐部电子（四踩、amapiano、jersey、hyperpop）
+    family: edm
+    views: [electronic, amapiano, afro-house, jersey-club, baltimore-club, hyperpop, space-disco]
+    qc: {lra_lu: [2.0, 11.0], duration_s: [120.0, 420.0], spectral_tol_low_db: 5.0}
+    master: {limiter_release_ms: 100.0}
+  synth-dark:
+    label: 暗色合成器（darkwave、witch house）
+    family: default
+    views: [darkwave, witch-house]
+    qc: {lra_lu: [2.5, 10.0], duration_s: [150.0, 330.0]}
+    master: {limiter_release_ms: 130.0}
+  rock-band:
+    label: 摇滚乐队
+    family: rock
+    views: [rock, ska, visual-kei, tropicalia]
+    qc: {lra_lu: [3.0, 11.0], duration_s: [120.0, 360.0]}
+    master: {limiter_release_ms: 120.0}
+  metal-heavy:
+    label: 金属、重型
+    family: rock
+    views: [metal]
+    qc: {lra_lu: [2.0, 10.0], duration_s: [120.0, 420.0]}
+    master: {limiter_release_ms: 100.0}
+  folk-acoustic:
+    label: 民谣、原声、乡村、传统歌
+    family: jazz_acoustic
+    views: [folk-acoustic, country, corridos-tumbados, norteno-banda, sea-shanties, sevdah, rebetiko, zydeco, taarab, qawwali, throat-singing]
+    qc: {lra_lu: [4.0, 15.0], duration_s: [110.0, 420.0]}
+    master: {limiter_release_ms: 180.0}
+  jazz-acoustic:
+    label: 爵士小编制、大乐队、探戈
+    family: jazz_acoustic
+    views: [jazz, ragtime, tango]
+    qc: {lra_lu: [5.0, 18.0], duration_s: [120.0, 480.0]}
+    master: {limiter_release_ms: 200.0}
+  cinematic-orchestral:
+    label: 影视、古典、管弦
+    family: cinematic
+    views: [classical-film-score]
+    qc: {lra_lu: [7.0, 22.0], duration_s: [60.0, 480.0], internal_silence_max_s: 2.0, lead_silence_max_s: 2.5}
+    master: {limiter_release_ms: 250.0}
+  latin-carib:
+    label: 拉丁、加勒比、北非舞曲
+    family: pop
+    views: [latin-afrobeats, soca, son-cubano, zouk, rai, shaabi, rocksteady]
+    qc: {lra_lu: [2.5, 10.0], duration_s: [120.0, 360.0], spectral_tol_low_db: 5.0}
+    master: {limiter_release_ms: 120.0}
+  ambient-lofi:
+    label: 氛围、lofi
+    family: default
+    views: [ambient-newage, lofi]
+    qc: {lra_lu: [1.5, 16.0], duration_s: [60.0, 600.0], internal_silence_max_s: 3.0, lead_silence_max_s: 3.0}
+    master: {limiter_release_ms: 250.0}
