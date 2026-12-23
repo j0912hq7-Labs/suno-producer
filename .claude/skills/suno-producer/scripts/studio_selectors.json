@@ -1,0 +1,483 @@
+{
+  "v": "2026-12-22.2",
+  "_说明": "studio_export.py 和 ego_suno.py 用的 Studio 与下载页面定位表（由 suno_runner selectors.json 同步精简）。Suno 改版或换界面语言时更新此表；labels 里每一项是正则，不区分大小写，deny 拦截列表不可删除。",
+  "fields": {
+    "title": [
+      "input[aria-label='Song Title (Optional)']",
+      "input[placeholder='Song Title (Optional)']",
+      "input[placeholder='歌曲标题（可选）']",
+      "input[aria-label*='Title' i]",
+      "input[placeholder*='Title' i]",
+      "input[aria-label*='标题']",
+      "input[placeholder*='标题']",
+      "input[aria-label*='제목']",
+      "input[placeholder*='제목']"
+    ],
+    "style": [
+      "textarea[aria-label='Styles']",
+      "textarea[aria-label='风格']",
+      "textarea[aria-label='스타일']",
+      "textarea[aria-label*='Style' i]"
+    ],
+    "exclude": [
+      "input[aria-label='Exclude styles']",
+      "input[placeholder='Exclude styles']",
+      "input[placeholder='排除风格']",
+      "input[aria-label*='Exclude' i]",
+      "input[placeholder*='Exclude' i]",
+      "input[aria-label*='排除']",
+      "input[placeholder*='排除']",
+      "input[aria-label*='제외']",
+      "input[placeholder*='제외']"
+    ],
+    "lyrics": [
+      "[aria-label='Lyrics editor']",
+      "[aria-label='歌词编辑器']",
+      "[aria-label='가사 편집기']",
+      ".lyrics-editor-content[contenteditable='true']",
+      "[contenteditable='true'][role='textbox']"
+    ]
+  },
+  "limits": {
+    "lyrics": 5000,
+    "style": 1000
+  },
+  "variety_levels": [
+    "Off",
+    "Normal",
+    "High",
+    "Extra",
+    "Max"
+  ],
+  "slider_order": [
+    "weirdness",
+    "styleInfluence",
+    "variety"
+  ],
+  "selectedClass": "\\bstandard\\b",
+  "unselectedClass": "\\btertiary\\b",
+  "labels": {
+    "songs": [
+      "^Songs?$",
+      "^歌曲$",
+      "^노래$",
+      "^곡$"
+    ],
+    "create": [
+      "^Create song$",
+      "^创建歌曲$",
+      "^노래 만들기$",
+      "^Create$",
+      "^创建$",
+      "^만들기$"
+    ],
+    "addAudio": [
+      "^Add audio\\b",
+      "^(\\+\\s*)?Audio$",
+      "^添加音频",
+      "^(\\+\\s*)?音频$",
+      "^오디오 추가"
+    ],
+    "addVoice": [
+      "^Add (a )?voice\\b",
+      "^添加 ?(Voice|声音)",
+      "^(\\+\\s*)?Voice$",
+      "^(Voice|보이스) 추가"
+    ],
+    "addInspo": [
+      "^(Add )?Inspo",
+      "^(\\+\\s*)?Inspo(ration)?\\b",
+      "^(添加)?灵感",
+      "^영감"
+    ],
+    "createSong": [
+      "^Create song$",
+      "^创建歌曲$",
+      "^노래 만들기$"
+    ],
+    "advanced": [
+      "^Advanced$",
+      "^高级$",
+      "^고급$"
+    ],
+    "moreOptions": [
+      "^More Options$",
+      "^更多选项\\s+\\S",
+      "^추가 옵션$",
+      "^옵션 더보기$",
+      "^更多选项$"
+    ],
+    "gotIt": [
+      "^Got it$",
+      "^知道了$",
+      "^我知道了$",
+      "^好的$",
+      "^확인$",
+      "^알겠습니다$"
+    ],
+    "credits": [
+      "Credits remaining",
+      "剩余积分",
+      "积分",
+      "크레딧"
+    ],
+    "signIn": [
+      "^Sign in$",
+      "^Sign In$",
+      "^Sign up$",
+      "^Log in$",
+      "^登录$",
+      "^注册$",
+      "^로그인$",
+      "^가입하기$"
+    ],
+    "vocalGender": [
+      "^Vocal Gender$",
+      "^人声性别$",
+      "^声音性别$",
+      "^歌手性别$",
+      "^보컬 성별$"
+    ],
+    "male": [
+      "^Male$",
+      "^男$",
+      "^男声$",
+      "^男性$",
+      "^남성$",
+      "^남자$"
+    ],
+    "female": [
+      "^Female$",
+      "^女$",
+      "^女声$",
+      "^女性$",
+      "^여성$",
+      "^여자$"
+    ],
+    "duration": [
+      "^Duration$",
+      "^时长$",
+      "^长度$",
+      "^길이$"
+    ],
+    "auto": [
+      "^Auto$",
+      "^自动$",
+      "^자동$"
+    ],
+    "maxMode": [
+      "^Max Mode$",
+      "^最大模式$",
+      "^Max 模式$",
+      "^Max模式$",
+      "^Max 모드$",
+      "^MAX 모드$"
+    ],
+    "on": [
+      "^On$",
+      "^开$",
+      "^开启$",
+      "^켬$",
+      "^켜기$"
+    ],
+    "off": [
+      "^Off$",
+      "^关$",
+      "^关闭$",
+      "^끔$",
+      "^끄기$"
+    ],
+    "personalize": [
+      "^Personalize$",
+      "^个性化$",
+      "^개인화$"
+    ],
+    "myTaste": [
+      "^My Taste$",
+      "^我的品味$",
+      "^我的喜好$",
+      "^내 취향$"
+    ],
+    "weirdness": [
+      "Weirdness",
+      "怪异",
+      "奇异",
+      "古怪",
+      "기이함"
+    ],
+    "styleInfluence": [
+      "Style Influence",
+      "风格影响",
+      "스타일 영향"
+    ],
+    "variety": [
+      "Variety",
+      "多样",
+      "다양성"
+    ],
+    "clipMenu": [
+      "^More options",
+      "的更多选项$",
+      "^更多选项",
+      "更多操作",
+      "^더보기",
+      "^추가 옵션",
+      "옵션 더보기"
+    ],
+    "menuDownload": [
+      "^Download$",
+      "^下载$",
+      "^다운로드$"
+    ],
+    "menuPublish": [
+      "^Publish$",
+      "^发布$",
+      "^公开$",
+      "^공개$",
+      "^게시$"
+    ],
+    "unpublish": [
+      "^Unpublish$",
+      "^取消发布$",
+      "^取消公开$",
+      "^공개 취소$",
+      "^게시 취소$",
+      "^비공개"
+    ],
+    "downloadConfirm": [
+      "^Unlock\\s*(&|and)\\s*Download$",
+      "^解锁并下载$",
+      "^解锁下载$",
+      "^잠금 해제 및 다운로드$",
+      "^Download$",
+      "^下载$",
+      "^다운로드$"
+    ],
+    "unlock": [
+      "unlock",
+      "解锁",
+      "잠금 해제"
+    ],
+    "publishConfirm": [
+      "^Publish$",
+      "^发布$",
+      "^公开$",
+      "^공개$",
+      "^게시$"
+    ],
+    "published": [
+      "Published",
+      "已发布",
+      "已公开",
+      "发布成功",
+      "공개됨",
+      "게시됨"
+    ],
+    "menuEdit": [
+      "^Edit$",
+      "^编辑$",
+      "^편집$"
+    ],
+    "openInStudio": [
+      "^Open in Studio",
+      "^在 ?Studio ?中打开",
+      "^用 ?Studio ?打开",
+      "Studio에서 열기",
+      "^스튜디오에서 열기"
+    ],
+    "studioSingle": [
+      "^Single-track",
+      "^单轨",
+      "^단일 트랙"
+    ],
+    "studioExportMenu": [
+      "^Export menu$",
+      "^Export$",
+      "^导出$",
+      "^导出菜单$",
+      "^내보내기$",
+      "^내보내기 메뉴$"
+    ],
+    "studioFullSong": [
+      "^Full Song$",
+      "^完整歌曲$",
+      "^整首歌曲$",
+      "^전체 곡$"
+    ],
+    "menuTrash": [
+      "^Move to Trash$",
+      "^Move to trash$",
+      "^移到回收站$",
+      "^移至回收站$",
+      "^移入回收站$",
+      "^휴지통으로 이동$"
+    ],
+    "restore": [
+      "^Restore",
+      "^恢复",
+      "^还原",
+      "^복원"
+    ],
+    "goToSong": [
+      "Go to Song",
+      "前往歌曲",
+      "查看歌曲",
+      "곡으로 이동",
+      "노래로 이동"
+    ],
+    "close": [
+      "^Close$",
+      "^关闭$",
+      "^닫기$",
+      "^Done$",
+      "^完成$",
+      "^완료$",
+      "^×$",
+      "^✕$"
+    ],
+    "rowError": [
+      "^Error\\b",
+      "\\bfailed to generate\\b",
+      "\\bgeneration failed\\b",
+      "生成失败",
+      "出错了",
+      "오류가 발생",
+      "생성 실패",
+      "생성에 실패"
+    ],
+    "deny": [
+      "\\bshare\\b",
+      "分享",
+      "공유",
+      "\\bremix",
+      "翻唱",
+      "리믹스",
+      "\\blike\\b",
+      "\\bdislike\\b",
+      "点赞",
+      "不喜欢",
+      "좋아요",
+      "싫어요",
+      "trash",
+      "\\bdelete\\b",
+      "删除",
+      "回收站",
+      "휴지통",
+      "삭제",
+      "\\breport\\b",
+      "举报",
+      "신고",
+      "\\bstems?\\b",
+      "\\bmidi\\b",
+      "分轨",
+      "\\bextend\\b",
+      "延长",
+      "\\bcover\\b",
+      "\\bmanage\\b",
+      "管理",
+      "upgrade",
+      "subscribe",
+      "purchase",
+      "\\bbuy\\b",
+      "pricing",
+      "升级",
+      "订阅",
+      "购买",
+      "充值",
+      "업그레이드",
+      "구독",
+      "구매",
+      "custom model",
+      "help me write",
+      "cowriter",
+      "帮我写",
+      "unpublish",
+      "取消发布",
+      "공개 취소",
+      "sign out",
+      "log ?out",
+      "退出登录",
+      "로그아웃",
+      "studio",
+      "clear all",
+      "清除所有",
+      "모두 지우기",
+      "add to playlist",
+      "add to queue",
+      "song radio",
+      "reuse prompt",
+      "mashup",
+      "\\bsample\\b"
+    ]
+  },
+  "classify": {
+    "paywall": [
+      "upgrade",
+      "subscribe",
+      "purchase",
+      "\\bbuy\\b",
+      "out of credits",
+      "not enough credits",
+      "insufficient credits",
+      "pricing",
+      "plan required",
+      "升级",
+      "订阅",
+      "购买",
+      "充值",
+      "积分不足",
+      "업그레이드",
+      "구독",
+      "구매",
+      "크레딧이 부족"
+    ],
+    "terms": [
+      "terms of (service|use)",
+      "privacy policy",
+      "\\bi agree\\b",
+      "accept (the )?terms",
+      "\\bconsent\\b",
+      "服务条款",
+      "同意",
+      "약관",
+      "동의"
+    ],
+    "login": [
+      "^sign in",
+      "^log in",
+      "sign in to",
+      "/sign-in",
+      "/login",
+      "登录",
+      "로그인"
+    ],
+    "rate": [
+      "rate limit",
+      "too many",
+      "try again later",
+      "slow down",
+      "please wait",
+      "limit reached",
+      "at a time",
+      "请稍后",
+      "频繁",
+      "太多",
+      "잠시 후",
+      "너무 많",
+      "한도"
+    ],
+    "tip": [
+      "full ?screen",
+      "全屏",
+      "전체 ?화면"
+    ],
+    "remaining": [
+      "(\\d+)\\s*(?:downloads?\\s*)?(?:left|remaining)",
+      "remaining[^\\d]{0,20}(\\d+)",
+      "剩余[^\\d]{0,10}(\\d+)",
+      "(\\d+)\\s*次",
+      "남은[^\\d]{0,10}(\\d+)",
+      "(\\d+)\\s*회"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+# sp.py listen 用的口味阈值（默认值，按你自己的口味改；2026-12-08 起）
+# 分数都是 Suno 听歌 agent 给的 0–10 主观分，不是测量值；攒够用户 A/B/C 回答后用 sp.py calibrate 的思路校准。
+# status: assumption
+
+rasp_max: 2               # 不要沙哑、颗粒感；喜欢烟嗓就调高
+breathiness_max: 6        # 气声太多会显得虚
+ai_vocal_artifacts_max: 4 # 人声 AI 味、处理痕迹
+chorus_hook_min: 7        # 副歌可哼度
+twang_brightness_report: true   # 金属感 = 干净的 twang，只报告不判（各首配方不同）
+tempo_tolerance_bpm: 4    # 与矩阵 tempo 的差；半速 / 倍速算对
+compliance_min: 0.8       # 极致线照做率 ≥80%

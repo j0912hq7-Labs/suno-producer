@@ -1,0 +1,6771 @@
+# 汉字 → 韵母、声调、十三辙（lyric_lint.py 用）
+# 生成：2026-11-17，从 pypinyin 0.55.0 的数据文件 pinyin_dict.json 读出（只读数据，没有运行 pypinyin）。
+# 许可：pypinyin 是 MIT（Copyright (c) 2016 mozillazg, 闲耘），它的单字数据来自 pinyin-data（MIT，mozillazg）。本表按 MIT 再分发，许可原文见 https://github.com/mozillazg/python-pinyin/blob/master/LICENSE 。
+# 范围：GB2312 一级字（3755 个，常用字）和二级字（3008 个），pypinyin 里查不到读音或读音不在十三辙里（如 m、ng 一类叹词）的字不收。
+# 十三辙的对应沿用 bq1998-dot lyric-writing scripts/verify_zh.py 的 RHYME_MAP（MIT，Copyright (c) 2026 bq1998-dot）；
+#   本表另把 zhi chi shi ri zi ci si 的舌尖元音（记作 -i）归一七辙，按十三辙的通行分法。
+# 多音字：第一读音取 pypinyin 列的第一个（多数是最常用的读音，不保证）；其余读音放在“其他读音”列。
+#   语境决定读音的虚词（的、了、着、得、地、不……）由 lyric_lint.py 里的覆写表处理，见 references/flow/rhyme-zh.md。
+# 列：字	拼音(数字调，5=轻声)	韵母(v=ü，-i=舌尖元音)	声调	辙	其他读音	GB2312级
+啊	a5	a	5	发花	a1 a2 a3 a4 e4	1
+阿	a1	a	1	发花	e1 e3 a3 a4 a5	1
+埃	ai1	ai	1	怀来	zhi4	1
+挨	ai1	ai	1	怀来	ai2	1
+哎	ai1	ai	1	怀来		1
+唉	ai1	ai	1	怀来	ai4 ai3	1
+哀	ai1	ai	1	怀来		1
+皑	ai2	ai	2	怀来		1
+癌	ai2	ai	2	怀来	yan2	1
+蔼	ai3	ai	3	怀来		1
+矮	ai3	ai	3	怀来		1
+艾	ai4	ai	4	怀来	yi4	1
+碍	ai4	ai	4	怀来		1
+爱	ai4	ai	4	怀来		1
+隘	ai4	ai	4	怀来	e4	1
+鞍	an1	an	1	言前		1
+氨	an1	an	1	言前		1
+安	an1	an	1	言前		1
+俺	an3	an	3	言前	yan4	1
+按	an4	an	4	言前		1
+暗	an4	an	4	言前		1
+岸	an4	an	4	言前		1
+胺	an4	an	4	言前	e4	1
+案	an4	an	4	言前		1
+肮	ang1	ang	1	江阳	hang2 gang1	1
+昂	ang2	ang	2	江阳	yang4	1
+盎	ang4	ang	4	江阳		1
+凹	ao1	ao	1	遥条	wa1	1
+敖	ao2	ao	2	遥条	ao4	1
+熬	ao2	ao	2	遥条	ao1	1
+翱	ao2	ao	2	遥条		1
+袄	ao3	ao	3	遥条		1
+傲	ao4	ao	4	遥条	ao2	1
+奥	ao4	ao	4	遥条	yu4 you1	1
+懊	ao4	ao	4	遥条	yu4	1
+澳	ao4	ao	4	遥条	yu4	1
+芭	ba1	a	1	发花	pa1	1
+捌	ba1	a	1	发花	bie2	1
+扒	ba1	a	1	发花	pa2 bai4 bie2	1
+叭	ba1	a	1	发花	pa1 ba5	1
+吧	ba5	a	5	发花	ba1 pa1	1
+笆	ba1	a	1	发花		1
+八	ba1	a	1	发花	ba2	1
+疤	ba1	a	1	发花		1
+巴	ba1	a	1	发花		1
+拔	ba2	a	2	发花	bo1 bie2 fa2 bei4	1
+跋	ba2	a	2	发花	bei4	1
+靶	ba3	a	3	发花	ba4	1
+把	ba3	a	3	发花	ba4 pa2	1
+耙	ba4	a	4	发花	pa2	1
+坝	ba4	a	4	发花		1
+霸	ba4	a	4	发花	po4	1
+罢	ba4	a	4	发花	ba5	1
+爸	ba4	a	4	发花		1
+白	bai2	ai	2	怀来	bo2	1
+柏	bai3	ai	3	怀来	bo2 bo4	1
+百	bai3	ai	3	怀来	bo2 mo4	1
+摆	bai3	ai	3	怀来		1
+佰	bai3	ai	3	怀来	mo4	1
+败	bai4	ai	4	怀来		1
+拜	bai4	ai	4	怀来	bai2	1
+稗	bai4	ai	4	怀来		1
+斑	ban1	an	1	言前		1
+班	ban1	an	1	言前		1
+搬	ban1	an	1	言前	su4	1
+扳	ban1	an	1	言前	pan1	1
+般	ban1	an	1	言前	pan2 ban3 bo1	1
+颁	ban1	an	1	言前		1
+板	ban3	an	3	言前		1
+版	ban3	an	3	言前		1
+扮	ban4	an	4	言前	fen3 fen1 huo3	1
+拌	ban4	an	4	言前	pan1	1
+伴	ban4	an	4	言前	pan4	1
+瓣	ban4	an	4	言前		1
+半	ban4	an	4	言前	pan4	1
+办	ban4	an	4	言前		1
+绊	ban4	an	4	言前		1
+邦	bang1	ang	1	江阳		1
+帮	bang1	ang	1	江阳		1
+梆	bang1	ang	1	江阳		1
+榜	bang3	ang	3	江阳	beng1 bang4 pang2 peng2	1
+膀	bang3	ang	3	江阳	pang1 pang2 bang4 pang3	1
+绑	bang3	ang	3	江阳		1
+棒	bang4	ang	4	江阳		1
+磅	bang4	ang	4	江阳	pang2 pang1	1
+蚌	bang4	ang	4	江阳	beng4 pi2 feng1	1
+镑	bang4	ang	4	江阳		1
+傍	bang4	ang	4	江阳	pang2 beng1 peng2	1
+谤	bang4	ang	4	江阳		1
+苞	bao1	ao	1	遥条	pao2 biao1	1
+胞	bao1	ao	1	遥条	pao2 pao4	1
+包	bao1	ao	1	遥条	pao2 fu2	1
+褒	bao1	ao	1	遥条		1
+剥	bo1	o	1	梭波	bao1 pu1	1
+薄	bao2	ao	2	遥条	bo2 bo4 bu4	1
+雹	bao2	ao	2	遥条		1
+保	bao3	ao	3	遥条		1
+堡	bao3	ao	3	遥条	bu3 pu4	1
+饱	bao3	ao	3	遥条		1
+宝	bao3	ao	3	遥条		1
+抱	bao4	ao	4	遥条	pao1 pou3	1
+报	bao4	ao	4	遥条		1
+暴	bao4	ao	4	遥条	pu4 bo2	1
+豹	bao4	ao	4	遥条		1
+鲍	bao4	ao	4	遥条		1
+爆	bao4	ao	4	遥条	bo2	1
+杯	bei1	ei	1	灰堆		1
+碑	bei1	ei	1	灰堆		1
+悲	bei1	ei	1	灰堆		1
+卑	bei1	ei	1	灰堆	bi3 bi4 pi2 ban1	1
+北	bei3	ei	3	灰堆	bei4	1
+辈	bei4	ei	4	灰堆		1
+背	bei4	ei	4	灰堆	bei1	1
+贝	bei4	ei	4	灰堆		1
+钡	bei4	ei	4	灰堆		1
+倍	bei4	ei	4	灰堆	pei2	1
+狈	bei4	ei	4	灰堆		1
+备	bei4	ei	4	灰堆		1
+惫	bei4	ei	4	灰堆		1
+焙	bei4	ei	4	灰堆		1
+被	bei4	ei	4	灰堆	bi4 pi1 pi4	1
+奔	ben1	en	1	人辰	ben4 fen4	1
+苯	ben3	en	3	人辰		1
+本	ben3	en	3	人辰	ben1	1
+笨	ben4	en	4	人辰		1
+崩	beng1	eng	1	中东		1
+绷	beng1	eng	1	中东	beng3 beng4	1
+甭	beng2	eng	2	中东	qi4	1
+泵	beng4	eng	4	中东	pin4 liu2	1
+蹦	beng4	eng	4	中东		1
+迸	beng4	eng	4	中东		1
+逼	bi1	i	1	一七		1
+鼻	bi2	i	2	一七		1
+比	bi3	i	3	一七	bi4 pi2 pi3	1
+鄙	bi3	i	3	一七		1
+笔	bi3	i	3	一七		1
+彼	bi3	i	3	一七		1
+碧	bi4	i	4	一七		1
+蓖	bi4	i	4	一七		1
+蔽	bi4	i	4	一七	bie1 pie1	1
+毕	bi4	i	4	一七		1
+毙	bi4	i	4	一七		1
+毖	bi4	i	4	一七		1
+币	bi4	i	4	一七	yin4	1
+庇	bi4	i	4	一七	pi2 pi3	1
+痹	bi4	i	4	一七		1
+闭	bi4	i	4	一七		1
+敝	bi4	i	4	一七		1
+弊	bi4	i	4	一七		1
+必	bi4	i	4	一七		1
+辟	pi4	i	4	一七	bi4 mi3 pi1	1
+壁	bi4	i	4	一七		1
+臂	bi4	i	4	一七	bei5	1
+避	bi4	i	4	一七		1
+陛	bi4	i	4	一七		1
+鞭	bian1	ian	1	言前		1
+边	bian1	ian	1	言前	bian5	1
+编	bian1	ian	1	言前		1
+贬	bian3	ian	3	言前		1
+扁	bian3	ian	3	言前	pian1 bian1 pian2	1
+便	bian4	ian	4	言前	pian2 bian1	1
+变	bian4	ian	4	言前		1
+卞	bian4	ian	4	言前	pan2	1
+辨	bian4	ian	4	言前	bian3 ban4 pian4	1
+辩	bian4	ian	4	言前		1
+辫	bian4	ian	4	言前		1
+遍	bian4	ian	4	言前		1
+标	biao1	iao	1	遥条		1
+彪	biao1	iao	1	遥条		1
+膘	biao1	iao	1	遥条	piao3	1
+表	biao3	iao	3	遥条		1
+鳖	bie1	ie	1	乜斜		1
+憋	bie1	ie	1	乜斜		1
+别	bie2	ie	2	乜斜	bie4	1
+瘪	bie3	ie	3	乜斜	bie1	1
+彬	bin1	in	1	人辰	ban1	1
+斌	bin1	in	1	人辰		1
+濒	bin1	in	1	人辰		1
+滨	bin1	in	1	人辰		1
+宾	bin1	in	1	人辰		1
+摈	bin4	in	4	人辰		1
+兵	bing1	ing	1	中东		1
+冰	bing1	ing	1	中东	ning2	1
+柄	bing3	ing	3	中东		1
+丙	bing3	ing	3	中东	bing4	1
+秉	bing3	ing	3	中东		1
+饼	bing3	ing	3	中东		1
+炳	bing3	ing	3	中东		1
+病	bing4	ing	4	中东		1
+并	bing4	ing	4	中东	bing1	1
+玻	bo1	o	1	梭波		1
+菠	bo1	o	1	梭波		1
+播	bo1	o	1	梭波	bo3	1
+拨	bo1	o	1	梭波		1
+钵	bo1	o	1	梭波		1
+波	bo1	o	1	梭波	bei1 bi4	1
+博	bo2	o	2	梭波		1
+勃	bo2	o	2	梭波		1
+搏	bo2	o	2	梭波		1
+铂	bo2	o	2	梭波		1
+箔	bo2	o	2	梭波		1
+伯	bo2	o	2	梭波	bai3 mo4 ba4	1
+帛	bo2	o	2	梭波		1
+舶	bo2	o	2	梭波		1
+脖	bo2	o	2	梭波	bo1	1
+膊	bo2	o	2	梭波	po4 lie4	1
+渤	bo2	o	2	梭波		1
+泊	po1	o	1	梭波	bo2 po4	1
+驳	bo2	o	2	梭波		1
+捕	bu3	u	3	姑苏		1
+卜	bo5	o	5	梭波	bu3 pu1	1
+哺	bu3	u	3	姑苏	bu1 fu3	1
+补	bu3	u	3	姑苏		1
+埠	bu4	u	4	姑苏		1
+不	bu4	u	4	姑苏	fou3 fou1 fu1 bu2	1
+布	bu4	u	4	姑苏		1
+步	bu4	u	4	姑苏		1
+簿	bu4	u	4	姑苏	bo2	1
+部	bu4	u	4	姑苏	pou3	1
+怖	bu4	u	4	姑苏		1
+擦	ca1	a	1	发花		1
+猜	cai1	ai	1	怀来		1
+裁	cai2	ai	2	怀来		1
+材	cai2	ai	2	怀来		1
+才	cai2	ai	2	怀来	zai1	1
+财	cai2	ai	2	怀来		1
+睬	cai3	ai	3	怀来		1
+踩	cai3	ai	3	怀来	kui2	1
+采	cai3	ai	3	怀来	cai4	1
+彩	cai3	ai	3	怀来		1
+菜	cai4	ai	4	怀来		1
+蔡	cai4	ai	4	怀来	sa4 ca1	1
+餐	can1	an	1	言前	sun1	1
+参	can1	an	1	言前	cen1 shen1	1
+蚕	can2	an	2	言前	tian3	1
+残	can2	an	2	言前		1
+惭	can2	an	2	言前		1
+惨	can3	an	3	言前		1
+灿	can4	an	4	言前		1
+苍	cang1	ang	1	江阳		1
+舱	cang1	ang	1	江阳		1
+仓	cang1	ang	1	江阳		1
+沧	cang1	ang	1	江阳		1
+藏	cang2	ang	2	江阳	zang4 zang1	1
+操	cao1	ao	1	遥条		1
+糙	cao1	ao	1	遥条		1
+槽	cao2	ao	2	遥条	zao1	1
+曹	cao2	ao	2	遥条		1
+草	cao3	ao	3	遥条	zao4	1
+厕	ce4	e	4	梭波	si5	1
+策	ce4	e	4	梭波		1
+侧	ce4	e	4	梭波	ze4 zhai1	1
+册	ce4	e	4	梭波	zha4	1
+测	ce4	e	4	梭波		1
+层	ceng2	eng	2	中东		1
+蹭	ceng4	eng	4	中东	ceng2	1
+插	cha1	a	1	发花	zha3	1
+叉	cha1	a	1	发花	cha2 cha3 cha4	1
+茬	cha2	a	2	发花	chi2	1
+茶	cha2	a	2	发花		1
+查	cha2	a	2	发花	zha1 chai2	1
+碴	cha2	a	2	发花	cha1	1
+搽	cha2	a	2	发花		1
+察	cha2	a	2	发花	cui4	1
+岔	cha4	a	4	发花		1
+差	cha4	a	4	发花	cha1 chai1 ci1 chai4 cuo1 jie1	1
+诧	cha4	a	4	发花		1
+拆	chai1	ai	1	怀来	che4 chi4 ca1	1
+柴	chai2	ai	2	怀来	ci1 zhai4 zi4	1
+豺	chai2	ai	2	怀来		1
+搀	chan1	an	1	言前		1
+掺	can4	an	4	言前	chan1 shan3	1
+蝉	chan2	an	2	言前		1
+馋	chan2	an	2	言前		1
+谗	chan2	an	2	言前		1
+缠	chan2	an	2	言前		1
+铲	chan3	an	3	言前		1
+产	chan3	an	3	言前		1
+阐	chan3	an	3	言前		1
+颤	chan4	an	4	言前	zhan4	1
+昌	chang1	ang	1	江阳	chang4	1
+猖	chang1	ang	1	江阳		1
+场	chang3	ang	3	江阳	chang2	1
+尝	chang2	ang	2	江阳		1
+常	chang2	ang	2	江阳		1
+长	zhang3	ang	3	江阳	chang2	1
+偿	chang2	ang	2	江阳		1
+肠	chang2	ang	2	江阳		1
+厂	chang3	ang	3	江阳	han3 yan2 an1	1
+敞	chang3	ang	3	江阳	cheng4 zheng4	1
+畅	chang4	ang	4	江阳		1
+唱	chang4	ang	4	江阳		1
+倡	chang4	ang	4	江阳	chang1	1
+超	chao1	ao	1	遥条	chao3 chao4 tiao4	1
+抄	chao1	ao	1	遥条	suo1 chao4 chao3	1
+钞	chao1	ao	1	遥条		1
+朝	chao2	ao	2	遥条	zhao1 zhu1	1
+嘲	chao2	ao	2	遥条	zhao1	1
+潮	chao2	ao	2	遥条		1
+巢	chao2	ao	2	遥条	chao4	1
+吵	chao3	ao	3	遥条	chao1 miao3 chao4	1
+炒	chao3	ao	3	遥条		1
+车	che1	e	1	梭波	ju1	1
+扯	che3	e	3	梭波		1
+撤	che4	e	4	梭波		1
+掣	che4	e	4	梭波		1
+彻	che4	e	4	梭波		1
+澈	che4	e	4	梭波		1
+郴	chen1	en	1	人辰	lan2	1
+臣	chen2	en	2	人辰		1
+辰	chen2	en	2	人辰		1
+尘	chen2	en	2	人辰		1
+晨	chen2	en	2	人辰		1
+忱	chen2	en	2	人辰	dan4	1
+沉	chen2	en	2	人辰		1
+陈	chen2	en	2	人辰		1
+趁	chen4	en	4	人辰	zhen1 chen2 nian3 zhen3	1
+衬	chen4	en	4	人辰		1
+撑	cheng1	eng	1	中东		1
+称	cheng1	eng	1	中东	chen4 cheng4	1
+城	cheng2	eng	2	中东		1
+橙	cheng2	eng	2	中东	deng4 chen2	1
+成	cheng2	eng	2	中东		1
+呈	cheng2	eng	2	中东	kuang2 cheng3	1
+乘	cheng2	eng	2	中东	sheng4	1
+程	cheng2	eng	2	中东		1
+惩	cheng2	eng	2	中东		1
+澄	cheng2	eng	2	中东	deng4	1
+诚	cheng2	eng	2	中东		1
+承	cheng2	eng	2	中东	zheng3 zheng4	1
+逞	cheng3	eng	3	中东	ying2	1
+骋	cheng3	eng	3	中东		1
+秤	cheng4	eng	4	中东	cheng1 ping2	1
+吃	chi1	-i	1	一七	qi1	1
+痴	chi1	-i	1	一七		1
+持	chi2	-i	2	一七		1
+匙	shi5	-i	5	一七	chi2	1
+池	chi2	-i	2	一七	tuo2 che4	1
+迟	chi2	-i	2	一七		1
+弛	chi2	-i	2	一七		1
+驰	chi2	-i	2	一七		1
+耻	chi3	-i	3	一七		1
+齿	chi3	-i	3	一七		1
+侈	chi3	-i	3	一七		1
+尺	chi3	-i	3	一七	che3	1
+赤	chi4	-i	4	一七		1
+翅	chi4	-i	4	一七		1
+斥	chi4	-i	4	一七	che4 zhe4	1
+炽	chi4	-i	4	一七		1
+充	chong1	ong	1	中东		1
+冲	chong1	ong	1	中东	chong4	1
+虫	chong2	ong	2	中东	hui3	1
+崇	chong2	ong	2	中东		1
+宠	chong3	ong	3	中东		1
+抽	chou1	ou	1	由求		1
+酬	chou2	ou	2	由求		1
+畴	chou2	ou	2	由求		1
+踌	chou2	ou	2	由求		1
+稠	chou2	ou	2	由求	tiao2 diao4	1
+愁	chou2	ou	2	由求	qiao3 jiu1	1
+筹	chou2	ou	2	由求		1
+仇	chou2	ou	2	由求	qiu2 ju1	1
+绸	chou2	ou	2	由求		1
+瞅	chou3	ou	3	由求		1
+丑	chou3	ou	3	由求		1
+臭	chou4	ou	4	由求	xiu4	1
+初	chu1	u	1	姑苏		1
+出	chu1	u	1	姑苏		1
+橱	chu2	u	2	姑苏		1
+厨	chu2	u	2	姑苏		1
+躇	chu2	u	2	姑苏	chuo4	1
+锄	chu2	u	2	姑苏		1
+雏	chu2	u	2	姑苏		1
+滁	chu2	u	2	姑苏		1
+除	chu2	u	2	姑苏	zhu4 shu1	1
+楚	chu3	u	3	姑苏		1
+础	chu3	u	3	姑苏		1
+储	chu3	u	3	姑苏		1
+矗	chu4	u	4	姑苏		1
+搐	chu4	u	4	姑苏		1
+触	chu4	u	4	姑苏		1
+处	chu4	u	4	姑苏	chu3	1
+揣	chuai1	uai	1	怀来	chuai3 chuai4 duo3 zhui1 tuan2	1
+川	chuan1	uan	1	言前		1
+穿	chuan1	uan	1	言前	chuan4 yuan1	1
+椽	chuan2	uan	2	言前		1
+传	chuan2	uan	2	言前	zhuan4	1
+船	chuan2	uan	2	言前		1
+喘	chuan3	uan	3	言前		1
+串	chuan4	uan	4	言前	guan4 quan4	1
+疮	chuang1	uang	1	江阳		1
+窗	chuang1	uang	1	江阳	cong1	1
+幢	chuang2	uang	2	江阳	zhuang4	1
+床	chuang2	uang	2	江阳		1
+闯	chuang3	uang	3	江阳		1
+创	chuang4	uang	4	江阳	chuang1	1
+吹	chui1	uei	1	灰堆	chui4	1
+炊	chui1	uei	1	灰堆		1
+捶	chui2	uei	2	灰堆	duo3	1
+锤	chui2	uei	2	灰堆		1
+垂	chui2	uei	2	灰堆	zhui4	1
+春	chun1	uen	1	人辰	chun3	1
+椿	chun1	uen	1	人辰		1
+醇	chun2	uen	2	人辰		1
+唇	chun2	uen	2	人辰	zhen1 zhen4	1
+淳	chun2	uen	2	人辰	zhun1 zhun3	1
+纯	chun2	uen	2	人辰		1
+蠢	chun3	uen	3	人辰		1
+戳	chuo1	uo	1	梭波		1
+绰	chuo4	uo	4	梭波	chao1	1
+疵	ci1	-i	1	一七	zi1 zhai4 ji4	1
+茨	ci2	-i	2	一七		1
+磁	ci2	-i	2	一七		1
+雌	ci2	-i	2	一七		1
+辞	ci2	-i	2	一七		1
+慈	ci2	-i	2	一七		1
+瓷	ci2	-i	2	一七		1
+词	ci2	-i	2	一七		1
+此	ci3	-i	3	一七		1
+刺	ci4	-i	4	一七	ci1 qi4	1
+赐	ci4	-i	4	一七		1
+次	ci4	-i	4	一七	zi1 ci2	1
+聪	cong1	ong	1	中东		1
+葱	cong1	ong	1	中东	chuang1	1
+囱	cong1	ong	1	中东	chuang1	1
+匆	cong1	ong	1	中东		1
+从	cong2	ong	2	中东	zong4	1
+丛	cong2	ong	2	中东		1
+凑	cou4	ou	4	由求		1
+粗	cu1	u	1	姑苏		1
+醋	cu4	u	4	姑苏	zuo4	1
+簇	cu4	u	4	姑苏	chuo4 cou4	1
+促	cu4	u	4	姑苏	chuo4	1
+蹿	cuan1	uan	1	言前		1
+篡	cuan4	uan	4	言前		1
+窜	cuan4	uan	4	言前		1
+摧	cui1	uei	1	灰堆	zui4 cuo4	1
+崔	cui1	uei	1	灰堆		1
+催	cui1	uei	1	灰堆		1
+脆	cui4	uei	4	灰堆		1
+瘁	cui4	uei	4	灰堆		1
+粹	cui4	uei	4	灰堆	sui4	1
+淬	cui4	uei	4	灰堆	zu2	1
+翠	cui4	uei	4	灰堆		1
+村	cun1	uen	1	人辰		1
+存	cun2	uen	2	人辰		1
+寸	cun4	uen	4	人辰	cun3	1
+磋	cuo1	uo	1	梭波		1
+撮	cuo1	uo	1	梭波	zuo3 zui4 zuan1 chua1	1
+搓	cuo1	uo	1	梭波	cuo3 chai1	1
+措	cuo4	uo	4	梭波	ze2 ci4	1
+挫	cuo4	uo	4	梭波	zuo4	1
+错	cuo4	uo	4	梭波		1
+搭	da1	a	1	发花	ta4	1
+达	da2	a	2	发花	ti4 ta4	1
+答	da2	a	2	发花	da1	1
+瘩	da1	a	1	发花	da5 da2	1
+打	da3	a	3	发花	da2	1
+大	da4	a	4	发花	dai4 tai4	1
+呆	dai1	ai	1	怀来	bao3 ai2	1
+歹	dai3	ai	3	怀来	e4 dai1	1
+傣	dai3	ai	3	怀来		1
+戴	dai4	ai	4	怀来		1
+带	dai4	ai	4	怀来		1
+殆	dai4	ai	4	怀来		1
+代	dai4	ai	4	怀来		1
+贷	dai4	ai	4	怀来		1
+袋	dai4	ai	4	怀来		1
+待	dai4	ai	4	怀来	dai1	1
+逮	dai3	ai	3	怀来	dai4 di4	1
+怠	dai4	ai	4	怀来	yi2	1
+耽	dan1	an	1	言前		1
+担	dan1	an	1	言前	dan4 dan3 jie1	1
+丹	dan1	an	1	言前		1
+单	dan1	an	1	言前	chan2 shan4	1
+郸	dan1	an	1	言前		1
+掸	dan3	an	3	言前	shan4	1
+胆	dan3	an	3	言前	tan2 tan3 da2	1
+旦	dan4	an	4	言前		1
+氮	dan4	an	4	言前		1
+但	dan4	an	4	言前	tan3 yan4	1
+惮	dan4	an	4	言前		1
+淡	dan4	an	4	言前	yan4 tan2	1
+诞	dan4	an	4	言前		1
+弹	dan4	an	4	言前	tan2	1
+蛋	dan4	an	4	言前		1
+当	dang1	ang	1	江阳	dang4	1
+挡	dang3	ang	3	江阳	dang4	1
+党	dang3	ang	3	江阳		1
+荡	dang4	ang	4	江阳		1
+档	dang4	ang	4	江阳		1
+刀	dao1	ao	1	遥条	diao1	1
+捣	dao3	ao	3	遥条		1
+蹈	dao3	ao	3	遥条		1
+倒	dao4	ao	4	遥条	dao3	1
+岛	dao3	ao	3	遥条		1
+祷	dao3	ao	3	遥条		1
+导	dao3	ao	3	遥条		1
+到	dao4	ao	4	遥条		1
+稻	dao4	ao	4	遥条		1
+悼	dao4	ao	4	遥条		1
+道	dao4	ao	4	遥条	dao3	1
+盗	dao4	ao	4	遥条		1
+德	de2	e	2	梭波		1
+得	de2	e	2	梭波	de5 dei3	1
+的	de5	e	5	梭波	di1 di2 di4	1
+蹬	deng1	eng	1	中东	deng4	1
+灯	deng1	eng	1	中东	ding1	1
+登	deng1	eng	1	中东	de2	1
+等	deng3	eng	3	中东		1
+瞪	deng4	eng	4	中东		1
+凳	deng4	eng	4	中东		1
+邓	deng4	eng	4	中东	shan1	1
+堤	di1	i	1	一七	ti2 di3 shi2 wei2	1
+低	di1	i	1	一七		1
+滴	di1	i	1	一七		1
+迪	di2	i	2	一七		1
+敌	di2	i	2	一七	hua2	1
+笛	di2	i	2	一七		1
+狄	di2	i	2	一七	ti4	1
+涤	di2	i	2	一七		1
+翟	di2	i	2	一七	zhai2	1
+嫡	di2	i	2	一七		1
+抵	di3	i	3	一七	zhi3 qi2	1
+底	di3	i	3	一七	de5	1
+地	di4	i	4	一七	de5	1
+蒂	di4	i	4	一七		1
+第	di4	i	4	一七		1
+帝	di4	i	4	一七		1
+弟	di4	i	4	一七	ti4 tui2	1
+递	di4	i	4	一七		1
+缔	di4	i	4	一七		1
+颠	dian1	ian	1	言前		1
+掂	dian1	ian	1	言前		1
+滇	dian1	ian	1	言前	tian2 zhen1	1
+碘	dian3	ian	3	言前		1
+点	dian3	ian	3	言前		1
+典	dian3	ian	3	言前	tian3	1
+靛	dian4	ian	4	言前		1
+垫	dian4	ian	4	言前		1
+电	dian4	ian	4	言前		1
+佃	dian4	ian	4	言前	tian2	1
+甸	dian1	ian	1	言前	dian4 tian2 sheng4 ying4	1
+店	dian4	ian	4	言前		1
+惦	dian4	ian	4	言前		1
+奠	dian4	ian	4	言前	ting2 ding4 zheng4 zun1	1
+淀	dian4	ian	4	言前		1
+殿	dian4	ian	4	言前		1
+碉	diao1	iao	1	遥条		1
+叼	diao1	iao	1	遥条		1
+雕	diao1	iao	1	遥条		1
+凋	diao1	iao	1	遥条		1
+刁	diao1	iao	1	遥条		1
+掉	diao4	iao	4	遥条	nuo2	1
+吊	diao4	iao	4	遥条		1
+钓	diao4	iao	4	遥条		1
+调	diao4	iao	4	遥条	tiao2	1
+跌	die1	ie	1	乜斜	die2 tu2	1
+爹	die1	ie	1	乜斜		1
+碟	die2	ie	2	乜斜	she2	1
+蝶	die2	ie	2	乜斜	tie1	1
+迭	die2	ie	2	乜斜	yi4 da2	1
+谍	die2	ie	2	乜斜		1
+叠	die2	ie	2	乜斜		1
+丁	ding1	ing	1	中东	zheng1	1
+盯	ding1	ing	1	中东	cheng2	1
+叮	ding1	ing	1	中东		1
+钉	ding1	ing	1	中东	ding4	1
+顶	ding3	ing	3	中东		1
+鼎	ding3	ing	3	中东	zhen1	1
+锭	ding4	ing	4	中东		1
+定	ding4	ing	4	中东		1
+订	ding4	ing	4	中东		1
+丢	diu1	iou	1	由求		1
+东	dong1	ong	1	中东		1
+冬	dong1	ong	1	中东		1
+董	dong3	ong	3	中东	zhong3	1
+懂	dong3	ong	3	中东		1
+动	dong4	ong	4	中东		1
+栋	dong4	ong	4	中东		1
+侗	dong4	ong	4	中东	tong1 tong2 tong3	1
+恫	dong4	ong	4	中东	tong1	1
+冻	dong4	ong	4	中东		1
+洞	dong4	ong	4	中东	tong2	1
+兜	dou1	ou	1	由求		1
+抖	dou3	ou	3	由求		1
+斗	dou4	ou	4	由求	dou3 zhu3	1
+陡	dou3	ou	3	由求		1
+豆	dou4	ou	4	由求		1
+逗	dou4	ou	4	由求	zhu4 tou2 qi2	1
+痘	dou4	ou	4	由求		1
+都	dou1	ou	1	由求	du1	1
+督	du1	u	1	姑苏		1
+毒	du2	u	2	姑苏	dai4	1
+犊	du2	u	2	姑苏		1
+独	du2	u	2	姑苏		1
+读	du2	u	2	姑苏	dou4	1
+堵	du3	u	3	姑苏	zhe3 du1	1
+睹	du3	u	3	姑苏		1
+赌	du3	u	3	姑苏		1
+杜	du4	u	4	姑苏	du3 tu2	1
+镀	du4	u	4	姑苏		1
+肚	du4	u	4	姑苏	du3	1
+度	du4	u	4	姑苏	duo2 zhai2	1
+渡	du4	u	4	姑苏		1
+妒	du4	u	4	姑苏		1
+端	duan1	uan	1	言前		1
+短	duan3	uan	3	言前		1
+锻	duan4	uan	4	言前		1
+段	duan4	uan	4	言前		1
+断	duan4	uan	4	言前		1
+缎	duan4	uan	4	言前		1
+堆	dui1	uei	1	灰堆	zui1	1
+兑	dui4	uei	4	灰堆	rui4 duo2	1
+队	dui4	uei	4	灰堆		1
+对	dui4	uei	4	灰堆		1
+墩	dun1	uen	1	人辰		1
+吨	dun1	uen	1	人辰	tun2 tun3	1
+蹲	dun1	uen	1	人辰	zun2 cun2 zun1 cun3 cuan2 qun3	1
+敦	dun1	uen	1	人辰	dui1 tuan2 diao1 dun4 dao4 zhun3 tun1 dui4 tun2	1
+顿	dun4	uen	4	人辰	du2	1
+囤	dun4	uen	4	人辰	tun2	1
+钝	dun4	uen	4	人辰		1
+盾	dun4	uen	4	人辰	shun3 yun3	1
+遁	dun4	uen	4	人辰	qun1 xun2	1
+掇	duo1	uo	1	梭波	duo2 zhuo1	1
+哆	duo1	uo	1	梭波	chi3 zha4 chi4 duo4 die3	1
+多	duo1	uo	1	梭波		1
+夺	duo2	uo	2	梭波		1
+垛	duo3	uo	3	梭波	duo4	1
+躲	duo3	uo	3	梭波		1
+朵	duo3	uo	3	梭波		1
+跺	duo4	uo	4	梭波		1
+舵	duo4	uo	4	梭波		1
+剁	duo4	uo	4	梭波		1
+惰	duo4	uo	4	梭波	tuo2	1
+堕	duo4	uo	4	梭波	hui1	1
+蛾	e2	e	2	梭波	yi3	1
+峨	e2	e	2	梭波		1
+鹅	e2	e	2	梭波		1
+俄	e2	e	2	梭波		1
+额	e2	e	2	梭波		1
+讹	e2	e	2	梭波		1
+娥	e2	e	2	梭波		1
+恶	e4	e	4	梭波	e3 wu4 wu1	1
+厄	e4	e	4	梭波	e3	1
+扼	e4	e	4	梭波		1
+遏	e4	e	4	梭波		1
+鄂	e4	e	4	梭波		1
+饿	e4	e	4	梭波		1
+恩	en1	en	1	人辰		1
+而	er2	er	2	一七	neng2	1
+儿	er2	er	2	一七	er5 ren2	1
+耳	er3	er	3	一七	reng2	1
+尔	er3	er	3	一七		1
+饵	er3	er	3	一七		1
+洱	er3	er	3	一七		1
+二	er4	er	4	一七		1
+贰	er4	er	4	一七		1
+发	fa1	a	1	发花	fa4	1
+罚	fa2	a	2	发花		1
+筏	fa2	a	2	发花		1
+伐	fa2	a	2	发花		1
+乏	fa2	a	2	发花		1
+阀	fa2	a	2	发花		1
+法	fa3	a	3	发花		1
+珐	fa4	a	4	发花		1
+藩	fan1	an	1	言前	fan2	1
+帆	fan1	an	1	言前	fan2 fan4	1
+番	fan1	an	1	言前	pan1 fan2 bo1 po2 pan2 pan4 pi2	1
+翻	fan1	an	1	言前		1
+樊	fan2	an	2	言前	fan4	1
+矾	fan2	an	2	言前		1
+钒	fan2	an	2	言前		1
+繁	fan2	an	2	言前	po2 pan2	1
+凡	fan2	an	2	言前		1
+烦	fan2	an	2	言前		1
+反	fan3	an	3	言前	fan4	1
+返	fan3	an	3	言前		1
+范	fan4	an	4	言前		1
+贩	fan4	an	4	言前		1
+犯	fan4	an	4	言前		1
+饭	fan4	an	4	言前		1
+泛	fan4	an	4	言前	feng3 fa2	1
+坊	fang1	ang	1	江阳	fang2	1
+芳	fang1	ang	1	江阳		1
+方	fang1	ang	1	江阳	fang2 fang3 pang2 wang3 feng1	1
+肪	fang2	ang	2	江阳		1
+房	fang2	ang	2	江阳	pang2	1
+防	fang2	ang	2	江阳		1
+妨	fang2	ang	2	江阳	fang1	1
+仿	fang3	ang	3	江阳	pang2	1
+访	fang3	ang	3	江阳		1
+纺	fang3	ang	3	江阳		1
+放	fang4	ang	4	江阳	fang3 fang1	1
+菲	fei1	ei	1	灰堆	fei3 fei4	1
+非	fei1	ei	1	灰堆	fei3	1
+啡	fei1	ei	1	灰堆	pei4 pai2 pei1 bai4	1
+飞	fei1	ei	1	灰堆		1
+肥	fei2	ei	2	灰堆	bi3	1
+匪	fei3	ei	3	灰堆	fei1 fen1	1
+诽	fei3	ei	3	灰堆		1
+吠	fei4	ei	4	灰堆		1
+肺	fei4	ei	4	灰堆	pei4	1
+废	fei4	ei	4	灰堆		1
+沸	fei4	ei	4	灰堆	fu2	1
+费	fei4	ei	4	灰堆		1
+芬	fen1	en	1	人辰		1
+酚	fen1	en	1	人辰		1
+吩	fen1	en	1	人辰	pen4	1
+氛	fen1	en	1	人辰		1
+分	fen1	en	1	人辰	fen4 fen2	1
+纷	fen1	en	1	人辰		1
+坟	fen2	en	2	人辰		1
+焚	fen2	en	2	人辰	fen4	1
+汾	fen2	en	2	人辰	pen2 fen1	1
+粉	fen3	en	3	人辰		1
+奋	fen4	en	4	人辰	kang3	1
+份	fen4	en	4	人辰	bin1	1
+忿	fen4	en	4	人辰		1
+愤	fen4	en	4	人辰		1
+粪	fen4	en	4	人辰		1
+丰	feng1	eng	1	中东		1
+封	feng1	eng	1	中东	bian3	1
+枫	feng1	eng	1	中东		1
+蜂	feng1	eng	1	中东		1
+峰	feng1	eng	1	中东		1
+锋	feng1	eng	1	中东		1
+风	feng1	eng	1	中东		1
+疯	feng1	eng	1	中东		1
+烽	feng1	eng	1	中东		1
+逢	feng2	eng	2	中东	peng2 pang2	1
+冯	feng2	eng	2	中东	ping2	1
+缝	feng4	eng	4	中东	feng2	1
+讽	feng3	eng	3	中东	feng4	1
+奉	feng4	eng	4	中东		1
+凤	feng4	eng	4	中东		1
+佛	fu2	u	2	姑苏	fo2 bo2 bi4	1
+否	fou3	ou	3	由求	pi3	1
+夫	fu1	u	1	姑苏	fu2	1
+敷	fu1	u	1	姑苏		1
+肤	fu1	u	1	姑苏		1
+孵	fu1	u	1	姑苏		1
+扶	fu2	u	2	姑苏	pu2	1
+拂	fu2	u	2	姑苏	bi4 pi4 fei4	1
+辐	fu2	u	2	姑苏		1
+幅	fu2	u	2	姑苏	bi1	1
+氟	fu2	u	2	姑苏		1
+符	fu2	u	2	姑苏		1
+伏	fu2	u	2	姑苏	fu4	1
+俘	fu2	u	2	姑苏		1
+服	fu2	u	2	姑苏	fu4 bi4 bo2	1
+浮	fu2	u	2	姑苏		1
+涪	fu2	u	2	姑苏	pou2	1
+福	fu2	u	2	姑苏	fu4	1
+袱	fu2	u	2	姑苏		1
+弗	fu2	u	2	姑苏		1
+甫	fu3	u	3	姑苏	fu1 pu3	1
+抚	fu3	u	3	姑苏		1
+辅	fu3	u	3	姑苏		1
+俯	fu3	u	3	姑苏		1
+釜	fu3	u	3	姑苏		1
+斧	fu3	u	3	姑苏		1
+脯	pu2	u	2	姑苏	fu3	1
+腑	fu3	u	3	姑苏		1
+府	fu3	u	3	姑苏		1
+腐	fu3	u	3	姑苏		1
+赴	fu4	u	4	姑苏		1
+副	fu4	u	4	姑苏	pi4	1
+覆	fu4	u	4	姑苏		1
+赋	fu4	u	4	姑苏		1
+复	fu4	u	4	姑苏		1
+傅	fu4	u	4	姑苏	fu1	1
+付	fu4	u	4	姑苏		1
+阜	fu4	u	4	姑苏		1
+父	fu4	u	4	姑苏	fu3	1
+腹	fu4	u	4	姑苏		1
+负	fu4	u	4	姑苏		1
+富	fu4	u	4	姑苏		1
+讣	fu4	u	4	姑苏		1
+附	fu4	u	4	姑苏	bu4 fu1	1
+妇	fu4	u	4	姑苏		1
+缚	fu4	u	4	姑苏		1
+咐	fu4	u	4	姑苏	fu2	1
+噶	ga2	a	2	发花	ge2	1
+嘎	ga1	a	1	发花	ga2 ga3	1
+该	gai1	ai	1	怀来		1
+改	gai3	ai	3	怀来		1
+概	gai4	ai	4	怀来	gui4 jie2	1
+钙	gai4	ai	4	怀来		1
+盖	gai4	ai	4	怀来	ge3	1
+溉	gai4	ai	4	怀来	xie4	1
+干	gan4	an	4	言前	gan1 an4	1
+甘	gan1	an	1	言前	han1	1
+杆	gan1	an	1	言前	gan3 gan4	1
+柑	gan1	an	1	言前	qian2	1
+竿	gan1	an	1	言前	gan4 gan3	1
+肝	gan1	an	1	言前		1
+赶	gan3	an	3	言前	qian2	1
+感	gan3	an	3	言前	han4	1
+秆	gan3	an	3	言前		1
+敢	gan3	an	3	言前		1
+赣	gan4	an	4	言前		1
+冈	gang1	ang	1	江阳		1
+刚	gang1	ang	1	江阳		1
+钢	gang1	ang	1	江阳	gang4	1
+缸	gang1	ang	1	江阳		1
+肛	gang1	ang	1	江阳		1
+纲	gang1	ang	1	江阳		1
+岗	gang3	ang	3	江阳	gang1	1
+港	gang3	ang	3	江阳	hong4	1
+杠	gang1	ang	1	江阳	gang4 gong1	1
+篙	gao1	ao	1	遥条		1
+皋	gao1	ao	1	遥条	hao2 gu1	1
+高	gao1	ao	1	遥条	gao4	1
+膏	gao1	ao	1	遥条	gao4	1
+羔	gao1	ao	1	遥条		1
+糕	gao1	ao	1	遥条		1
+搞	gao3	ao	3	遥条	qiao1 kao4	1
+镐	gao3	ao	3	遥条	hao4	1
+稿	gao3	ao	3	遥条		1
+告	gao4	ao	4	遥条	ju1 gu4	1
+哥	ge1	e	1	梭波		1
+歌	ge1	e	1	梭波		1
+搁	ge1	e	1	梭波	ge2	1
+戈	ge1	e	1	梭波		1
+鸽	ge1	e	1	梭波		1
+胳	ge1	e	1	梭波	ge2 ga1	1
+疙	ge1	e	1	梭波	yi4	1
+割	ge1	e	1	梭波		1
+革	ge2	e	2	梭波	ji2	1
+葛	ge2	e	2	梭波	ge3	1
+格	ge2	e	2	梭波	luo4 he4 ge1	1
+蛤	ha2	a	2	发花	ge2 ha1 e2	1
+阁	ge2	e	2	梭波		1
+隔	ge2	e	2	梭波	rong3 ji1	1
+铬	ge4	e	4	梭波		1
+个	ge4	e	4	梭波	ge3 gan4	1
+各	ge4	e	4	梭波	ge3	1
+给	gei3	ei	3	灰堆	ji3	1
+根	gen1	en	1	人辰		1
+跟	gen1	en	1	人辰		1
+耕	geng1	eng	1	中东		1
+更	geng4	eng	4	中东	geng1	1
+庚	geng1	eng	1	中东		1
+羹	geng1	eng	1	中东	lang2	1
+埂	geng3	eng	3	中东		1
+耿	geng3	eng	3	中东		1
+梗	geng3	eng	3	中东		1
+工	gong1	ong	1	中东		1
+攻	gong1	ong	1	中东		1
+功	gong1	ong	1	中东		1
+恭	gong1	ong	1	中东		1
+龚	gong1	ong	1	中东		1
+供	gong1	ong	1	中东	gong4	1
+躬	gong1	ong	1	中东		1
+公	gong1	ong	1	中东		1
+宫	gong1	ong	1	中东		1
+弓	gong1	ong	1	中东		1
+巩	gong3	ong	3	中东		1
+汞	gong3	ong	3	中东		1
+拱	gong3	ong	3	中东	ju2	1
+贡	gong4	ong	4	中东		1
+共	gong4	ong	4	中东	gong1 gong3 hong2	1
+钩	gou1	ou	1	由求		1
+勾	gou1	ou	1	由求	gou4	1
+沟	gou1	ou	1	由求		1
+苟	gou3	ou	3	由求	gou1	1
+狗	gou3	ou	3	由求		1
+垢	gou4	ou	4	由求		1
+构	gou4	ou	4	由求		1
+购	gou4	ou	4	由求		1
+够	gou4	ou	4	由求		1
+辜	gu1	u	1	姑苏		1
+菇	gu1	u	1	姑苏		1
+咕	gu1	u	1	姑苏	gu5	1
+箍	gu1	u	1	姑苏		1
+估	gu1	u	1	姑苏	gu4	1
+沽	gu1	u	1	姑苏	gu3	1
+孤	gu1	u	1	姑苏		1
+姑	gu1	u	1	姑苏		1
+鼓	gu3	u	3	姑苏		1
+古	gu3	u	3	姑苏	gu4 ku1	1
+蛊	gu3	u	3	姑苏		1
+骨	gu3	u	3	姑苏	gu1 gu2	1
+谷	gu3	u	3	姑苏	lu4 yu4	1
+股	gu3	u	3	姑苏		1
+故	gu4	u	4	姑苏		1
+顾	gu4	u	4	姑苏		1
+固	gu4	u	4	姑苏		1
+雇	gu4	u	4	姑苏	hu4	1
+刮	gua1	ua	1	发花		1
+瓜	gua1	ua	1	发花		1
+剐	gua3	ua	3	发花		1
+寡	gua3	ua	3	发花		1
+挂	gua4	ua	4	发花		1
+褂	gua4	ua	4	发花		1
+乖	guai1	uai	1	怀来		1
+拐	guai3	uai	3	怀来		1
+怪	guai4	uai	4	怀来		1
+棺	guan1	uan	1	言前	guan4	1
+关	guan1	uan	1	言前		1
+官	guan1	uan	1	言前		1
+冠	guan1	uan	1	言前	guan4	1
+观	guan1	uan	1	言前	guan4	1
+管	guan3	uan	3	言前		1
+馆	guan3	uan	3	言前		1
+罐	guan4	uan	4	言前		1
+惯	guan4	uan	4	言前		1
+灌	guan4	uan	4	言前	huan4	1
+贯	guan4	uan	4	言前		1
+光	guang1	uang	1	江阳	guang4	1
+广	guang3	uang	3	江阳	yan3 an1	1
+逛	guang4	uang	4	江阳	kuang2	1
+瑰	gui1	uei	1	灰堆		1
+规	gui1	uei	1	灰堆		1
+圭	gui1	uei	1	灰堆		1
+硅	gui1	uei	1	灰堆	he4	1
+归	gui1	uei	1	灰堆		1
+龟	gui1	uei	1	灰堆	jun1 qiu1	1
+闺	gui1	uei	1	灰堆		1
+轨	gui3	uei	3	灰堆		1
+鬼	gui3	uei	3	灰堆		1
+诡	gui3	uei	3	灰堆		1
+癸	gui3	uei	3	灰堆		1
+桂	gui4	uei	4	灰堆		1
+柜	gui4	uei	4	灰堆	ju3	1
+跪	gui4	uei	4	灰堆		1
+贵	gui4	uei	4	灰堆		1
+刽	gui4	uei	4	灰堆		1
+辊	gun3	uen	3	人辰		1
+滚	gun3	uen	3	人辰		1
+棍	gun4	uen	4	人辰	hun4 ao1 gun3	1
+锅	guo1	uo	1	梭波		1
+郭	guo1	uo	1	梭波	guo2	1
+国	guo2	uo	2	梭波		1
+果	guo3	uo	3	梭波	luo3 guan4	1
+裹	guo3	uo	3	梭波		1
+过	guo4	uo	4	梭波	guo1	1
+哈	ha1	a	1	发花	ha3 ha4 he1 he2 ta4 sha4	1
+骸	hai2	ai	2	怀来	gai1	1
+孩	hai2	ai	2	怀来		1
+海	hai3	ai	3	怀来		1
+氦	hai4	ai	4	怀来		1
+亥	hai4	ai	4	怀来	jie1	1
+害	hai4	ai	4	怀来	he2	1
+骇	hai4	ai	4	怀来		1
+酣	han1	an	1	言前	han4	1
+憨	han1	an	1	言前		1
+邯	han2	an	2	言前	han4	1
+韩	han2	an	2	言前		1
+含	han2	an	2	言前	han4	1
+涵	han2	an	2	言前	han4	1
+寒	han2	an	2	言前		1
+函	han2	an	2	言前		1
+喊	han3	an	3	言前	kan4 jian1	1
+罕	han3	an	3	言前	han4	1
+翰	han4	an	4	言前		1
+撼	han4	an	4	言前		1
+捍	han4	an	4	言前	xian4 gan3	1
+旱	han4	an	4	言前		1
+憾	han4	an	4	言前	dan4	1
+悍	han4	an	4	言前		1
+焊	han4	an	4	言前		1
+汗	han4	an	4	言前	han2 gan1	1
+汉	han4	an	4	言前		1
+夯	hang1	ang	1	江阳	ben4	1
+杭	hang2	ang	2	江阳	kang4 kang1	1
+航	hang2	ang	2	江阳		1
+壕	hao2	ao	2	遥条		1
+嚎	hao2	ao	2	遥条		1
+豪	hao2	ao	2	遥条		1
+毫	hao2	ao	2	遥条		1
+郝	hao3	ao	3	遥条	shi4	1
+好	hao3	ao	3	遥条	hao4	1
+耗	hao4	ao	4	遥条	mao2 mao4	1
+号	hao4	ao	4	遥条	hao2 xiao1	1
+浩	hao4	ao	4	遥条	gao3 ge2	1
+呵	he1	e	1	梭波	ha1 a1 a5 ke1 huo1 a2 a3 a4	1
+喝	he1	e	1	梭波	he4 ye4 kai4	1
+荷	he2	e	2	梭波	he4 he1	1
+菏	he2	e	2	梭波	ge1	1
+核	he2	e	2	梭波	hu2 gai1 kai4	1
+禾	he2	e	2	梭波		1
+和	he2	e	2	梭波	he4 hu2 huo2 huo4 huo5	1
+何	he2	e	2	梭波	he4	1
+合	he2	e	2	梭波	ge3	1
+盒	he2	e	2	梭波	an1	1
+貉	hao2	ao	2	遥条	he2 mo4 ma4	1
+阂	he2	e	2	梭波		1
+河	he2	e	2	梭波		1
+涸	he2	e	2	梭波		1
+赫	he4	e	4	梭波	shi4	1
+褐	he4	e	4	梭波		1
+鹤	he4	e	4	梭波		1
+贺	he4	e	4	梭波		1
+嘿	hei1	ei	1	灰堆	mo4 mu4	1
+黑	hei1	ei	1	灰堆		1
+痕	hen2	en	2	人辰	gen4	1
+很	hen3	en	3	人辰		1
+狠	hen3	en	3	人辰	yan2 ken3 hang3	1
+恨	hen4	en	4	人辰		1
+哼	heng1	eng	1	中东	hng5	1
+亨	heng1	eng	1	中东	xiang3 peng1	1
+横	heng2	eng	2	中东	heng4 guang1 guang4 huang2 huang4	1
+衡	heng2	eng	2	中东		1
+恒	heng2	eng	2	中东		1
+轰	hong1	ong	1	中东		1
+哄	hong3	ong	3	中东	hong1 hong4	1
+烘	hong1	ong	1	中东		1
+虹	hong2	ong	2	中东	jiang4 hong4 gong4	1
+鸿	hong2	ong	2	中东		1
+洪	hong2	ong	2	中东		1
+宏	hong2	ong	2	中东		1
+弘	hong2	ong	2	中东		1
+红	hong2	ong	2	中东	gong1	1
+喉	hou2	ou	2	由求		1
+侯	hou2	ou	2	由求	hou4	1
+猴	hou2	ou	2	由求		1
+吼	hou3	ou	3	由求		1
+厚	hou4	ou	4	由求		1
+候	hou4	ou	4	由求		1
+后	hou4	ou	4	由求		1
+呼	hu1	u	1	姑苏	xiao1 xu1 he4 xia4	1
+乎	hu1	u	1	姑苏		1
+忽	hu1	u	1	姑苏		1
+瑚	hu2	u	2	姑苏		1
+壶	hu2	u	2	姑苏		1
+葫	hu2	u	2	姑苏		1
+胡	hu2	u	2	姑苏		1
+蝴	hu2	u	2	姑苏		1
+狐	hu2	u	2	姑苏		1
+糊	hu2	u	2	姑苏	hu1 hu4	1
+湖	hu2	u	2	姑苏		1
+弧	hu2	u	2	姑苏		1
+虎	hu3	u	3	姑苏	hu4	1
+唬	hu3	u	3	姑苏	xiao1 guo2 xia4 hao2	1
+护	hu4	u	4	姑苏		1
+互	hu4	u	4	姑苏		1
+沪	hu4	u	4	姑苏		1
+户	hu4	u	4	姑苏		1
+花	hua1	ua	1	发花		1
+哗	hua1	ua	1	发花	hua2	1
+华	hua2	ua	2	发花	hua4 hua1	1
+猾	hua2	ua	2	发花		1
+滑	hua2	ua	2	发花	gu3	1
+画	hua4	ua	4	发花		1
+划	hua4	ua	4	发花	hua2 guo4 guo3 huai5	1
+化	hua4	ua	4	发花	hua1 huo4	1
+话	hua4	ua	4	发花		1
+槐	huai2	uai	2	怀来		1
+徊	huai2	uai	2	怀来	hui2	1
+怀	huai2	uai	2	怀来	fu4	1
+淮	huai2	uai	2	怀来		1
+坏	huai4	uai	4	怀来	pi1 pei2	1
+欢	huan1	uan	1	言前		1
+环	huan2	uan	2	言前		1
+桓	huan2	uan	2	言前		1
+还	hai2	ai	2	怀来	huan2 fu2	1
+缓	huan3	uan	3	言前		1
+换	huan4	uan	4	言前		1
+患	huan4	uan	4	言前		1
+唤	huan4	uan	4	言前		1
+痪	huan4	uan	4	言前	tuan3	1
+豢	huan4	uan	4	言前		1
+焕	huan4	uan	4	言前		1
+涣	huan4	uan	4	言前	hui4	1
+宦	huan4	uan	4	言前		1
+幻	huan4	uan	4	言前		1
+荒	huang1	uang	1	江阳	huang3 kang1 huang2	1
+慌	huang1	uang	1	江阳	huang3 huang5	1
+黄	huang2	uang	2	江阳		1
+磺	huang2	uang	2	江阳	kuang4 gong3	1
+蝗	huang2	uang	2	江阳		1
+簧	huang2	uang	2	江阳		1
+皇	huang2	uang	2	江阳	wang3	1
+凰	huang2	uang	2	江阳		1
+惶	huang2	uang	2	江阳		1
+煌	huang2	uang	2	江阳		1
+晃	huang3	uang	3	江阳	huang4	1
+幌	huang3	uang	3	江阳		1
+恍	huang3	uang	3	江阳	guang1	1
+谎	huang3	uang	3	江阳		1
+灰	hui1	uei	1	灰堆		1
+挥	hui1	uei	1	灰堆		1
+辉	hui1	uei	1	灰堆		1
+徽	hui1	uei	1	灰堆		1
+恢	hui1	uei	1	灰堆		1
+蛔	hui2	uei	2	灰堆		1
+回	hui2	uei	2	灰堆		1
+毁	hui3	uei	3	灰堆	hui4	1
+悔	hui3	uei	3	灰堆		1
+慧	hui4	uei	4	灰堆		1
+卉	hui4	uei	4	灰堆		1
+惠	hui4	uei	4	灰堆		1
+晦	hui4	uei	4	灰堆		1
+贿	hui4	uei	4	灰堆		1
+秽	hui4	uei	4	灰堆		1
+会	hui4	uei	4	灰堆	kuai4	1
+烩	hui4	uei	4	灰堆		1
+汇	hui4	uei	4	灰堆		1
+讳	hui4	uei	4	灰堆		1
+诲	hui4	uei	4	灰堆		1
+绘	hui4	uei	4	灰堆		1
+荤	hun1	uen	1	人辰	xun1	1
+昏	hun1	uen	1	人辰	hun4	1
+婚	hun1	uen	1	人辰		1
+魂	hun2	uen	2	人辰		1
+浑	hun2	uen	2	人辰		1
+混	hun4	uen	4	人辰	gun3 hun2 kun1	1
+豁	huo1	uo	1	梭波	huo4 hua2	1
+活	huo2	uo	2	梭波	guo1	1
+伙	huo3	uo	3	梭波	huo5	1
+火	huo3	uo	3	梭波	huo1	1
+获	huo4	uo	4	梭波		1
+或	huo4	uo	4	梭波	yu4	1
+惑	huo4	uo	4	梭波		1
+霍	huo4	uo	4	梭波	he4 suo3	1
+货	huo4	uo	4	梭波		1
+祸	huo4	uo	4	梭波		1
+击	ji1	i	1	一七		1
+圾	ji1	i	1	一七	ji2 jie2	1
+基	ji1	i	1	一七		1
+机	ji1	i	1	一七	wei4	1
+畸	ji1	i	1	一七	qi2	1
+稽	ji1	i	1	一七	qi3	1
+积	ji1	i	1	一七	zhi3	1
+箕	ji1	i	1	一七		1
+肌	ji1	i	1	一七	ji4	1
+饥	ji1	i	1	一七		1
+迹	ji4	i	4	一七	ji1	1
+激	ji1	i	1	一七	jiao4 jiao1	1
+讥	ji1	i	1	一七		1
+鸡	ji1	i	1	一七		1
+姬	ji1	i	1	一七	yi2	1
+绩	ji4	i	4	一七	ji1	1
+缉	ji1	i	1	一七	qi1	1
+吉	ji2	i	2	一七		1
+极	ji2	i	2	一七		1
+棘	ji2	i	2	一七		1
+辑	ji2	i	2	一七		1
+籍	ji2	i	2	一七	jie4	1
+集	ji2	i	2	一七		1
+及	ji2	i	2	一七		1
+急	ji2	i	2	一七		1
+疾	ji2	i	2	一七		1
+汲	ji2	i	2	一七	ji1	1
+即	ji2	i	2	一七		1
+嫉	ji2	i	2	一七		1
+级	ji2	i	2	一七		1
+挤	ji3	i	3	一七		1
+几	ji3	i	3	一七	ji1	1
+脊	ji2	i	2	一七	ji3	1
+己	ji3	i	3	一七	qi3	1
+蓟	ji4	i	4	一七		1
+技	ji4	i	4	一七	qi2	1
+冀	ji4	i	4	一七		1
+季	ji4	i	4	一七		1
+伎	ji4	i	4	一七	zhi4 qi2 qi4	1
+祭	ji4	i	4	一七	zhai4	1
+剂	ji4	i	4	一七		1
+悸	ji4	i	4	一七		1
+济	ji4	i	4	一七	ji3	1
+寄	ji4	i	4	一七		1
+寂	ji4	i	4	一七		1
+计	ji4	i	4	一七		1
+记	ji4	i	4	一七		1
+既	ji4	i	4	一七	xi4	1
+忌	ji4	i	4	一七		1
+际	ji4	i	4	一七		1
+妓	ji4	i	4	一七	ji1	1
+继	ji4	i	4	一七		1
+纪	ji4	i	4	一七	ji3	1
+嘉	jia1	ia	1	发花		1
+枷	jia1	ia	1	发花	jia4	1
+夹	jia1	ia	1	发花	ga1 jia2	1
+佳	jia1	ia	1	发花		1
+家	jia1	ia	1	发花	jia5 jia4 jie5 gu1	1
+加	jia1	ia	1	发花		1
+荚	jia2	ia	2	发花		1
+颊	jia2	ia	2	发花		1
+贾	jia3	ia	3	发花	gu3	1
+甲	jia3	ia	3	发花		1
+钾	jia3	ia	3	发花		1
+假	jia3	ia	3	发花	jia4 jie5 xia4 xia2 ge2	1
+稼	jia4	ia	4	发花		1
+价	jia4	ia	4	发花	jie5 jie4	1
+架	jia4	ia	4	发花		1
+驾	jia4	ia	4	发花		1
+嫁	jia4	ia	4	发花		1
+歼	jian1	ian	1	言前		1
+监	jian1	ian	1	言前	jian4	1
+坚	jian1	ian	1	言前		1
+尖	jian1	ian	1	言前		1
+笺	jian1	ian	1	言前		1
+间	jian1	ian	1	言前	jian4	1
+煎	jian1	ian	1	言前	jian4 jian3	1
+兼	jian1	ian	1	言前		1
+肩	jian1	ian	1	言前	xian2	1
+艰	jian1	ian	1	言前		1
+奸	jian1	ian	1	言前	gan1	1
+缄	jian1	ian	1	言前		1
+茧	jian3	ian	3	言前	chong2	1
+检	jian3	ian	3	言前		1
+柬	jian3	ian	3	言前		1
+碱	jian3	ian	3	言前	xian2	1
+硷	jian3	ian	3	言前		1
+拣	jian3	ian	3	言前		1
+捡	jian3	ian	3	言前		1
+简	jian3	ian	3	言前		1
+俭	jian3	ian	3	言前		1
+剪	jian3	ian	3	言前		1
+减	jian3	ian	3	言前		1
+荐	jian4	ian	4	言前		1
+槛	kan3	an	3	言前	jian4	1
+鉴	jian4	ian	4	言前		1
+践	jian4	ian	4	言前		1
+贱	jian4	ian	4	言前		1
+见	jian4	ian	4	言前	xian4	1
+键	jian4	ian	4	言前		1
+箭	jian4	ian	4	言前		1
+件	jian4	ian	4	言前	mou2	1
+健	jian4	ian	4	言前		1
+舰	jian4	ian	4	言前		1
+剑	jian4	ian	4	言前		1
+饯	jian4	ian	4	言前		1
+渐	jian4	ian	4	言前	jian1	1
+溅	jian4	ian	4	言前	jian1	1
+涧	jian4	ian	4	言前		1
+建	jian4	ian	4	言前		1
+僵	jiang1	iang	1	江阳		1
+姜	jiang1	iang	1	江阳		1
+将	jiang1	iang	1	江阳	jiang4 qiang1	1
+浆	jiang1	iang	1	江阳	jiang4	1
+江	jiang1	iang	1	江阳		1
+疆	jiang1	iang	1	江阳	jiang4	1
+蒋	jiang3	iang	3	江阳		1
+桨	jiang3	iang	3	江阳		1
+奖	jiang3	iang	3	江阳		1
+讲	jiang3	iang	3	江阳		1
+匠	jiang4	iang	4	江阳		1
+酱	jiang4	iang	4	江阳		1
+降	jiang4	iang	4	江阳	xiang2 xiang4	1
+蕉	jiao1	iao	1	遥条	qiao2 qiao1	1
+椒	jiao1	iao	1	遥条		1
+礁	jiao1	iao	1	遥条		1
+焦	jiao1	iao	1	遥条	qiao2	1
+胶	jiao1	iao	1	遥条	xiao2	1
+交	jiao1	iao	1	遥条		1
+郊	jiao1	iao	1	遥条		1
+浇	jiao1	iao	1	遥条		1
+骄	jiao1	iao	1	遥条		1
+娇	jiao1	iao	1	遥条		1
+嚼	jue2	ve	2	乜斜	jiao2 jiao4	1
+搅	jiao3	iao	3	遥条		1
+铰	jiao3	iao	3	遥条		1
+矫	jiao3	iao	3	遥条	jiao2	1
+侥	jiao3	iao	3	遥条	yao2	1
+脚	jiao3	iao	3	遥条	jue2	1
+狡	jiao3	iao	3	遥条	xiao4	1
+角	jiao3	iao	3	遥条	jue2 lu4 gu3	1
+饺	jiao3	iao	3	遥条		1
+缴	jiao3	iao	3	遥条	zhuo2	1
+绞	jiao3	iao	3	遥条		1
+剿	jiao3	iao	3	遥条	chao1	1
+教	jiao4	iao	4	遥条	jiao1	1
+酵	jiao4	iao	4	遥条		1
+轿	jiao4	iao	4	遥条		1
+较	jiao4	iao	4	遥条		1
+叫	jiao4	iao	4	遥条		1
+窖	jiao4	iao	4	遥条	zao4	1
+揭	jie1	ie	1	乜斜	qi4 he2	1
+接	jie1	ie	1	乜斜	xie2 sha4 cha1	1
+皆	jie1	ie	1	乜斜		1
+秸	jie1	ie	1	乜斜	ji2	1
+街	jie1	ie	1	乜斜		1
+阶	jie1	ie	1	乜斜		1
+截	jie2	ie	2	乜斜		1
+劫	jie2	ie	2	乜斜		1
+节	jie2	ie	2	乜斜	jie1	1
+桔	ju2	v	2	一七	jie2 xie2	1
+杰	jie2	ie	2	乜斜		1
+捷	jie2	ie	2	乜斜	qie4 cha1	1
+睫	jie2	ie	2	乜斜	she4	1
+竭	jie2	ie	2	乜斜		1
+洁	jie2	ie	2	乜斜	ji2	1
+结	jie2	ie	2	乜斜	jie1	1
+解	jie3	ie	3	乜斜	jie4 xie4	1
+姐	jie3	ie	3	乜斜	ju4 xu4 zu1	1
+戒	jie4	ie	4	乜斜		1
+藉	ji2	i	2	一七	jie4	1
+芥	jie4	ie	4	乜斜	gai4	1
+界	jie4	ie	4	乜斜		1
+借	jie4	ie	4	乜斜		1
+介	jie4	ie	4	乜斜	ge4	1
+疥	jie4	ie	4	乜斜		1
+诫	jie4	ie	4	乜斜		1
+届	jie4	ie	4	乜斜		1
+巾	jin1	in	1	人辰		1
+筋	jin1	in	1	人辰	qian2	1
+斤	jin1	in	1	人辰		1
+金	jin1	in	1	人辰	jin4	1
+今	jin1	in	1	人辰		1
+津	jin1	in	1	人辰		1
+襟	jin1	in	1	人辰		1
+紧	jin3	in	3	人辰		1
+锦	jin3	in	3	人辰		1
+仅	jin3	in	3	人辰	fu4 nu2 jin4	1
+谨	jin3	in	3	人辰		1
+进	jin4	in	4	人辰		1
+靳	jin4	in	4	人辰		1
+晋	jin4	in	4	人辰		1
+禁	jin4	in	4	人辰	jin1	1
+近	jin4	in	4	人辰		1
+烬	jin4	in	4	人辰		1
+浸	jin4	in	4	人辰	qin1	1
+尽	jin3	in	3	人辰	jin4	1
+劲	jin4	in	4	人辰	jing4	1
+荆	jing1	ing	1	中东		1
+兢	jing1	ing	1	中东		1
+茎	jing1	ing	1	中东		1
+睛	jing1	ing	1	中东	jing3	1
+晶	jing1	ing	1	中东		1
+鲸	jing1	ing	1	中东		1
+京	jing1	ing	1	中东		1
+惊	jing1	ing	1	中东	liang2	1
+精	jing1	ing	1	中东	qing2 jing4	1
+粳	jing1	ing	1	中东		1
+经	jing1	ing	1	中东	jing4	1
+井	jing3	ing	3	中东	jing4	1
+警	jing3	ing	3	中东		1
+景	jing3	ing	3	中东	ying3	1
+颈	jing3	ing	3	中东	geng3	1
+静	jing4	ing	4	中东		1
+境	jing4	ing	4	中东		1
+敬	jing4	ing	4	中东		1
+镜	jing4	ing	4	中东		1
+径	jing4	ing	4	中东		1
+痉	jing4	ing	4	中东		1
+靖	jing4	ing	4	中东		1
+竟	jing4	ing	4	中东		1
+竞	jing4	ing	4	中东		1
+净	jing4	ing	4	中东	cheng1	1
+炯	jiong3	iong	3	中东		1
+窘	jiong3	iong	3	中东		1
+揪	jiu1	iou	1	由求		1
+究	jiu1	iou	1	由求	jiu4	1
+纠	jiu1	iou	1	由求		1
+玖	jiu3	iou	3	由求		1
+韭	jiu3	iou	3	由求		1
+久	jiu3	iou	3	由求		1
+灸	jiu3	iou	3	由求		1
+九	jiu3	iou	3	由求	jiu1	1
+酒	jiu3	iou	3	由求		1
+厩	jiu4	iou	4	由求		1
+救	jiu4	iou	4	由求	jiu1	1
+旧	jiu4	iou	4	由求		1
+臼	jiu4	iou	4	由求		1
+舅	jiu4	iou	4	由求		1
+咎	jiu4	iou	4	由求	gao1	1
+就	jiu4	iou	4	由求		1
+疚	jiu4	iou	4	由求		1
+鞠	ju1	v	1	一七	qu1 qiong1	1
+拘	ju1	v	1	一七	gou1 ju3 ju2	1
+狙	ju1	v	1	一七		1
+疽	ju1	v	1	一七	ju3	1
+居	ju1	v	1	一七	ji1	1
+驹	ju1	v	1	一七		1
+菊	ju2	v	2	一七		1
+局	ju2	v	2	一七		1
+咀	ju3	v	3	一七	zui3	1
+矩	ju3	v	3	一七		1
+举	ju3	v	3	一七		1
+沮	ju3	v	3	一七	ju1 ju4 jian1 zu3	1
+聚	ju4	v	4	一七		1
+拒	ju4	v	4	一七	ju3	1
+据	ju4	v	4	一七	ju1	1
+巨	ju4	v	4	一七	qu2	1
+具	ju4	v	4	一七		1
+距	ju4	v	4	一七		1
+踞	ju4	v	4	一七		1
+锯	ju4	v	4	一七	ju1	1
+俱	ju4	v	4	一七	ju1	1
+句	ju4	v	4	一七	gou1 gou4 qu2	1
+惧	ju4	v	4	一七		1
+炬	ju4	v	4	一七		1
+剧	ju4	v	4	一七		1
+捐	juan1	van	1	言前	yuan2	1
+鹃	juan1	van	1	言前		1
+娟	juan1	van	1	言前		1
+倦	juan4	van	4	言前		1
+眷	juan4	van	4	言前		1
+卷	juan3	van	3	言前	juan4 quan2 quan1 gun3 jun4	1
+绢	juan4	van	4	言前		1
+撅	jue1	ve	1	乜斜	jue4 jue2 gui4	1
+攫	jue2	ve	2	乜斜		1
+抉	jue2	ve	2	乜斜		1
+掘	jue2	ve	2	乜斜	ku1	1
+倔	jue2	ve	2	乜斜	jue4	1
+爵	jue2	ve	2	乜斜		1
+觉	jue2	ve	2	乜斜	jiao4	1
+决	jue2	ve	2	乜斜		1
+诀	jue2	ve	2	乜斜		1
+绝	jue2	ve	2	乜斜		1
+均	jun1	vn	1	人辰	yun4	1
+菌	jun1	vn	1	人辰	jun4	1
+钧	jun1	vn	1	人辰		1
+军	jun1	vn	1	人辰		1
+君	jun1	vn	1	人辰		1
+峻	jun4	vn	4	人辰		1
+俊	jun4	vn	4	人辰	shun4 dun1	1
+竣	jun4	vn	4	人辰		1
+浚	jun4	vn	4	人辰	xun4 cun2	1
+郡	jun4	vn	4	人辰		1
+骏	jun4	vn	4	人辰		1
+喀	ka1	a	1	发花	ke4 ke5	1
+咖	ka1	a	1	发花	ga1 jia1	1
+卡	ka3	a	3	发花	qia3	1
+咯	ge1	e	1	梭波	ka3 lo5 luo4 ka1	1
+开	kai1	ai	1	怀来		1
+揩	kai1	ai	1	怀来	jia2	1
+楷	kai3	ai	3	怀来	jie1 jie4	1
+凯	kai3	ai	3	怀来		1
+慨	kai3	ai	3	怀来		1
+刊	kan1	an	1	言前		1
+堪	kan1	an	1	言前	chen3	1
+勘	kan1	an	1	言前		1
+坎	kan3	an	3	言前	kan4	1
+砍	kan3	an	3	言前		1
+看	kan4	an	4	言前	kan1	1
+康	kang1	ang	1	江阳	kang4	1
+慷	kang1	ang	1	江阳		1
+糠	kang1	ang	1	江阳		1
+扛	kang2	ang	2	江阳	gang1	1
+抗	kang4	ang	4	江阳	gang1	1
+亢	kang4	ang	4	江阳	gang1 geng1	1
+炕	kang4	ang	4	江阳	hang1	1
+考	kao3	ao	3	遥条		1
+拷	kao3	ao	3	遥条		1
+烤	kao3	ao	3	遥条		1
+靠	kao4	ao	4	遥条		1
+坷	ke3	e	3	梭波	ke1 jiong1	1
+苛	ke1	e	1	梭波	he1	1
+柯	ke1	e	1	梭波		1
+棵	ke1	e	1	梭波	kuan3 ke3	1
+磕	ke1	e	1	梭波	ke3	1
+颗	ke1	e	1	梭波		1
+科	ke1	e	1	梭波	ke4	1
+壳	ke2	e	2	梭波	qiao4	1
+咳	ke2	e	2	梭波	hai1 hai2 gai1	1
+可	ke3	e	3	梭波	ke4 ge1	1
+渴	ke3	e	3	梭波	jie2 kai4 he2	1
+克	ke4	e	4	梭波		1
+刻	ke4	e	4	梭波	kei1	1
+客	ke4	e	4	梭波	qia4	1
+课	ke4	e	4	梭波		1
+肯	ken3	en	3	人辰		1
+啃	ken3	en	3	人辰		1
+垦	ken3	en	3	人辰	yin2	1
+恳	ken3	en	3	人辰		1
+坑	keng1	eng	1	中东	kang4	1
+吭	keng1	eng	1	中东	hang2 hang4	1
+空	kong1	ong	1	中东	kong4 kong3	1
+恐	kong3	ong	3	中东		1
+孔	kong3	ong	3	中东		1
+控	kong4	ong	4	中东	kong1 qiang1	1
+抠	kou1	ou	1	由求		1
+口	kou3	ou	3	由求		1
+扣	kou4	ou	4	由求		1
+寇	kou4	ou	4	由求		1
+枯	ku1	u	1	姑苏	gu1	1
+哭	ku1	u	1	姑苏		1
+窟	ku1	u	1	姑苏		1
+苦	ku3	u	3	姑苏	gu3 hu4	1
+酷	ku4	u	4	姑苏		1
+库	ku4	u	4	姑苏		1
+裤	ku4	u	4	姑苏		1
+夸	kua1	ua	1	发花	kua4 kua3	1
+垮	kua3	ua	3	发花		1
+挎	kua4	ua	4	发花	ku1 kou1	1
+跨	kua4	ua	4	发花	ku4 kua1 kua3	1
+胯	kua4	ua	4	发花	kua3	1
+块	kuai4	uai	4	怀来	yue2	1
+筷	kuai4	uai	4	怀来		1
+侩	kuai4	uai	4	怀来		1
+快	kuai4	uai	4	怀来		1
+宽	kuan1	uan	1	言前		1
+款	kuan3	uan	3	言前	xin1	1
+匡	kuang1	uang	1	江阳	wang1	1
+筐	kuang1	uang	1	江阳		1
+狂	kuang2	uang	2	江阳	jue2	1
+框	kuang1	uang	1	江阳	kuang4 kuang2	1
+矿	kuang4	uang	4	江阳		1
+眶	kuang4	uang	4	江阳		1
+旷	kuang4	uang	4	江阳		1
+况	kuang4	uang	4	江阳		1
+亏	kui1	uei	1	灰堆	yu2	1
+盔	kui1	uei	1	灰堆		1
+岿	kui1	uei	1	灰堆		1
+窥	kui1	uei	1	灰堆		1
+葵	kui2	uei	2	灰堆		1
+奎	kui2	uei	2	灰堆	kui3	1
+魁	kui2	uei	2	灰堆	kui3 kuai4	1
+傀	gui1	uei	1	灰堆	kui3 kuai4	1
+馈	kui4	uei	4	灰堆		1
+愧	kui4	uei	4	灰堆		1
+溃	kui4	uei	4	灰堆	hui4	1
+坤	kun1	uen	1	人辰		1
+昆	kun1	uen	1	人辰	hun2 kun4	1
+捆	kun3	uen	3	人辰	hun2	1
+困	kun4	uen	4	人辰		1
+括	kuo4	uo	4	梭波	gua1	1
+扩	kuo4	uo	4	梭波		1
+廓	kuo4	uo	4	梭波		1
+阔	kuo4	uo	4	梭波		1
+垃	la1	a	1	发花	la5	1
+拉	la1	a	1	发花	la2 la3 la4 la5	1
+喇	la3	a	3	发花	la2 la1 la5	1
+蜡	la4	a	4	发花	qu4 zha4 ji2	1
+腊	la4	a	4	发花	xi1	1
+辣	la4	a	4	发花		1
+啦	la5	a	5	发花	la1	1
+莱	lai2	ai	2	怀来		1
+来	lai2	ai	2	怀来		1
+赖	lai4	ai	4	怀来		1
+蓝	lan2	an	2	言前	la5	1
+婪	lan2	an	2	言前	lan3	1
+栏	lan2	an	2	言前		1
+拦	lan2	an	2	言前		1
+篮	lan2	an	2	言前		1
+阑	lan2	an	2	言前		1
+兰	lan2	an	2	言前		1
+澜	lan2	an	2	言前		1
+谰	lan2	an	2	言前		1
+揽	lan3	an	3	言前		1
+览	lan3	an	3	言前		1
+懒	lan3	an	3	言前		1
+缆	lan3	an	3	言前		1
+烂	lan4	an	4	言前		1
+滥	lan4	an	4	言前		1
+琅	lang2	ang	2	江阳	lang4	1
+榔	lang2	ang	2	江阳	lang3	1
+狼	lang2	ang	2	江阳	lang3 lang4 hang3	1
+廊	lang2	ang	2	江阳		1
+郎	lang2	ang	2	江阳	lang4	1
+朗	lang3	ang	3	江阳		1
+浪	lang4	ang	4	江阳	lang2	1
+捞	lao1	ao	1	遥条		1
+劳	lao2	ao	2	遥条		1
+牢	lao2	ao	2	遥条	lao4 lou2	1
+老	lao3	ao	3	遥条		1
+佬	lao3	ao	3	遥条	liao2	1
+姥	lao3	ao	3	遥条	mu3	1
+酪	lao4	ao	4	遥条	luo4 lu4	1
+烙	lao4	ao	4	遥条	luo4	1
+涝	lao4	ao	4	遥条		1
+勒	lei1	ei	1	灰堆	le4 lei5	1
+乐	le4	e	4	梭波	yue4	1
+雷	lei2	ei	2	灰堆	lei4	1
+镭	lei2	ei	2	灰堆		1
+蕾	lei3	ei	3	灰堆		1
+磊	lei3	ei	3	灰堆		1
+累	lei4	ei	4	灰堆	lei2 lei3 lv4 lie4	1
+儡	lei3	ei	3	灰堆	lei2 lei4	1
+垒	lei3	ei	3	灰堆		1
+擂	lei2	ei	2	灰堆	lei4 lei1	1
+肋	le1	e	1	梭波	lei4 le4 jin1	1
+类	lei4	ei	4	灰堆		1
+泪	lei4	ei	4	灰堆		1
+棱	leng2	eng	2	中东	leng1 ling2 leng4 cheng1	1
+楞	leng2	eng	2	中东	leng4	1
+冷	leng3	eng	3	中东	ling2 ling3	1
+厘	li2	i	2	一七	chan2	1
+梨	li2	i	2	一七		1
+犁	li2	i	2	一七		1
+黎	li2	i	2	一七		1
+篱	li2	i	2	一七		1
+狸	li2	i	2	一七		1
+离	li2	i	2	一七	chi1	1
+漓	li2	i	2	一七		1
+理	li3	i	3	一七		1
+李	li3	i	3	一七		1
+里	li3	i	3	一七	li5	1
+鲤	li3	i	3	一七		1
+礼	li3	i	3	一七		1
+莉	li4	i	4	一七	li2 chi2	1
+荔	li4	i	4	一七		1
+吏	li4	i	4	一七		1
+栗	li4	i	4	一七	lie4	1
+丽	li4	i	4	一七	li2	1
+厉	li4	i	4	一七		1
+励	li4	i	4	一七		1
+砾	li4	i	4	一七		1
+历	li4	i	4	一七		1
+利	li4	i	4	一七		1
+傈	li4	i	4	一七		1
+例	li4	i	4	一七	lie4	1
+俐	li4	i	4	一七		1
+痢	li4	i	4	一七		1
+立	li4	i	4	一七	wei4	1
+粒	li4	i	4	一七		1
+沥	li4	i	4	一七		1
+隶	li4	i	4	一七	dai4 yi4 di4	1
+力	li4	i	4	一七		1
+璃	li2	i	2	一七		1
+哩	li1	i	1	一七	li5 li4 li3 mai2 ying1	1
+俩	lia3	ia	3	发花	liang3	1
+联	lian2	ian	2	言前		1
+莲	lian2	ian	2	言前		1
+连	lian2	ian	2	言前		1
+镰	lian2	ian	2	言前		1
+廉	lian2	ian	2	言前		1
+怜	lian2	ian	2	言前	ling2 ling3	1
+涟	lian2	ian	2	言前		1
+帘	lian2	ian	2	言前	chen2	1
+敛	lian3	ian	3	言前		1
+脸	lian3	ian	3	言前		1
+链	lian4	ian	4	言前		1
+恋	lian4	ian	4	言前		1
+炼	lian4	ian	4	言前		1
+练	lian4	ian	4	言前		1
+粮	liang2	iang	2	江阳		1
+凉	liang2	iang	2	江阳	liang4	1
+梁	liang2	iang	2	江阳		1
+粱	liang2	iang	2	江阳		1
+良	liang2	iang	2	江阳	liang3	1
+两	liang3	iang	3	江阳		1
+辆	liang4	iang	4	江阳		1
+量	liang4	iang	4	江阳	liang2	1
+晾	liang4	iang	4	江阳		1
+亮	liang4	iang	4	江阳	liang2	1
+谅	liang4	iang	4	江阳		1
+撩	liao1	iao	1	遥条	liao2 liao3 lao4 liao4	1
+聊	liao2	iao	2	遥条	liu2	1
+僚	liao2	iao	2	遥条	liao3 lao3	1
+疗	liao2	iao	2	遥条		1
+燎	liao2	iao	2	遥条	liao3 liao4	1
+寥	liao2	iao	2	遥条		1
+辽	liao2	iao	2	遥条		1
+潦	lao3	ao	3	遥条	liao2 lao4 lao2 liao3	1
+了	le5	e	5	梭波	liao3 liao4	1
+撂	liao4	iao	4	遥条		1
+镣	liao4	iao	4	遥条		1
+廖	liao4	iao	4	遥条	liao2	1
+料	liao4	iao	4	遥条	liao2	1
+列	lie4	ie	4	乜斜	li4	1
+裂	lie4	ie	4	乜斜	lie3	1
+烈	lie4	ie	4	乜斜		1
+劣	lie4	ie	4	乜斜		1
+猎	lie4	ie	4	乜斜	xi1 que4	1
+琳	lin2	in	2	人辰		1
+林	lin2	in	2	人辰		1
+磷	lin2	in	2	人辰	lin4 lin3 ling2	1
+霖	lin2	in	2	人辰		1
+临	lin2	in	2	人辰		1
+邻	lin2	in	2	人辰		1
+鳞	lin2	in	2	人辰		1
+淋	lin2	in	2	人辰	lin4	1
+凛	lin3	in	3	人辰		1
+赁	lin4	in	4	人辰		1
+吝	lin4	in	4	人辰		1
+拎	lin1	in	1	人辰	ling1	1
+玲	ling2	ing	2	中东		1
+菱	ling2	ing	2	中东		1
+零	ling2	ing	2	中东	lian2	1
+龄	ling2	ing	2	中东		1
+铃	ling2	ing	2	中东		1
+伶	ling2	ing	2	中东		1
+羚	ling2	ing	2	中东		1
+凌	ling2	ing	2	中东	ling4	1
+灵	ling2	ing	2	中东		1
+陵	ling2	ing	2	中东		1
+岭	ling3	ing	3	中东	ling2	1
+领	ling3	ing	3	中东		1
+另	ling4	ing	4	中东		1
+令	ling4	ing	4	中东	ling2 ling3 lian2	1
+溜	liu1	iou	1	由求	liu4 liu2	1
+琉	liu2	iou	2	由求		1
+榴	liu2	iou	2	由求		1
+硫	liu2	iou	2	由求	chu4	1
+馏	liu2	iou	2	由求	liu4	1
+留	liu2	iou	2	由求	liu4 liu3	1
+刘	liu2	iou	2	由求		1
+瘤	liu2	iou	2	由求		1
+流	liu2	iou	2	由求		1
+柳	liu3	iou	3	由求		1
+六	liu4	iou	4	由求	lu4	1
+龙	long2	ong	2	中东		1
+聋	long2	ong	2	中东		1
+咙	long2	ong	2	中东		1
+笼	long2	ong	2	中东	long3	1
+窿	long2	ong	2	中东		1
+隆	long2	ong	2	中东	long1	1
+垄	long3	ong	3	中东		1
+拢	long3	ong	3	中东		1
+陇	long3	ong	3	中东		1
+楼	lou2	ou	2	由求		1
+娄	lou2	ou	2	由求		1
+搂	lou3	ou	3	由求	lou1	1
+篓	lou3	ou	3	由求		1
+漏	lou4	ou	4	由求	lou2	1
+陋	lou4	ou	4	由求		1
+芦	lu2	u	2	姑苏	lu3 hu4	1
+卢	lu2	u	2	姑苏		1
+颅	lu2	u	2	姑苏		1
+庐	lu2	u	2	姑苏		1
+炉	lu2	u	2	姑苏		1
+掳	lu3	u	3	姑苏		1
+卤	lu3	u	3	姑苏	xi1	1
+虏	lu3	u	3	姑苏		1
+鲁	lu3	u	3	姑苏		1
+麓	lu4	u	4	姑苏		1
+碌	lu4	u	4	姑苏	liu4 luo4	1
+露	lu4	u	4	姑苏	lou4	1
+路	lu4	u	4	姑苏	luo4	1
+赂	lu4	u	4	姑苏		1
+鹿	lu4	u	4	姑苏	lv2	1
+潞	lu4	u	4	姑苏		1
+禄	lu4	u	4	姑苏		1
+录	lu4	u	4	姑苏		1
+陆	lu4	u	4	姑苏	liu4	1
+戮	lu4	u	4	姑苏		1
+驴	lv2	v	2	一七		1
+吕	lv3	v	3	一七		1
+铝	lv3	v	3	一七		1
+侣	lv3	v	3	一七		1
+旅	lv3	v	3	一七		1
+履	lv3	v	3	一七		1
+屡	lv3	v	3	一七		1
+缕	lv3	v	3	一七		1
+虑	lv4	v	4	一七	bi4	1
+氯	lv4	v	4	一七		1
+律	lv4	v	4	一七		1
+率	lv4	v	4	一七	shuai4 lve4	1
+滤	lv4	v	4	一七		1
+绿	lv4	v	4	一七	lu4	1
+峦	luan2	uan	2	言前		1
+挛	luan2	uan	2	言前		1
+孪	luan2	uan	2	言前		1
+滦	luan2	uan	2	言前		1
+卵	luan3	uan	3	言前	kun1	1
+乱	luan4	uan	4	言前		1
+掠	lve4	ve	4	乜斜	lve3	1
+略	lve4	ve	4	乜斜		1
+抡	lun1	uen	1	人辰	lun2	1
+轮	lun2	uen	2	人辰		1
+伦	lun2	uen	2	人辰		1
+仑	lun2	uen	2	人辰		1
+沦	lun2	uen	2	人辰		1
+纶	lun2	uen	2	人辰	guan1	1
+论	lun4	uen	4	人辰	lun2	1
+萝	luo2	uo	2	梭波		1
+螺	luo2	uo	2	梭波		1
+罗	luo2	uo	2	梭波	luo1	1
+逻	luo2	uo	2	梭波		1
+锣	luo2	uo	2	梭波		1
+箩	luo2	uo	2	梭波		1
+骡	luo2	uo	2	梭波		1
+裸	luo3	uo	3	梭波		1
+落	luo4	uo	4	梭波	la4 lao4 luo1	1
+洛	luo4	uo	4	梭波		1
+骆	luo4	uo	4	梭波		1
+络	luo4	uo	4	梭波	lao4	1
+妈	ma1	a	1	发花		1
+麻	ma2	a	2	发花	ma1	1
+玛	ma3	a	3	发花		1
+码	ma3	a	3	发花		1
+蚂	ma3	a	3	发花	ma4 ma1	1
+马	ma3	a	3	发花		1
+骂	ma4	a	4	发花		1
+嘛	ma5	a	5	发花	ma2	1
+吗	ma5	a	5	发花	ma2 ma3	1
+埋	mai2	ai	2	怀来	man2	1
+买	mai3	ai	3	怀来		1
+麦	mai4	ai	4	怀来		1
+卖	mai4	ai	4	怀来		1
+迈	mai4	ai	4	怀来		1
+脉	mai4	ai	4	怀来	mo4	1
+瞒	man2	an	2	言前		1
+馒	man2	an	2	言前		1
+蛮	man2	an	2	言前		1
+满	man3	an	3	言前		1
+蔓	man4	an	4	言前	man2 wan4	1
+曼	man4	an	4	言前		1
+慢	man4	an	4	言前	man2	1
+漫	man4	an	4	言前		1
+谩	man2	an	2	言前	man4	1
+芒	mang2	ang	2	江阳	huang1 huang3 wang2	1
+茫	mang2	ang	2	江阳	huang3	1
+盲	mang2	ang	2	江阳		1
+氓	mang2	ang	2	江阳	meng2	1
+忙	mang2	ang	2	江阳		1
+莽	mang3	ang	3	江阳	mang2	1
+猫	mao1	ao	1	遥条	miao2 mao2	1
+茅	mao2	ao	2	遥条		1
+锚	mao2	ao	2	遥条		1
+毛	mao2	ao	2	遥条	mao4	1
+矛	mao2	ao	2	遥条		1
+铆	mao3	ao	3	遥条		1
+卯	mao3	ao	3	遥条		1
+茂	mao4	ao	4	遥条		1
+冒	mao4	ao	4	遥条	mo4	1
+帽	mao4	ao	4	遥条		1
+貌	mao4	ao	4	遥条	mo4	1
+贸	mao4	ao	4	遥条		1
+么	me5	e	5	梭波	yao1 mo2 ma5	1
+玫	mei2	ei	2	灰堆		1
+枚	mei2	ei	2	灰堆		1
+梅	mei2	ei	2	灰堆		1
+酶	mei2	ei	2	灰堆		1
+霉	mei2	ei	2	灰堆		1
+煤	mei2	ei	2	灰堆		1
+没	mei2	ei	2	灰堆	mo4 me5	1
+眉	mei2	ei	2	灰堆		1
+媒	mei2	ei	2	灰堆	mei4	1
+镁	mei3	ei	3	灰堆		1
+每	mei3	ei	3	灰堆		1
+美	mei3	ei	3	灰堆		1
+昧	mei4	ei	4	灰堆	wen3 mo4	1
+寐	mei4	ei	4	灰堆		1
+妹	mei4	ei	4	灰堆		1
+媚	mei4	ei	4	灰堆		1
+门	men2	en	2	人辰		1
+闷	men4	en	4	人辰	men1	1
+们	men5	en	5	人辰	men2	1
+萌	meng2	eng	2	中东	ming2	1
+蒙	meng2	eng	2	中东	meng1 meng3	1
+檬	meng2	eng	2	中东		1
+盟	meng2	eng	2	中东	meng4 ming2	1
+锰	meng3	eng	3	中东		1
+猛	meng3	eng	3	中东		1
+梦	meng4	eng	4	中东		1
+孟	meng4	eng	4	中东		1
+眯	mi1	i	1	一七	mi2 mi3 mi4	1
+醚	mi2	i	2	一七		1
+靡	mi2	i	2	一七	mi3 ma2	1
+糜	mi2	i	2	一七	mei2	1
+迷	mi2	i	2	一七	mi4	1
+谜	mi2	i	2	一七	mei4	1
+弥	mi2	i	2	一七		1
+米	mi3	i	3	一七		1
+秘	mi4	i	4	一七	bi4 bie2	1
+觅	mi4	i	4	一七		1
+泌	mi4	i	4	一七	bi4	1
+蜜	mi4	i	4	一七		1
+密	mi4	i	4	一七		1
+幂	mi4	i	4	一七		1
+棉	mian2	ian	2	言前		1
+眠	mian2	ian	2	言前	mian3 min3	1
+绵	mian2	ian	2	言前		1
+冕	mian3	ian	3	言前		1
+免	mian3	ian	3	言前	wen4 wan3	1
+勉	mian3	ian	3	言前		1
+娩	mian3	ian	3	言前	wan3 wen4	1
+缅	mian3	ian	3	言前		1
+面	mian4	ian	4	言前		1
+苗	miao2	iao	2	遥条		1
+描	miao2	iao	2	遥条	mao4	1
+瞄	miao2	iao	2	遥条		1
+藐	miao3	iao	3	遥条	mo4	1
+秒	miao3	iao	3	遥条		1
+渺	miao3	iao	3	遥条		1
+庙	miao4	iao	4	遥条		1
+妙	miao4	iao	4	遥条	miao3	1
+蔑	mie4	ie	4	乜斜		1
+灭	mie4	ie	4	乜斜		1
+民	min2	in	2	人辰		1
+抿	min3	in	3	人辰		1
+皿	min3	in	3	人辰	ming3	1
+敏	min3	in	3	人辰		1
+悯	min3	in	3	人辰		1
+闽	min3	in	3	人辰		1
+明	ming2	ing	2	中东	meng4	1
+螟	ming2	ing	2	中东		1
+鸣	ming2	ing	2	中东		1
+铭	ming2	ing	2	中东		1
+名	ming2	ing	2	中东	ming4	1
+命	ming4	ing	4	中东		1
+谬	miu4	iou	4	由求		1
+摸	mo1	o	1	梭波	mo2	1
+摹	mo2	o	2	梭波	mo1	1
+蘑	mo2	o	2	梭波		1
+模	mo2	o	2	梭波	mu2	1
+膜	mo2	o	2	梭波		1
+磨	mo2	o	2	梭波	mo4	1
+摩	mo2	o	2	梭波	ma1 mi2	1
+魔	mo2	o	2	梭波		1
+抹	mo3	o	3	梭波	ma1 mo4	1
+末	mo4	o	4	梭波	me5	1
+莫	mo4	o	4	梭波	mu4	1
+墨	mo4	o	4	梭波	mei4	1
+默	mo4	o	4	梭波		1
+沫	mo4	o	4	梭波		1
+漠	mo4	o	4	梭波		1
+寞	mo4	o	4	梭波		1
+陌	mo4	o	4	梭波		1
+谋	mou2	ou	2	由求		1
+牟	mou2	ou	2	由求	mu4 mao4	1
+某	mou3	ou	3	由求	mei2	1
+拇	mu3	u	3	姑苏		1
+牡	mu3	u	3	姑苏		1
+亩	mu3	u	3	姑苏		1
+姆	mu3	u	3	姑苏		1
+母	mu3	u	3	姑苏	mu2 wu3 wu2	1
+墓	mu4	u	4	姑苏		1
+暮	mu4	u	4	姑苏		1
+幕	mu4	u	4	姑苏	man4	1
+募	mu4	u	4	姑苏	bo2	1
+慕	mu4	u	4	姑苏		1
+木	mu4	u	4	姑苏		1
+目	mu4	u	4	姑苏		1
+睦	mu4	u	4	姑苏		1
+牧	mu4	u	4	姑苏		1
+穆	mu4	u	4	姑苏		1
+拿	na2	a	2	发花		1
+哪	na3	a	3	发花	na5 ne2 nuo2 nai3 na4 nie4 nei3	1
+呐	na4	a	4	发花	ne4 na5 nuo4 ne5	1
+钠	na4	a	4	发花		1
+那	na4	a	4	发花	na1 nuo2 nuo4 nei4 na3 nei3 ne2 nai3 ne4	1
+娜	na4	a	4	发花	nuo2	1
+纳	na4	a	4	发花		1
+氖	nai3	ai	3	怀来		1
+乃	nai3	ai	3	怀来	ai3	1
+奶	nai3	ai	3	怀来		1
+耐	nai4	ai	4	怀来	neng2	1
+奈	nai4	ai	4	怀来		1
+南	nan2	an	2	言前	na1	1
+男	nan2	an	2	言前		1
+难	nan2	an	2	言前	nan4	1
+囊	nang2	ang	2	江阳	nang1	1
+挠	nao2	ao	2	遥条		1
+脑	nao3	ao	3	遥条		1
+恼	nao3	ao	3	遥条		1
+闹	nao4	ao	4	遥条		1
+淖	nao4	ao	4	遥条	zhao4 zhuo1 chuo4	1
+呢	ne5	e	5	梭波	ni2 ni3 ni1	1
+馁	nei3	ei	3	灰堆		1
+内	nei4	ei	4	灰堆	na4 rui4	1
+嫩	nen4	en	4	人辰		1
+能	neng2	eng	2	中东	tai2 nai2 nai4 xiong2	1
+妮	ni1	i	1	一七	ni2	1
+霓	ni2	i	2	一七		1
+倪	ni2	i	2	一七	ni4 nie4	1
+泥	ni2	i	2	一七	ni4 ni3 nie4 ning4	1
+尼	ni2	i	2	一七	ni3	1
+拟	ni3	i	3	一七		1
+你	ni3	i	3	一七		1
+匿	ni4	i	4	一七	te4	1
+腻	ni4	i	4	一七		1
+逆	ni4	i	4	一七		1
+溺	ni4	i	4	一七	ruo4 niao4	1
+蔫	nian1	ian	1	言前	yan1 yan4	1
+拈	nian1	ian	1	言前	nian3 dian1	1
+年	nian2	ian	2	言前	ning4	1
+碾	nian3	ian	3	言前		1
+撵	nian3	ian	3	言前		1
+捻	nian3	ian	3	言前	nie1 nian1	1
+念	nian4	ian	4	言前		1
+娘	niang2	iang	2	江阳		1
+酿	niang4	iang	4	江阳	niang2	1
+鸟	niao3	iao	3	遥条	diao3	1
+尿	niao4	iao	4	遥条	sui1	1
+捏	nie1	ie	1	乜斜		1
+聂	nie4	ie	4	乜斜		1
+孽	nie4	ie	4	乜斜		1
+啮	nie4	ie	4	乜斜		1
+镊	nie4	ie	4	乜斜		1
+镍	nie4	ie	4	乜斜		1
+涅	nie4	ie	4	乜斜		1
+您	nin2	in	2	人辰		1
+柠	ning2	ing	2	中东	chu3 zhu4	1
+狞	ning2	ing	2	中东		1
+凝	ning2	ing	2	中东		1
+宁	ning2	ing	2	中东	ning4 zhu4	1
+拧	ning2	ing	2	中东	ning3 ning4	1
+泞	ning4	ing	4	中东	zhu4	1
+牛	niu2	iou	2	由求		1
+扭	niu3	iou	3	由求	chou3 zhou3 zhou4	1
+钮	niu3	iou	3	由求		1
+纽	niu3	iou	3	由求		1
+脓	nong2	ong	2	中东		1
+浓	nong2	ong	2	中东		1
+农	nong2	ong	2	中东		1
+弄	nong4	ong	4	中东	long4	1
+奴	nu2	u	2	姑苏		1
+努	nu3	u	3	姑苏		1
+怒	nu4	u	4	姑苏		1
+女	nv3	v	3	一七	nv4 ru3	1
+暖	nuan3	uan	3	言前	xuan1	1
+虐	nve4	ve	4	乜斜		1
+疟	nve4	ve	4	乜斜	yao4	1
+挪	nuo2	uo	2	梭波		1
+懦	nuo4	uo	4	梭波		1
+糯	nuo4	uo	4	梭波		1
+诺	nuo4	uo	4	梭波		1
+哦	o2	o	2	梭波	e2 o4	1
+欧	ou1	ou	1	由求		1
+鸥	ou1	ou	1	由求		1
+殴	ou1	ou	1	由求		1
+藕	ou3	ou	3	由求		1
+呕	ou3	ou	3	由求	ou1 ou4	1
+偶	ou3	ou	3	由求		1
+沤	ou1	ou	1	由求	ou4	1
+啪	pa1	a	1	发花		1
+趴	pa1	a	1	发花		1
+爬	pa2	a	2	发花		1
+帕	pa4	a	4	发花	mo4	1
+怕	pa4	a	4	发花	bo2	1
+琶	pa2	a	2	发花		1
+拍	pai1	ai	1	怀来	bo2	1
+排	pai2	ai	2	怀来	pai3 bai4	1
+牌	pai2	ai	2	怀来		1
+徘	pai2	ai	2	怀来		1
+湃	pai4	ai	4	怀来	ba2	1
+派	pai4	ai	4	怀来	mai4 bai4 pa1	1
+攀	pan1	an	1	言前		1
+潘	pan1	an	1	言前	pan4 bo1 pan2 fan1	1
+盘	pan2	an	2	言前		1
+磐	pan2	an	2	言前		1
+盼	pan4	an	4	言前	fen2	1
+畔	pan4	an	4	言前		1
+判	pan4	an	4	言前		1
+叛	pan4	an	4	言前		1
+乓	pang1	ang	1	江阳		1
+庞	pang2	ang	2	江阳		1
+旁	pang2	ang	2	江阳	peng1 beng1 bang4	1
+耪	pang3	ang	3	江阳		1
+胖	pang4	ang	4	江阳	pan2 pan4	1
+抛	pao1	ao	1	遥条		1
+咆	pao2	ao	2	遥条		1
+刨	pao2	ao	2	遥条	bao4	1
+炮	pao4	ao	4	遥条	bao1 pao2	1
+袍	pao2	ao	2	遥条	bao4	1
+跑	pao3	ao	3	遥条	pao2 bo2	1
+泡	pao4	ao	4	遥条	pao1 pao2	1
+呸	pei1	ei	1	灰堆		1
+胚	pei1	ei	1	灰堆		1
+培	pei2	ei	2	灰堆	pou3 pi1	1
+裴	pei2	ei	2	灰堆	fei2	1
+赔	pei2	ei	2	灰堆		1
+陪	pei2	ei	2	灰堆		1
+配	pei4	ei	4	灰堆		1
+佩	pei4	ei	4	灰堆		1
+沛	pei4	ei	4	灰堆		1
+喷	pen1	en	1	人辰	pen4	1
+盆	pen2	en	2	人辰		1
+砰	peng1	eng	1	中东	ping1 peng4	1
+抨	peng1	eng	1	中东	beng1	1
+烹	peng1	eng	1	中东		1
+澎	peng1	eng	1	中东	peng2	1
+彭	peng2	eng	2	中东	pang2 bang1 peng1	1
+蓬	peng2	eng	2	中东	peng4	1
+棚	peng2	eng	2	中东		1
+硼	peng2	eng	2	中东	peng1	1
+篷	peng2	eng	2	中东		1
+膨	peng2	eng	2	中东	peng4	1
+朋	peng2	eng	2	中东		1
+鹏	peng2	eng	2	中东		1
+捧	peng3	eng	3	中东	feng4	1
+碰	peng4	eng	4	中东		1
+坯	pi1	i	1	一七	huai4	1
+砒	pi1	i	1	一七		1
+霹	pi1	i	1	一七		1
+批	pi1	i	1	一七	pi2	1
+披	pi1	i	1	一七		1
+劈	pi1	i	1	一七	pi3	1
+琵	pi2	i	2	一七		1
+毗	pi2	i	2	一七		1
+啤	pi2	i	2	一七		1
+脾	pi2	i	2	一七	pai2 bi4 pi4	1
+疲	pi2	i	2	一七		1
+皮	pi2	i	2	一七		1
+匹	pi3	i	3	一七		1
+痞	pi3	i	3	一七		1
+僻	pi4	i	4	一七		1
+屁	pi4	i	4	一七		1
+譬	pi4	i	4	一七		1
+篇	pian1	ian	1	言前		1
+偏	pian1	ian	1	言前		1
+片	pian4	ian	4	言前	pian1 pan4	1
+骗	pian4	ian	4	言前		1
+飘	piao1	iao	1	遥条		1
+漂	piao1	iao	1	遥条	piao4 piao3 biao1	1
+瓢	piao2	iao	2	遥条		1
+票	piao4	iao	4	遥条	piao1	1
+撇	pie1	ie	1	乜斜	pie3 bie1	1
+瞥	pie1	ie	1	乜斜	bi4	1
+拼	pin1	in	1	人辰	bing4	1
+频	pin2	in	2	人辰		1
+贫	pin2	in	2	人辰		1
+品	pin3	in	3	人辰		1
+聘	pin4	in	4	人辰	ping4	1
+乒	ping1	ing	1	中东		1
+坪	ping2	ing	2	中东		1
+苹	ping2	ing	2	中东	peng1	1
+萍	ping2	ing	2	中东		1
+平	ping2	ing	2	中东	pian2 bing4 beng1	1
+凭	ping2	ing	2	中东		1
+瓶	ping2	ing	2	中东		1
+评	ping2	ing	2	中东		1
+屏	ping2	ing	2	中东	bing3 bing4 bing1	1
+坡	po1	o	1	梭波		1
+泼	po1	o	1	梭波		1
+颇	po3	o	3	梭波	po1	1
+婆	po2	o	2	梭波		1
+破	po4	o	4	梭波		1
+魄	po4	o	4	梭波	bo2 tuo4	1
+迫	po4	o	4	梭波	pai3	1
+粕	po4	o	4	梭波		1
+剖	pou1	ou	1	由求	po3	1
+扑	pu1	u	1	姑苏	pi4	1
+铺	pu4	u	4	姑苏	pu1	1
+仆	pu1	u	1	姑苏	pu2	1
+莆	pu2	u	2	姑苏	fu3	1
+葡	pu2	u	2	姑苏	bei4	1
+菩	pu2	u	2	姑苏	bei4 bo2	1
+蒲	pu2	u	2	姑苏	bo2	1
+埔	pu3	u	3	姑苏	bu4	1
+朴	pu3	u	3	姑苏	piao2 po4 pu1 po1	1
+圃	pu3	u	3	姑苏		1
+普	pu3	u	3	姑苏		1
+浦	pu3	u	3	姑苏		1
+谱	pu3	u	3	姑苏		1
+曝	pu4	u	4	姑苏	bao4	1
+瀑	pu4	u	4	姑苏	bao4 bo2	1
+期	qi1	i	1	一七	ji1	1
+欺	qi1	i	1	一七		1
+栖	qi1	i	1	一七	xi1	1
+戚	qi1	i	1	一七	cu4	1
+妻	qi1	i	1	一七	qi4	1
+七	qi1	i	1	一七	qi2	1
+凄	qi1	i	1	一七		1
+漆	qi1	i	1	一七	qie4	1
+柒	qi1	i	1	一七		1
+沏	qi1	i	1	一七	qie4	1
+其	qi2	i	2	一七	ji1 ji4	1
+棋	qi2	i	2	一七	ji1	1
+奇	qi2	i	2	一七	ji1 ai3 yi3	1
+歧	qi2	i	2	一七		1
+畦	qi2	i	2	一七		1
+崎	qi2	i	2	一七	qi3 yi1	1
+脐	qi2	i	2	一七		1
+齐	qi2	i	2	一七	ji4	1
+旗	qi2	i	2	一七		1
+祈	qi2	i	2	一七	gui3	1
+祁	qi2	i	2	一七	zhi3	1
+骑	qi2	i	2	一七		1
+起	qi3	i	3	一七		1
+岂	qi3	i	3	一七	kai3	1
+乞	qi3	i	3	一七	qi4	1
+企	qi3	i	3	一七		1
+启	qi3	i	3	一七		1
+契	qi4	i	4	一七	xie4 qie4 jie2	1
+砌	qi4	i	4	一七	qie4	1
+器	qi4	i	4	一七		1
+气	qi4	i	4	一七	qi3	1
+迄	qi4	i	4	一七		1
+弃	qi4	i	4	一七		1
+汽	qi4	i	4	一七	gai4 yi3	1
+泣	qi4	i	4	一七	li4 se4	1
+讫	qi4	i	4	一七		1
+掐	qia1	ia	1	发花		1
+恰	qia4	ia	4	发花		1
+洽	qia4	ia	4	发花	he2	1
+牵	qian1	ian	1	言前		1
+扦	qian1	ian	1	言前		1
+钎	qian1	ian	1	言前		1
+铅	qian1	ian	1	言前	yan2	1
+千	qian1	ian	1	言前		1
+迁	qian1	ian	1	言前		1
+签	qian1	ian	1	言前		1
+仟	qian1	ian	1	言前		1
+谦	qian1	ian	1	言前		1
+乾	qian2	ian	2	言前	gan1	1
+黔	qian2	ian	2	言前		1
+钱	qian2	ian	2	言前		1
+钳	qian2	ian	2	言前		1
+前	qian2	ian	2	言前	jian3	1
+潜	qian2	ian	2	言前		1
+遣	qian3	ian	3	言前	qian4	1
+浅	qian3	ian	3	言前	jian1	1
+谴	qian3	ian	3	言前		1
+堑	qian4	ian	4	言前		1
+嵌	qian4	ian	4	言前	han3 kan4	1
+欠	qian4	ian	4	言前		1
+歉	qian4	ian	4	言前		1
+枪	qiang1	iang	1	江阳		1
+呛	qiang1	iang	1	江阳	qiang4	1
+腔	qiang1	iang	1	江阳	kong4	1
+羌	qiang1	iang	1	江阳		1
+墙	qiang2	iang	2	江阳		1
+蔷	qiang2	iang	2	江阳		1
+强	qiang2	iang	2	江阳	jiang4 qiang3	1
+抢	qiang3	iang	3	江阳	qiang1	1
+橇	qiao1	iao	1	遥条		1
+锹	qiao1	iao	1	遥条		1
+敲	qiao1	iao	1	遥条		1
+悄	qiao1	iao	1	遥条	qiao3 qiao4	1
+桥	qiao2	iao	2	遥条		1
+瞧	qiao2	iao	2	遥条		1
+乔	qiao2	iao	2	遥条		1
+侨	qiao2	iao	2	遥条		1
+巧	qiao3	iao	3	遥条		1
+鞘	qiao4	iao	4	遥条	shao1	1
+撬	qiao4	iao	4	遥条		1
+翘	qiao4	iao	4	遥条	qiao2	1
+峭	qiao4	iao	4	遥条		1
+俏	qiao4	iao	4	遥条	xiao4 xiao1	1
+窍	qiao4	iao	4	遥条		1
+切	qie4	ie	4	乜斜	qie1 qi4	1
+茄	jia1	ia	1	发花	qie2	1
+且	qie3	ie	3	乜斜	ju1 cu2	1
+怯	qie4	ie	4	乜斜		1
+窃	qie4	ie	4	乜斜		1
+钦	qin1	in	1	人辰		1
+侵	qin1	in	1	人辰	qin3	1
+亲	qin1	in	1	人辰	qing4	1
+秦	qin2	in	2	人辰		1
+琴	qin2	in	2	人辰		1
+勤	qin2	in	2	人辰	qi2	1
+芹	qin2	in	2	人辰		1
+擒	qin2	in	2	人辰		1
+禽	qin2	in	2	人辰		1
+寝	qin3	in	3	人辰		1
+沁	qin4	in	4	人辰		1
+青	qing1	ing	1	中东	jing1	1
+轻	qing1	ing	1	中东		1
+氢	qing1	ing	1	中东		1
+倾	qing1	ing	1	中东		1
+卿	qing1	ing	1	中东		1
+清	qing1	ing	1	中东	qing4	1
+擎	qing2	ing	2	中东		1
+晴	qing2	ing	2	中东		1
+氰	qing2	ing	2	中东		1
+情	qing2	ing	2	中东		1
+顷	qing3	ing	3	中东		1
+请	qing3	ing	3	中东		1
+庆	qing4	ing	4	中东		1
+琼	qiong2	iong	2	中东		1
+穷	qiong2	iong	2	中东		1
+秋	qiu1	iou	1	由求		1
+丘	qiu1	iou	1	由求		1
+邱	qiu1	iou	1	由求		1
+球	qiu2	iou	2	由求		1
+求	qiu2	iou	2	由求		1
+囚	qiu2	iou	2	由求		1
+酋	qiu2	iou	2	由求		1
+泅	qiu2	iou	2	由求	you1	1
+趋	qu1	v	1	一七		1
+区	qu1	v	1	一七	ou1	1
+蛆	qu1	v	1	一七	ju1	1
+曲	qu1	v	1	一七	qu3	1
+躯	qu1	v	1	一七		1
+屈	qu1	v	1	一七	jue2 que4 ju2	1
+驱	qu1	v	1	一七		1
+渠	qu2	v	2	一七	ju4	1
+取	qu3	v	3	一七	qu1	1
+娶	qu3	v	3	一七	ju1 shu1	1
+龋	qu3	v	3	一七		1
+趣	qu4	v	4	一七	cu4 qu1 cou3 zou1	1
+去	qu4	v	4	一七	qu1	1
+圈	quan1	van	1	言前	juan1 juan4 quan2 juan3	1
+颧	quan2	van	2	言前		1
+权	quan2	van	2	言前		1
+醛	quan2	van	2	言前	chuo4	1
+泉	quan2	van	2	言前		1
+全	quan2	van	2	言前		1
+痊	quan2	van	2	言前		1
+拳	quan2	van	2	言前		1
+犬	quan3	van	3	言前		1
+券	quan4	van	4	言前	xuan4	1
+劝	quan4	van	4	言前		1
+缺	que1	ve	1	乜斜	kui3	1
+炔	gui4	uei	4	灰堆	que1 xue4	1
+瘸	que2	ve	2	乜斜		1
+却	que4	ve	4	乜斜		1
+鹊	que4	ve	4	乜斜		1
+榷	que4	ve	4	乜斜		1
+确	que4	ve	4	乜斜		1
+雀	que4	ve	4	乜斜	qiao1 qiao3	1
+裙	qun2	vn	2	人辰		1
+群	qun2	vn	2	人辰		1
+然	ran2	an	2	言前		1
+燃	ran2	an	2	言前		1
+冉	ran3	an	3	言前	nan2 dan1	1
+染	ran3	an	3	言前		1
+瓤	rang2	ang	2	江阳		1
+壤	rang3	ang	3	江阳		1
+攘	rang3	ang	3	江阳	rang4 ning2 xiang3	1
+嚷	rang3	ang	3	江阳	rang1	1
+让	rang4	ang	4	江阳		1
+饶	rao2	ao	2	遥条		1
+扰	rao3	ao	3	遥条	you4	1
+绕	rao4	ao	4	遥条	rao3	1
+惹	re3	e	3	梭波	ruo4	1
+热	re4	e	4	梭波		1
+壬	ren2	en	2	人辰		1
+仁	ren2	en	2	人辰		1
+人	ren2	en	2	人辰		1
+忍	ren3	en	3	人辰	ren4	1
+韧	ren4	en	4	人辰		1
+任	ren4	en	4	人辰	ren2 lin4	1
+认	ren4	en	4	人辰		1
+刃	ren4	en	4	人辰		1
+妊	ren4	en	4	人辰	ren2	1
+纫	ren4	en	4	人辰		1
+扔	reng1	eng	1	中东	reng4	1
+仍	reng2	eng	2	中东		1
+日	ri4	-i	4	一七		1
+戎	rong2	ong	2	中东	reng1	1
+茸	rong1	ong	1	中东	rong2 rong3	1
+蓉	rong2	ong	2	中东		1
+荣	rong2	ong	2	中东		1
+融	rong2	ong	2	中东		1
+熔	rong2	ong	2	中东		1
+溶	rong2	ong	2	中东		1
+容	rong2	ong	2	中东	yong3	1
+绒	rong2	ong	2	中东		1
+冗	rong3	ong	3	中东		1
+揉	rou2	ou	2	由求		1
+柔	rou2	ou	2	由求		1
+肉	rou4	ou	4	由求	ru4	1
+茹	ru2	u	2	姑苏		1
+蠕	ru2	u	2	姑苏		1
+儒	ru2	u	2	姑苏		1
+孺	ru2	u	2	姑苏		1
+如	ru2	u	2	姑苏		1
+辱	ru3	u	3	姑苏		1
+乳	ru3	u	3	姑苏		1
+汝	ru3	u	3	姑苏		1
+入	ru4	u	4	姑苏		1
+褥	ru4	u	4	姑苏	nu4	1
+软	ruan3	uan	3	言前		1
+阮	ruan3	uan	3	言前	yuan2	1
+蕊	rui3	uei	3	灰堆	juan3	1
+瑞	rui4	uei	4	灰堆		1
+锐	rui4	uei	4	灰堆		1
+闰	run4	uen	4	人辰		1
+润	run4	uen	4	人辰		1
+若	ruo4	uo	4	梭波	re2 re4 re3	1
+弱	ruo4	uo	4	梭波		1
+撒	sa1	a	1	发花	sa3	1
+洒	sa3	a	3	发花	xi3 xian3 sen3 cui3 xun4	1
+萨	sa4	a	4	发花		1
+腮	sai1	ai	1	怀来		1
+鳃	sai1	ai	1	怀来		1
+塞	sai1	ai	1	怀来	sai4 se4	1
+赛	sai4	ai	4	怀来		1
+三	san1	an	1	言前		1
+叁	san1	an	1	言前		1
+伞	san3	an	3	言前		1
+散	san4	an	4	言前	san3 san1	1
+桑	sang1	ang	1	江阳		1
+嗓	sang3	ang	3	江阳		1
+丧	sang4	ang	4	江阳	sang1	1
+搔	sao1	ao	1	遥条	sao4	1
+骚	sao1	ao	1	遥条		1
+扫	sao3	ao	3	遥条	sao4	1
+嫂	sao3	ao	3	遥条		1
+瑟	se4	e	4	梭波		1
+色	se4	e	4	梭波	shai3	1
+涩	se4	e	4	梭波		1
+森	sen1	en	1	人辰		1
+僧	seng1	eng	1	中东	ceng2	1
+莎	sha1	a	1	发花	suo1 sui1	1
+砂	sha1	a	1	发花		1
+杀	sha1	a	1	发花		1
+刹	sha1	a	1	发花	cha4	1
+沙	sha1	a	1	发花	sha4 suo1	1
+纱	sha1	a	1	发花		1
+傻	sha3	a	3	发花		1
+啥	sha2	a	2	发花	sha4	1
+煞	sha1	a	1	发花	sha4	1
+筛	shai1	ai	1	怀来		1
+晒	shai4	ai	4	怀来		1
+珊	shan1	an	1	言前		1
+苫	shan1	an	1	言前	shan4 tian1 chan1	1
+杉	shan1	an	1	言前	sha1	1
+山	shan1	an	1	言前		1
+删	shan1	an	1	言前		1
+煽	shan1	an	1	言前		1
+衫	shan1	an	1	言前		1
+闪	shan3	an	3	言前		1
+陕	shan3	an	3	言前		1
+擅	shan4	an	4	言前		1
+赡	shan4	an	4	言前		1
+膳	shan4	an	4	言前		1
+善	shan4	an	4	言前		1
+汕	shan4	an	4	言前	shuan4	1
+扇	shan4	an	4	言前	shan1	1
+缮	shan4	an	4	言前		1
+墒	shang1	ang	1	江阳		1
+伤	shang1	ang	1	江阳		1
+商	shang1	ang	1	江阳		1
+赏	shang3	ang	3	江阳		1
+晌	shang3	ang	3	江阳		1
+上	shang4	ang	4	江阳	shang3	1
+尚	shang4	ang	4	江阳	chang2	1
+裳	shang5	ang	5	江阳	chang2	1
+梢	shao1	ao	1	遥条	shao4 xiao1 sao4	1
+捎	shao1	ao	1	遥条	shao4 shao3 xiao1 qiao4	1
+稍	shao1	ao	1	遥条	shao4	1
+烧	shao1	ao	1	遥条		1
+芍	shao2	ao	2	遥条	xiao4 que4 di4	1
+勺	shao2	ao	2	遥条	shuo4 zhuo2 di4	1
+韶	shao2	ao	2	遥条		1
+少	shao3	ao	3	遥条	shao4	1
+哨	shao4	ao	4	遥条	sao1 xiao1 xiao4 sao4	1
+邵	shao4	ao	4	遥条		1
+绍	shao4	ao	4	遥条		1
+奢	she1	e	1	梭波		1
+赊	she1	e	1	梭波		1
+蛇	she2	e	2	梭波	yi2 tuo2 chi2	1
+舌	she2	e	2	梭波	gua1	1
+舍	she3	e	3	梭波	she4 shi4	1
+赦	she4	e	4	梭波	ce4	1
+摄	she4	e	4	梭波		1
+射	she4	e	4	梭波	ye4 yi4	1
+慑	she4	e	4	梭波		1
+涉	she4	e	4	梭波	die2	1
+社	she4	e	4	梭波		1
+设	she4	e	4	梭波		1
+砷	shen1	en	1	人辰		1
+申	shen1	en	1	人辰		1
+呻	shen1	en	1	人辰		1
+伸	shen1	en	1	人辰		1
+身	shen1	en	1	人辰	juan1	1
+深	shen1	en	1	人辰		1
+娠	shen1	en	1	人辰		1
+绅	shen1	en	1	人辰		1
+神	shen2	en	2	人辰	shen1	1
+沈	shen3	en	3	人辰	chen2 tan2	1
+审	shen3	en	3	人辰		1
+婶	shen3	en	3	人辰		1
+甚	shen4	en	4	人辰	shen2	1
+肾	shen4	en	4	人辰		1
+慎	shen4	en	4	人辰	zhen4	1
+渗	shen4	en	4	人辰		1
+声	sheng1	eng	1	中东	qing4	1
+生	sheng1	eng	1	中东		1
+甥	sheng1	eng	1	中东		1
+牲	sheng1	eng	1	中东		1
+升	sheng1	eng	1	中东		1
+绳	sheng2	eng	2	中东		1
+省	sheng3	eng	3	中东	xing3 xian3	1
+盛	sheng4	eng	4	中东	cheng2	1
+剩	sheng4	eng	4	中东		1
+胜	sheng4	eng	4	中东	xing1 qing4 sheng1	1
+圣	sheng4	eng	4	中东	ku1	1
+师	shi1	-i	1	一七		1
+失	shi1	-i	1	一七	yi4	1
+狮	shi1	-i	1	一七		1
+施	shi1	-i	1	一七	yi4 shi3	1
+湿	shi1	-i	1	一七		1
+诗	shi1	-i	1	一七		1
+尸	shi1	-i	1	一七		1
+虱	shi1	-i	1	一七		1
+十	shi2	-i	2	一七		1
+石	shi2	-i	2	一七	dan4	1
+拾	shi2	-i	2	一七	she4 jie4	1
+时	shi2	-i	2	一七		1
+什	shen2	en	2	人辰	shi2	1
+食	shi2	-i	2	一七	si4 yi4	1
+蚀	shi2	-i	2	一七		1
+实	shi2	-i	2	一七		1
+识	shi2	-i	2	一七	shi4 zhi4	1
+史	shi3	-i	3	一七		1
+矢	shi3	-i	3	一七		1
+使	shi3	-i	3	一七		1
+屎	shi3	-i	3	一七	xi1	1
+驶	shi3	-i	3	一七		1
+始	shi3	-i	3	一七		1
+式	shi4	-i	4	一七	te4	1
+示	shi4	-i	4	一七	qi2 zhi4 shi2	1
+士	shi4	-i	4	一七		1
+世	shi4	-i	4	一七		1
+柿	shi4	-i	4	一七		1
+事	shi4	-i	4	一七	zi4	1
+拭	shi4	-i	4	一七		1
+誓	shi4	-i	4	一七		1
+逝	shi4	-i	4	一七		1
+势	shi4	-i	4	一七		1
+是	shi4	-i	4	一七	ti2	1
+嗜	shi4	-i	4	一七		1
+噬	shi4	-i	4	一七		1
+适	shi4	-i	4	一七	kuo4	1
+仕	shi4	-i	4	一七		1
+侍	shi4	-i	4	一七		1
+释	shi4	-i	4	一七		1
+饰	shi4	-i	4	一七		1
+氏	shi4	-i	4	一七	zhi1 jing1	1
+市	shi4	-i	4	一七	fu2	1
+恃	shi4	-i	4	一七	zhi4	1
+室	shi4	-i	4	一七		1
+视	shi4	-i	4	一七		1
+试	shi4	-i	4	一七		1
+收	shou1	ou	1	由求		1
+手	shou3	ou	3	由求		1
+首	shou3	ou	3	由求		1
+守	shou3	ou	3	由求	shou4	1
+寿	shou4	ou	4	由求		1
+授	shou4	ou	4	由求		1
+售	shou4	ou	4	由求	shu2	1
+受	shou4	ou	4	由求	dao4	1
+瘦	shou4	ou	4	由求		1
+兽	shou4	ou	4	由求		1
+蔬	shu1	u	1	姑苏	shu3	1
+枢	shu1	u	1	姑苏		1
+梳	shu1	u	1	姑苏		1
+殊	shu1	u	1	姑苏		1
+抒	shu1	u	1	姑苏		1
+输	shu1	u	1	姑苏		1
+叔	shu1	u	1	姑苏		1
+舒	shu1	u	1	姑苏	yu4	1
+淑	shu1	u	1	姑苏	chu4	1
+疏	shu1	u	1	姑苏		1
+书	shu1	u	1	姑苏		1
+赎	shu2	u	2	姑苏		1
+孰	shu2	u	2	姑苏		1
+熟	shu2	u	2	姑苏	shou2	1
+薯	shu3	u	3	姑苏		1
+暑	shu3	u	3	姑苏		1
+曙	shu3	u	3	姑苏		1
+署	shu3	u	3	姑苏		1
+蜀	shu3	u	3	姑苏		1
+黍	shu3	u	3	姑苏		1
+鼠	shu3	u	3	姑苏		1
+属	shu3	u	3	姑苏	zhu3	1
+术	shu4	u	4	姑苏	zhu2 shu2	1
+述	shu4	u	4	姑苏		1
+树	shu4	u	4	姑苏		1
+束	shu4	u	4	姑苏		1
+戍	shu4	u	4	姑苏		1
+竖	shu4	u	4	姑苏		1
+墅	shu4	u	4	姑苏	ye3	1
+庶	shu4	u	4	姑苏	zhu4 zhe1	1
+数	shu4	u	4	姑苏	shu3 shuo4	1
+漱	shu4	u	4	姑苏		1
+恕	shu4	u	4	姑苏		1
+刷	shua1	ua	1	发花	shua4	1
+耍	shua3	ua	3	发花		1
+摔	shuai1	uai	1	怀来		1
+衰	shuai1	uai	1	怀来	suo1 cui1	1
+甩	shuai3	uai	3	怀来		1
+帅	shuai4	uai	4	怀来		1
+栓	shuan1	uan	1	言前	shuan4 quan2	1
+拴	shuan1	uan	1	言前	quan2	1
+霜	shuang1	uang	1	江阳		1
+双	shuang1	uang	1	江阳		1
+爽	shuang3	uang	3	江阳	shuang1	1
+谁	shui2	uei	2	灰堆	shei2	1
+水	shui3	uei	3	灰堆		1
+睡	shui4	uei	4	灰堆		1
+税	shui4	uei	4	灰堆	tuo1 tui4 tuan4	1
+吮	shun3	uen	3	人辰		1
+瞬	shun4	uen	4	人辰		1
+顺	shun4	uen	4	人辰		1
+舜	shun4	uen	4	人辰		1
+说	shuo1	uo	1	梭波	shui4 yue4	1
+硕	shuo4	uo	4	梭波		1
+朔	shuo4	uo	4	梭波		1
+烁	shuo4	uo	4	梭波		1
+斯	si1	-i	1	一七	shi3	1
+撕	si1	-i	1	一七	xi1	1
+嘶	si1	-i	1	一七		1
+思	si1	-i	1	一七	sai1	1
+私	si1	-i	1	一七		1
+司	si1	-i	1	一七	ci2 si4	1
+丝	si1	-i	1	一七		1
+死	si3	-i	3	一七		1
+肆	si4	-i	4	一七	ti4	1
+寺	si4	-i	4	一七	shi4	1
+嗣	si4	-i	4	一七		1
+四	si4	-i	4	一七		1
+伺	ci4	-i	4	一七	si4	1
+似	shi4	-i	4	一七	si4	1
+饲	si4	-i	4	一七		1
+巳	si4	-i	4	一七	yi3	1
+松	song1	ong	1	中东		1
+耸	song3	ong	3	中东		1
+怂	song3	ong	3	中东		1
+颂	song4	ong	4	中东		1
+送	song4	ong	4	中东		1
+宋	song4	ong	4	中东		1
+讼	song4	ong	4	中东		1
+诵	song4	ong	4	中东		1
+搜	sou1	ou	1	由求	xiao1 sou4 shao3	1
+艘	sou1	ou	1	由求		1
+擞	sou3	ou	3	由求	sou4	1
+嗽	sou4	ou	4	由求	shuo4 shu4	1
+苏	su1	u	1	姑苏		1
+酥	su1	u	1	姑苏		1
+俗	su2	u	2	姑苏		1
+素	su4	u	4	姑苏		1
+速	su4	u	4	姑苏		1
+粟	su4	u	4	姑苏		1
+僳	su4	u	4	姑苏		1
+塑	su4	u	4	姑苏		1
+溯	su4	u	4	姑苏	shuo4	1
+宿	su4	u	4	姑苏	xiu3 xiu4 qi1	1
+诉	su4	u	4	姑苏		1
+肃	su4	u	4	姑苏		1
+酸	suan1	uan	1	言前		1
+蒜	suan4	uan	4	言前		1
+算	suan4	uan	4	言前		1
+虽	sui1	uei	1	灰堆		1
+隋	sui2	uei	2	灰堆	duo4 tuo3 tuo1	1
+随	sui2	uei	2	灰堆		1
+绥	sui2	uei	2	灰堆		1
+髓	sui3	uei	3	灰堆		1
+碎	sui4	uei	4	灰堆		1
+岁	sui4	uei	4	灰堆		1
+穗	sui4	uei	4	灰堆		1
+遂	sui4	uei	4	灰堆	sui2	1
+隧	sui4	uei	4	灰堆	zhui4	1
+祟	sui4	uei	4	灰堆		1
+孙	sun1	uen	1	人辰		1
+损	sun3	uen	3	人辰		1
+笋	sun3	uen	3	人辰		1
+蓑	suo1	uo	1	梭波	sui1	1
+梭	suo1	uo	1	梭波	xun4	1
+唆	suo1	uo	1	梭波	shua4	1
+缩	suo1	uo	1	梭波	su4	1
+琐	suo3	uo	3	梭波		1
+索	suo3	uo	3	梭波		1
+锁	suo3	uo	3	梭波		1
+所	suo3	uo	3	梭波		1
+塌	ta1	a	1	发花	da1	1
+他	ta1	a	1	发花	tuo2	1
+它	ta1	a	1	发花	tuo2 yi2	1
+她	ta1	a	1	发花	jie3 chi2	1
+塔	ta3	a	3	发花	da1 da5	1
+獭	ta3	a	3	发花		1
+挞	ta4	a	4	发花		1
+蹋	ta4	a	4	发花		1
+踏	ta4	a	4	发花	ta1	1
+胎	tai1	ai	1	怀来		1
+苔	tai2	ai	2	怀来	tai1	1
+抬	tai2	ai	2	怀来	chi1	1
+台	tai2	ai	2	怀来	tai1 yi2 si4	1
+泰	tai4	ai	4	怀来		1
+酞	tai4	ai	4	怀来		1
+太	tai4	ai	4	怀来	ta1	1
+态	tai4	ai	4	怀来		1
+汰	tai4	ai	4	怀来		1
+坍	tan1	an	1	言前		1
+摊	tan1	an	1	言前		1
+贪	tan1	an	1	言前		1
+瘫	tan1	an	1	言前		1
+滩	tan1	an	1	言前		1
+坛	tan2	an	2	言前		1
+檀	tan2	an	2	言前	shan4	1
+痰	tan2	an	2	言前		1
+潭	tan2	an	2	言前	xun2 yin3 dan4	1
+谭	tan2	an	2	言前		1
+谈	tan2	an	2	言前		1
+坦	tan3	an	3	言前		1
+毯	tan3	an	3	言前		1
+袒	tan3	an	3	言前	zhan4	1
+碳	tan4	an	4	言前		1
+探	tan4	an	4	言前	xian2	1
+叹	tan4	an	4	言前	yi3 you4	1
+炭	tan4	an	4	言前		1
+汤	tang1	ang	1	江阳	shang1	1
+塘	tang2	ang	2	江阳		1
+搪	tang2	ang	2	江阳		1
+堂	tang2	ang	2	江阳		1
+棠	tang2	ang	2	江阳		1
+膛	tang2	ang	2	江阳	tang1	1
+唐	tang2	ang	2	江阳		1
+糖	tang2	ang	2	江阳		1
+倘	tang3	ang	3	江阳	chang2	1
+躺	tang3	ang	3	江阳	tang4	1
+淌	tang3	ang	3	江阳	chang4 chang3	1
+趟	tang4	ang	4	江阳	zheng1 zheng4 cheng2 tang1	1
+烫	tang4	ang	4	江阳		1
+掏	tao1	ao	1	遥条	tao2	1
+涛	tao1	ao	1	遥条		1
+滔	tao1	ao	1	遥条		1
+绦	tao1	ao	1	遥条		1
+萄	tao2	ao	2	遥条		1
+桃	tao2	ao	2	遥条	tiao1 zhao4	1
+逃	tao2	ao	2	遥条		1
+淘	tao2	ao	2	遥条		1
+陶	tao2	ao	2	遥条	yao2 dao4	1
+讨	tao3	ao	3	遥条		1
+套	tao4	ao	4	遥条	tao3	1
+特	te4	e	4	梭波		1
+藤	teng2	eng	2	中东		1
+腾	teng2	eng	2	中东		1
+疼	teng2	eng	2	中东		1
+誊	teng2	eng	2	中东		1
+梯	ti1	i	1	一七	ti2	1
+剔	ti1	i	1	一七	ti4	1
+踢	ti1	i	1	一七	die2	1
+锑	ti1	i	1	一七		1
+提	ti2	i	2	一七	di1 chi2 shi2 di3	1
+题	ti2	i	2	一七		1
+蹄	ti2	i	2	一七	di4	1
+啼	ti2	i	2	一七		1
+体	ti3	i	3	一七	ti1 ben4 cui4	1
+替	ti4	i	4	一七		1
+嚏	ti4	i	4	一七		1
+惕	ti4	i	4	一七		1
+涕	ti4	i	4	一七		1
+剃	ti4	i	4	一七		1
+屉	ti4	i	4	一七		1
+天	tian1	ian	1	言前		1
+添	tian1	ian	1	言前	tian4	1
+填	tian2	ian	2	言前	tian3 chen2 zhen4	1
+田	tian2	ian	2	言前		1
+甜	tian2	ian	2	言前		1
+恬	tian2	ian	2	言前		1
+舔	tian3	ian	3	言前	tan1	1
+腆	tian3	ian	3	言前		1
+挑	tiao1	iao	1	遥条	tiao3 tao2 diao4 tiao2 tiao5	1
+条	tiao2	iao	2	遥条		1
+迢	tiao2	iao	2	遥条		1
+眺	tiao4	iao	4	遥条		1
+跳	tiao4	iao	4	遥条	diao4 tao2	1
+贴	tie1	ie	1	乜斜		1
+铁	tie3	ie	3	乜斜		1
+帖	tie1	ie	1	乜斜	tie3 tie4	1
+厅	ting1	ing	1	中东		1
+听	ting1	ing	1	中东	yin3 yi2	1
+烃	ting1	ing	1	中东		1
+汀	ting1	ing	1	中东	ting4 ding4	1
+廷	ting2	ing	2	中东		1
+停	ting2	ing	2	中东		1
+亭	ting2	ing	2	中东		1
+庭	ting2	ing	2	中东		1
+挺	ting3	ing	3	中东	ting2	1
+艇	ting3	ing	3	中东		1
+通	tong1	ong	1	中东	tong4	1
+桐	tong2	ong	2	中东	tong1 dong4	1
+酮	tong2	ong	2	中东	dong4 chong2	1
+瞳	tong2	ong	2	中东		1
+同	tong2	ong	2	中东	tong4	1
+铜	tong2	ong	2	中东		1
+彤	tong2	ong	2	中东		1
+童	tong2	ong	2	中东	zhong1	1
+桶	tong3	ong	3	中东		1
+捅	tong3	ong	3	中东		1
+筒	tong3	ong	3	中东	dong4 tong2	1
+统	tong3	ong	3	中东		1
+痛	tong4	ong	4	中东		1
+偷	tou1	ou	1	由求		1
+投	tou2	ou	2	由求	dou4	1
+头	tou2	ou	2	由求	tou5	1
+透	tou4	ou	4	由求	shu1	1
+凸	tu1	u	1	姑苏		1
+秃	tu1	u	1	姑苏		1
+突	tu1	u	1	姑苏		1
+图	tu2	u	2	姑苏		1
+徒	tu2	u	2	姑苏		1
+途	tu2	u	2	姑苏		1
+涂	tu2	u	2	姑苏	chu2 ye2	1
+屠	tu2	u	2	姑苏		1
+土	tu3	u	3	姑苏	du4 cha3 tu2	1
+吐	tu3	u	3	姑苏	tu4	1
+兔	tu4	u	4	姑苏	tu2 chan1	1
+湍	tuan1	uan	1	言前	zhuan1	1
+团	tuan2	uan	2	言前	qiu2	1
+推	tui1	uei	1	灰堆		1
+颓	tui2	uei	2	灰堆		1
+腿	tui3	uei	3	灰堆		1
+蜕	tui4	uei	4	灰堆	yue4	1
+褪	tui4	uei	4	灰堆	tun4	1
+退	tui4	uei	4	灰堆		1
+吞	tun1	uen	1	人辰	tian1	1
+屯	tun2	uen	2	人辰	zhun1	1
+臀	tun2	uen	2	人辰		1
+拖	tuo1	uo	1	梭波	chi3	1
+托	tuo1	uo	1	梭波		1
+脱	tuo1	uo	1	梭波	tui4	1
+鸵	tuo2	uo	2	梭波		1
+陀	tuo2	uo	2	梭波	duo4	1
+驮	tuo2	uo	2	梭波	duo4	1
+驼	tuo2	uo	2	梭波		1
+椭	tuo3	uo	3	梭波		1
+妥	tuo3	uo	3	梭波		1
+拓	tuo4	uo	4	梭波	ta4 zhi2	1
+唾	tuo4	uo	4	梭波		1
+挖	wa1	ua	1	发花		1
+哇	wa5	ua	5	发花	wa1 gui1 hua2 wa2	1
+蛙	wa1	ua	1	发花	jue2	1
+洼	wa1	ua	1	发花	gui1	1
+娃	wa2	ua	2	发花	wa1 gui4	1
+瓦	wa3	ua	3	发花	wa4	1
+袜	wa4	ua	4	发花	mo4	1
+歪	wai1	uai	1	怀来	wai3	1
+外	wai4	uai	4	怀来		1
+豌	wan1	uan	1	言前		1
+弯	wan1	uan	1	言前		1
+湾	wan1	uan	1	言前		1
+玩	wan2	uan	2	言前		1
+顽	wan2	uan	2	言前		1
+丸	wan2	uan	2	言前		1
+烷	wan2	uan	2	言前		1
+完	wan2	uan	2	言前	kuan1	1
+碗	wan3	uan	3	言前		1
+挽	wan3	uan	3	言前		1
+晚	wan3	uan	3	言前		1
+皖	wan3	uan	3	言前	huan4	1
+惋	wan3	uan	3	言前		1
+宛	wan3	uan	3	言前	yuan1 yun3 yu4	1
+婉	wan3	uan	3	言前		1
+万	wan4	uan	4	言前	mo4	1
+腕	wan4	uan	4	言前		1
+汪	wang1	uang	1	江阳	wang3 hong2	1
+王	wang2	uang	2	江阳	wang4 yu4	1
+亡	wang2	uang	2	江阳	wu2	1
+枉	wang3	uang	3	江阳	kuang2	1
+网	wang3	uang	3	江阳		1
+往	wang3	uang	3	江阳	wang4	1
+旺	wang4	uang	4	江阳		1
+望	wang4	uang	4	江阳		1
+忘	wang4	uang	4	江阳	wang2	1
+妄	wang4	uang	4	江阳	wang2	1
+威	wei1	uei	1	灰堆		1
+巍	wei1	uei	1	灰堆		1
+微	wei1	uei	1	灰堆		1
+危	wei1	uei	1	灰堆		1
+韦	wei2	uei	2	灰堆		1
+违	wei2	uei	2	灰堆		1
+桅	wei2	uei	2	灰堆	gui3	1
+围	wei2	uei	2	灰堆		1
+唯	wei2	uei	2	灰堆	wei3	1
+惟	wei2	uei	2	灰堆	wei3	1
+为	wei4	uei	4	灰堆	wei2	1
+潍	wei2	uei	2	灰堆		1
+维	wei2	uei	2	灰堆		1
+苇	wei3	uei	3	灰堆		1
+萎	wei1	uei	1	灰堆	wei3 wei4	1
+委	wei3	uei	3	灰堆	wei1 wei4	1
+伟	wei3	uei	3	灰堆		1
+伪	wei3	uei	3	灰堆		1
+尾	wei3	uei	3	灰堆	yi3	1
+纬	wei3	uei	3	灰堆		1
+未	wei4	uei	4	灰堆		1
+蔚	wei4	uei	4	灰堆	yu4	1
+味	wei4	uei	4	灰堆	mei4	1
+畏	wei4	uei	4	灰堆	wei1 wei3	1
+胃	wei4	uei	4	灰堆		1
+喂	wei4	uei	4	灰堆		1
+魏	wei4	uei	4	灰堆	wei2 wei1	1
+位	wei4	uei	4	灰堆	li4	1
+渭	wei4	uei	4	灰堆		1
+谓	wei4	uei	4	灰堆		1
+尉	wei4	uei	4	灰堆	yu4 yun4	1
+慰	wei4	uei	4	灰堆		1
+卫	wei4	uei	4	灰堆		1
+瘟	wen1	uen	1	人辰	wo4 yun1	1
+温	wen1	uen	1	人辰	yun4	1
+蚊	wen2	uen	2	人辰		1
+文	wen2	uen	2	人辰		1
+闻	wen2	uen	2	人辰		1
+纹	wen2	uen	2	人辰	wen4	1
+吻	wen3	uen	3	人辰		1
+稳	wen3	uen	3	人辰		1
+紊	wen3	uen	3	人辰	wen4	1
+问	wen4	uen	4	人辰		1
+嗡	weng1	ueng	1	中东	weng3	1
+翁	weng1	ueng	1	中东	weng3	1
+瓮	weng4	ueng	4	中东		1
+挝	wo1	uo	1	梭波	zhua1	1
+蜗	wo1	uo	1	梭波		1
+涡	wo1	uo	1	梭波	guo1	1
+窝	wo1	uo	1	梭波		1
+我	wo3	uo	3	梭波		1
+斡	wo4	uo	4	梭波	guan3	1
+卧	wo4	uo	4	梭波		1
+握	wo4	uo	4	梭波	ou4	1
+沃	wo4	uo	4	梭波		1
+巫	wu1	u	1	姑苏		1
+呜	wu1	u	1	姑苏		1
+钨	wu1	u	1	姑苏		1
+乌	wu1	u	1	姑苏	wu4	1
+污	wu1	u	1	姑苏		1
+诬	wu1	u	1	姑苏		1
+屋	wu1	u	1	姑苏		1
+无	wu2	u	2	姑苏	mo2	1
+芜	wu2	u	2	姑苏		1
+梧	wu2	u	2	姑苏	wu4 yu3	1
+吾	wu2	u	2	姑苏	yu2 ya2	1
+吴	wu2	u	2	姑苏	tun1	1
+毋	wu2	u	2	姑苏	mou2	1
+武	wu3	u	3	姑苏		1
+五	wu3	u	3	姑苏		1
+捂	wu3	u	3	姑苏	wu2	1
+午	wu3	u	3	姑苏		1
+舞	wu3	u	3	姑苏		1
+伍	wu3	u	3	姑苏		1
+侮	wu3	u	3	姑苏		1
+坞	wu4	u	4	姑苏		1
+戊	wu4	u	4	姑苏		1
+雾	wu4	u	4	姑苏		1
+晤	wu4	u	4	姑苏		1
+物	wu4	u	4	姑苏		1
+勿	wu4	u	4	姑苏	mo4	1
+务	wu4	u	4	姑苏		1
+悟	wu4	u	4	姑苏		1
+误	wu4	u	4	姑苏		1
+昔	xi1	i	1	一七	cuo4	1
+熙	xi1	i	1	一七	yi2	1
+析	xi1	i	1	一七	si1	1
+西	xi1	i	1	一七		1
+硒	xi1	i	1	一七		1
+矽	xi4	i	4	一七	xi1	1
+晰	xi1	i	1	一七		1
+嘻	xi1	i	1	一七		1
+吸	xi1	i	1	一七		1
+锡	xi1	i	1	一七		1
+牺	xi1	i	1	一七		1
+稀	xi1	i	1	一七		1
+息	xi1	i	1	一七		1
+希	xi1	i	1	一七		1
+悉	xi1	i	1	一七		1
+膝	xi1	i	1	一七		1
+夕	xi1	i	1	一七	yi4	1
+惜	xi1	i	1	一七		1
+熄	xi1	i	1	一七		1
+烯	xi1	i	1	一七		1
+溪	xi1	i	1	一七	qi1	1
+汐	xi1	i	1	一七		1
+犀	xi1	i	1	一七		1
+檄	xi2	i	2	一七		1
+袭	xi2	i	2	一七		1
+席	xi2	i	2	一七		1
+习	xi2	i	2	一七		1
+媳	xi2	i	2	一七		1
+喜	xi3	i	3	一七	xi1 chi4	1
+铣	xi3	i	3	一七	xian3	1
+洗	xi3	i	3	一七	xian3	1
+系	xi4	i	4	一七	ji4	1
+隙	xi4	i	4	一七		1
+戏	xi4	i	4	一七	hu1	1
+细	xi4	i	4	一七		1
+瞎	xia1	ia	1	发花		1
+虾	xia1	ia	1	发花	ha2	1
+匣	xia2	ia	2	发花		1
+霞	xia2	ia	2	发花		1
+辖	xia2	ia	2	发花		1
+暇	xia2	ia	2	发花	xia4 jia3	1
+峡	xia2	ia	2	发花		1
+侠	xia2	ia	2	发花		1
+狭	xia2	ia	2	发花		1
+下	xia4	ia	4	发花		1
+厦	sha4	a	4	发花	xia4	1
+夏	xia4	ia	4	发花	jia3	1
+吓	xia4	ia	4	发花	he4 ha4	1
+掀	xian1	ian	1	言前	hen2	1
+锨	xian1	ian	1	言前		1
+先	xian1	ian	1	言前		1
+仙	xian1	ian	1	言前	xian3	1
+鲜	xian1	ian	1	言前	xian3	1
+纤	xian1	ian	1	言前	qian4	1
+咸	xian2	ian	2	言前	jian3 jian1	1
+贤	xian2	ian	2	言前		1
+衔	xian2	ian	2	言前		1
+舷	xian2	ian	2	言前		1
+闲	xian2	ian	2	言前		1
+涎	xian2	ian	2	言前	yan4 dian4	1
+弦	xian2	ian	2	言前		1
+嫌	xian2	ian	2	言前		1
+显	xian3	ian	3	言前		1
+险	xian3	ian	3	言前		1
+现	xian4	ian	4	言前		1
+献	xian4	ian	4	言前		1
+县	xian4	ian	4	言前		1
+腺	xian4	ian	4	言前		1
+馅	xian4	ian	4	言前		1
+羡	xian4	ian	4	言前	yan2 yi2	1
+宪	xian4	ian	4	言前	xiong4	1
+陷	xian4	ian	4	言前		1
+限	xian4	ian	4	言前	wen3	1
+线	xian4	ian	4	言前		1
+相	xiang1	iang	1	江阳	xiang4	1
+厢	xiang1	iang	1	江阳		1
+镶	xiang1	iang	1	江阳		1
+香	xiang1	iang	1	江阳		1
+箱	xiang1	iang	1	江阳		1
+襄	xiang1	iang	1	江阳		1
+湘	xiang1	iang	1	江阳		1
+乡	xiang1	iang	1	江阳		1
+翔	xiang2	iang	2	江阳		1
+祥	xiang2	iang	2	江阳		1
+详	xiang2	iang	2	江阳		1
+想	xiang3	iang	3	江阳		1
+响	xiang3	iang	3	江阳		1
+享	xiang3	iang	3	江阳		1
+项	xiang4	iang	4	江阳		1
+巷	xiang4	iang	4	江阳	hang4	1
+橡	xiang4	iang	4	江阳		1
+像	xiang4	iang	4	江阳		1
+向	xiang4	iang	4	江阳		1
+象	xiang4	iang	4	江阳		1
+萧	xiao1	iao	1	遥条		1
+硝	xiao1	iao	1	遥条	qiao4	1
+霄	xiao1	iao	1	遥条	xiao4	1
+削	xue1	ve	1	乜斜	xiao1 qiao4 shao4	1
+哮	xiao1	iao	1	遥条	xiao4 xue1	1
+嚣	xiao1	iao	1	遥条	ao2	1
+销	xiao1	iao	1	遥条		1
+消	xiao1	iao	1	遥条		1
+宵	xiao1	iao	1	遥条		1
+淆	xiao2	iao	2	遥条		1
+晓	xiao3	iao	3	遥条		1
+小	xiao3	iao	3	遥条		1
+孝	xiao4	iao	4	遥条		1
+校	xiao4	iao	4	遥条	jiao4 jiao3 qiao1	1
+肖	xiao4	iao	4	遥条	xiao1	1
+啸	xiao4	iao	4	遥条		1
+笑	xiao4	iao	4	遥条		1
+效	xiao4	iao	4	遥条		1
+楔	xie1	ie	1	乜斜	xie4	1
+些	xie1	ie	1	乜斜	suo4 suo1	1
+歇	xie1	ie	1	乜斜	ya4	1
+蝎	xie1	ie	1	乜斜	he2	1
+鞋	xie2	ie	2	乜斜	wa1	1
+协	xie2	ie	2	乜斜		1
+挟	xie2	ie	2	乜斜	jia1	1
+携	xie2	ie	2	乜斜		1
+邪	xie2	ie	2	乜斜	ya2 ye2 xu2 she2	1
+斜	xie2	ie	2	乜斜	xia2 cha2 ye2	1
+胁	xie2	ie	2	乜斜		1
+谐	xie2	ie	2	乜斜		1
+写	xie3	ie	3	乜斜	xie4	1
+械	xie4	ie	4	乜斜		1
+卸	xie4	ie	4	乜斜		1
+蟹	xie4	ie	4	乜斜		1
+懈	xie4	ie	4	乜斜		1
+泄	xie4	ie	4	乜斜	yi4	1
+泻	xie4	ie	4	乜斜		1
+谢	xie4	ie	4	乜斜		1
+屑	xie4	ie	4	乜斜		1
+薪	xin1	in	1	人辰		1
+芯	xin1	in	1	人辰	xin4	1
+锌	xin1	in	1	人辰		1
+欣	xin1	in	1	人辰		1
+辛	xin1	in	1	人辰		1
+新	xin1	in	1	人辰		1
+忻	xin1	in	1	人辰		1
+心	xin1	in	1	人辰		1
+信	xin4	in	4	人辰	shen1	1
+衅	xin4	in	4	人辰		1
+星	xing1	ing	1	中东		1
+腥	xing1	ing	1	中东		1
+猩	xing1	ing	1	中东		1
+惺	xing1	ing	1	中东		1
+兴	xing1	ing	1	中东	xing4	1
+刑	xing2	ing	2	中东		1
+型	xing2	ing	2	中东		1
+形	xing2	ing	2	中东		1
+邢	xing2	ing	2	中东	geng3	1
+行	xing2	ing	2	中东	hang2 heng2 xing4 hang4	1
+醒	xing3	ing	3	中东	cheng2 jing1	1
+幸	xing4	ing	4	中东	nie4	1
+杏	xing4	ing	4	中东		1
+性	xing4	ing	4	中东		1
+姓	xing4	ing	4	中东	sheng1	1
+兄	xiong1	iong	1	中东	kuang4	1
+凶	xiong1	iong	1	中东		1
+胸	xiong1	iong	1	中东		1
+匈	xiong1	iong	1	中东		1
+汹	xiong1	iong	1	中东		1
+雄	xiong2	iong	2	中东		1
+熊	xiong2	iong	2	中东		1
+休	xiu1	iou	1	由求	xu4	1
+修	xiu1	iou	1	由求		1
+羞	xiu1	iou	1	由求		1
+朽	xiu3	iou	3	由求		1
+嗅	xiu4	iou	4	由求		1
+锈	xiu4	iou	4	由求		1
+秀	xiu4	iou	4	由求		1
+袖	xiu4	iou	4	由求		1
+绣	xiu4	iou	4	由求		1
+墟	xu1	v	1	一七		1
+戌	xu1	v	1	一七	qu5	1
+需	xu1	v	1	一七	nuo4 ru2 ruan3	1
+虚	xu1	v	1	一七		1
+嘘	xu1	v	1	一七	shi1	1
+须	xu1	v	1	一七		1
+徐	xu2	v	2	一七		1
+许	xu3	v	3	一七	hu3	1
+蓄	xu4	v	4	一七		1
+酗	xu4	v	4	一七		1
+叙	xu4	v	4	一七		1
+旭	xu4	v	4	一七		1
+序	xu4	v	4	一七		1
+畜	chu4	u	4	姑苏	xu4	1
+恤	xu4	v	4	一七		1
+絮	xu4	v	4	一七	chu4 nv4 na4	1
+婿	xu4	v	4	一七		1
+绪	xu4	v	4	一七		1
+续	xu4	v	4	一七		1
+轩	xuan1	van	1	言前		1
+喧	xuan1	van	1	言前	xuan3	1
+宣	xuan1	van	1	言前		1
+悬	xuan2	van	2	言前		1
+旋	xuan2	van	2	言前	xuan4	1
+玄	xuan2	van	2	言前	xuan4	1
+选	xuan3	van	3	言前		1
+癣	xuan3	van	3	言前		1
+眩	xuan4	van	4	言前	huan4 juan4	1
+绚	xuan4	van	4	言前		1
+靴	xue1	ve	1	乜斜		1
+薛	xue1	ve	1	乜斜		1
+学	xue2	ve	2	乜斜		1
+穴	xue2	ve	2	乜斜	jue2	1
+雪	xue3	ve	3	乜斜		1
+血	xue4	ve	4	乜斜	xie3	1
+勋	xun1	vn	1	人辰		1
+熏	xun1	vn	1	人辰	xun4	1
+循	xun2	vn	2	人辰		1
+旬	xun2	vn	2	人辰	jun1	1
+询	xun2	vn	2	人辰		1
+寻	xun2	vn	2	人辰	xin2	1
+驯	xun4	vn	4	人辰	xun2	1
+巡	xun2	vn	2	人辰	yan2 shun4	1
+殉	xun4	vn	4	人辰		1
+汛	xun4	vn	4	人辰		1
+训	xun4	vn	4	人辰		1
+讯	xun4	vn	4	人辰		1
+逊	xun4	vn	4	人辰		1
+迅	xun4	vn	4	人辰		1
+压	ya1	ia	1	发花	ya4	1
+押	ya1	ia	1	发花	xia2 jia3	1
+鸦	ya1	ia	1	发花		1
+鸭	ya1	ia	1	发花		1
+呀	ya5	ia	5	发花	ya1 xia1	1
+丫	ya1	ia	1	发花		1
+芽	ya2	ia	2	发花		1
+牙	ya2	ia	2	发花	ya4	1
+蚜	ya2	ia	2	发花		1
+崖	ya2	ia	2	发花		1
+衙	ya2	ia	2	发花	yu2 yu4	1
+涯	ya2	ia	2	发花		1
+雅	ya3	ia	3	发花	ya1 ya2	1
+哑	ya3	ia	3	发花	ya1	1
+亚	ya4	ia	4	发花		1
+讶	ya4	ia	4	发花		1
+焉	yan1	ian	1	言前	yi2	1
+咽	yan4	ian	4	言前	yan1 ye4 yuan1	1
+阉	yan1	ian	1	言前		1
+烟	yan1	ian	1	言前	yin1	1
+淹	yan1	ian	1	言前	yan3	1
+盐	yan2	ian	2	言前		1
+严	yan2	ian	2	言前		1
+研	yan2	ian	2	言前	yan4 xing2	1
+蜒	yan2	ian	2	言前	yan4 dan4	1
+岩	yan2	ian	2	言前		1
+延	yan2	ian	2	言前		1
+言	yan2	ian	2	言前	yan4 yin2	1
+颜	yan2	ian	2	言前		1
+阎	yan2	ian	2	言前		1
+炎	yan2	ian	2	言前	yan4 tan2	1
+沿	yan2	ian	2	言前	yan3 yan4	1
+奄	yan3	ian	3	言前	yan1	1
+掩	yan3	ian	3	言前	yan4	1
+眼	yan3	ian	3	言前	wen3	1
+衍	yan3	ian	3	言前	yan2	1
+演	yan3	ian	3	言前	yan4	1
+艳	yan4	ian	4	言前		1
+堰	yan4	ian	4	言前		1
+燕	yan4	ian	4	言前	yan1	1
+厌	yan4	ian	4	言前		1
+砚	yan4	ian	4	言前		1
+雁	yan4	ian	4	言前		1
+唁	yan4	ian	4	言前		1
+彦	yan4	ian	4	言前	pan2	1
+焰	yan4	ian	4	言前		1
+宴	yan4	ian	4	言前		1
+谚	yan4	ian	4	言前		1
+验	yan4	ian	4	言前		1
+殃	yang1	iang	1	江阳		1
+央	yang1	iang	1	江阳	ying1	1
+鸯	yang1	iang	1	江阳		1
+秧	yang1	iang	1	江阳		1
+杨	yang2	iang	2	江阳		1
+扬	yang2	iang	2	江阳		1
+佯	yang2	iang	2	江阳		1
+疡	yang2	iang	2	江阳		1
+羊	yang2	iang	2	江阳		1
+洋	yang2	iang	2	江阳	xiang2 yang3	1
+阳	yang2	iang	2	江阳		1
+氧	yang3	iang	3	江阳		1
+仰	yang3	iang	3	江阳	ang2	1
+痒	yang3	iang	3	江阳	yang2	1
+养	yang3	iang	3	江阳		1
+样	yang4	iang	4	江阳	yang2	1
+漾	yang4	iang	4	江阳		1
+邀	yao1	iao	1	遥条		1
+腰	yao1	iao	1	遥条		1
+妖	yao1	iao	1	遥条	jiao3	1
+瑶	yao2	iao	2	遥条		1
+摇	yao2	iao	2	遥条		1
+尧	yao2	iao	2	遥条		1
+遥	yao2	iao	2	遥条		1
+窑	yao2	iao	2	遥条		1
+谣	yao2	iao	2	遥条		1
+姚	yao2	iao	2	遥条	tiao4 tao2 yao4	1
+咬	yao3	iao	3	遥条	jiao1 yao1 jiao3	1
+舀	yao3	iao	3	遥条		1
+药	yao4	iao	4	遥条		1
+要	yao4	iao	4	遥条	yao1 yao3	1
+耀	yao4	iao	4	遥条		1
+椰	ye1	ie	1	乜斜		1
+噎	ye1	ie	1	乜斜	yi4 sha4	1
+耶	ye2	ie	2	乜斜	ye1 xie2	1
+爷	ye2	ie	2	乜斜		1
+野	ye3	ie	3	乜斜	shu4	1
+冶	ye3	ie	3	乜斜		1
+也	ye3	ie	3	乜斜	yi2	1
+页	ye4	ie	4	乜斜		1
+掖	ye1	ie	1	乜斜	ye4	1
+业	ye4	ie	4	乜斜		1
+叶	ye4	ie	4	乜斜	xie2	1
+曳	ye4	ie	4	乜斜		1
+腋	ye4	ie	4	乜斜		1
+夜	ye4	ie	4	乜斜		1
+液	ye4	ie	4	乜斜	shi4	1
+一	yi1	i	1	一七	yi2 yi4	1
+壹	yi1	i	1	一七	yin1	1
+医	yi1	i	1	一七	yi4	1
+揖	yi1	i	1	一七	ji2	1
+铱	yi1	i	1	一七		1
+依	yi1	i	1	一七	yi3	1
+伊	yi1	i	1	一七		1
+衣	yi1	i	1	一七	yi4	1
+颐	yi2	i	2	一七		1
+夷	yi2	i	2	一七		1
+遗	yi2	i	2	一七	wei4	1
+移	yi2	i	2	一七	chi3 yi4	1
+仪	yi2	i	2	一七		1
+胰	yi2	i	2	一七		1
+疑	yi2	i	2	一七	ning2	1
+沂	yi2	i	2	一七	yin2	1
+宜	yi2	i	2	一七		1
+姨	yi2	i	2	一七		1
+彝	yi2	i	2	一七		1
+椅	yi3	i	3	一七	yi1	1
+蚁	yi3	i	3	一七		1
+倚	yi3	i	3	一七	ji1 yi1	1
+已	yi3	i	3	一七	si4	1
+乙	yi3	i	3	一七	yi4 jue2	1
+矣	yi3	i	3	一七	xian2	1
+以	yi3	i	3	一七	si4	1
+艺	yi4	i	4	一七		1
+抑	yi4	i	4	一七		1
+易	yi4	i	4	一七		1
+邑	yi4	i	4	一七	e4	1
+屹	yi4	i	4	一七	ge1	1
+亿	yi4	i	4	一七		1
+役	yi4	i	4	一七		1
+臆	yi4	i	4	一七	yi3	1
+逸	yi4	i	4	一七		1
+肄	yi4	i	4	一七	si4	1
+疫	yi4	i	4	一七		1
+亦	yi4	i	4	一七		1
+裔	yi4	i	4	一七		1
+意	yi4	i	4	一七	yi1	1
+毅	yi4	i	4	一七		1
+忆	yi4	i	4	一七		1
+义	yi4	i	4	一七		1
+益	yi4	i	4	一七		1
+溢	yi4	i	4	一七		1
+诣	yi4	i	4	一七		1
+议	yi4	i	4	一七		1
+谊	yi4	i	4	一七		1
+译	yi4	i	4	一七		1
+异	yi4	i	4	一七	yi2	1
+翼	yi4	i	4	一七		1
+翌	yi4	i	4	一七		1
+绎	yi4	i	4	一七		1
+茵	yin1	in	1	人辰		1
+荫	yin1	in	1	人辰	yin4	1
+因	yin1	in	1	人辰		1
+殷	yin1	in	1	人辰	yan1 yin3	1
+音	yin1	in	1	人辰		1
+阴	yin1	in	1	人辰		1
+姻	yin1	in	1	人辰		1
+吟	yin2	in	2	人辰	yin3 jin4	1
+银	yin2	in	2	人辰		1
+淫	yin2	in	2	人辰	yan4 yao2	1
+寅	yin2	in	2	人辰		1
+饮	yin3	in	3	人辰	yin4	1
+尹	yin3	in	3	人辰	yun2	1
+引	yin3	in	3	人辰		1
+隐	yin3	in	3	人辰		1
+印	yin4	in	4	人辰	yi4	1
+英	ying1	ing	1	中东	yang1	1
+樱	ying1	ing	1	中东		1
+婴	ying1	ing	1	中东		1
+鹰	ying1	ing	1	中东		1
+应	ying1	ing	1	中东	ying4	1
+缨	ying1	ing	1	中东		1
+莹	ying2	ing	2	中东		1
+萤	ying2	ing	2	中东		1
+营	ying2	ing	2	中东		1
+荧	ying2	ing	2	中东		1
+蝇	ying2	ing	2	中东		1
+迎	ying2	ing	2	中东	ying4	1
+赢	ying2	ing	2	中东		1
+盈	ying2	ing	2	中东		1
+影	ying3	ing	3	中东		1
+颖	ying3	ing	3	中东		1
+硬	ying4	ing	4	中东	geng3	1
+映	ying4	ing	4	中东	yang3	1
+哟	yo1	io	1	梭波	yo5	1
+拥	yong1	iong	1	中东		1
+佣	yong1	iong	1	中东	yong4	1
+臃	yong1	iong	1	中东		1
+痈	yong1	iong	1	中东		1
+庸	yong1	iong	1	中东	yong2	1
+雍	yong1	iong	1	中东		1
+踊	yong3	iong	3	中东		1
+蛹	yong3	iong	3	中东		1
+咏	yong3	iong	3	中东		1
+泳	yong3	iong	3	中东		1
+涌	yong3	iong	3	中东	chong1	1
+永	yong3	iong	3	中东		1
+恿	yong3	iong	3	中东	tong1	1
+勇	yong3	iong	3	中东		1
+用	yong4	iong	4	中东		1
+幽	you1	iou	1	由求		1
+优	you1	iou	1	由求	you2	1
+悠	you1	iou	1	由求		1
+忧	you1	iou	1	由求	you4	1
+尤	you2	iou	2	由求		1
+由	you2	iou	2	由求	yao1	1
+邮	you2	iou	2	由求		1
+铀	you2	iou	2	由求		1
+犹	you2	iou	2	由求	you4	1
+油	you2	iou	2	由求	you4	1
+游	you2	iou	2	由求	liu2	1
+酉	you3	iou	3	由求		1
+有	you3	iou	3	由求	you4 wei3	1
+友	you3	iou	3	由求		1
+右	you4	iou	4	由求		1
+佑	you4	iou	4	由求		1
+釉	you4	iou	4	由求		1
+诱	you4	iou	4	由求		1
+又	you4	iou	4	由求		1
+幼	you4	iou	4	由求	yao4	1
+迂	yu1	v	1	一七		1
+淤	yu1	v	1	一七		1
+于	yu2	v	2	一七	wei2 yu1 xu1	1
+盂	yu2	v	2	一七		1
+榆	yu2	v	2	一七		1
+虞	yu2	v	2	一七		1
+愚	yu2	v	2	一七		1
+舆	yu2	v	2	一七		1
+余	yu2	v	2	一七	tu2 xu2 yu4	1
+俞	yu2	v	2	一七	shu4	1
+逾	yu2	v	2	一七	dou4	1
+鱼	yu2	v	2	一七		1
+愉	yu2	v	2	一七	tou1 yu3	1
+渝	yu2	v	2	一七	yu1	1
+渔	yu2	v	2	一七		1
+隅	yu2	v	2	一七		1
+予	yu3	v	3	一七	yu2 zhu4	1
+娱	yu2	v	2	一七		1
+雨	yu3	v	3	一七	yu4	1
+与	yu3	v	3	一七	yu4 yu2	1
+屿	yu3	v	3	一七		1
+禹	yu3	v	3	一七		1
+宇	yu3	v	3	一七		1
+语	yu3	v	3	一七	yu4	1
+羽	yu3	v	3	一七	hu4	1
+玉	yu4	v	4	一七		1
+域	yu4	v	4	一七		1
+芋	yu4	v	4	一七	yu2 xu1 yu3	1
+郁	yu4	v	4	一七		1
+吁	xu1	v	1	一七	yu1 yu4	1
+遇	yu4	v	4	一七	yong2 ou3	1
+喻	yu4	v	4	一七	yu2	1
+峪	yu4	v	4	一七		1
+御	yu4	v	4	一七	ya4	1
+愈	yu4	v	4	一七		1
+欲	yu4	v	4	一七		1
+狱	yu4	v	4	一七		1
+育	yu4	v	4	一七	zhou4 yo1	1
+誉	yu4	v	4	一七		1
+浴	yu4	v	4	一七		1
+寓	yu4	v	4	一七		1
+裕	yu4	v	4	一七		1
+预	yu4	v	4	一七		1
+豫	yu4	v	4	一七	xie4 shu1	1
+驭	yu4	v	4	一七		1
+鸳	yuan1	van	1	言前		1
+渊	yuan1	van	1	言前		1
+冤	yuan1	van	1	言前		1
+元	yuan2	van	2	言前		1
+垣	yuan2	van	2	言前		1
+袁	yuan2	van	2	言前		1
+原	yuan2	van	2	言前		1
+援	yuan2	van	2	言前	huan4	1
+辕	yuan2	van	2	言前		1
+园	yuan2	van	2	言前	wan2	1
+员	yuan2	van	2	言前	yun4 yun2	1
+圆	yuan2	van	2	言前		1
+猿	yuan2	van	2	言前		1
+源	yuan2	van	2	言前		1
+缘	yuan2	van	2	言前		1
+远	yuan3	van	3	言前		1
+苑	yuan4	van	4	言前	yuan1 yu4 yun4	1
+愿	yuan4	van	4	言前		1
+怨	yuan4	van	4	言前	yun4	1
+院	yuan4	van	4	言前		1
+曰	yue1	ve	1	乜斜		1
+约	yue1	ve	1	乜斜	yao1	1
+越	yue4	ve	4	乜斜	huo2	1
+跃	yue4	ve	4	乜斜		1
+钥	yao4	iao	4	遥条	yue4	1
+岳	yue4	ve	4	乜斜		1
+粤	yue4	ve	4	乜斜		1
+月	yue4	ve	4	乜斜	ru4	1
+悦	yue4	ve	4	乜斜		1
+阅	yue4	ve	4	乜斜		1
+耘	yun2	vn	2	人辰		1
+云	yun2	vn	2	人辰		1
+郧	yun2	vn	2	人辰		1
+匀	yun2	vn	2	人辰	jun1 yun4	1
+陨	yun3	vn	3	人辰		1
+允	yun3	vn	3	人辰	yuan2	1
+运	yun4	vn	4	人辰	yun3	1
+蕴	yun4	vn	4	人辰		1
+酝	yun4	vn	4	人辰		1
+晕	yun1	vn	1	人辰	yun4	1
+韵	yun4	vn	4	人辰		1
+孕	yun4	vn	4	人辰		1
+匝	za1	a	1	发花		1
+砸	za2	a	2	发花		1
+杂	za2	a	2	发花	duo3	1
+栽	zai1	ai	1	怀来	zai4	1
+哉	zai1	ai	1	怀来		1
+灾	zai1	ai	1	怀来		1
+宰	zai3	ai	3	怀来		1
+载	zai4	ai	4	怀来	zai3	1
+再	zai4	ai	4	怀来		1
+在	zai4	ai	4	怀来		1
+咱	zan2	an	2	言前	za2 za3 zan5	1
+攒	zan3	an	3	言前	cuan2	1
+暂	zan4	an	4	言前		1
+赞	zan4	an	4	言前		1
+赃	zang1	ang	1	江阳		1
+脏	zang4	ang	4	江阳	zang1	1
+葬	zang4	ang	4	江阳		1
+遭	zao1	ao	1	遥条		1
+糟	zao1	ao	1	遥条		1
+凿	zao2	ao	2	遥条	zuo4	1
+藻	zao3	ao	3	遥条		1
+枣	zao3	ao	3	遥条		1
+早	zao3	ao	3	遥条		1
+澡	zao3	ao	3	遥条	cao1	1
+蚤	zao3	ao	3	遥条	zhao3	1
+躁	zao4	ao	4	遥条		1
+噪	zao4	ao	4	遥条		1
+造	zao4	ao	4	遥条	cao4 cao1	1
+皂	zao4	ao	4	遥条		1
+灶	zao4	ao	4	遥条		1
+燥	zao4	ao	4	遥条	sao4	1
+责	ze2	e	2	梭波		1
+择	ze2	e	2	梭波	zhai2	1
+则	ze2	e	2	梭波		1
+泽	ze2	e	2	梭波		1
+贼	zei2	ei	2	灰堆		1
+怎	zen3	en	3	人辰		1
+增	zeng1	eng	1	中东	zeng4 ceng2	1
+憎	zeng1	eng	1	中东		1
+曾	ceng2	eng	2	中东	zeng1	1
+赠	zeng4	eng	4	中东		1
+扎	zha1	a	1	发花	za1 zha2 zha3	1
+喳	zha1	a	1	发花	cha1 zha5	1
+渣	zha1	a	1	发花		1
+札	zha2	a	2	发花	ya4	1
+轧	ya4	ia	4	发花	zha2 ga2	1
+铡	zha2	a	2	发花		1
+闸	zha2	a	2	发花		1
+眨	zha3	a	3	发花		1
+栅	zha4	a	4	发花	shan1 ce4	1
+榨	zha4	a	4	发花		1
+咋	za3	a	3	发花	ze2 zha1 zha4	1
+乍	zha4	a	4	发花	zuo4	1
+炸	zha4	a	4	发花	zha2	1
+诈	zha4	a	4	发花		1
+摘	zhai1	ai	1	怀来		1
+斋	zhai1	ai	1	怀来		1
+宅	zhai2	ai	2	怀来	che4 du4	1
+窄	zhai3	ai	3	怀来		1
+债	zhai4	ai	4	怀来		1
+寨	zhai4	ai	4	怀来	se4 qian1	1
+瞻	zhan1	an	1	言前		1
+毡	zhan1	an	1	言前		1
+詹	zhan1	an	1	言前	dan4	1
+粘	zhan1	an	1	言前	nian2	1
+沾	zhan1	an	1	言前	tian1 dian4 chan1	1
+盏	zhan3	an	3	言前		1
+斩	zhan3	an	3	言前		1
+辗	nian3	ian	3	言前	zhan3	1
+崭	zhan3	an	3	言前		1
+展	zhan3	an	3	言前		1
+蘸	zhan4	an	4	言前		1
+栈	zhan4	an	4	言前		1
+占	zhan4	an	4	言前	zhan1 tie1	1
+战	zhan4	an	4	言前		1
+站	zhan4	an	4	言前	zhan1	1
+湛	zhan4	an	4	言前	chen2 dan1 tan2 jin4 yin3 chen3 yin2 shen4	1
+绽	zhan4	an	4	言前		1
+樟	zhang1	ang	1	江阳		1
+章	zhang1	ang	1	江阳	zhang4	1
+彰	zhang1	ang	1	江阳		1
+漳	zhang1	ang	1	江阳		1
+张	zhang1	ang	1	江阳		1
+掌	zhang3	ang	3	江阳		1
+涨	zhang3	ang	3	江阳	zhang4	1
+杖	zhang4	ang	4	江阳		1
+丈	zhang4	ang	4	江阳		1
+帐	zhang4	ang	4	江阳		1
+账	zhang4	ang	4	江阳		1
+仗	zhang4	ang	4	江阳		1
+胀	zhang4	ang	4	江阳		1
+瘴	zhang4	ang	4	江阳		1
+障	zhang4	ang	4	江阳	zhang1	1
+招	zhao1	ao	1	遥条	qiao2 shao2	1
+昭	zhao1	ao	1	遥条	zhao4	1
+找	zhao3	ao	3	遥条	hua2	1
+沼	zhao3	ao	3	遥条		1
+赵	zhao4	ao	4	遥条		1
+照	zhao4	ao	4	遥条		1
+罩	zhao4	ao	4	遥条		1
+兆	zhao4	ao	4	遥条		1
+肇	zhao4	ao	4	遥条		1
+召	zhao4	ao	4	遥条	shao4	1
+遮	zhe1	e	1	梭波		1
+折	zhe2	e	2	梭波	she2 zhe1 ti2	1
+哲	zhe2	e	2	梭波		1
+蛰	zhe2	e	2	梭波		1
+辙	zhe2	e	2	梭波		1
+者	zhe3	e	3	梭波		1
+锗	zhe3	e	3	梭波		1
+蔗	zhe4	e	4	梭波		1
+这	zhe4	e	4	梭波	zhei4	1
+浙	zhe4	e	4	梭波		1
+珍	zhen1	en	1	人辰		1
+斟	zhen1	en	1	人辰		1
+真	zhen1	en	1	人辰		1
+甄	zhen1	en	1	人辰	zhen4 juan4	1
+砧	zhen1	en	1	人辰		1
+臻	zhen1	en	1	人辰		1
+贞	zhen1	en	1	人辰		1
+针	zhen1	en	1	人辰		1
+侦	zhen1	en	1	人辰		1
+枕	zhen3	en	3	人辰	chen2	1
+疹	zhen3	en	3	人辰	chen4	1
+诊	zhen3	en	3	人辰		1
+震	zhen4	en	4	人辰	shen1	1
+振	zhen4	en	4	人辰	zhen1 zhen3	1
+镇	zhen4	en	4	人辰		1
+阵	zhen4	en	4	人辰		1
+蒸	zheng1	eng	1	中东		1
+挣	zheng1	eng	1	中东	zheng4	1
+睁	zheng1	eng	1	中东		1
+征	zheng1	eng	1	中东		1
+狰	zheng1	eng	1	中东		1
+争	zheng1	eng	1	中东		1
+怔	zheng1	eng	1	中东	zheng4	1
+整	zheng3	eng	3	中东		1
+拯	zheng3	eng	3	中东		1
+正	zheng4	eng	4	中东	zheng1	1
+政	zheng4	eng	4	中东	zheng1	1
+帧	zhen1	en	1	人辰	zheng4	1
+症	zheng4	eng	4	中东	zheng1	1
+郑	zheng4	eng	4	中东		1
+证	zheng4	eng	4	中东		1
+芝	zhi1	-i	1	一七		1
+枝	zhi1	-i	1	一七	qi2	1
+支	zhi1	-i	1	一七	zhi4 qi2	1
+吱	zhi1	-i	1	一七	zi1 qi4	1
+蜘	zhi1	-i	1	一七		1
+知	zhi1	-i	1	一七	zhi4	1
+肢	zhi1	-i	1	一七	shi4	1
+脂	zhi1	-i	1	一七	zhi3	1
+汁	zhi1	-i	1	一七	xie2 shi2	1
+之	zhi1	-i	1	一七	zhu1 zhi4	1
+织	zhi1	-i	1	一七		1
+职	zhi2	-i	2	一七		1
+直	zhi2	-i	2	一七		1
+植	zhi2	-i	2	一七		1
+殖	zhi2	-i	2	一七	shi5 shi4	1
+执	zhi2	-i	2	一七		1
+值	zhi2	-i	2	一七		1
+侄	zhi2	-i	2	一七		1
+址	zhi3	-i	3	一七		1
+指	zhi3	-i	3	一七	zhi1 zhi2	1
+止	zhi3	-i	3	一七		1
+趾	zhi3	-i	3	一七		1
+只	zhi3	-i	3	一七	zhi1	1
+旨	zhi3	-i	3	一七		1
+纸	zhi3	-i	3	一七		1
+志	zhi4	-i	4	一七		1
+挚	zhi4	-i	4	一七		1
+掷	zhi4	-i	4	一七	zhi1	1
+至	zhi4	-i	4	一七	die2	1
+致	zhi4	-i	4	一七	zhui4	1
+置	zhi4	-i	4	一七		1
+帜	zhi4	-i	4	一七		1
+峙	zhi4	-i	4	一七	shi4	1
+制	zhi4	-i	4	一七		1
+智	zhi4	-i	4	一七	zhi1	1
+秩	zhi4	-i	4	一七		1
+稚	zhi4	-i	4	一七		1
+质	zhi4	-i	4	一七		1
+炙	zhi4	-i	4	一七		1
+痔	zhi4	-i	4	一七		1
+滞	zhi4	-i	4	一七		1
+治	zhi4	-i	4	一七	chi2	1
+窒	zhi4	-i	4	一七	die2	1
+中	zhong1	ong	1	中东	zhong4	1
+盅	zhong1	ong	1	中东	chong1	1
+忠	zhong1	ong	1	中东		1
+钟	zhong1	ong	1	中东		1
+衷	zhong1	ong	1	中东	zhong4	1
+终	zhong1	ong	1	中东		1
+种	zhong3	ong	3	中东	chong2 zhong4	1
+肿	zhong3	ong	3	中东		1
+重	zhong4	ong	4	中东	chong2 tong2	1
+仲	zhong4	ong	4	中东		1
+众	zhong4	ong	4	中东	yin2	1
+舟	zhou1	ou	1	由求		1
+周	zhou1	ou	1	由求		1
+州	zhou1	ou	1	由求		1
+洲	zhou1	ou	1	由求		1
+诌	zhou1	ou	1	由求		1
+粥	zhou1	ou	1	由求	yu4	1
+轴	zhou2	ou	2	由求	zhou4	1
+肘	zhou3	ou	3	由求		1
+帚	zhou3	ou	3	由求		1
+咒	zhou4	ou	4	由求		1
+皱	zhou4	ou	4	由求		1
+宙	zhou4	ou	4	由求		1
+昼	zhou4	ou	4	由求		1
+骤	zhou4	ou	4	由求		1
+珠	zhu1	u	1	姑苏		1
+株	zhu1	u	1	姑苏		1
+蛛	zhu1	u	1	姑苏		1
+朱	zhu1	u	1	姑苏	shu1	1
+猪	zhu1	u	1	姑苏		1
+诸	zhu1	u	1	姑苏		1
+诛	zhu1	u	1	姑苏		1
+逐	zhu2	u	2	姑苏	di2 zhou4 tun2	1
+竹	zhu2	u	2	姑苏		1
+烛	zhu2	u	2	姑苏	chong2	1
+煮	zhu3	u	3	姑苏		1
+拄	zhu3	u	3	姑苏		1
+瞩	zhu3	u	3	姑苏		1
+嘱	zhu3	u	3	姑苏		1
+主	zhu3	u	3	姑苏	zhu4	1
+著	zhu4	u	4	姑苏	zhuo2 chu2 zhao1 zhao2 zhe5	1
+柱	zhu4	u	4	姑苏	zhu3	1
+助	zhu4	u	4	姑苏	chu2	1
+蛀	zhu4	u	4	姑苏		1
+贮	zhu4	u	4	姑苏		1
+铸	zhu4	u	4	姑苏		1
+筑	zhu4	u	4	姑苏	zhu2	1
+住	zhu4	u	4	姑苏		1
+注	zhu4	u	4	姑苏	zhou4	1
+祝	zhu4	u	4	姑苏	zhou4 chu4	1
+驻	zhu4	u	4	姑苏		1
+抓	zhua1	ua	1	发花		1
+爪	zhao3	ao	3	遥条	zhua3	1
+拽	zhuai1	uai	1	怀来	zhuai4 ye4	1
+专	zhuan1	uan	1	言前		1
+砖	zhuan1	uan	1	言前		1
+转	zhuan3	uan	3	言前	zhuan4 zhuai3	1
+撰	zhuan4	uan	4	言前	xuan3 suan4	1
+赚	zhuan4	uan	4	言前	zuan4	1
+篆	zhuan4	uan	4	言前		1
+桩	zhuang1	uang	1	江阳		1
+庄	zhuang1	uang	1	江阳	peng2	1
+装	zhuang1	uang	1	江阳		1
+妆	zhuang1	uang	1	江阳		1
+撞	zhuang4	uang	4	江阳		1
+壮	zhuang4	uang	4	江阳		1
+状	zhuang4	uang	4	江阳		1
+椎	chui2	uei	2	灰堆	zhui1	1
+锥	zhui1	uei	1	灰堆		1
+追	zhui1	uei	1	灰堆	dui1 tui1	1
+赘	zhui4	uei	4	灰堆		1
+坠	zhui4	uei	4	灰堆		1
+缀	zhui4	uei	4	灰堆		1
+谆	zhun1	uen	1	人辰		1
+准	zhun3	uen	3	人辰		1
+捉	zhuo1	uo	1	梭波		1
+拙	zhuo1	uo	1	梭波		1
+卓	zhuo2	uo	2	梭波	zhuo1	1
+桌	zhuo1	uo	1	梭波		1
+琢	zuo2	uo	2	梭波	zhuo2	1
+茁	zhuo2	uo	2	梭波	zhu2	1
+酌	zhuo2	uo	2	梭波		1
+啄	zhuo2	uo	2	梭波	zhou4	1
+着	zhe5	e	5	梭波	zhao1 zhao2 zhuo2	1
+灼	zhuo2	uo	2	梭波		1
+浊	zhuo2	uo	2	梭波		1
+兹	zi1	-i	1	一七	ci2	1
+咨	zi1	-i	1	一七		1
+资	zi1	-i	1	一七		1
+姿	zi1	-i	1	一七	zi4	1
+滋	zi1	-i	1	一七	ci2 xuan2	1
+淄	zi1	-i	1	一七		1
+孜	zi1	-i	1	一七		1
+紫	zi3	-i	3	一七		1
+仔	zai3	ai	3	怀来	zi3 zi1	1
+籽	zi3	-i	3	一七		1
+滓	zi3	-i	3	一七		1
+子	zi5	-i	5	一七	zi3	1
+自	zi4	-i	4	一七		1
+渍	zi4	-i	4	一七		1
+字	zi4	-i	4	一七		1
+鬃	zong1	ong	1	中东		1
+棕	zong1	ong	1	中东		1
+踪	zong1	ong	1	中东		1
+宗	zong1	ong	1	中东		1
+综	zong1	ong	1	中东	zeng4	1
+总	zong3	ong	3	中东		1
+纵	zong4	ong	4	中东		1
+邹	zou1	ou	1	由求		1
+走	zou3	ou	3	由求		1
+奏	zou4	ou	4	由求	cou4	1
+揍	zou4	ou	4	由求	cou4	1
+租	zu1	u	1	姑苏	ju1	1
+足	zu2	u	2	姑苏	ju4	1
+卒	zu2	u	2	姑苏	cu4 cui4	1
+族	zu2	u	2	姑苏	sou3 cou4 zou4	1
+祖	zu3	u	3	姑苏	jie1	1
+诅	zu3	u	3	姑苏		1
+阻	zu3	u	3	姑苏	zhu4	1
+组	zu3	u	3	姑苏		1
+钻	zuan1	uan	1	言前	zuan4	1
+纂	zuan3	uan	3	言前		1
+嘴	zui3	uei	3	灰堆		1
+醉	zui4	uei	4	灰堆		1
+最	zui4	uei	4	灰堆	cuo1	1
+罪	zui4	uei	4	灰堆		1
+尊	zun1	uen	1	人辰		1
+遵	zun1	uen	1	人辰		1
+昨	zuo2	uo	2	梭波		1
+左	zuo3	uo	3	梭波		1
+佐	zuo3	uo	3	梭波		1
+柞	zha4	a	4	发花	zuo4 ze2	1
+做	zuo4	uo	4	梭波		1
+作	zuo4	uo	4	梭波	zuo1 zuo2	1
+坐	zuo4	uo	4	梭波		1
+座	zuo4	uo	4	梭波		1
+亍	chu4	u	4	姑苏		2
+丌	ji1	i	1	一七	qi2	2
+兀	wu4	u	4	姑苏	wu1	2
+丐	gai4	ai	4	怀来		2
+廿	nian4	ian	4	言前		2
+卅	sa4	a	4	发花		2
+丕	pi1	i	1	一七		2
+亘	gen4	en	4	人辰	xuan1 geng4	2
+丞	cheng2	eng	2	中东	sheng4 zheng1 zheng3	2
+鬲	ge2	e	2	梭波	li4 e4	2
+孬	nao1	ao	1	遥条		2
+噩	e4	e	4	梭波		2
+丨	gun3	uen	3	人辰		2
+禺	yu2	v	2	一七	yu4	2
+丿	pie3	ie	3	乜斜	yi4	2
+匕	bi3	i	3	一七	pin4	2
+乇	tuo1	uo	1	梭波	zhe2	2
+夭	yao1	iao	1	遥条	wo4 wai1	2
+爻	yao2	iao	2	遥条	xiao4	2
+卮	zhi1	-i	1	一七		2
+氐	di1	i	1	一七	di3 zhi1	2
+囟	xin4	in	4	人辰		2
+胤	yin4	in	4	人辰		2
+馗	kui2	uei	2	灰堆	qiu2	2
+毓	yu4	v	4	一七		2
+睾	gao1	ao	1	遥条	hao4	2
+鼗	tao2	ao	2	遥条		2
+丶	zhu3	u	3	姑苏		2
+亟	ji2	i	2	一七	qi4	2
+鼐	nai4	ai	4	怀来		2
+乜	mie1	ie	1	乜斜	nie4	2
+乩	ji1	i	1	一七		2
+亓	qi2	i	2	一七		2
+芈	mi3	i	3	一七		2
+孛	bei4	ei	4	灰堆	bo2	2
+啬	se4	e	4	梭波		2
+嘏	gu3	u	3	姑苏	jia3	2
+仄	ze4	e	4	梭波		2
+厍	she4	e	4	梭波		2
+厝	cuo4	uo	4	梭波	ji2	2
+厣	yan3	ian	3	言前		2
+厥	jue2	ve	2	乜斜		2
+厮	si1	-i	1	一七		2
+靥	ye4	ie	4	乜斜		2
+赝	yan4	ian	4	言前		2
+匚	fang1	ang	1	江阳	fang4	2
+叵	po3	o	3	梭波		2
+匦	gui3	uei	3	灰堆		2
+匮	kui4	uei	4	灰堆	gui4	2
+匾	bian3	ian	3	言前		2
+赜	ze2	e	2	梭波		2
+卦	gua4	ua	4	发花		2
+卣	you3	iou	3	由求		2
+刂	dao1	ao	1	遥条		2
+刈	yi4	i	4	一七		2
+刎	wen3	uen	3	人辰		2
+刭	jing3	ing	3	中东		2
+刳	ku1	u	1	姑苏	kou1	2
+刿	gui4	uei	4	灰堆		2
+剀	kai3	ai	3	怀来		2
+剌	la2	a	2	发花	la4	2
+剞	ji1	i	1	一七		2
+剡	shan4	an	4	言前	yan3	2
+剜	wan1	uan	1	言前		2
+蒯	kuai3	uai	3	怀来	kuai4	2
+剽	piao1	iao	1	遥条	piao4 piao2 biao3 biao1	2
+劂	jue2	ve	2	乜斜		2
+劁	qiao1	iao	1	遥条	qiao2	2
+劐	huo1	uo	1	梭波	huo4 hua2	2
+劓	yi4	i	4	一七		2
+冂	jiong1	iong	1	中东	jiong3	2
+罔	wang3	uang	3	江阳	wang2	2
+亻	ren2	en	2	人辰		2
+仃	ding1	ing	1	中东	ding3	2
+仉	zhang3	ang	3	江阳		2
+仂	le4	e	4	梭波	li4	2
+仨	sa1	a	1	发花		2
+仡	ge1	e	1	梭波	yi4 wu4	2
+仫	mu4	u	4	姑苏		2
+仞	ren4	en	4	人辰		2
+伛	yu3	v	3	一七		2
+仳	pi3	i	3	一七	pi2 bi4	2
+伢	ya2	ia	2	发花		2
+佤	wa3	ua	3	发花		2
+仵	wu3	u	3	姑苏		2
+伥	chang1	ang	1	江阳		2
+伧	cang1	ang	1	江阳	chen5	2
+伉	kang4	ang	4	江阳	gang1 kang3	2
+伫	zhu4	u	4	姑苏		2
+佞	ning4	ing	4	中东		2
+佧	ka3	a	3	发花		2
+攸	you1	iou	1	由求		2
+佚	yi4	i	4	一七	die2	2
+佝	gou1	ou	1	由求	kou4 ju1	2
+佟	tong2	ong	2	中东		2
+佗	tuo2	uo	2	梭波	tuo1 tuo4 yi2	2
+伲	ni4	i	4	一七	ni2 ni3	2
+伽	ga1	a	1	发花	jia1 qie2	2
+佶	ji2	i	2	一七		2
+佴	er4	er	4	一七	nai4	2
+侑	you4	iou	4	由求		2
+侉	kua3	ua	3	发花	hua2 e4 wu2	2
+侃	kan3	an	3	言前		2
+侏	zhu1	u	1	姑苏	zhou1	2
+佾	yi4	i	4	一七		2
+佻	tiao1	iao	1	遥条	tiao2 tiao4 diao3 yao2 dao4 zhao4	2
+侪	chai2	ai	2	怀来		2
+佼	jiao3	iao	3	遥条	jiao1 xiao2	2
+侬	nong2	ong	2	中东		2
+侔	mou2	ou	2	由求	mao2	2
+俦	chou2	ou	2	由求		2
+俨	yan3	ian	3	言前		2
+俪	li4	i	4	一七		2
+俅	qiu2	iou	2	由求		2
+俚	li3	i	3	一七	li4	2
+俣	yu3	v	3	一七		2
+俜	ping1	ing	1	中东		2
+俑	yong3	iong	3	中东		2
+俟	qi2	i	2	一七	si4	2
+俸	feng4	eng	4	中东	beng3	2
+倩	qian4	ian	4	言前	qing4	2
+偌	ruo4	uo	4	梭波	re4	2
+俳	pai2	ai	2	怀来		2
+倬	zhuo1	uo	1	梭波		2
+倏	shu1	u	1	姑苏		2
+倮	luo3	uo	3	梭波		2
+倭	wo1	uo	1	梭波	wei1 wo3	2
+俾	bi3	i	3	一七	bi4 bei1 pi4	2
+倜	ti4	i	4	一七	diao4 zhou1	2
+倌	guan1	uan	1	言前		2
+倥	kong1	ong	1	中东	kong3	2
+倨	ju4	v	4	一七		2
+偾	fen4	en	4	人辰		2
+偃	yan3	ian	3	言前		2
+偕	xie2	ie	2	乜斜	jie1	2
+偈	ji4	i	4	一七	jie2 qi4	2
+偎	wei1	uei	1	灰堆		2
+偬	zong3	ong	3	中东	cong1	2
+偻	lou2	ou	2	由求	lv3	2
+傥	tang3	ang	3	江阳		2
+傧	bin1	in	1	人辰		2
+傩	nuo2	uo	2	梭波		2
+傺	chi4	-i	4	一七		2
+僖	xi1	i	1	一七		2
+儆	jing3	ing	3	中东		2
+僭	jian4	ian	4	言前	zen4	2
+僬	jiao1	iao	1	遥条	jiao4 jiao3	2
+僦	jiu4	iou	4	由求		2
+僮	tong2	ong	2	中东	zhuang4 chong4	2
+儇	xuan1	van	1	言前	xuan2	2
+儋	dan1	an	1	言前	dan4 shan4	2
+仝	tong2	ong	2	中东		2
+氽	tun3	uen	3	人辰	qiu2	2
+佘	she2	e	2	梭波		2
+佥	qian1	ian	1	言前		2
+俎	zu3	u	3	姑苏		2
+龠	yue4	ve	4	乜斜		2
+汆	cuan1	uan	1	言前		2
+籴	di2	i	2	一七	za2	2
+兮	xi1	i	1	一七		2
+巽	xun4	vn	4	人辰	zhuan4	2
+黉	hong2	ong	2	中东		2
+馘	guo2	uo	2	梭波	xu4	2
+冁	chan3	an	3	言前		2
+夔	kui2	uei	2	灰堆		2
+勹	bao1	ao	1	遥条		2
+匍	pu2	u	2	姑苏		2
+訇	hong1	ong	1	中东	jun4 heng1	2
+匐	fu2	u	2	姑苏		2
+凫	fu2	u	2	姑苏		2
+夙	su4	u	4	姑苏		2
+兕	si4	-i	4	一七		2
+亠	tou2	ou	2	由求		2
+兖	yan3	ian	3	言前		2
+亳	bo2	o	2	梭波		2
+衮	gun3	uen	3	人辰		2
+袤	mao4	ao	4	遥条	mou2	2
+亵	xie4	ie	4	乜斜		2
+脔	luan2	uan	2	言前	ji1	2
+裒	pou2	ou	2	由求	bao1	2
+禀	bing3	ing	3	中东		2
+嬴	ying2	ing	2	中东		2
+蠃	luo3	uo	3	梭波	luo2 guo3	2
+羸	lei2	ei	2	灰堆	lian2	2
+冫	bing1	ing	1	中东		2
+冱	hu4	u	4	姑苏		2
+冽	lie4	ie	4	乜斜		2
+冼	xian3	ian	3	言前	sheng3	2
+凇	song1	ong	1	中东		2
+冖	mi4	i	4	一七		2
+冢	zhong3	ong	3	中东		2
+冥	ming2	ing	2	中东	mian2 mian4	2
+讠	yan2	ian	2	言前		2
+讦	jie2	ie	2	乜斜		2
+讧	hong4	ong	4	中东		2
+讪	shan4	an	4	言前		2
+讴	ou1	ou	1	由求		2
+讵	ju4	v	4	一七		2
+讷	ne4	e	4	梭波		2
+诂	gu3	u	3	姑苏		2
+诃	he1	e	1	梭波		2
+诋	di3	i	3	一七		2
+诏	zhao4	ao	4	遥条		2
+诎	qu1	v	1	一七		2
+诒	yi2	i	2	一七		2
+诓	kuang1	uang	1	江阳		2
+诔	lei3	ei	3	灰堆		2
+诖	gua4	ua	4	发花		2
+诘	ji2	i	2	一七	jie2	2
+诙	hui1	uei	1	灰堆		2
+诜	shen1	en	1	人辰		2
+诟	gou4	ou	4	由求		2
+诠	quan2	van	2	言前		2
+诤	zheng4	eng	4	中东		2
+诨	hun4	uen	4	人辰		2
+诩	xu3	v	3	一七		2
+诮	qiao4	iao	4	遥条		2
+诰	gao4	ao	4	遥条		2
+诳	kuang2	uang	2	江阳		2
+诶	ei2	ei	2	灰堆		2
+诹	zou1	ou	1	由求		2
+诼	zhuo2	uo	2	梭波		2
+诿	wei3	uei	3	灰堆		2
+谀	yu2	v	2	一七		2
+谂	shen3	en	3	人辰		2
+谄	chan3	an	3	言前		2
+谇	sui4	uei	4	灰堆		2
+谌	chen2	en	2	人辰		2
+谏	jian4	ian	4	言前		2
+谑	xue4	ve	4	乜斜		2
+谒	ye4	ie	4	乜斜		2
+谔	e4	e	4	梭波		2
+谕	yu4	v	4	一七		2
+谖	xuan1	van	1	言前		2
+谙	an1	an	1	言前		2
+谛	di4	i	4	一七		2
+谘	zi1	-i	1	一七		2
+谝	pian2	ian	2	言前	pian3	2
+谟	mo2	o	2	梭波		2
+谠	dang3	ang	3	江阳		2
+谡	su4	u	4	姑苏		2
+谥	shi4	-i	4	一七		2
+谧	mi4	i	4	一七		2
+谪	zhe2	e	2	梭波		2
+谫	jian3	ian	3	言前		2
+谮	zen4	en	4	人辰		2
+谯	qiao2	iao	2	遥条	qiao4	2
+谲	jue2	ve	2	乜斜		2
+谳	yan4	ian	4	言前		2
+谵	zhan1	an	1	言前		2
+谶	chen4	en	4	人辰		2
+卩	jie2	ie	2	乜斜		2
+卺	jin3	in	3	人辰		2
+阝	fu4	u	4	姑苏		2
+阢	wu4	u	4	姑苏	wei2	2
+阡	qian1	ian	1	言前		2
+阱	jing3	ing	3	中东		2
+阪	ban3	an	3	言前		2
+阽	dian4	ian	4	言前	yan2	2
+阼	zuo4	uo	4	梭波		2
+陂	bei1	ei	1	灰堆	pi2 bi4 po1	2
+陉	xing2	ing	2	中东		2
+陔	gai1	ai	1	怀来		2
+陟	zhi4	-i	4	一七	de2	2
+陧	nie4	ie	4	乜斜		2
+陬	zou1	ou	1	由求	zhe2	2
+陲	chui2	uei	2	灰堆		2
+陴	pi2	i	2	一七	bi4	2
+隈	wei1	uei	1	灰堆		2
+隍	huang2	uang	2	江阳		2
+隗	kui2	uei	2	灰堆	wei3 gui1	2
+隰	xi2	i	2	一七	xie4	2
+邗	han2	an	2	言前		2
+邛	qiong2	iong	2	中东		2
+邝	kuang4	uang	4	江阳		2
+邙	mang2	ang	2	江阳		2
+邬	wu1	u	1	姑苏		2
+邡	fang1	ang	1	江阳	fang4	2
+邴	bing3	ing	3	中东		2
+邳	pi1	i	1	一七		2
+邶	bei4	ei	4	灰堆		2
+邺	ye4	ie	4	乜斜	qiu1	2
+邸	di3	i	3	一七		2
+邰	tai2	ai	2	怀来		2
+郏	jia2	ia	2	发花		2
+郅	zhi4	-i	4	一七	ji2	2
+邾	zhu1	u	1	姑苏		2
+郐	kuai4	uai	4	怀来		2
+郄	qie4	ie	4	乜斜	xi4	2
+郇	huan2	uan	2	言前	xun2	2
+郓	yun4	vn	4	人辰		2
+郦	li4	i	4	一七		2
+郢	ying3	ing	3	中东	cheng2	2
+郜	gao4	ao	4	遥条		2
+郗	xi1	i	1	一七	chi1	2
+郛	fu2	u	2	姑苏		2
+郫	pi2	i	2	一七		2
+郯	tan2	an	2	言前		2
+郾	yan3	ian	3	言前	yan1	2
+鄄	juan4	van	4	言前		2
+鄢	yan1	ian	1	言前		2
+鄞	yin2	in	2	人辰		2
+鄣	zhang1	ang	1	江阳	zhang4	2
+鄱	po2	o	2	梭波	pi2 pan2	2
+鄯	shan4	an	4	言前		2
+鄹	zou1	ou	1	由求	ju4	2
+酃	ling2	ing	2	中东		2
+酆	feng1	eng	1	中东		2
+刍	chu2	u	2	姑苏		2
+奂	huan4	uan	4	言前		2
+劢	mai4	ai	4	怀来		2
+劬	qu2	v	2	一七		2
+劭	shao4	ao	4	遥条		2
+劾	he2	e	2	梭波	kai4	2
+哿	ge3	e	3	梭波		2
+勐	meng3	eng	3	中东		2
+勖	xu4	v	4	一七	mao4	2
+勰	xie2	ie	2	乜斜		2
+叟	sou3	ou	3	由求	sou1 xiao1	2
+燮	xie4	ie	4	乜斜		2
+矍	jue2	ve	2	乜斜		2
+廴	yin3	in	3	人辰	yin4	2
+凵	qian3	ian	3	言前	kan3	2
+凼	dang4	ang	4	江阳		2
+鬯	chang4	ang	4	江阳		2
+厶	si1	-i	1	一七	mou3	2
+弁	bian4	ian	4	言前	pan2	2
+畚	ben3	en	3	人辰		2
+巯	qiu2	iou	2	由求		2
+坌	ben4	en	4	人辰		2
+垩	e4	e	4	梭波	sheng4	2
+垡	fa2	a	2	发花		2
+塾	shu2	u	2	姑苏		2
+墼	ji1	i	1	一七		2
+壅	yong1	iong	1	中东	weng4	2
+壑	he4	e	4	梭波	huo4	2
+圩	wei2	uei	2	灰堆	xu1 yu2	2
+圬	wu1	u	1	姑苏		2
+圪	ge1	e	1	梭波	yi4	2
+圳	zhen4	en	4	人辰	quan3 chou2 huai2	2
+圹	kuang4	uang	4	江阳		2
+圮	pi3	i	3	一七		2
+圯	yi2	i	2	一七		2
+坜	li4	i	4	一七		2
+圻	qi2	i	2	一七	yin2	2
+坂	ban3	an	3	言前		2
+坩	gan1	an	1	言前		2
+垅	long3	ong	3	中东		2
+坫	dian4	ian	4	言前	zhen1	2
+垆	lu2	u	2	姑苏		2
+坼	che4	e	4	梭波		2
+坻	chi2	-i	2	一七	di3	2
+坨	tuo2	uo	2	梭波	yi2	2
+坭	ni2	i	2	一七		2
+坶	mu3	u	3	姑苏	mu4 mei2	2
+坳	ao4	ao	4	遥条	ao1 you3	2
+垭	ya1	ia	1	发花		2
+垤	die2	ie	2	乜斜		2
+垌	dong4	ong	4	中东	tong2 tong3	2
+垲	kai3	ai	3	怀来		2
+埏	shan1	an	1	言前	yan2	2
+垧	shang3	ang	3	江阳	jiong1	2
+垴	nao3	ao	3	遥条		2
+垓	gai1	ai	1	怀来		2
+垠	yin2	in	2	人辰	ken4	2
+埕	cheng2	eng	2	中东		2
+埘	shi2	-i	2	一七		2
+埚	guo1	uo	1	梭波		2
+埙	xun1	vn	1	人辰		2
+埒	lie4	ie	4	乜斜		2
+垸	yuan4	van	4	言前	huan2	2
+埴	zhi2	-i	2	一七		2
+埯	an3	an	3	言前	yan3	2
+埸	yi4	i	4	一七		2
+埤	pi2	i	2	一七	pi4 bi4 bei1	2
+埝	nian4	ian	4	言前	dian4 nie4	2
+堋	peng2	eng	2	中东	beng4 peng1 ping1	2
+堍	tu4	u	4	姑苏		2
+埽	sao4	ao	4	遥条	sao3	2
+埭	dai4	ai	4	怀来		2
+堀	ku1	u	1	姑苏		2
+堞	die2	ie	2	乜斜		2
+堙	yin1	in	1	人辰		2
+塄	leng2	eng	2	中东		2
+堠	hou4	ou	4	由求		2
+塥	ge2	e	2	梭波		2
+塬	yuan2	van	2	言前		2
+墁	man4	an	4	言前		2
+墉	yong1	iong	1	中东		2
+墚	liang2	iang	2	江阳		2
+墀	chi2	-i	2	一七		2
+馨	xin1	in	1	人辰		2
+鼙	pi2	i	2	一七		2
+懿	yi4	i	4	一七	yi1	2
+艹	cao3	ao	3	遥条		2
+艽	jiao1	iao	1	遥条	qiu2	2
+艿	nai3	ai	3	怀来	reng2 reng4	2
+芏	du4	u	4	姑苏		2
+芊	qian1	ian	1	言前	qian4	2
+芨	ji1	i	1	一七		2
+芄	wan2	uan	2	言前		2
+芎	qiong1	iong	1	中东	xiong1	2
+芑	qi3	i	3	一七		2
+芗	xiang1	iang	1	江阳		2
+芙	fu2	u	2	姑苏		2
+芫	yan2	ian	2	言前	yuan2	2
+芸	yun2	vn	2	人辰	yun4	2
+芾	fei4	ei	4	灰堆	fu2	2
+芰	ji4	i	4	一七		2
+苈	li4	i	4	一七		2
+苊	e4	e	4	梭波		2
+苣	ju4	v	4	一七	qu3	2
+芘	pi2	i	2	一七	bi3 bi4	2
+芷	zhi3	-i	3	一七		2
+芮	rui4	uei	4	灰堆	ruo4	2
+苋	xian4	ian	4	言前		2
+苌	chang2	ang	2	江阳		2
+苁	cong1	ong	1	中东		2
+芩	qin2	in	2	人辰	yin2	2
+芴	wu4	u	4	姑苏	hu1	2
+芡	qian4	ian	4	言前		2
+芪	qi2	i	2	一七	chi2	2
+芟	shan1	an	1	言前	wei3	2
+苄	bian4	ian	4	言前		2
+苎	zhu4	u	4	姑苏		2
+芤	kou1	ou	1	由求		2
+苡	yi3	i	3	一七		2
+茉	mo4	o	4	梭波		2
+苷	gan1	an	1	言前		2
+苤	pie3	ie	3	乜斜	pi1	2
+茏	long2	ong	2	中东		2
+茇	ba2	a	2	发花	pei4 fei4	2
+苜	mu4	u	4	姑苏		2
+苴	ju1	v	1	一七	cha2 zha3 zu1 jie1 bao1 xie2	2
+苒	ran3	an	3	言前		2
+苘	qing3	ing	3	中东		2
+茌	chi2	-i	2	一七		2
+苻	fu2	u	2	姑苏	pu2	2
+苓	ling2	ing	2	中东	lian2	2
+茑	niao3	iao	3	遥条		2
+茚	yin4	in	4	人辰		2
+茆	mao2	ao	2	遥条	mao3	2
+茔	ying2	ing	2	中东		2
+茕	qiong2	iong	2	中东		2
+苠	min2	in	2	人辰		2
+苕	shao2	ao	2	遥条	tiao2	2
+茜	qian4	ian	4	言前	xi1	2
+荑	ti2	i	2	一七	yi2	2
+荛	rao2	ao	2	遥条		2
+荜	bi4	i	4	一七		2
+茈	ci2	-i	2	一七	zi3 ci3 chai2	2
+莒	ju3	v	3	一七		2
+茼	tong2	ong	2	中东		2
+茴	hui2	uei	2	灰堆		2
+茱	zhu1	u	1	姑苏		2
+莛	ting2	ing	2	中东	ting3	2
+荞	qiao2	iao	2	遥条		2
+茯	fu2	u	2	姑苏		2
+荏	ren3	en	3	人辰		2
+荇	xing4	ing	4	中东		2
+荃	quan2	van	2	言前	chuo4	2
+荟	hui4	uei	4	灰堆		2
+荀	xun2	vn	2	人辰		2
+茗	ming2	ing	2	中东		2
+荠	ji4	i	4	一七	qi2	2
+茭	jiao1	iao	1	遥条	xiao4 qiao4	2
+茺	chong1	ong	1	中东		2
+茳	jiang1	iang	1	江阳		2
+荦	luo4	uo	4	梭波		2
+荥	xing2	ing	2	中东	ying2	2
+荨	xun2	vn	2	人辰	qian2	2
+茛	gen4	en	4	人辰	jian4	2
+荩	jin4	in	4	人辰		2
+荬	mai3	ai	3	怀来		2
+荪	sun1	uen	1	人辰		2
+荭	hong2	ong	2	中东		2
+荮	zhou4	ou	4	由求		2
+莰	kan3	an	3	言前		2
+荸	bi2	i	2	一七		2
+莳	shi2	-i	2	一七	shi4	2
+莴	wo1	uo	1	梭波		2
+莠	you3	iou	3	由求	xiu4	2
+莪	e2	e	2	梭波		2
+莓	mei2	ei	2	灰堆		2
+莜	you2	iou	2	由求	diao4 di2	2
+莅	li4	i	4	一七		2
+荼	tu2	u	2	姑苏	cha2 ye2 shu1	2
+莶	xian1	ian	1	言前		2
+莩	fu2	u	2	姑苏	piao3	2
+荽	sui1	uei	1	灰堆	wei3	2
+莸	you2	iou	2	由求		2
+荻	di2	i	2	一七		2
+莘	shen1	en	1	人辰	xin1	2
+莞	guan3	uan	3	言前	wan3 guan1	2
+莨	lang4	ang	4	江阳	liang2 lang2	2
+莺	ying1	ing	1	中东		2
+莼	chun2	uen	2	人辰		2
+菁	jing1	ing	1	中东		2
+萁	qi2	i	2	一七	ji1	2
+菥	xi1	i	1	一七	si1	2
+菘	song1	ong	1	中东		2
+堇	jin3	in	3	人辰	qin2 jin4	2
+萘	nai4	ai	4	怀来		2
+萋	qi1	i	1	一七		2
+菝	ba2	a	2	发花		2
+菽	shu1	u	1	姑苏	jiao1	2
+菖	chang1	ang	1	江阳		2
+萜	tie1	ie	1	乜斜		2
+萸	yu2	v	2	一七		2
+萑	huan2	uan	2	言前	zhui1	2
+萆	bi4	i	4	一七	pi4 bei1 ba2	2
+菔	fu2	u	2	姑苏		2
+菟	tu2	u	2	姑苏	tu4	2
+萏	dan4	an	4	言前		2
+萃	cui4	uei	4	灰堆		2
+菸	yan1	ian	1	言前	yu1 yu4	2
+菹	ju1	v	1	一七	zu1 ju4	2
+菪	dang4	ang	4	江阳		2
+菅	jian1	ian	1	言前	guan1	2
+菀	wan3	uan	3	言前	yu4 yun4	2
+萦	ying2	ing	2	中东		2
+菰	gu1	u	1	姑苏		2
+菡	han4	an	4	言前		2
+葜	qia1	ia	1	发花		2
+葑	feng1	eng	1	中东	feng4	2
+葚	ren4	en	4	人辰	shen4	2
+葙	xiang1	iang	1	江阳		2
+葳	wei1	uei	1	灰堆		2
+蒇	chan3	an	3	言前		2
+蒈	kai3	ai	3	怀来		2
+葺	qi4	i	4	一七		2
+蒉	kui4	uei	4	灰堆		2
+葸	xi3	i	3	一七		2
+萼	e4	e	4	梭波		2
+葆	bao3	ao	3	遥条	bao1	2
+葩	pa1	a	1	发花		2
+葶	ting2	ing	2	中东	ding3	2
+蒌	lou2	ou	2	由求		2
+蒎	pai4	ai	4	怀来		2
+萱	xuan1	van	1	言前		2
+葭	jia1	ia	1	发花	xia2	2
+蓁	zhen1	en	1	人辰	qin2	2
+蓍	shi1	-i	1	一七		2
+蓐	ru4	u	4	姑苏		2
+蓦	mo4	o	4	梭波		2
+蒽	en1	en	1	人辰		2
+蓓	bei4	ei	4	灰堆		2
+蓊	weng3	ueng	3	中东		2
+蒿	hao1	ao	1	遥条	gao3	2
+蒺	ji2	i	2	一七		2
+蓠	li2	i	2	一七		2
+蒡	bang4	ang	4	江阳	pang2	2
+蒹	jian1	ian	1	言前		2
+蒴	shuo4	uo	4	梭波		2
+蒗	lang4	ang	4	江阳		2
+蓥	ying2	ing	2	中东		2
+蓣	yu4	v	4	一七		2
+蔌	su4	u	4	姑苏		2
+甍	meng2	eng	2	中东		2
+蔸	dou1	ou	1	由求		2
+蓰	xi3	i	3	一七		2
+蔹	lian3	ian	3	言前		2
+蔟	cu4	u	4	姑苏	cou4 chuo4	2
+蔺	lin4	in	4	人辰		2
+蕖	qu2	v	2	一七		2
+蔻	kou4	ou	4	由求		2
+蓿	xu5	v	5	一七	su4	2
+蓼	liao3	iao	3	遥条	lu4 lao3 liu3	2
+蕙	hui4	uei	4	灰堆		2
+蕈	xun4	vn	4	人辰	tan2	2
+蕨	jue2	ve	2	乜斜		2
+蕤	rui2	uei	2	灰堆		2
+蕞	zui4	uei	4	灰堆	jue2 zhuo2	2
+蕺	ji2	i	2	一七	qie4	2
+瞢	meng2	eng	2	中东	mang2 meng4	2
+蕃	fan1	an	1	言前	bo1 fan2 pi2	2
+蕲	qi2	i	2	一七		2
+蕻	hong2	ong	2	中东	hong4	2
+薤	xie4	ie	4	乜斜		2
+薨	hong1	ong	1	中东		2
+薇	wei1	uei	1	灰堆		2
+薏	yi4	i	4	一七		2
+蕹	weng4	ueng	4	中东	yong1	2
+薮	sou3	ou	3	由求		2
+薜	bi4	i	4	一七	bo4 bo2 bai4 pi4	2
+薅	hao1	ao	1	遥条		2
+薹	tai2	ai	2	怀来		2
+薷	ru2	u	2	姑苏		2
+薰	xun1	vn	1	人辰		2
+藓	xian3	ian	3	言前		2
+藁	gao3	ao	3	遥条		2
+藜	li2	i	2	一七		2
+藿	huo4	uo	4	梭波	he2	2
+蘧	qu2	v	2	一七	ju4	2
+蘅	heng2	eng	2	中东		2
+蘩	fan2	an	2	言前		2
+蘖	nie4	ie	4	乜斜	bo4	2
+蘼	mi2	i	2	一七		2
+廾	gong3	ong	3	中东		2
+弈	yi4	i	4	一七		2
+夼	kuang3	uang	3	江阳		2
+奁	lian2	ian	2	言前		2
+耷	da1	a	1	发花	zhe2	2
+奕	yi4	i	4	一七		2
+奚	xi1	i	1	一七		2
+奘	zang4	ang	4	江阳	zhuang3	2
+匏	pao2	ao	2	遥条		2
+尢	you2	iou	2	由求	wang1	2
+尥	liao4	iao	4	遥条	niao3	2
+尬	ga4	a	4	发花		2
+尴	gan1	an	1	言前		2
+扌	shou5	ou	5	由求		2
+扪	men2	en	2	人辰		2
+抟	tuan2	uan	2	言前		2
+抻	chen1	en	1	人辰	shen1	2
+拊	fu3	u	3	姑苏	fu1 bu3	2
+拚	pan4	an	4	言前	bian4 fen4 fan1 pin1	2
+拗	ao3	ao	3	遥条	ao4 niu4 yu4	2
+拮	jie2	ie	2	乜斜	jia2	2
+挢	jiao3	iao	3	遥条		2
+拶	za1	a	1	发花	zan3	2
+挹	yi4	i	4	一七		2
+捋	lv3	v	3	一七	luo1	2
+捃	jun4	vn	4	人辰		2
+掭	tian4	ian	4	言前		2
+揶	ye2	ie	2	乜斜		2
+捱	ai2	ai	2	怀来	ai1	2
+捺	na4	a	4	发花		2
+掎	ji3	i	3	一七	yi3	2
+掴	guai1	uai	1	怀来	guo2	2
+捭	bai3	ai	3	怀来	ba1 bi3	2
+掬	ju1	v	1	一七		2
+掊	pou2	ou	2	由求	pou3 fu4 pei2	2
+捩	lie4	ie	4	乜斜	li4	2
+掮	qian2	ian	2	言前		2
+掼	guan4	uan	4	言前		2
+揲	die2	ie	2	乜斜	she2 ye4	2
+揸	zha1	a	1	发花		2
+揠	ya4	ia	4	发花		2
+揿	qin4	in	4	人辰		2
+揄	yu2	v	2	一七	chou1 you2 shu1 yao2	2
+揞	an3	an	3	言前	yan4 ye4	2
+揎	xuan1	van	1	言前		2
+摒	bing3	ing	3	中东	bing4	2
+揆	kui2	uei	2	灰堆		2
+掾	yuan4	van	4	言前	chuan2	2
+摅	shu1	u	1	姑苏		2
+摁	en4	en	4	人辰		2
+搋	chuai1	uai	1	怀来	chi3 yi2	2
+搛	jian1	ian	1	言前	lian2	2
+搠	shuo4	uo	4	梭波		2
+搌	zhan3	an	3	言前		2
+搦	nuo4	uo	4	梭波		2
+搡	sang3	ang	3	江阳		2
+摞	luo4	uo	4	梭波		2
+撄	ying1	ing	1	中东		2
+摭	zhi2	-i	2	一七		2
+撖	han4	an	4	言前	qian3	2
+摺	zhe2	e	2	梭波	la1 xie2	2
+撷	xie2	ie	2	乜斜		2
+撸	lu1	u	1	姑苏		2
+撙	zun3	uen	3	人辰		2
+撺	cuan1	uan	1	言前		2
+擀	gan3	an	3	言前		2
+擐	huan4	uan	4	言前	juan3 xuan1	2
+擗	pi3	i	3	一七	bo4	2
+擤	xing3	ing	3	中东		2
+擢	zhuo2	uo	2	梭波		2
+攉	huo1	uo	1	梭波	huo4 que4	2
+攥	zuan4	uan	4	言前		2
+攮	nang3	ang	3	江阳		2
+弋	yi4	i	4	一七		2
+忒	te4	e	4	梭波	tui1 tei1	2
+甙	dai4	ai	4	怀来		2
+弑	shi4	-i	4	一七		2
+卟	bu3	u	3	姑苏	ji1	2
+叱	chi4	-i	4	一七	hua4 e2	2
+叽	ji1	i	1	一七	jiao4	2
+叩	kou4	ou	4	由求		2
+叨	dao1	ao	1	遥条	dao2 tao1	2
+叻	le4	e	4	梭波	li4	2
+吒	zha1	a	1	发花	zha4	2
+吖	ya1	ia	1	发花	a1	2
+吆	yao1	iao	1	遥条		2
+呋	fu1	u	1	姑苏		2
+呒	wu3	u	3	姑苏	m2	2
+呓	yi4	i	4	一七		2
+呔	dai1	ai	1	怀来	tai3	2
+呖	li4	i	4	一七		2
+呃	e4	e	4	梭波	e5 ai4	2
+吡	bi3	i	3	一七	bi4 pi3	2
+呗	bei5	ei	5	灰堆	bai4	2
+呙	guo1	uo	1	梭波		2
+吣	qin4	in	4	人辰		2
+吲	yin3	in	3	人辰	shen3	2
+咂	za1	a	1	发花		2
+咔	ka1	a	1	发花	ka3 nong4	2
+呷	ga1	a	1	发花	xia1 xia2 jia3	2
+呱	gu1	u	1	姑苏	gua1 gua3	2
+呤	ling4	ing	4	中东	ling2	2
+咚	dong1	ong	1	中东		2
+咛	ning2	ing	2	中东		2
+咄	duo1	uo	1	梭波		2
+呶	nao2	ao	2	遥条	na2 nu3	2
+呦	you1	iou	1	由求		2
+咝	si1	-i	1	一七		2
+哐	kuang1	uang	1	江阳	qiang1	2
+咭	ji1	i	1	一七	xi1 qia4	2
+哂	shen3	en	3	人辰		2
+咴	hui1	uei	1	灰堆	hai2	2
+哒	da2	a	2	发花	da1	2
+咧	lie3	ie	3	乜斜	lie1 lie4 lie2 lie5	2
+咦	yi2	i	2	一七	xi1	2
+哓	xiao1	iao	1	遥条		2
+哔	bi4	i	4	一七		2
+呲	ci1	-i	1	一七	ci2 zi1	2
+咣	guang1	uang	1	江阳	gong1	2
+哕	hui4	uei	4	灰堆	yue3	2
+咻	xiu1	iou	1	由求	xu3 xiao1 xu4	2
+咿	yi1	i	1	一七		2
+哌	pai4	ai	4	怀来	gu1	2
+哙	kuai4	uai	4	怀来		2
+哚	duo3	uo	3	梭波		2
+哜	ji4	i	4	一七		2
+咩	mie1	ie	1	乜斜	mie5	2
+咪	mi1	i	1	一七	mi3 mie1 mai3	2
+咤	zha4	a	4	发花		2
+哝	nong2	ong	2	中东		2
+哏	gen2	en	2	人辰	hen3 n4	2
+哞	mou1	ou	1	由求		2
+唛	ma4	a	4	发花	mai4	2
+哧	chi1	-i	1	一七	xia4 he4	2
+唠	lao2	ao	2	遥条	lao4	2
+哽	geng3	eng	3	中东	ying3 ying4 ng2 n2	2
+唔	wu2	u	2	姑苏	wu4 ng2 m2 n2	2
+哳	zha1	a	1	发花		2
+唢	suo3	uo	3	梭波		2
+唣	zao4	ao	4	遥条		2
+唏	xi1	i	1	一七	xie4	2
+唑	zuo4	uo	4	梭波	shi4	2
+唧	ji1	i	1	一七	jie2	2
+唪	feng3	eng	3	中东	beng3	2
+啧	ze2	e	2	梭波		2
+喏	nuo4	uo	4	梭波	re3	2
+喵	miao1	iao	1	遥条		2
+啉	lin2	in	2	人辰	lan2 len4	2
+啭	zhuan4	uan	4	言前		2
+啁	zhao1	ao	1	遥条	zhou1 dao1 tiao2 diao4	2
+啕	tao2	ao	2	遥条		2
+唿	hu1	u	1	姑苏		2
+啐	cui4	uei	4	灰堆	zu2 za2 e4 chuai4	2
+唼	sha4	a	4	发花	qie4	2
+唷	yo1	io	1	梭波	yu4	2
+啖	dan4	an	4	言前		2
+啵	bo1	o	1	梭波	bo5	2
+啶	ding4	ing	4	中东		2
+啷	lang1	ang	1	江阳		2
+唳	li4	i	4	一七		2
+唰	shua1	ua	1	发花		2
+啜	chuai4	uai	4	怀来	chuo4 zhuo2	2
+喋	die2	ie	2	乜斜	zha2 qie4	2
+嗒	da1	a	1	发花	ta4 da5	2
+喃	nan2	an	2	言前	nan3	2
+喱	li2	i	2	一七		2
+喹	kui2	uei	2	灰堆		2
+喈	jie1	ie	1	乜斜	xie4	2
+喁	yong2	iong	2	中东	yu2	2
+喟	kui4	uei	4	灰堆	huai4	2
+啾	jiu1	iou	1	由求		2
+嗖	sou1	ou	1	由求	su4 sou4	2
+喑	yin1	in	1	人辰	yin3 yin4	2
+啻	chi4	-i	4	一七	di4	2
+嗟	jie1	ie	1	乜斜	jie4 jue1	2
+喽	lou2	ou	2	由求	lou5	2
+喾	ku4	u	4	姑苏		2
+喔	o1	o	1	梭波	wo1 wu1 o5 o4	2
+喙	hui4	uei	4	灰堆	zhou4	2
+嗪	qin2	in	2	人辰		2
+嗷	ao2	ao	2	遥条		2
+嗉	su4	u	4	姑苏		2
+嘟	du1	u	1	姑苏		2
+嗑	ke1	e	1	梭波	ke4 he2 xia2	2
+嗫	nie4	ie	4	乜斜		2
+嗬	he1	e	1	梭波		2
+嗔	chen1	en	1	人辰	tian2	2
+嗦	suo5	uo	5	梭波	suo1	2
+嗝	ge2	e	2	梭波		2
+嗄	a2	a	2	发花	sha4 a5 xia4	2
+嗥	hao2	ao	2	遥条		2
+嗲	die1	ie	1	乜斜	dia3	2
+嗳	ai1	ai	1	怀来	ai3 ai4	2
+嗌	ai4	ai	4	怀来	yi4 wo4	2
+嗍	suo1	uo	1	梭波	shuo4	2
+嗨	hai1	ai	1	怀来	hei1	2
+嗵	tong1	ong	1	中东		2
+嗤	chi1	-i	1	一七		2
+辔	pei4	ei	4	灰堆		2
+嘞	lei5	ei	5	灰堆	le1	2
+嘈	cao2	ao	2	遥条		2
+嘌	piao4	iao	4	遥条	piao1	2
+嘁	qi1	i	1	一七	zu2 za1	2
+嘤	ying1	ing	1	中东		2
+嘣	beng1	eng	1	中东		2
+嗾	sou3	ou	3	由求		2
+嘀	di2	i	2	一七	zhe2 di1	2
+嘧	mi4	i	4	一七		2
+嘭	peng1	eng	1	中东		2
+噘	jue1	ve	1	乜斜		2
+嘹	liao2	iao	2	遥条	liao4	2
+噗	pu1	u	1	姑苏		2
+嘬	chuai4	uai	4	怀来	zuo1	2
+噍	jiao4	iao	4	遥条	jiao1 jiu1	2
+噢	o1	o	1	梭波	yu3 yu4 ao4	2
+噙	qin2	in	2	人辰		2
+噜	lu1	u	1	姑苏		2
+噌	ceng1	eng	1	中东	cheng1	2
+噔	deng1	eng	1	中东		2
+嚆	hao1	ao	1	遥条		2
+噤	jin4	in	4	人辰		2
+噱	jue2	ve	2	乜斜	xue2	2
+噫	yi1	i	1	一七	ai3 yi4	2
+噻	sai1	ai	1	怀来		2
+噼	pi1	i	1	一七		2
+嚅	ru2	u	2	姑苏		2
+嚓	ca1	a	1	发花	cha1	2
+嚯	huo4	uo	4	梭波	xue4	2
+囔	nang1	ang	1	江阳	nang5	2
+囗	wei2	uei	2	灰堆	guo2	2
+囝	jian3	ian	3	言前	nan1 yue4	2
+囡	nan1	an	1	言前	nie4	2
+囵	lun2	uen	2	人辰		2
+囫	hu2	u	2	姑苏		2
+囹	ling2	ing	2	中东		2
+囿	you4	iou	4	由求		2
+圄	yu3	v	3	一七		2
+圊	qing1	ing	1	中东		2
+圉	yu3	v	3	一七		2
+圜	huan2	uan	2	言前	yuan2	2
+帏	wei2	uei	2	灰堆		2
+帙	zhi4	-i	4	一七		2
+帔	pei4	ei	4	灰堆	pi1	2
+帑	tang3	ang	3	江阳	nu2	2
+帱	chou2	ou	2	由求	dao4	2
+帻	ze2	e	2	梭波		2
+帼	guo2	uo	2	梭波		2
+帷	wei2	uei	2	灰堆		2
+幄	wo4	uo	4	梭波		2
+幔	man4	an	4	言前		2
+幛	zhang4	ang	4	江阳		2
+幞	fu2	u	2	姑苏		2
+幡	fan1	an	1	言前		2
+岌	ji2	i	2	一七		2
+屺	qi3	i	3	一七		2
+岍	qian1	ian	1	言前		2
+岐	qi2	i	2	一七		2
+岖	qu1	v	1	一七		2
+岈	ya2	ia	2	发花	xia1	2
+岘	xian4	ian	4	言前		2
+岙	ao4	ao	4	遥条		2
+岑	cen2	en	2	人辰		2
+岚	lan2	an	2	言前		2
+岜	ba1	a	1	发花		2
+岵	hu4	u	4	姑苏		2
+岢	ke3	e	3	梭波		2
+岽	dong1	ong	1	中东		2
+岬	jia3	ia	3	发花	jia2	2
+岫	xiu4	iou	4	由求		2
+岱	dai4	ai	4	怀来		2
+岣	gou3	ou	3	由求		2
+峁	mao3	ao	3	遥条		2
+岷	min2	in	2	人辰		2
+峄	yi4	i	4	一七		2
+峒	dong4	ong	4	中东	tong2	2
+峤	jiao4	iao	4	遥条	qiao2	2
+峋	xun2	vn	2	人辰		2
+峥	zheng1	eng	1	中东		2
+崂	lao2	ao	2	遥条		2
+崃	lai2	ai	2	怀来		2
+崧	song1	ong	1	中东		2
+崦	yan1	ian	1	言前		2
+崮	gu4	u	4	姑苏		2
+崤	xiao2	iao	2	遥条	yao2	2
+崞	guo1	uo	1	梭波		2
+崆	kong1	ong	1	中东		2
+崛	jue2	ve	2	乜斜	yu4	2
+嵘	rong2	ong	2	中东		2
+崾	yao3	iao	3	遥条	yao4	2
+崴	wai3	uai	3	怀来	wei1 wei3	2
+崽	zai3	ai	3	怀来		2
+嵬	wei2	uei	2	灰堆	wei3	2
+嵛	yu2	v	2	一七		2
+嵯	cuo2	uo	2	梭波	ci1	2
+嵝	lou3	ou	3	由求		2
+嵫	zi1	-i	1	一七		2
+嵋	mei2	ei	2	灰堆		2
+嵊	sheng4	eng	4	中东	cheng2	2
+嵩	song1	ong	1	中东		2
+嵴	ji3	i	3	一七	ji2	2
+嶂	zhang4	ang	4	江阳		2
+嶙	lin2	in	2	人辰	lin3	2
+嶝	deng4	eng	4	中东		2
+豳	bin1	in	1	人辰	ban1	2
+嶷	yi2	i	2	一七	ni4	2
+巅	dian1	ian	1	言前		2
+彳	chi4	-i	4	一七	fu2	2
+彷	pang2	ang	2	江阳	fang3 fang2	2
+徂	cu2	u	2	姑苏		2
+徇	xun4	vn	4	人辰		2
+徉	yang2	iang	2	江阳		2
+後	hou4	ou	4	由求		2
+徕	lai2	ai	2	怀来	lai4	2
+徙	xi3	i	3	一七	si1	2
+徜	chang2	ang	2	江阳		2
+徨	huang2	uang	2	江阳		2
+徭	yao2	iao	2	遥条		2
+徵	zheng1	eng	1	中东	zhi3 cheng2	2
+徼	jiao3	iao	3	遥条	jiao4 jiao1 yao1	2
+衢	qu2	v	2	一七		2
+彡	shan1	an	1	言前	xian3	2
+犭	quan3	van	3	言前		2
+犰	qiu2	iou	2	由求		2
+犴	an4	an	4	言前	han1 an2 jian4	2
+犷	guang3	uang	3	江阳		2
+犸	ma4	a	4	发花	ma3	2
+狃	niu3	iou	3	由求	nv4	2
+狁	yun3	vn	3	人辰		2
+狎	xia2	ia	2	发花		2
+狍	pao2	ao	2	遥条		2
+狒	fei4	ei	4	灰堆		2
+狨	rong2	ong	2	中东		2
+狯	kuai4	uai	4	怀来		2
+狩	shou4	ou	4	由求		2
+狲	sun1	uen	1	人辰		2
+狴	bi4	i	4	一七		2
+狷	juan4	van	4	言前		2
+猁	li4	i	4	一七		2
+狳	yu2	v	2	一七		2
+猃	xian3	ian	3	言前		2
+狺	yin2	in	2	人辰		2
+狻	suan1	uan	1	言前	xun4 jun4	2
+猗	yi1	i	1	一七	yi3 ji4 e1 wei1	2
+猓	guo3	uo	3	梭波	luo3	2
+猡	luo2	uo	2	梭波		2
+猊	ni2	i	2	一七		2
+猞	she1	e	1	梭波		2
+猝	cu4	u	4	姑苏		2
+猕	mi2	i	2	一七		2
+猢	hu2	u	2	姑苏		2
+猹	cha2	a	2	发花		2
+猥	wei3	uei	3	灰堆	wei4	2
+猬	wei4	uei	4	灰堆		2
+猸	mei2	ei	2	灰堆		2
+猱	nao2	ao	2	遥条		2
+獐	zhang1	ang	1	江阳		2
+獍	jing4	ing	4	中东		2
+獗	jue2	ve	2	乜斜		2
+獠	liao2	iao	2	遥条	lao3	2
+獬	xie4	ie	4	乜斜	ha3 jie3	2
+獯	xun1	vn	1	人辰		2
+獾	huan1	uan	1	言前	quan2	2
+舛	chuan3	uan	3	言前		2
+夥	huo3	uo	3	梭波		2
+飧	sun1	uen	1	人辰		2
+夤	yin2	in	2	人辰		2
+夂	zhi3	-i	3	一七	zhong1	2
+饣	shi2	-i	2	一七		2
+饧	tang2	ang	2	江阳	xing2	2
+饨	tun2	uen	2	人辰		2
+饩	xi4	i	4	一七		2
+饪	ren4	en	4	人辰		2
+饫	yu4	v	4	一七		2
+饬	chi4	-i	4	一七		2
+饴	yi2	i	2	一七		2
+饷	xiang3	iang	3	江阳		2
+饽	bo1	o	1	梭波		2
+馀	yu2	v	2	一七		2
+馄	hun2	uen	2	人辰		2
+馇	cha1	a	1	发花	zha5	2
+馊	sou1	ou	1	由求		2
+馍	mo2	o	2	梭波		2
+馐	xiu1	iou	1	由求		2
+馑	jin3	in	3	人辰		2
+馓	san3	an	3	言前		2
+馔	zhuan4	uan	4	言前		2
+馕	nang2	ang	2	江阳	nang3	2
+庀	pi3	i	3	一七		2
+庑	wu3	u	3	姑苏		2
+庋	gui3	uei	3	灰堆	gui4	2
+庖	pao2	ao	2	遥条		2
+庥	xiu1	iou	1	由求		2
+庠	xiang2	iang	2	江阳		2
+庹	tuo3	uo	3	梭波		2
+庵	an1	an	1	言前	yan3 e4	2
+庾	yu3	v	3	一七	yu2	2
+庳	bi4	i	4	一七	pi2	2
+赓	geng1	eng	1	中东		2
+廒	ao2	ao	2	遥条		2
+廑	jin3	in	3	人辰	qin2	2
+廛	chan2	an	2	言前		2
+廨	xie4	ie	4	乜斜		2
+廪	lin3	in	3	人辰		2
+膺	ying1	ing	1	中东		2
+忄	xin5	in	5	人辰		2
+忉	dao1	ao	1	遥条		2
+忖	cun3	uen	3	人辰		2
+忏	chan4	an	4	言前	qian3 qian1	2
+怃	wu3	u	3	姑苏		2
+忮	zhi4	-i	4	一七	qi2	2
+怄	ou4	ou	4	由求		2
+忡	chong1	ong	1	中东		2
+忤	wu3	u	3	姑苏	wu4	2
+忾	kai4	ai	4	怀来	qi4	2
+怅	chang4	ang	4	江阳		2
+怆	chuang4	uang	4	江阳		2
+忪	song1	ong	1	中东	zhong1	2
+忭	bian4	ian	4	言前		2
+忸	niu3	iou	3	由求		2
+怙	hu4	u	4	姑苏	tie1	2
+怵	chu4	u	4	姑苏	xu4	2
+怦	peng1	eng	1	中东		2
+怛	da2	a	2	发花	dan4	2
+怏	yang4	iang	4	江阳	yang1	2
+怍	zuo4	uo	4	梭波	zha4	2
+怩	ni2	i	2	一七		2
+怫	fu2	u	2	姑苏	fei4 bei4	2
+怊	chao1	ao	1	遥条		2
+怿	yi4	i	4	一七		2
+怡	yi2	i	2	一七		2
+恸	tong4	ong	4	中东		2
+恹	yan1	ian	1	言前		2
+恻	ce4	e	4	梭波		2
+恺	kai3	ai	3	怀来		2
+恂	xun2	vn	2	人辰	shun4	2
+恪	ke4	e	4	梭波		2
+恽	yun4	vn	4	人辰		2
+悖	bei4	ei	4	灰堆	bei3	2
+悚	song3	ong	3	中东		2
+悭	qian1	ian	1	言前		2
+悝	kui1	uei	1	灰堆	li3	2
+悃	kun3	uen	3	人辰		2
+悒	yi4	i	4	一七		2
+悌	ti4	i	4	一七		2
+悛	quan1	van	1	言前	xun2	2
+惬	qie4	ie	4	乜斜		2
+悻	xing4	ing	4	中东		2
+悱	fei3	ei	3	灰堆		2
+惝	chang3	ang	3	江阳	tang3	2
+惘	wang3	uang	3	江阳		2
+惆	chou2	ou	2	由求	qiu1 dao1	2
+惚	hu1	u	1	姑苏		2
+悴	cui4	uei	4	灰堆		2
+愠	yun4	vn	4	人辰	yun3 wen3	2
+愦	kui4	uei	4	灰堆		2
+愕	e4	e	4	梭波		2
+愣	leng4	eng	4	中东		2
+惴	zhui4	uei	4	灰堆	chuan3 gua4	2
+愀	qiao3	iao	3	遥条	qiu4	2
+愎	bi4	i	4	一七		2
+愫	su4	u	4	姑苏		2
+慊	qian4	ian	4	言前	qie4 xian2 qian3	2
+慵	yong1	iong	1	中东		2
+憬	jing3	ing	3	中东		2
+憔	qiao2	iao	2	遥条		2
+憧	chong1	ong	1	中东	zhuang4	2
+憷	chu4	u	4	姑苏	chu3	2
+懔	lin3	in	3	人辰	lan3	2
+懵	meng3	eng	3	中东	meng4	2
+忝	tian3	ian	3	言前		2
+隳	hui1	uei	1	灰堆		2
+闩	shuan1	uan	1	言前		2
+闫	yan2	ian	2	言前		2
+闱	wei2	uei	2	灰堆		2
+闳	hong2	ong	2	中东		2
+闵	min3	in	3	人辰		2
+闶	kang1	ang	1	江阳	kang4	2
+闼	ta4	a	4	发花		2
+闾	lv2	v	2	一七		2
+阃	kun3	uen	3	人辰		2
+阄	jiu1	iou	1	由求		2
+阆	lang2	ang	2	江阳	lang4	2
+阈	yu4	v	4	一七		2
+阊	chang1	ang	1	江阳		2
+阋	xi4	i	4	一七		2
+阌	wen2	uen	2	人辰		2
+阍	hun1	uen	1	人辰		2
+阏	e4	e	4	梭波	yan1	2
+阒	qu4	v	4	一七		2
+阕	que4	ve	4	乜斜		2
+阖	he2	e	2	梭波		2
+阗	tian2	ian	2	言前		2
+阙	que1	ve	1	乜斜	que4	2
+阚	han3	an	3	言前	kan4	2
+丬	qiang2	iang	2	江阳		2
+爿	pan2	an	2	言前	qiang2	2
+戕	qiang1	iang	1	江阳	zang1	2
+氵	shui5	uei	5	灰堆		2
+汔	qi4	i	4	一七		2
+汜	si4	-i	4	一七		2
+汊	cha4	a	4	发花		2
+沣	feng1	eng	1	中东		2
+沅	yuan2	van	2	言前		2
+沐	mu4	u	4	姑苏		2
+沔	mian3	ian	3	言前		2
+沌	dun4	uen	4	人辰	zhuan4 tun2 chun2	2
+汨	mi4	i	4	一七		2
+汩	gu3	u	3	姑苏	yu4 hu2	2
+汴	bian4	ian	4	言前		2
+汶	wen4	uen	4	人辰	wen2 min2 men2	2
+沆	hang4	ang	4	江阳	hang2 kang4	2
+沩	wei2	uei	2	灰堆		2
+泐	le4	e	4	梭波		2
+泔	gan1	an	1	言前	han4	2
+沭	shu4	u	4	姑苏		2
+泷	long2	ong	2	中东	shuang1	2
+泸	lu2	u	2	姑苏		2
+泱	yang1	iang	1	江阳		2
+泗	si4	-i	4	一七		2
+沲	tuo2	uo	2	梭波		2
+泠	ling2	ing	2	中东	ling3	2
+泖	mao3	ao	3	遥条	liu3	2
+泺	luo4	uo	4	梭波	po1	2
+泫	xuan4	van	4	言前	xuan2 juan1	2
+泮	pan4	an	4	言前		2
+沱	tuo2	uo	2	梭波	duo4 chi2	2
+泓	hong2	ong	2	中东		2
+泯	min3	in	3	人辰	mian4	2
+泾	jing1	ing	1	中东		2
+洹	huan2	uan	2	言前		2
+洧	wei3	uei	3	灰堆		2
+洌	lie4	ie	4	乜斜		2
+浃	jia1	ia	1	发花		2
+浈	zhen1	en	1	人辰		2
+洇	yin1	in	1	人辰	yan1 ye1	2
+洄	hui2	uei	2	灰堆	hui4	2
+洙	zhu1	u	1	姑苏		2
+洎	ji4	i	4	一七		2
+洫	xu4	v	4	一七	yi4	2
+浍	hui4	uei	4	灰堆	kuai4	2
+洮	tao2	ao	2	遥条	yao2 dao4	2
+洵	xun2	vn	2	人辰	xuan4	2
+洚	jiang4	iang	4	江阳	hong2	2
+浏	liu2	iou	2	由求		2
+浒	hu3	u	3	姑苏	xu3	2
+浔	xun2	vn	2	人辰		2
+洳	ru4	u	4	姑苏	ru2	2
+涑	su4	u	4	姑苏	sou1 shu4	2
+浯	wu2	u	2	姑苏		2
+涞	lai2	ai	2	怀来		2
+涠	wei2	uei	2	灰堆		2
+浞	zhuo2	uo	2	梭波		2
+涓	juan1	van	1	言前	yuan4 xuan4	2
+涔	cen2	en	2	人辰	qian2 zan4	2
+浜	bang1	ang	1	江阳	bin1	2
+浠	xi1	i	1	一七		2
+浼	mei3	ei	3	灰堆		2
+浣	huan4	uan	4	言前		2
+渚	zhu3	u	3	姑苏		2
+淇	qi2	i	2	一七		2
+淅	xi1	i	1	一七		2
+淞	song1	ong	1	中东		2
+渎	du2	u	2	姑苏		2
+涿	zhuo1	uo	1	梭波	zhuo2	2
+淠	pi4	i	4	一七	pei4	2
+渑	mian3	ian	3	言前	sheng2	2
+淦	gan4	an	4	言前	han2	2
+淝	fei2	ei	2	灰堆		2
+淙	cong2	ong	2	中东	shuang4	2
+渖	shen3	en	3	人辰		2
+涫	guan4	uan	4	言前		2
+渌	lu4	u	4	姑苏		2
+涮	shuan4	uan	4	言前	shua1	2
+渫	xie4	ie	4	乜斜	die2 zha2 yi4 qie4	2
+湮	yan1	ian	1	言前	yin1	2
+湎	mian3	ian	3	言前		2
+湫	jiao3	iao	3	遥条	qiu1 jiu4 jiu1 jiao1	2
+溲	sou1	ou	1	由求	sou3 shao1	2
+湟	huang2	uang	2	江阳	kuang4	2
+溆	xu4	v	4	一七		2
+湓	pen2	en	2	人辰	pen4	2
+湔	jian1	ian	1	言前	zan4 zhan3 qian2 jian4	2
+渲	xuan4	van	4	言前		2
+渥	wo4	uo	4	梭波	ou4 wu1	2
+湄	mei2	ei	2	灰堆		2
+滟	yan4	ian	4	言前		2
+溱	qin2	in	2	人辰	zhen1	2
+溘	ke4	e	4	梭波	kai4	2
+滠	she4	e	4	梭波		2
+漭	mang3	ang	3	江阳		2
+滢	ying2	ing	2	中东		2
+溥	pu3	u	3	姑苏	fu1 bu4 bo2 po4	2
+溧	li4	i	4	一七		2
+溽	ru4	u	4	姑苏	ru2	2
+溻	ta1	a	1	发花		2
+溷	hun4	uen	4	人辰	hun2	2
+滗	bi4	i	4	一七		2
+溴	xiu4	iou	4	由求	chou4	2
+滏	fu3	u	3	姑苏		2
+溏	tang2	ang	2	江阳		2
+滂	pang1	ang	1	江阳	peng1	2
+溟	ming2	ing	2	中东	ming3 mi4	2
+潢	huang2	uang	2	江阳	huang4 guang1	2
+潆	ying2	ing	2	中东		2
+潇	xiao1	iao	1	遥条		2
+漤	lan3	an	3	言前		2
+漕	cao2	ao	2	遥条	cao4	2
+滹	hu1	u	1	姑苏	hu3	2
+漯	luo4	uo	4	梭波	ta4 lei3	2
+漶	huan4	uan	4	言前		2
+潋	lian4	ian	4	言前		2
+潴	zhu1	u	1	姑苏		2
+漪	yi1	i	1	一七		2
+漉	lu4	u	4	姑苏		2
+漩	xuan2	van	2	言前		2
+澉	gan3	an	3	言前	han4	2
+澍	shu4	u	4	姑苏	zhu4	2
+澌	si1	-i	1	一七		2
+潸	shan1	an	1	言前		2
+潲	shao4	ao	4	遥条		2
+潼	tong2	ong	2	中东	chong1 zhong1	2
+潺	chan2	an	2	言前		2
+濑	lai4	ai	4	怀来		2
+濉	sui1	uei	1	灰堆		2
+澧	li3	i	3	一七		2
+澹	dan4	an	4	言前	tan2 dan1 shan4	2
+澶	chan2	an	2	言前	dan4 zhan1	2
+濂	lian2	ian	2	言前	xian3	2
+濡	ru2	u	2	姑苏	ruan3 er2 nuan2 nuo4	2
+濮	pu2	u	2	姑苏		2
+濞	bi4	i	4	一七	pi4	2
+濠	hao2	ao	2	遥条		2
+濯	zhuo2	uo	2	梭波	shuo4 zhao4	2
+瀚	han4	an	4	言前		2
+瀣	xie4	ie	4	乜斜		2
+瀛	ying2	ing	2	中东		2
+瀹	yue4	ve	4	乜斜	yao4	2
+瀵	fen4	en	4	人辰		2
+灏	hao4	ao	4	遥条		2
+灞	ba4	a	4	发花		2
+宀	mian2	ian	2	言前		2
+宄	gui3	uei	3	灰堆		2
+宕	dang4	ang	4	江阳		2
+宓	mi4	i	4	一七	fu2	2
+宥	you4	iou	4	由求		2
+宸	chen2	en	2	人辰		2
+甯	ning2	ing	2	中东	ning4	2
+骞	qian1	ian	1	言前		2
+搴	qian1	ian	1	言前		2
+寤	wu4	u	4	姑苏		2
+寮	liao2	iao	2	遥条		2
+褰	qian1	ian	1	言前		2
+寰	huan2	uan	2	言前	xian4	2
+蹇	jian3	ian	3	言前		2
+謇	jian3	ian	3	言前		2
+辶	chuo4	uo	4	梭波		2
+迓	ya4	ia	4	发花		2
+迕	wu4	u	4	姑苏	wu3	2
+迥	jiong3	iong	3	中东		2
+迮	ze2	e	2	梭波	zuo4	2
+迤	yi2	i	2	一七	yi3 tuo2	2
+迩	er3	er	3	一七		2
+迦	jia1	ia	1	发花	xie4	2
+迳	jing4	ing	4	中东		2
+迨	dai4	ai	4	怀来		2
+逅	hou4	ou	4	由求		2
+逄	pang2	ang	2	江阳	feng2	2
+逋	bu1	u	1	姑苏		2
+逦	li3	i	3	一七		2
+逑	qiu2	iou	2	由求		2
+逍	xiao1	iao	1	遥条		2
+逖	ti4	i	4	一七		2
+逡	qun1	vn	1	人辰	xun4 suo1	2
+逵	kui2	uei	2	灰堆	kui3	2
+逶	wei1	uei	1	灰堆		2
+逭	huan4	uan	4	言前		2
+逯	lu4	u	4	姑苏	dai4	2
+遄	chuan2	uan	2	言前		2
+遑	huang2	uang	2	江阳		2
+遒	qiu2	iou	2	由求	qiu1	2
+遐	xia2	ia	2	发花		2
+遨	ao2	ao	2	遥条		2
+遘	gou4	ou	4	由求		2
+遢	ta4	a	4	发花	ta5 ta1	2
+遛	liu2	iou	2	由求	liu4	2
+暹	xian1	ian	1	言前		2
+遴	lin2	in	2	人辰	lin4	2
+遽	ju4	v	4	一七	qu2	2
+邂	xie4	ie	4	乜斜		2
+邈	miao3	iao	3	遥条	miao2	2
+邃	sui4	uei	4	灰堆		2
+邋	la1	a	1	发花	lie4	2
+彐	ji4	i	4	一七		2
+彗	hui4	uei	4	灰堆	sui4	2
+彖	tuan4	uan	4	言前	shi3	2
+彘	zhi4	-i	4	一七		2
+尻	kao1	ao	1	遥条		2
+咫	zhi3	-i	3	一七		2
+屐	ji1	i	1	一七		2
+屙	e1	e	1	梭波		2
+孱	can4	an	4	言前	chan2 jian1 zhan4	2
+屣	xi3	i	3	一七		2
+屦	ju4	v	4	一七		2
+羼	chan4	an	4	言前		2
+弪	jing4	ing	4	中东		2
+弩	nu3	u	3	姑苏		2
+弭	mi3	i	3	一七		2
+艴	fu2	u	2	姑苏	bo2 pei4	2
+弼	bi4	i	4	一七		2
+鬻	yu4	v	4	一七	zhou1 ju1	2
+屮	che4	e	4	梭波	cao3	2
+妁	shuo4	uo	4	梭波	yue1	2
+妃	fei1	ei	1	灰堆	pei4	2
+妍	yan2	ian	2	言前		2
+妩	wu3	u	3	姑苏		2
+妪	yu4	v	4	一七		2
+妣	bi3	i	3	一七		2
+妗	jin4	in	4	人辰	xian1	2
+姊	zi3	-i	3	一七		2
+妫	gui1	uei	1	灰堆		2
+妞	niu1	iou	1	由求	hao4	2
+妤	yu2	v	2	一七		2
+姒	si4	-i	4	一七		2
+妲	da2	a	2	发花		2
+妯	zhou2	ou	2	由求	chou1	2
+姗	shan1	an	1	言前		2
+妾	qie4	ie	4	乜斜		2
+娅	ya4	ia	4	发花		2
+娆	rao2	ao	2	遥条	rao3	2
+姝	shu1	u	1	姑苏		2
+娈	luan2	uan	2	言前		2
+姣	jiao1	iao	1	遥条	jiao3 xiao2	2
+姘	pin1	in	1	人辰	pin2	2
+姹	cha4	a	4	发花		2
+娌	li3	i	3	一七		2
+娉	ping1	ing	1	中东	pin4	2
+娲	wa1	ua	1	发花		2
+娴	xian2	ian	2	言前		2
+娑	suo1	uo	1	梭波	suo3 suo4	2
+娣	di4	i	4	一七		2
+娓	wei3	uei	3	灰堆		2
+婀	e1	e	1	梭波	e3	2
+婧	jing4	ing	4	中东		2
+婊	biao3	iao	3	遥条		2
+婕	jie2	ie	2	乜斜	qie4	2
+娼	chang1	ang	1	江阳		2
+婢	bi4	i	4	一七		2
+婵	chan2	an	2	言前		2
+胬	nu3	u	3	姑苏	nv3	2
+媪	ao3	ao	3	遥条	yun3 wo4	2
+媛	yuan4	van	4	言前	yuan2	2
+婷	ting2	ing	2	中东		2
+婺	wu4	u	4	姑苏	mou2 mu4	2
+媾	gou4	ou	4	由求		2
+嫫	mo2	o	2	梭波		2
+媲	pi4	i	4	一七	bi1 pi2	2
+嫒	ai4	ai	4	怀来		2
+嫔	pin2	in	2	人辰		2
+媸	chi1	-i	1	一七		2
+嫠	li2	i	2	一七		2
+嫣	yan1	ian	1	言前		2
+嫱	qiang2	iang	2	江阳		2
+嫖	piao2	iao	2	遥条	piao4 biao1	2
+嫦	chang2	ang	2	江阳		2
+嫘	lei2	ei	2	灰堆		2
+嫜	zhang1	ang	1	江阳		2
+嬉	xi1	i	1	一七	xi3	2
+嬗	shan4	an	4	言前	chan2	2
+嬖	bi4	i	4	一七		2
+嬲	niao3	iao	3	遥条		2
+嬷	ma1	a	1	发花	mo2	2
+孀	shuang1	uang	1	江阳		2
+尕	ga3	a	3	发花		2
+尜	ga2	a	2	发花		2
+孚	fu2	u	2	姑苏		2
+孥	nu2	u	2	姑苏		2
+孳	zi1	-i	1	一七		2
+孑	jie2	ie	2	乜斜		2
+孓	jue2	ve	2	乜斜		2
+孢	bao1	ao	1	遥条		2
+驵	zang3	ang	3	江阳		2
+驷	si4	-i	4	一七		2
+驸	fu4	u	4	姑苏		2
+驺	zou1	ou	1	由求		2
+驿	yi4	i	4	一七		2
+驽	nu2	u	2	姑苏		2
+骀	dai4	ai	4	怀来	tai2	2
+骁	xiao1	iao	1	遥条		2
+骅	hua2	ua	2	发花		2
+骈	pian2	ian	2	言前		2
+骊	li2	i	2	一七		2
+骐	qi2	i	2	一七		2
+骒	ke4	e	4	梭波		2
+骓	zhui1	uei	1	灰堆		2
+骖	can1	an	1	言前		2
+骘	zhi4	-i	4	一七		2
+骛	wu4	u	4	姑苏		2
+骜	ao4	ao	4	遥条		2
+骝	liu2	iou	2	由求		2
+骟	shan4	an	4	言前		2
+骠	biao1	iao	1	遥条	piao4	2
+骢	cong1	ong	1	中东		2
+骣	chan3	an	3	言前		2
+骥	ji4	i	4	一七		2
+骧	xiang1	iang	1	江阳		2
+纟	si1	-i	1	一七		2
+纡	yu1	v	1	一七		2
+纣	zhou4	ou	4	由求		2
+纥	ge1	e	1	梭波	he2	2
+纨	wan2	uan	2	言前		2
+纩	kuang4	uang	4	江阳		2
+纭	yun2	vn	2	人辰		2
+纰	pi1	i	1	一七		2
+纾	shu1	u	1	姑苏		2
+绀	gan4	an	4	言前		2
+绁	xie4	ie	4	乜斜		2
+绂	fu2	u	2	姑苏		2
+绉	zhou4	ou	4	由求		2
+绋	fu2	u	2	姑苏		2
+绌	chu4	u	4	姑苏		2
+绐	dai4	ai	4	怀来		2
+绔	ku4	u	4	姑苏		2
+绗	hang2	ang	2	江阳		2
+绛	jiang4	iang	4	江阳		2
+绠	geng3	eng	3	中东		2
+绡	xiao1	iao	1	遥条		2
+绨	ti2	i	2	一七	ti4	2
+绫	ling2	ing	2	中东		2
+绮	qi3	i	3	一七		2
+绯	fei1	ei	1	灰堆		2
+绱	shang4	ang	4	江阳		2
+绲	gun3	uen	3	人辰		2
+缍	duo3	uo	3	梭波		2
+绶	shou4	ou	4	由求		2
+绺	liu3	iou	3	由求		2
+绻	quan3	van	3	言前		2
+绾	wan3	uan	3	言前		2
+缁	zi1	-i	1	一七		2
+缂	ke4	e	4	梭波		2
+缃	xiang1	iang	1	江阳		2
+缇	ti2	i	2	一七		2
+缈	miao3	iao	3	遥条		2
+缋	hui4	uei	4	灰堆		2
+缌	si1	-i	1	一七		2
+缏	bian4	ian	4	言前	pian2	2
+缑	gou1	ou	1	由求		2
+缒	zhui4	uei	4	灰堆		2
+缗	min2	in	2	人辰		2
+缙	jin4	in	4	人辰		2
+缜	zhen3	en	3	人辰		2
+缛	ru4	u	4	姑苏		2
+缟	gao3	ao	3	遥条		2
+缡	li2	i	2	一七		2
+缢	yi4	i	4	一七		2
+缣	jian1	ian	1	言前		2
+缤	bin1	in	1	人辰		2
+缥	piao1	iao	1	遥条	piao3	2
+缦	man4	an	4	言前		2
+缧	lei2	ei	2	灰堆		2
+缪	mou2	ou	2	由求	miao4 miu4	2
+缫	sao1	ao	1	遥条		2
+缬	xie2	ie	2	乜斜		2
+缭	liao2	iao	2	遥条		2
+缯	zeng1	eng	1	中东	zeng4	2
+缰	jiang1	iang	1	江阳		2
+缱	qian3	ian	3	言前		2
+缲	qiao1	iao	1	遥条	sao1	2
+缳	huan2	uan	2	言前		2
+缵	zuan3	uan	3	言前		2
+幺	yao1	iao	1	遥条	mi4	2
+畿	ji1	i	1	一七		2
+巛	chuan1	uan	1	言前	shun4	2
+甾	zai1	ai	1	怀来	zi1	2
+邕	yong1	iong	1	中东	yong3	2
+玎	ding1	ing	1	中东		2
+玑	ji1	i	1	一七		2
+玮	wei3	uei	3	灰堆		2
+玢	bin1	in	1	人辰	fen1	2
+玟	wen2	uen	2	人辰	min2	2
+珏	jue2	ve	2	乜斜		2
+珂	ke1	e	1	梭波		2
+珑	long2	ong	2	中东		2
+玷	dian4	ian	4	言前	dian1	2
+玳	dai4	ai	4	怀来		2
+珀	po4	o	4	梭波		2
+珉	min2	in	2	人辰		2
+珈	jia1	ia	1	发花		2
+珥	er3	er	3	一七		2
+珙	gong3	ong	3	中东		2
+顼	xu1	v	1	一七		2
+琊	ya2	ia	2	发花		2
+珩	hang2	ang	2	江阳	heng2	2
+珧	yao2	iao	2	遥条		2
+珞	luo4	uo	4	梭波	li4	2
+玺	xi3	i	3	一七		2
+珲	hui1	uei	1	灰堆	hun2	2
+琏	lian3	ian	3	言前		2
+琪	qi2	i	2	一七		2
+瑛	ying1	ing	1	中东		2
+琦	qi2	i	2	一七		2
+琥	hu3	u	3	姑苏		2
+琨	kun1	uen	1	人辰		2
+琰	yan3	ian	3	言前		2
+琮	cong2	ong	2	中东		2
+琬	wan3	uan	3	言前		2
+琛	chen1	en	1	人辰		2
+琚	ju1	v	1	一七		2
+瑁	mao4	ao	4	遥条		2
+瑜	yu2	v	2	一七		2
+瑗	yuan4	van	4	言前	huan2	2
+瑕	xia2	ia	2	发花		2
+瑙	nao3	ao	3	遥条		2
+瑷	ai4	ai	4	怀来		2
+瑭	tang2	ang	2	江阳		2
+瑾	jin3	in	3	人辰	jin4	2
+璜	huang2	uang	2	江阳		2
+璎	ying1	ing	1	中东		2
+璀	cui3	uei	3	灰堆		2
+璁	cong1	ong	1	中东		2
+璇	xuan2	van	2	言前		2
+璋	zhang1	ang	1	江阳		2
+璞	pu2	u	2	姑苏		2
+璨	can4	an	4	言前		2
+璩	qu2	v	2	一七		2
+璐	lu4	u	4	姑苏		2
+璧	bi4	i	4	一七		2
+瓒	zan4	an	4	言前		2
+璺	wen4	uen	4	人辰		2
+韪	wei3	uei	3	灰堆		2
+韫	yun4	vn	4	人辰		2
+韬	tao1	ao	1	遥条		2
+杌	wu4	u	4	姑苏	wo4	2
+杓	biao1	iao	1	遥条	shao2 shuo2 di2 zhuo2	2
+杞	qi3	i	3	一七		2
+杈	cha1	a	1	发花	cha4	2
+杩	ma4	a	4	发花		2
+枥	li4	i	4	一七		2
+枇	pi2	i	2	一七	bi3 bi4 pi1	2
+杪	miao3	iao	3	遥条		2
+杳	yao3	iao	3	遥条		2
+枘	rui4	uei	4	灰堆	nen4	2
+枧	jian3	ian	3	言前		2
+杵	chu3	u	3	姑苏		2
+枨	cheng2	eng	2	中东		2
+枞	cong1	ong	1	中东	zong1	2
+枭	xiao1	iao	1	遥条		2
+枋	fang1	ang	1	江阳	fang3 bing3	2
+杷	pa2	a	2	发花	ba4	2
+杼	zhu4	u	4	姑苏	shu4	2
+柰	nai4	ai	4	怀来		2
+栉	zhi4	-i	4	一七		2
+柘	zhe4	e	4	梭波		2
+栊	long2	ong	2	中东		2
+柩	jiu4	iou	4	由求		2
+枰	ping2	ing	2	中东		2
+栌	lu2	u	2	姑苏		2
+柙	xia2	ia	2	发花	jia3	2
+枵	xiao1	iao	1	遥条		2
+柚	you4	iou	4	由求	you2 zhou2	2
+枳	zhi3	-i	3	一七	zhi1	2
+柝	tuo4	uo	4	梭波		2
+栀	zhi1	-i	1	一七		2
+柃	ling2	ing	2	中东		2
+枸	gou3	ou	3	由求	gou1 ju3 qu2	2
+柢	di3	i	3	一七	di4 chi2	2
+栎	li4	i	4	一七	yue4	2
+柁	duo4	uo	4	梭波	tuo2 tuo3	2
+柽	cheng1	eng	1	中东	jue2	2
+栲	kao3	ao	3	遥条		2
+栳	lao3	ao	3	遥条		2
+桠	ya1	ia	1	发花		2
+桡	rao2	ao	2	遥条		2
+桎	zhi4	-i	4	一七		2
+桢	zhen1	en	1	人辰		2
+桄	guang1	uang	1	江阳	guang4	2
+桤	qi1	i	1	一七		2
+梃	ting3	ing	3	中东	ting4	2
+栝	gua1	ua	1	发花	tian3 kuo4	2
+桕	jiu4	iou	4	由求		2
+桦	hua4	ua	4	发花		2
+桁	heng2	eng	2	中东	hang2 hang4	2
+桧	gui4	uei	4	灰堆	hui4	2
+桀	jie2	ie	2	乜斜		2
+栾	luan2	uan	2	言前		2
+桊	juan4	van	4	言前	quan1	2
+桉	an1	an	1	言前	an4	2
+栩	xu3	v	3	一七	yu3	2
+梵	fan4	an	4	言前		2
+梏	gu4	u	4	姑苏	jue2	2
+桴	fu2	u	2	姑苏		2
+桷	jue2	ve	2	乜斜		2
+梓	zi3	-i	3	一七		2
+桫	suo1	uo	1	梭波		2
+棂	ling2	ing	2	中东		2
+楮	chu3	u	3	姑苏	zhu1	2
+棼	fen2	en	2	人辰	fen4 fen1	2
+椟	du2	u	2	姑苏		2
+椠	qian4	ian	4	言前		2
+棹	zhao4	ao	4	遥条	zhuo1	2
+椤	luo2	uo	2	梭波		2
+棰	chui2	uei	2	灰堆	duo3	2
+椋	liang2	iang	2	江阳		2
+椁	guo3	uo	3	梭波		2
+楗	jian4	ian	4	言前	jian3	2
+棣	di4	i	4	一七	ti4 dai4	2
+椐	ju1	v	1	一七		2
+楱	zou4	ou	4	由求	cou1	2
+椹	shen4	en	4	人辰	zhen1	2
+楠	nan2	an	2	言前		2
+楂	zha1	a	1	发花	cha2	2
+楝	lian4	ian	4	言前		2
+榄	lan3	an	3	言前		2
+楫	ji2	i	2	一七		2
+榀	pin3	in	3	人辰		2
+榘	ju3	v	3	一七		2
+楸	qiu1	iou	1	由求		2
+椴	duan4	uan	4	言前		2
+槌	chui2	uei	2	灰堆	zhui4 dui1	2
+榇	chen4	en	4	人辰		2
+榈	lv2	v	2	一七		2
+槎	cha2	a	2	发花		2
+榉	ju3	v	3	一七		2
+楦	xuan4	van	4	言前		2
+楣	mei2	ei	2	灰堆	mei3	2
+楹	ying2	ing	2	中东		2
+榛	zhen1	en	1	人辰		2
+榧	fei3	ei	3	灰堆		2
+榻	ta4	a	4	发花		2
+榫	sun3	uen	3	人辰		2
+榭	xie4	ie	4	乜斜		2
+槔	gao1	ao	1	遥条		2
+榱	cui1	uei	1	灰堆		2
+槁	gao3	ao	3	遥条	kao4 gao1	2
+槊	shuo4	uo	4	梭波		2
+槟	bin1	in	1	人辰	bing1	2
+榕	rong2	ong	2	中东		2
+槠	zhu1	u	1	姑苏		2
+榍	xie4	ie	4	乜斜		2
+槿	jin3	in	3	人辰	qin2	2
+樯	qiang2	iang	2	江阳		2
+槭	qi1	i	1	一七	qi4 cu4 zu2 se4	2
+樗	chu1	u	1	姑苏		2
+樘	tang2	ang	2	江阳	cheng1	2
+橥	zhu1	u	1	姑苏		2
+槲	hu2	u	2	姑苏		2
+橄	gan3	an	3	言前		2
+樾	yue4	ve	4	乜斜		2
+檠	qing2	ing	2	中东	jing4	2
+橐	tuo2	uo	2	梭波	du4 luo4	2
+橛	jue2	ve	2	乜斜		2
+樵	qiao2	iao	2	遥条		2
+檎	qin2	in	2	人辰		2
+橹	lu3	u	3	姑苏		2
+樽	zun1	uen	1	人辰		2
+樨	xi1	i	1	一七		2
+橘	ju2	v	2	一七		2
+橼	yuan2	van	2	言前		2
+檑	lei2	ei	2	灰堆	lei4	2
+檐	yan2	ian	2	言前	dan1	2
+檩	lin3	in	3	人辰		2
+檗	bo4	o	4	梭波	bi4	2
+檫	cha2	a	2	发花	sa4	2
+猷	you2	iou	2	由求		2
+獒	ao2	ao	2	遥条		2
+殁	mo4	o	4	梭波	wen3	2
+殂	cu2	u	2	姑苏		2
+殇	shang1	ang	1	江阳		2
+殄	tian3	ian	3	言前		2
+殒	yun3	vn	3	人辰		2
+殓	lian4	ian	4	言前		2
+殍	piao3	iao	3	遥条	bi4	2
+殚	dan1	an	1	言前		2
+殛	ji2	i	2	一七		2
+殡	bin4	in	4	人辰		2
+殪	yi4	i	4	一七		2
+轫	ren4	en	4	人辰		2
+轭	e4	e	4	梭波		2
+轱	gu1	u	1	姑苏		2
+轲	ke1	e	1	梭波	ke3	2
+轳	lu2	u	2	姑苏		2
+轵	zhi3	-i	3	一七		2
+轶	yi4	i	4	一七		2
+轸	zhen3	en	3	人辰		2
+轷	hu1	u	1	姑苏		2
+轹	li4	i	4	一七		2
+轺	yao2	iao	2	遥条		2
+轼	shi4	-i	4	一七		2
+轾	zhi4	-i	4	一七		2
+辁	quan2	van	2	言前		2
+辂	lu4	u	4	姑苏		2
+辄	zhe2	e	2	梭波		2
+辇	nian3	ian	3	言前		2
+辋	wang3	uang	3	江阳		2
+辍	chuo4	uo	4	梭波		2
+辎	zi1	-i	1	一七		2
+辏	cou4	ou	4	由求		2
+辘	lu4	u	4	姑苏		2
+辚	lin2	in	2	人辰		2
+軎	wei4	uei	4	灰堆		2
+戋	jian1	ian	1	言前		2
+戗	qiang1	iang	1	江阳	qiang4	2
+戛	jia2	ia	2	发花	ga1	2
+戟	ji3	i	3	一七		2
+戢	ji2	i	2	一七		2
+戡	kan1	an	1	言前	zhen3	2
+戥	deng3	eng	3	中东		2
+戤	gai4	ai	4	怀来		2
+戬	jian3	ian	3	言前		2
+臧	zang1	ang	1	江阳	cang2 zang4	2
+瓯	ou1	ou	1	由求		2
+瓴	ling2	ing	2	中东		2
+瓿	bu4	u	4	姑苏	pou3	2
+甏	beng4	eng	4	中东		2
+甑	zeng4	eng	4	中东		2
+甓	pi4	i	4	一七		2
+攴	pu1	u	1	姑苏		2
+旮	ga1	a	1	发花	xu4	2
+旯	la2	a	2	发花		2
+旰	gan4	an	4	言前	han4	2
+昊	hao4	ao	4	遥条		2
+昙	tan2	an	2	言前	yu4	2
+杲	gao3	ao	3	遥条		2
+昃	ze4	e	4	梭波		2
+昕	xin1	in	1	人辰	xuan1	2
+昀	yun2	vn	2	人辰		2
+炅	jiong3	iong	3	中东	gui4	2
+曷	he2	e	2	梭波	e4 he4	2
+昝	zan3	an	3	言前		2
+昴	mao3	ao	3	遥条		2
+昱	yu4	v	4	一七		2
+昶	chang3	ang	3	江阳		2
+昵	ni4	i	4	一七	ni3 zhi4	2
+耆	qi2	i	2	一七	zhi3 shi4	2
+晟	cheng2	eng	2	中东	sheng4 jing1	2
+晔	ye4	ie	4	乜斜		2
+晁	chao2	ao	2	遥条	zhao1 chao4	2
+晏	yan4	ian	4	言前		2
+晖	hui1	uei	1	灰堆		2
+晡	bu1	u	1	姑苏		2
+晗	han2	an	2	言前		2
+晷	gui3	uei	3	灰堆		2
+暄	xuan1	van	1	言前		2
+暌	kui2	uei	2	灰堆		2
+暧	ai4	ai	4	怀来	nuan3	2
+暝	ming2	ing	2	中东		2
+暾	tun1	uen	1	人辰		2
+曛	xun1	vn	1	人辰		2
+曜	yao4	iao	4	遥条		2
+曦	xi1	i	1	一七		2
+曩	nang3	ang	3	江阳		2
+贲	ben1	en	1	人辰	bi4	2
+贳	shi4	-i	4	一七		2
+贶	kuang4	uang	4	江阳		2
+贻	yi2	i	2	一七		2
+贽	zhi4	-i	4	一七		2
+赀	zi1	-i	1	一七		2
+赅	gai1	ai	1	怀来		2
+赆	jin4	in	4	人辰		2
+赈	zhen4	en	4	人辰		2
+赉	lai4	ai	4	怀来		2
+赇	qiu2	iou	2	由求		2
+赍	ji1	i	1	一七		2
+赕	dan3	an	3	言前		2
+赙	fu4	u	4	姑苏		2
+觇	chan1	an	1	言前		2
+觊	ji4	i	4	一七		2
+觋	xi2	i	2	一七		2
+觌	di2	i	2	一七		2
+觎	yu2	v	2	一七		2
+觏	gou4	ou	4	由求		2
+觐	jin4	in	4	人辰		2
+觑	qu4	v	4	一七	qu1	2
+牮	jian4	ian	4	言前		2
+犟	jiang4	iang	4	江阳		2
+牝	pin4	in	4	人辰		2
+牦	mao2	ao	2	遥条		2
+牯	gu3	u	3	姑苏		2
+牾	wu3	u	3	姑苏	wu2	2
+牿	gu4	u	4	姑苏		2
+犄	ji1	i	1	一七	yi1	2
+犋	ju4	v	4	一七		2
+犍	jian1	ian	1	言前	qian2 jian3	2
+犏	pian1	ian	1	言前		2
+犒	kao4	ao	4	遥条		2
+挈	qie4	ie	4	乜斜	qi4 jia2 qia4 shi4	2
+挲	sa1	a	1	发花	suo1 sha1	2
+掰	bai1	ai	1	怀来		2
+搿	ge2	e	2	梭波		2
+擘	bai1	ai	1	怀来	bo4	2
+耄	mao4	ao	4	遥条		2
+毪	mu2	u	2	姑苏		2
+毳	cui4	uei	4	灰堆	qiao1 xia1	2
+毽	jian4	ian	4	言前		2
+毵	san1	an	1	言前		2
+毹	shu1	u	1	姑苏	yu2	2
+氅	chang3	ang	3	江阳		2
+氇	lu5	u	5	姑苏		2
+氆	pu3	u	3	姑苏		2
+氍	qu2	v	2	一七		2
+氕	pie1	ie	1	乜斜		2
+氘	dao1	ao	1	遥条		2
+氙	xian1	ian	1	言前		2
+氚	chuan1	uan	1	言前		2
+氡	dong1	ong	1	中东		2
+氩	ya4	ia	4	发花		2
+氤	yin1	in	1	人辰	yan2	2
+氪	ke4	e	4	梭波		2
+氲	yun1	vn	1	人辰	yun2	2
+攵	pu1	u	1	姑苏		2
+敕	chi4	-i	4	一七	sou1	2
+敫	jiao3	iao	3	遥条	qiao1 jiao4	2
+牍	du2	u	2	姑苏		2
+牒	die2	ie	2	乜斜		2
+牖	you3	iou	3	由求		2
+爰	yuan2	van	2	言前		2
+虢	guo2	uo	2	梭波		2
+刖	yue4	ve	4	乜斜		2
+肟	wo4	uo	4	梭波		2
+肜	rong2	ong	2	中东	chen1	2
+肓	huang1	uang	1	江阳		2
+肼	jing3	ing	3	中东		2
+朊	ruan3	uan	3	言前	wan3	2
+肽	tai4	ai	4	怀来		2
+肱	gong1	ong	1	中东		2
+肫	zhun1	uen	1	人辰	chun2 tun2 zhuo1	2
+肭	na4	a	4	发花	nu4	2
+肴	yao2	iao	2	遥条		2
+肷	qian3	ian	3	言前	xu4	2
+胧	long2	ong	2	中东		2
+胨	dong4	ong	4	中东		2
+胩	ka3	a	3	发花		2
+胪	lu2	u	2	姑苏		2
+胛	jia3	ia	3	发花		2
+胂	shen4	en	4	人辰	shen1 chen1	2
+胄	zhou4	ou	4	由求		2
+胙	zuo4	uo	4	梭波		2
+胍	gua1	ua	1	发花	gu1 hu4	2
+胗	zhen1	en	1	人辰	zhen3 zhun1	2
+朐	qu2	v	2	一七	xu1 xu4 chun3	2
+胝	zhi1	-i	1	一七	chi1 di4	2
+胫	jing4	ing	4	中东		2
+胱	guang1	uang	1	江阳		2
+胴	dong4	ong	4	中东		2
+胭	yan1	ian	1	言前		2
+脍	kuai4	uai	4	怀来		2
+脎	sa4	a	4	发花		2
+胲	hai3	ai	3	怀来	gai1 gai3	2
+胼	pian2	ian	2	言前		2
+朕	zhen4	en	4	人辰		2
+脒	mi3	i	3	一七		2
+豚	tun2	uen	2	人辰	dun1 dun4	2
+脶	luo2	uo	2	梭波		2
+脞	cuo3	uo	3	梭波	qie1	2
+脬	pao1	ao	1	遥条		2
+脘	wan3	uan	3	言前	huan4	2
+脲	niao4	iao	4	遥条		2
+腈	jing1	ing	1	中东		2
+腌	yan1	ian	1	言前	a1 ang1	2
+腓	fei2	ei	2	灰堆		2
+腴	yu2	v	2	一七		2
+腙	zong1	ong	1	中东		2
+腚	ding4	ing	4	中东		2
+腱	jian4	ian	4	言前	qian2	2
+腠	cou4	ou	4	由求		2
+腩	nan3	an	3	言前		2
+腼	mian3	ian	3	言前		2
+腽	wa4	ua	4	发花		2
+腭	e4	e	4	梭波		2
+腧	shu4	u	4	姑苏	yu2	2
+塍	cheng2	eng	2	中东		2
+媵	ying4	ing	4	中东	sheng4	2
+膈	ge2	e	2	梭波		2
+膂	lv3	v	3	一七		2
+膑	bin4	in	4	人辰		2
+滕	teng2	eng	2	中东		2
+膣	zhi4	-i	4	一七		2
+膪	chuai4	uai	4	怀来	zha4 zhai4	2
+臌	gu3	u	3	姑苏		2
+朦	meng2	eng	2	中东	mang3	2
+臊	sao1	ao	1	遥条	sao4	2
+膻	shan1	an	1	言前	dan4	2
+臁	lian2	ian	2	言前		2
+膦	lin4	in	4	人辰	lian3	2
+欤	yu2	v	2	一七		2
+欷	xi1	i	1	一七		2
+欹	yi1	i	1	一七	qi1	2
+歃	sha4	a	4	发花	xia2	2
+歆	xin1	in	1	人辰		2
+歙	she4	e	4	梭波	xi1 xie2	2
+飑	biao1	iao	1	遥条		2
+飒	sa4	a	4	发花		2
+飓	ju4	v	4	一七		2
+飕	sou1	ou	1	由求		2
+飙	biao1	iao	1	遥条		2
+飚	biao1	iao	1	遥条		2
+殳	shu1	u	1	姑苏		2
+彀	gou4	ou	4	由求	kou1	2
+毂	gu3	u	3	姑苏	gu1	2
+觳	hu2	u	2	姑苏	que4 jue2	2
+斐	fei3	ei	3	灰堆		2
+齑	ji1	i	1	一七		2
+斓	lan2	an	2	言前		2
+於	yu2	v	2	一七	yu1 wu1	2
+旆	pei4	ei	4	灰堆		2
+旄	mao2	ao	2	遥条	mao4 wu4	2
+旃	zhan1	an	1	言前		2
+旌	jing1	ing	1	中东		2
+旎	ni3	i	3	一七		2
+旒	liu2	iou	2	由求		2
+旖	yi3	i	3	一七		2
+炀	yang2	iang	2	江阳		2
+炜	wei3	uei	3	灰堆		2
+炖	dun4	uen	4	人辰	tun2	2
+炝	qiang4	iang	4	江阳		2
+炻	shi2	-i	2	一七		2
+烀	hu1	u	1	姑苏		2
+炷	zhu4	u	4	姑苏		2
+炫	xuan4	van	4	言前		2
+炱	tai2	ai	2	怀来		2
+烨	ye4	ie	4	乜斜		2
+烊	yang2	iang	2	江阳	yang4	2
+焐	wu4	u	4	姑苏		2
+焓	han2	an	2	言前		2
+焖	men4	en	4	人辰		2
+焯	chao1	ao	1	遥条	zhuo1 zhuo2 chuo4	2
+焱	yan4	ian	4	言前	yi4	2
+煳	hu2	u	2	姑苏		2
+煜	yu4	v	4	一七		2
+煨	wei1	uei	1	灰堆	yu4	2
+煅	duan4	uan	4	言前		2
+煲	bao1	ao	1	遥条		2
+煊	xuan1	van	1	言前		2
+煸	bian1	ian	1	言前		2
+煺	tui4	uei	4	灰堆		2
+熘	liu1	iou	1	由求		2
+熳	man4	an	4	言前		2
+熵	shang1	ang	1	江阳		2
+熨	yun4	vn	4	人辰	yu4 wei4	2
+熠	yi4	i	4	一七		2
+燠	yu4	v	4	一七	ao4	2
+燔	fan2	an	2	言前	fen2	2
+燧	sui4	uei	4	灰堆		2
+燹	xian3	ian	3	言前	bing4	2
+爝	jue2	ve	2	乜斜	jiao4	2
+爨	cuan4	uan	4	言前		2
+灬	biao1	iao	1	遥条	huo3	2
+焘	dao4	ao	4	遥条	tao1	2
+煦	xu4	v	4	一七	xiu1	2
+熹	xi1	i	1	一七		2
+戾	li4	i	4	一七		2
+戽	hu4	u	4	姑苏		2
+扃	jiong1	iong	1	中东	jiong3	2
+扈	hu4	u	4	姑苏		2
+扉	fei1	ei	1	灰堆		2
+礻	shi4	-i	4	一七		2
+祀	si4	-i	4	一七		2
+祆	xian1	ian	1	言前		2
+祉	zhi3	-i	3	一七		2
+祛	qu1	v	1	一七		2
+祜	hu4	u	4	姑苏		2
+祓	fu2	u	2	姑苏	fei4	2
+祚	zuo4	uo	4	梭波		2
+祢	mi2	i	2	一七	ni3	2
+祗	zhi1	-i	1	一七		2
+祠	ci2	-i	2	一七	si4	2
+祯	zhen1	en	1	人辰		2
+祧	tiao1	iao	1	遥条		2
+祺	qi2	i	2	一七		2
+禅	chan2	an	2	言前	shan4	2
+禊	xi4	i	4	一七		2
+禚	zhuo2	uo	2	梭波		2
+禧	xi3	i	3	一七	xi1	2
+禳	rang2	ang	2	江阳		2
+忑	te4	e	4	梭波	dao3	2
+忐	tan3	an	3	言前	keng3	2
+怼	dui4	uei	4	灰堆		2
+恝	jia2	ia	2	发花	qi4	2
+恚	hui4	uei	4	灰堆		2
+恧	nv4	v	4	一七		2
+恁	nen4	en	4	人辰	ren4 nin2	2
+恙	yang4	iang	4	江阳		2
+恣	zi4	-i	4	一七		2
+悫	que4	ve	4	乜斜		2
+愆	qian1	ian	1	言前		2
+愍	min3	in	3	人辰	fen1	2
+慝	te4	e	4	梭波	ni4	2
+憩	qi4	i	4	一七		2
+憝	dui4	uei	4	灰堆		2
+懋	mao4	ao	4	遥条		2
+懑	men4	en	4	人辰		2
+戆	gang4	ang	4	江阳	zhuang4	2
+肀	yu4	v	4	一七		2
+聿	yu4	v	4	一七		2
+沓	da2	a	2	发花	ta4	2
+泶	xue2	ve	2	乜斜		2
+淼	miao3	iao	3	遥条		2
+矶	ji1	i	1	一七		2
+矸	gan1	an	1	言前	gan4 gan3 han4	2
+砀	dang4	ang	4	江阳		2
+砉	huo4	uo	4	梭波	hua1 xu1	2
+砗	che1	e	1	梭波		2
+砘	dun4	uen	4	人辰		2
+砑	ya4	ia	4	发花		2
+斫	zhuo2	uo	2	梭波	chuo4	2
+砭	bian1	ian	1	言前		2
+砜	feng1	eng	1	中东		2
+砝	fa2	a	2	发花	fa3 jie2 ge2	2
+砹	ai4	ai	4	怀来		2
+砺	li4	i	4	一七		2
+砻	long2	ong	2	中东		2
+砟	zha3	a	3	发花	zha4 zuo2	2
+砼	tong2	ong	2	中东		2
+砥	di3	i	3	一七	zhi3	2
+砬	la2	a	2	发花	li4 la1	2
+砣	tuo2	uo	2	梭波		2
+砩	fu2	u	2	姑苏	fei4	2
+硎	xing2	ing	2	中东	keng1	2
+硭	mang2	ang	2	江阳		2
+硖	xia2	ia	2	发花		2
+硗	qiao1	iao	1	遥条		2
+砦	zhai4	ai	4	怀来		2
+硐	dong4	ong	4	中东	tong2 liu2	2
+硇	nao2	ao	2	遥条		2
+硌	ge4	e	4	梭波	luo4 li4	2
+硪	wo4	uo	4	梭波	e2 yi3	2
+碛	qi4	i	4	一七		2
+碓	dui4	uei	4	灰堆	dui1	2
+碚	bei4	ei	4	灰堆		2
+碇	ding4	ing	4	中东		2
+碜	chen3	en	3	人辰		2
+碡	du2	u	2	姑苏	zhou2	2
+碣	jie2	ie	2	乜斜	ke3 ya4	2
+碲	di4	i	4	一七		2
+碹	xuan4	van	4	言前		2
+碥	bian3	ian	3	言前		2
+磔	zhe2	e	2	梭波		2
+磙	gun3	uen	3	人辰		2
+磉	sang3	ang	3	江阳		2
+磬	qing4	ing	4	中东	qing3	2
+磲	qu2	v	2	一七		2
+礅	dun1	uen	1	人辰		2
+磴	deng4	eng	4	中东	deng1	2
+礓	jiang1	iang	1	江阳		2
+礤	ca3	a	3	发花		2
+礞	meng2	eng	2	中东		2
+礴	bo2	o	2	梭波		2
+龛	kan1	an	1	言前		2
+黹	zhi3	-i	3	一七	xian4	2
+黻	fu2	u	2	姑苏		2
+黼	fu3	u	3	姑苏		2
+盱	xu1	v	1	一七		2
+眄	mian3	ian	3	言前	mian4	2
+眍	kou1	ou	1	由求		2
+盹	dun3	uen	3	人辰	zhun1	2
+眇	miao3	iao	3	遥条	miao4	2
+眈	dan1	an	1	言前	chen3	2
+眚	sheng3	eng	3	中东		2
+眢	yuan1	van	1	言前		2
+眙	yi2	i	2	一七	chi4	2
+眭	sui1	uei	1	灰堆	hui1 xie2 wei4	2
+眦	zi4	-i	4	一七		2
+眵	chi1	-i	1	一七		2
+眸	mou2	ou	2	由求		2
+睐	lai4	ai	4	怀来		2
+睑	jian3	ian	3	言前		2
+睇	di4	i	4	一七	ti1 ti2	2
+睃	suo1	uo	1	梭波	jun4 juan1	2
+睚	ya2	ia	2	发花		2
+睨	ni4	i	4	一七		2
+睢	sui1	uei	1	灰堆	hui1 wei3	2
+睥	pi4	i	4	一七		2
+睿	rui4	uei	4	灰堆		2
+瞍	sou3	ou	3	由求		2
+睽	kui2	uei	2	灰堆	kui4 ji4	2
+瞀	mao4	ao	4	遥条	wu2	2
+瞌	ke1	e	1	梭波		2
+瞑	ming2	ing	2	中东	meng2 mian2	2
+瞟	piao3	iao	3	遥条	piao4 piao1	2
+瞠	cheng1	eng	1	中东	zheng4	2
+瞰	kan4	an	4	言前		2
+瞵	lin2	in	2	人辰	lin4 lian2	2
+瞽	gu3	u	3	姑苏		2
+町	ting1	ing	1	中东	ting3 ding1 zheng4 tian3	2
+畀	bi4	i	4	一七		2
+畎	quan3	van	3	言前		2
+畋	tian2	ian	2	言前		2
+畈	fan4	an	4	言前		2
+畛	zhen3	en	3	人辰		2
+畲	she1	e	1	梭波		2
+畹	wan3	uan	3	言前	yuan3	2
+疃	tuan3	uan	3	言前		2
+罘	fu2	u	2	姑苏		2
+罡	gang1	ang	1	江阳		2
+罟	gu3	u	3	姑苏		2
+詈	li4	i	4	一七		2
+罨	yan3	ian	3	言前		2
+罴	pi2	i	2	一七		2
+罱	lan3	an	3	言前	nan3	2
+罹	li2	i	2	一七		2
+羁	ji1	i	1	一七		2
+罾	zeng1	eng	1	中东		2
+盍	he2	e	2	梭波	ke3	2
+盥	guan4	uan	4	言前		2
+蠲	juan1	van	1	言前		2
+钅	jin1	in	1	人辰		2
+钆	ga2	a	2	发花		2
+钇	yi3	i	3	一七		2
+钋	po1	o	1	梭波		2
+钊	zhao1	ao	1	遥条		2
+钌	liao3	iao	3	遥条	liao4	2
+钍	tu3	u	3	姑苏		2
+钏	chuan4	uan	4	言前		2
+钐	shan1	an	1	言前	shan4	2
+钔	men2	en	2	人辰		2
+钗	chai1	ai	1	怀来		2
+钕	nv3	v	3	一七		2
+钚	bu4	u	4	姑苏		2
+钛	tai4	ai	4	怀来		2
+钜	ju4	v	4	一七		2
+钣	ban3	an	3	言前		2
+钤	qian2	ian	2	言前		2
+钫	fang1	ang	1	江阳		2
+钪	kang4	ang	4	江阳		2
+钭	tou3	ou	3	由求	dou3	2
+钬	huo3	uo	3	梭波		2
+钯	ba3	a	3	发花	pa2	2
+钰	yu4	v	4	一七		2
+钲	zheng1	eng	1	中东		2
+钴	gu3	u	3	姑苏		2
+钶	ke1	e	1	梭波		2
+钷	po3	o	3	梭波		2
+钸	bu1	u	1	姑苏		2
+钹	bo2	o	2	梭波		2
+钺	yue4	ve	4	乜斜		2
+钼	mu4	u	4	姑苏		2
+钽	tan3	an	3	言前		2
+钿	dian4	ian	4	言前	tian2	2
+铄	shuo4	uo	4	梭波		2
+铈	shi4	-i	4	一七		2
+铉	xuan4	van	4	言前		2
+铊	ta1	a	1	发花	tuo2	2
+铋	bi4	i	4	一七		2
+铌	ni2	i	2	一七		2
+铍	pi1	i	1	一七	pi2	2
+铎	duo2	uo	2	梭波		2
+铐	kao4	ao	4	遥条		2
+铑	lao3	ao	3	遥条		2
+铒	er3	er	3	一七		2
+铕	you3	iou	3	由求		2
+铖	cheng2	eng	2	中东		2
+铗	jia2	ia	2	发花		2
+铙	nao2	ao	2	遥条		2
+铘	ye2	ie	2	乜斜		2
+铛	dang1	ang	1	江阳	cheng1	2
+铞	diao4	iao	4	遥条		2
+铟	yin1	in	1	人辰		2
+铠	kai3	ai	3	怀来		2
+铢	zhu1	u	1	姑苏		2
+铤	ding4	ing	4	中东	ting3	2
+铥	diu1	iou	1	由求		2
+铧	hua2	ua	2	发花		2
+铨	quan2	van	2	言前		2
+铪	ha1	a	1	发花		2
+铩	sha1	a	1	发花		2
+铫	diao4	iao	4	遥条	yao2	2
+铮	zheng1	eng	1	中东	zheng4	2
+铯	se4	e	4	梭波		2
+铳	chong4	ong	4	中东		2
+铴	tang1	ang	1	江阳		2
+铵	an3	an	3	言前		2
+铷	ru2	u	2	姑苏		2
+铹	lao2	ao	2	遥条		2
+铼	lai2	ai	2	怀来		2
+铽	te4	e	4	梭波		2
+铿	keng1	eng	1	中东		2
+锃	zeng4	eng	4	中东		2
+锂	li3	i	3	一七		2
+锆	gao4	ao	4	遥条		2
+锇	e2	e	2	梭波		2
+锉	cuo4	uo	4	梭波		2
+锊	lve4	ve	4	乜斜		2
+锍	liu3	iou	3	由求		2
+锎	kai1	ai	1	怀来		2
+锏	jian3	ian	3	言前	jian4	2
+锒	lang2	ang	2	江阳		2
+锓	qin3	in	3	人辰		2
+锔	ju1	v	1	一七	ju2	2
+锕	a1	a	1	发花		2
+锖	qiang1	iang	1	江阳		2
+锘	nuo4	uo	4	梭波		2
+锛	ben1	en	1	人辰		2
+锝	de2	e	2	梭波		2
+锞	ke4	e	4	梭波		2
+锟	kun1	uen	1	人辰		2
+锢	gu4	u	4	姑苏		2
+锪	huo1	uo	1	梭波		2
+锫	pei2	ei	2	灰堆		2
+锩	juan3	van	3	言前		2
+锬	tan2	an	2	言前	xian1	2
+锱	zi1	-i	1	一七		2
+锲	qie4	ie	4	乜斜		2
+锴	kai3	ai	3	怀来		2
+锶	si1	-i	1	一七		2
+锷	e4	e	4	梭波		2
+锸	cha1	a	1	发花		2
+锼	sou1	ou	1	由求		2
+锾	huan2	uan	2	言前		2
+锿	ai1	ai	1	怀来		2
+镂	lou4	ou	4	由求		2
+锵	qiang1	iang	1	江阳		2
+镄	fei4	ei	4	灰堆		2
+镅	mei2	ei	2	灰堆		2
+镆	mo4	o	4	梭波		2
+镉	ge2	e	2	梭波		2
+镌	juan1	van	1	言前		2
+镎	na2	a	2	发花		2
+镏	liu2	iou	2	由求	liu4	2
+镒	yi4	i	4	一七		2
+镓	jia1	ia	1	发花		2
+镔	bin1	in	1	人辰		2
+镖	biao1	iao	1	遥条		2
+镗	tang1	ang	1	江阳	tang2	2
+镘	man4	an	4	言前		2
+镙	luo2	uo	2	梭波		2
+镛	yong1	iong	1	中东		2
+镞	zu2	u	2	姑苏		2
+镟	xuan4	van	4	言前		2
+镝	di1	i	1	一七	di2	2
+镡	chan2	an	2	言前	tan2 xin2	2
+镢	jue2	ve	2	乜斜		2
+镤	pu2	u	2	姑苏		2
+镥	lu3	u	3	姑苏		2
+镦	dui4	uei	4	灰堆	dun1	2
+镧	lan2	an	2	言前		2
+镨	pu3	u	3	姑苏		2
+镩	cuan1	uan	1	言前		2
+镪	qiang1	iang	1	江阳	qiang3	2
+镫	deng4	eng	4	中东		2
+镬	huo4	uo	4	梭波		2
+镯	zhuo2	uo	2	梭波		2
+镱	yi4	i	4	一七		2
+镲	cha3	a	3	发花		2
+镳	biao1	iao	1	遥条		2
+锺	zhong1	ong	1	中东		2
+矧	shen3	en	3	人辰		2
+矬	cuo2	uo	2	梭波		2
+雉	zhi4	-i	4	一七	kai3 yi3 si4	2
+秕	bi3	i	3	一七		2
+秭	zi3	-i	3	一七		2
+秣	mo4	o	4	梭波		2
+秫	shu2	u	2	姑苏		2
+稆	lv3	v	3	一七		2
+嵇	ji1	i	1	一七	xi2	2
+稃	fu1	u	1	姑苏		2
+稂	lang2	ang	2	江阳		2
+稞	ke1	e	1	梭波	hua4	2
+稔	ren3	en	3	人辰		2
+稹	zhen3	en	3	人辰	zhen1 bian1	2
+稷	ji4	i	4	一七	ze4	2
+穑	se4	e	4	梭波		2
+黏	nian2	ian	2	言前		2
+馥	fu4	u	4	姑苏	bi4	2
+穰	rang2	ang	2	江阳	rang3 reng2	2
+皈	gui1	uei	1	灰堆		2
+皎	jiao3	iao	3	遥条		2
+皓	hao4	ao	4	遥条	hui1	2
+皙	xi1	i	1	一七		2
+皤	po2	o	2	梭波	pan2	2
+瓞	die2	ie	2	乜斜		2
+瓠	hu4	u	4	姑苏	hu2 huo4 gu1	2
+甬	yong3	iong	3	中东	dong4	2
+鸠	jiu1	iou	1	由求		2
+鸢	yuan1	van	1	言前		2
+鸨	bao3	ao	3	遥条		2
+鸩	zhen4	en	4	人辰		2
+鸪	gu1	u	1	姑苏		2
+鸫	dong1	ong	1	中东		2
+鸬	lu2	u	2	姑苏		2
+鸲	qu2	v	2	一七		2
+鸱	chi1	-i	1	一七		2
+鸶	si1	-i	1	一七		2
+鸸	er2	er	2	一七		2
+鸷	zhi4	-i	4	一七		2
+鸹	gua1	ua	1	发花		2
+鸺	xiu1	iou	1	由求		2
+鸾	luan2	uan	2	言前		2
+鹁	bo2	o	2	梭波		2
+鹂	li2	i	2	一七		2
+鹄	gu3	u	3	姑苏	hu2	2
+鹆	yu4	v	4	一七		2
+鹇	xian2	ian	2	言前		2
+鹈	ti2	i	2	一七		2
+鹉	wu3	u	3	姑苏		2
+鹋	miao2	iao	2	遥条		2
+鹌	an1	an	1	言前		2
+鹎	bei1	ei	1	灰堆		2
+鹑	chun2	uen	2	人辰		2
+鹕	hu2	u	2	姑苏		2
+鹗	e4	e	4	梭波		2
+鹚	ci2	-i	2	一七		2
+鹛	mei2	ei	2	灰堆		2
+鹜	wu4	u	4	姑苏		2
+鹞	yao4	iao	4	遥条		2
+鹣	jian1	ian	1	言前		2
+鹦	ying1	ing	1	中东		2
+鹧	zhe4	e	4	梭波		2
+鹨	liu4	iou	4	由求		2
+鹩	liao2	iao	2	遥条		2
+鹪	jiao1	iao	1	遥条		2
+鹫	jiu4	iou	4	由求		2
+鹬	yu4	v	4	一七		2
+鹱	hu4	u	4	姑苏		2
+鹭	lu4	u	4	姑苏		2
+鹳	guan4	uan	4	言前		2
+疒	ne4	e	4	梭波		2
+疔	ding1	ing	1	中东	ne4	2
+疖	jie1	ie	1	乜斜		2
+疠	li4	i	4	一七		2
+疝	shan4	an	4	言前		2
+疬	li4	i	4	一七		2
+疣	you2	iou	2	由求	you4	2
+疳	gan1	an	1	言前		2
+疴	ke1	e	1	梭波	e1 qia4	2
+疸	dan3	an	3	言前	da5	2
+痄	zha4	a	4	发花		2
+疱	pao4	ao	4	遥条		2
+疰	zhu4	u	4	姑苏		2
+痃	xuan2	van	2	言前		2
+痂	jia1	ia	1	发花		2
+痖	ya3	ia	3	发花		2
+痍	yi2	i	2	一七		2
+痣	zhi4	-i	4	一七		2
+痨	lao2	ao	2	遥条		2
+痦	wu4	u	4	姑苏	pi1	2
+痤	cuo2	uo	2	梭波		2
+痫	xian2	ian	2	言前		2
+痧	sha1	a	1	发花		2
+瘃	zhu2	u	2	姑苏		2
+痱	fei4	ei	4	灰堆	fei2 fei3	2
+痼	gu4	u	4	姑苏		2
+痿	wei3	uei	3	灰堆		2
+瘐	yu3	v	3	一七	yu4	2
+瘀	yu1	v	1	一七		2
+瘅	dan1	an	1	言前	dan4	2
+瘌	la4	a	4	发花		2
+瘗	yi4	i	4	一七		2
+瘊	hou2	ou	2	由求		2
+瘥	chai4	ai	4	怀来	cuo2	2
+瘘	lou4	ou	4	由求		2
+瘕	jia3	ia	3	发花	xia1	2
+瘙	sao4	ao	4	遥条		2
+瘛	chi4	-i	4	一七		2
+瘼	mo4	o	4	梭波		2
+瘢	ban1	an	1	言前		2
+瘠	ji2	i	2	一七		2
+癀	huang2	uang	2	江阳		2
+瘭	biao1	iao	1	遥条		2
+瘰	luo3	uo	3	梭波		2
+瘿	ying3	ing	3	中东		2
+瘵	zhai4	ai	4	怀来	ji4	2
+癃	long2	ong	2	中东		2
+瘾	yin3	in	3	人辰		2
+瘳	chou1	ou	1	由求	lu4	2
+癍	ban1	an	1	言前		2
+癞	lai4	ai	4	怀来		2
+癔	yi4	i	4	一七		2
+癜	dian4	ian	4	言前		2
+癖	pi3	i	3	一七		2
+癫	dian1	ian	1	言前		2
+癯	qu2	v	2	一七		2
+翊	yi4	i	4	一七		2
+竦	song3	ong	3	中东		2
+穸	xi1	i	1	一七		2
+穹	qiong2	iong	2	中东	qiong1 kong1	2
+窀	zhun1	uen	1	人辰	tun2	2
+窆	bian3	ian	3	言前		2
+窈	yao3	iao	3	遥条	yao4	2
+窕	tiao3	iao	3	遥条	tiao1	2
+窦	dou4	ou	4	由求		2
+窠	ke1	e	1	梭波		2
+窬	yu2	v	2	一七	dou1	2
+窨	xun1	vn	1	人辰	yin4 yin1	2
+窭	ju4	v	4	一七		2
+窳	yu3	v	3	一七	yu2	2
+衤	yi1	i	1	一七		2
+衩	cha3	a	3	发花	cha4	2
+衲	na4	a	4	发花		2
+衽	ren4	en	4	人辰		2
+衿	jin1	in	1	人辰	qin4	2
+袂	mei4	ei	4	灰堆	yi4	2
+袢	pan4	an	4	言前	fan2	2
+裆	dang1	ang	1	江阳		2
+袷	jia2	ia	2	发花	qia1 jia1 jie2	2
+袼	ge1	e	1	梭波	luo4	2
+裉	ken4	en	4	人辰		2
+裢	lian2	ian	2	言前	shao1	2
+裎	cheng2	eng	2	中东	cheng3	2
+裣	lian3	ian	3	言前		2
+裥	jian3	ian	3	言前		2
+裱	biao3	iao	3	遥条		2
+褚	chu3	u	3	姑苏	zhe3 zhu3	2
+裼	ti4	i	4	一七	xi1	2
+裨	bi4	i	4	一七	pi2	2
+裾	ju1	v	1	一七	ju4	2
+裰	duo1	uo	1	梭波		2
+褡	da1	a	1	发花		2
+褙	bei4	ei	4	灰堆		2
+褓	bao3	ao	3	遥条		2
+褛	lv3	v	3	一七		2
+褊	bian3	ian	3	言前	pian2	2
+褴	lan2	an	2	言前		2
+褫	chi3	-i	3	一七		2
+褶	zhe3	e	3	梭波	die2 xi2	2
+襁	qiang3	iang	3	江阳		2
+襦	ru2	u	2	姑苏		2
+襻	pan4	an	4	言前		2
+疋	pi3	i	3	一七	shu1 ya3	2
+胥	xu1	v	1	一七	xu3	2
+皲	jun1	vn	1	人辰		2
+皴	cun1	uen	1	人辰		2
+矜	jin1	in	1	人辰	qin2 guan1	2
+耒	lei3	ei	3	灰堆		2
+耔	zi3	-i	3	一七		2
+耖	chao4	ao	4	遥条		2
+耜	si4	-i	4	一七		2
+耠	huo1	uo	1	梭波		2
+耢	lao4	ao	4	遥条		2
+耥	tang1	ang	1	江阳	tang3	2
+耦	ou3	ou	3	由求		2
+耧	lou2	ou	2	由求		2
+耩	jiang3	iang	3	江阳		2
+耨	nou4	ou	4	由求		2
+耱	mo4	o	4	梭波		2
+耋	die2	ie	2	乜斜		2
+耵	ding1	ing	1	中东		2
+聃	dan1	an	1	言前		2
+聆	ling2	ing	2	中东		2
+聍	ning2	ing	2	中东		2
+聒	gua1	ua	1	发花	guo1	2
+聩	kui4	uei	4	灰堆		2
+聱	ao2	ao	2	遥条	you2	2
+覃	tan2	an	2	言前	qin2 yan3	2
+顸	han1	an	1	言前		2
+颀	qi2	i	2	一七		2
+颃	hang2	ang	2	江阳		2
+颉	jie2	ie	2	乜斜	xie2	2
+颌	he2	e	2	梭波	ge2	2
+颍	ying3	ing	3	中东		2
+颏	ke1	e	1	梭波	ke2	2
+颔	han4	an	4	言前		2
+颚	e4	e	4	梭波		2
+颛	zhuan1	uan	1	言前		2
+颞	nie4	ie	4	乜斜		2
+颟	man1	an	1	言前		2
+颡	sang3	ang	3	江阳		2
+颢	hao4	ao	4	遥条		2
+颥	ru2	u	2	姑苏		2
+颦	pin2	in	2	人辰		2
+虍	hu1	u	1	姑苏		2
+虔	qian2	ian	2	言前		2
+虬	qiu2	iou	2	由求		2
+虮	ji3	i	3	一七	ji1	2
+虿	chai4	ai	4	怀来		2
+虺	hui1	uei	1	灰堆	hui3	2
+虼	ge4	e	4	梭波		2
+虻	meng2	eng	2	中东		2
+蚨	fu2	u	2	姑苏		2
+蚍	pi2	i	2	一七		2
+蚋	rui4	uei	4	灰堆		2
+蚬	xian3	ian	3	言前		2
+蚝	hao2	ao	2	遥条	ci4	2
+蚧	jie4	ie	4	乜斜		2
+蚣	gong1	ong	1	中东	zhong1	2
+蚪	dou3	ou	3	由求		2
+蚓	yin3	in	3	人辰		2
+蚩	chi1	-i	1	一七		2
+蚶	han1	an	1	言前	han2	2
+蛄	gu1	u	1	姑苏	gu3	2
+蚵	he2	e	2	梭波	ke4	2
+蛎	li4	i	4	一七		2
+蚰	you2	iou	2	由求	zhu2	2
+蚺	ran2	an	2	言前	tian4	2
+蚱	zha4	a	4	发花		2
+蚯	qiu1	iou	1	由求		2
+蛉	ling2	ing	2	中东		2
+蛏	cheng1	eng	1	中东		2
+蚴	you4	iou	4	由求	you3 niu4	2
+蛩	qiong2	iong	2	中东	gong3	2
+蛱	jia2	ia	2	发花		2
+蛲	nao2	ao	2	遥条		2
+蛭	zhi4	-i	4	一七		2
+蛳	si1	-i	1	一七		2
+蛐	qu1	v	1	一七		2
+蜓	ting2	ing	2	中东	dian4	2
+蛞	kuo4	uo	4	梭波	she2	2
+蛴	qi2	i	2	一七		2
+蛟	jiao1	iao	1	遥条		2
+蛘	yang2	iang	2	江阳	yang3	2
+蛑	mou2	ou	2	由求	mao2	2
+蜃	shen4	en	4	人辰		2
+蜇	zhe1	e	1	梭波	zhe2	2
+蛸	shao1	ao	1	遥条	xiao1	2
+蜈	wu2	u	2	姑苏		2
+蜊	li2	i	2	一七		2
+蜍	chu2	u	2	姑苏	yu2	2
+蜉	fu2	u	2	姑苏		2
+蜣	qiang1	iang	1	江阳		2
+蜻	qing1	ing	1	中东	jing1	2
+蜞	qi2	i	2	一七		2
+蜥	xi1	i	1	一七		2
+蜮	yu4	v	4	一七	guo1	2
+蜚	fei1	ei	1	灰堆	fei3 pei4 bei4	2
+蜾	guo3	uo	3	梭波	luo3	2
+蝈	guo1	uo	1	梭波		2
+蜴	yi4	i	4	一七	xi2	2
+蜱	pi2	i	2	一七	miao2	2
+蜩	tiao2	iao	2	遥条	diao4	2
+蜷	quan2	van	2	言前	juan3	2
+蜿	wan1	uan	1	言前	wan3	2
+螂	lang2	ang	2	江阳		2
+蜢	meng3	eng	3	中东	meng4	2
+蝽	chun1	uen	1	人辰		2
+蝾	rong2	ong	2	中东		2
+蝻	nan3	an	3	言前		2
+蝠	fu2	u	2	姑苏		2
+蝰	kui2	uei	2	灰堆		2
+蝌	ke1	e	1	梭波		2
+蝮	fu4	u	4	姑苏		2
+螋	sou1	ou	1	由求		2
+蝓	yu2	v	2	一七		2
+蝣	you2	iou	2	由求		2
+蝼	lou2	ou	2	由求		2
+蝤	qiu2	iou	2	由求	you2 jiu1	2
+蝙	bian1	ian	1	言前	pian2	2
+蝥	mao2	ao	2	遥条	wu2 wu4	2
+螓	qin2	in	2	人辰		2
+螯	ao2	ao	2	遥条		2
+螨	man3	an	3	言前		2
+蟒	mang3	ang	3	江阳	meng3	2
+蟆	ma2	a	2	发花	mo4	2
+螈	yuan2	van	2	言前		2
+螅	xi1	i	1	一七	ci4	2
+螭	chi1	-i	1	一七		2
+螗	tang2	ang	2	江阳		2
+螃	pang2	ang	2	江阳	bang3	2
+螫	shi4	-i	4	一七	zhe1	2
+蟥	huang2	uang	2	江阳		2
+螬	cao2	ao	2	遥条		2
+螵	piao1	iao	1	遥条		2
+螳	tang2	ang	2	江阳		2
+蟋	xi1	i	1	一七		2
+蟓	xiang4	iang	4	江阳		2
+螽	zhong1	ong	1	中东		2
+蟑	zhang1	ang	1	江阳		2
+蟀	shuai4	uai	4	怀来		2
+蟊	mao2	ao	2	遥条	meng2	2
+蟛	peng2	eng	2	中东		2
+蟪	hui4	uei	4	灰堆		2
+蟠	pan2	an	2	言前	fan2	2
+蟮	shan4	an	4	言前		2
+蠖	huo4	uo	4	梭波	yue4	2
+蠓	meng3	eng	3	中东		2
+蟾	chan2	an	2	言前		2
+蠊	lian2	ian	2	言前		2
+蠛	mie4	ie	4	乜斜		2
+蠡	li2	i	2	一七	li3 luo3 luo2 li4	2
+蠹	du4	u	4	姑苏		2
+蠼	qu2	v	2	一七	jue2	2
+缶	fou3	ou	3	由求		2
+罂	ying1	ing	1	中东		2
+罄	qing4	ing	4	中东		2
+罅	xia4	ia	4	发花		2
+舐	shi4	-i	4	一七		2
+竺	zhu2	u	2	姑苏	du3	2
+竽	yu2	v	2	一七		2
+笈	ji2	i	2	一七		2
+笃	du3	u	3	姑苏		2
+笄	ji1	i	1	一七		2
+笕	jian3	ian	3	言前		2
+笊	zhao4	ao	4	遥条		2
+笫	zi3	-i	3	一七		2
+笏	hu4	u	4	姑苏	wen3 wu4	2
+筇	qiong2	iong	2	中东		2
+笸	po3	o	3	梭波		2
+笪	da2	a	2	发花		2
+笙	sheng1	eng	1	中东		2
+笮	ze2	e	2	梭波	zuo2 zha4	2
+笱	gou3	ou	3	由求		2
+笠	li4	i	4	一七		2
+笥	si4	-i	4	一七		2
+笤	tiao2	iao	2	遥条	shao4	2
+笳	jia1	ia	1	发花		2
+笾	bian1	ian	1	言前		2
+笞	chi1	-i	1	一七		2
+筘	kou4	ou	4	由求		2
+筚	bi4	i	4	一七		2
+筅	xian3	ian	3	言前		2
+筵	yan2	ian	2	言前		2
+筌	quan2	van	2	言前		2
+筝	zheng1	eng	1	中东		2
+筠	yun2	vn	2	人辰	jun1	2
+筮	shi4	-i	4	一七		2
+筻	gang4	ang	4	江阳		2
+筢	pa2	a	2	发花		2
+筲	shao1	ao	1	遥条		2
+筱	xiao3	iao	3	遥条		2
+箐	qing4	ing	4	中东	jing1 qiang1	2
+箦	ze2	e	2	梭波		2
+箧	qie4	ie	4	乜斜		2
+箸	zhu4	u	4	姑苏	zhuo2	2
+箬	ruo4	uo	4	梭波	na4	2
+箝	qian2	ian	2	言前		2
+箨	tuo4	uo	4	梭波		2
+箅	bi4	i	4	一七		2
+箪	dan1	an	1	言前		2
+箜	kong1	ong	1	中东		2
+箢	yuan1	van	1	言前	wan3	2
+箫	xiao1	iao	1	遥条		2
+箴	zhen1	en	1	人辰	jian3	2
+篑	kui4	uei	4	灰堆		2
+篁	huang2	uang	2	江阳		2
+篌	hou2	ou	2	由求		2
+篝	gou1	ou	1	由求		2
+篚	fei3	ei	3	灰堆		2
+篥	li4	i	4	一七		2
+篦	bi4	i	4	一七	pi2	2
+篪	chi2	-i	2	一七		2
+簌	su4	u	4	姑苏		2
+篾	mie4	ie	4	乜斜		2
+篼	dou1	ou	1	由求		2
+簏	lu4	u	4	姑苏		2
+簖	duan4	uan	4	言前		2
+簋	gui3	uei	3	灰堆		2
+簟	dian4	ian	4	言前		2
+簪	zan1	an	1	言前	zan3	2
+簦	deng1	eng	1	中东		2
+簸	bo3	o	3	梭波	bo4	2
+籁	lai4	ai	4	怀来		2
+籀	zhou4	ou	4	由求		2
+臾	yu2	v	2	一七	yu3 yong3 kui4	2
+舁	yu2	v	2	一七		2
+舂	chong1	ong	1	中东	chuang1 zhong1	2
+舄	xi4	i	4	一七	que4 tuo1	2
+臬	nie4	ie	4	乜斜		2
+衄	nv4	v	4	一七		2
+舡	chuan2	uan	2	言前	xiang1	2
+舢	shan1	an	1	言前		2
+舣	yi3	i	3	一七		2
+舭	bi3	i	3	一七		2
+舯	zhong1	ong	1	中东		2
+舨	ban3	an	3	言前		2
+舫	fang3	ang	3	江阳		2
+舸	ge3	e	3	梭波		2
+舻	lu2	u	2	姑苏		2
+舳	zhu2	u	2	姑苏	zhou3	2
+舴	ze2	e	2	梭波		2
+舾	xi1	i	1	一七		2
+艄	shao1	ao	1	遥条	shao4	2
+艉	wei3	uei	3	灰堆		2
+艋	meng3	eng	3	中东		2
+艏	shou3	ou	3	由求		2
+艚	cao2	ao	2	遥条		2
+艟	chong1	ong	1	中东	zhuang4 tong2	2
+艨	meng2	eng	2	中东		2
+衾	qin1	in	1	人辰		2
+袅	niao3	iao	3	遥条		2
+袈	jia1	ia	1	发花		2
+裘	qiu2	iou	2	由求		2
+裟	sha1	a	1	发花		2
+襞	bi4	i	4	一七		2
+羝	di1	i	1	一七		2
+羟	qiang3	iang	3	江阳		2
+羧	suo1	uo	1	梭波	zui1	2
+羯	jie2	ie	2	乜斜		2
+羰	tang1	ang	1	江阳		2
+羲	xi1	i	1	一七		2
+籼	xian1	ian	1	言前		2
+敉	mi3	i	3	一七		2
+粑	ba1	a	1	发花		2
+粝	li4	i	4	一七		2
+粜	tiao4	iao	4	遥条		2
+粞	xi1	i	1	一七		2
+粢	zi1	-i	1	一七	ci2 ji4	2
+粲	can4	an	4	言前		2
+粼	lin2	in	2	人辰	lin3	2
+粽	zong4	ong	4	中东		2
+糁	san3	an	3	言前	shen1	2
+糇	hou2	ou	2	由求		2
+糌	zan1	an	1	言前		2
+糍	ci2	-i	2	一七		2
+糈	xu3	v	3	一七		2
+糅	rou2	ou	2	由求		2
+糗	qiu3	iou	3	由求		2
+糨	jiang4	iang	4	江阳	jiang1	2
+艮	gen3	en	3	人辰	gen4 hen2	2
+暨	ji4	i	4	一七	jie4	2
+羿	yi4	i	4	一七		2
+翎	ling2	ing	2	中东		2
+翕	xi1	i	1	一七		2
+翥	zhu4	u	4	姑苏		2
+翡	fei3	ei	3	灰堆		2
+翦	jian3	ian	3	言前		2
+翩	pian1	ian	1	言前		2
+翮	he2	e	2	梭波	li4	2
+翳	yi4	i	4	一七		2
+糸	mi4	i	4	一七	si1	2
+絷	zhi2	-i	2	一七		2
+綦	qi2	i	2	一七	qi4	2
+綮	qi3	i	3	一七	qing4 qing3	2
+繇	yao2	iao	2	遥条	you2 zhou4	2
+纛	dao4	ao	4	遥条	du2	2
+麸	fu1	u	1	姑苏		2
+麴	qu1	v	1	一七		2
+赳	jiu1	iou	1	由求	jiu4	2
+趄	ju1	v	1	一七	qie4	2
+趔	lie4	ie	4	乜斜		2
+趑	zi1	-i	1	一七	ci4	2
+趱	zan3	an	3	言前		2
+赧	nan3	an	3	言前		2
+赭	zhe3	e	3	梭波		2
+豇	jiang1	iang	1	江阳		2
+豉	shi4	-i	4	一七	chi3	2
+酊	ding1	ing	1	中东	ding3	2
+酐	gan1	an	1	言前	hang4	2
+酎	zhou4	ou	4	由求		2
+酏	yi3	i	3	一七	yi2	2
+酤	gu1	u	1	姑苏		2
+酢	cu4	u	4	姑苏	zuo4	2
+酡	tuo2	uo	2	梭波	duo4	2
+酰	xian1	ian	1	言前		2
+酩	ming3	ing	3	中东		2
+酯	zhi3	-i	3	一七		2
+酽	yan4	ian	4	言前		2
+酾	shai1	ai	1	怀来	shi1	2
+酲	cheng2	eng	2	中东		2
+酴	tu2	u	2	姑苏		2
+酹	lei4	ei	4	灰堆		2
+醌	kun1	uen	1	人辰		2
+醅	pei1	ei	1	灰堆		2
+醐	hu2	u	2	姑苏		2
+醍	ti2	i	2	一七	ti3	2
+醑	xu3	v	3	一七		2
+醢	hai3	ai	3	怀来		2
+醣	tang2	ang	2	江阳		2
+醪	lao2	ao	2	遥条		2
+醭	bu2	u	2	姑苏		2
+醮	jiao4	iao	4	遥条	qiao2 zhan4	2
+醯	xi1	i	1	一七		2
+醵	ju4	v	4	一七		2
+醴	li3	i	3	一七		2
+醺	xun1	vn	1	人辰		2
+豕	shi3	-i	3	一七		2
+鹾	cuo2	uo	2	梭波		2
+趸	dun3	uen	3	人辰		2
+跫	qiong2	iong	2	中东	qiang1 qiong1	2
+踅	xue2	ve	2	乜斜	chi4	2
+蹙	cu4	u	4	姑苏		2
+蹩	bie2	ie	2	乜斜		2
+趵	bao4	ao	4	遥条	bo1 zhuo2 chuo4 pao2	2
+趿	ta1	a	1	发花	sa4 qi4	2
+趼	jian3	ian	3	言前	yan4 yan2 jian1	2
+趺	fu1	u	1	姑苏		2
+跄	qiang1	iang	1	江阳	qiang4	2
+跖	zhi2	-i	2	一七		2
+跗	fu1	u	1	姑苏	fu4	2
+跚	shan1	an	1	言前		2
+跞	li4	i	4	一七	luo4	2
+跎	tuo2	uo	2	梭波		2
+跏	jia1	ia	1	发花		2
+跛	bo3	o	3	梭波	bi4 po1	2
+跆	tai2	ai	2	怀来		2
+跬	kui3	uei	3	灰堆	xie4	2
+跷	qiao1	iao	1	遥条		2
+跸	bi4	i	4	一七		2
+跣	xian3	ian	3	言前	xian1 sun3	2
+跹	xian1	ian	1	言前		2
+跻	ji1	i	1	一七		2
+跤	jiao1	iao	1	遥条	qiao1	2
+踉	liang2	iang	2	江阳	liang4 lang2 lang4	2
+跽	ji4	i	4	一七		2
+踔	chuo1	uo	1	梭波	diao4 zhuo1 tiao4 chuo4	2
+踝	huai2	uai	2	怀来		2
+踟	chi2	-i	2	一七		2
+踬	zhi4	-i	4	一七		2
+踮	dian3	ian	3	言前		2
+踣	bo2	o	2	梭波	pou4	2
+踯	zhi2	-i	2	一七		2
+踺	jian4	ian	4	言前		2
+蹀	die2	ie	2	乜斜		2
+踹	chuai4	uai	4	怀来	shuan4 duan4 chuan3	2
+踵	zhong3	ong	3	中东	zhong4	2
+踽	ju3	v	3	一七		2
+踱	duo2	uo	2	梭波	chuo4	2
+蹉	cuo1	uo	1	梭波		2
+蹁	pian2	ian	2	言前		2
+蹂	rou2	ou	2	由求	rou3	2
+蹑	nie4	ie	4	乜斜		2
+蹒	pan2	an	2	言前		2
+蹊	qi1	i	1	一七	xi1	2
+蹰	chu2	u	2	姑苏		2
+蹶	jue2	ve	2	乜斜	jue3 gui4	2
+蹼	pu3	u	3	姑苏		2
+蹯	fan2	an	2	言前		2
+蹴	cu4	u	4	姑苏	zu2 jiu5	2
+躅	zhu2	u	2	姑苏	zhuo2	2
+躏	lin4	in	4	人辰		2
+躔	chan2	an	2	言前	zhan4	2
+躐	lie4	ie	4	乜斜		2
+躜	zuan1	uan	1	言前		2
+躞	xie4	ie	4	乜斜		2
+豸	zhi4	-i	4	一七	zhai4	2
+貂	diao1	iao	1	遥条		2
+貊	mo4	o	4	梭波	ma2	2
+貅	xiu1	iou	1	由求		2
+貘	mo4	o	4	梭波		2
+貔	pi2	i	2	一七		2
+斛	hu2	u	2	姑苏		2
+觖	jue2	ve	2	乜斜	kui4 gui4	2
+觞	shang1	ang	1	江阳		2
+觚	gu1	u	1	姑苏		2
+觜	zi1	-i	1	一七	zui3	2
+觥	gong1	ong	1	中东		2
+觫	su4	u	4	姑苏		2
+觯	zhi4	-i	4	一七		2
+訾	zi1	-i	1	一七	zi3	2
+謦	qing3	ing	3	中东	qing4	2
+靓	jing4	ing	4	中东	liang4	2
+雩	yu2	v	2	一七	yu4 xu1	2
+雳	li4	i	4	一七		2
+雯	wen2	uen	2	人辰		2
+霆	ting2	ing	2	中东		2
+霁	ji4	i	4	一七		2
+霈	pei4	ei	4	灰堆		2
+霏	fei1	ei	1	灰堆		2
+霎	sha4	a	4	发花		2
+霪	yin2	in	2	人辰		2
+霭	ai3	ai	3	怀来		2
+霰	xian4	ian	4	言前	san3	2
+霾	mai2	ai	2	怀来	li2	2
+龀	chen4	en	4	人辰		2
+龃	ju3	v	3	一七		2
+龅	bao1	ao	1	遥条		2
+龆	tiao2	iao	2	遥条		2
+龇	zi1	-i	1	一七		2
+龈	ken3	en	3	人辰	yin2	2
+龉	yu3	v	3	一七		2
+龊	chuo4	uo	4	梭波		2
+龌	wo4	uo	4	梭波		2
+黾	min3	in	3	人辰	mian3 meng3	2
+鼋	yuan2	van	2	言前		2
+鼍	tuo2	uo	2	梭波		2
+隹	zhui1	uei	1	灰堆	cui1 wei2	2
+隼	sun3	uen	3	人辰		2
+隽	juan4	van	4	言前	jun4	2
+雎	ju1	v	1	一七		2
+雒	luo4	uo	4	梭波		2
+瞿	qu2	v	2	一七	ju4 ji2	2
+雠	chou2	ou	2	由求		2
+銎	qiong2	iong	2	中东	qiong1	2
+銮	luan2	uan	2	言前		2
+鋈	wu4	u	4	姑苏		2
+錾	zan4	an	4	言前		2
+鍪	mou2	ou	2	由求		2
+鏊	ao4	ao	4	遥条		2
+鎏	liu2	iou	2	由求		2
+鐾	bei4	ei	4	灰堆		2
+鑫	xin1	in	1	人辰	xun4	2
+鱿	you2	iou	2	由求		2
+鲂	fang2	ang	2	江阳		2
+鲅	ba4	a	4	发花	bo1	2
+鲆	ping2	ing	2	中东		2
+鲇	nian2	ian	2	言前		2
+鲈	lu2	u	2	姑苏		2
+稣	su1	u	1	姑苏		2
+鲋	fu4	u	4	姑苏		2
+鲎	hou4	ou	4	由求		2
+鲐	tai2	ai	2	怀来		2
+鲑	gui1	uei	1	灰堆	xie2	2
+鲒	jie2	ie	2	乜斜		2
+鲔	wei3	uei	3	灰堆		2
+鲕	er2	er	2	一七		2
+鲚	ji4	i	4	一七		2
+鲛	jiao1	iao	1	遥条		2
+鲞	xiang3	iang	3	江阳		2
+鲟	xun2	vn	2	人辰		2
+鲠	geng3	eng	3	中东		2
+鲡	li2	i	2	一七		2
+鲢	lian2	ian	2	言前		2
+鲣	jian1	ian	1	言前		2
+鲥	shi2	-i	2	一七		2
+鲦	tiao2	iao	2	遥条		2
+鲧	gun3	uen	3	人辰		2
+鲨	sha1	a	1	发花		2
+鲩	huan4	uan	4	言前		2
+鲫	ji4	i	4	一七		2
+鲭	qing1	ing	1	中东	zheng1	2
+鲮	ling2	ing	2	中东		2
+鲰	zou1	ou	1	由求		2
+鲱	fei1	ei	1	灰堆		2
+鲲	kun1	uen	1	人辰		2
+鲳	chang1	ang	1	江阳		2
+鲴	gu4	u	4	姑苏		2
+鲵	ni2	i	2	一七		2
+鲶	nian2	ian	2	言前		2
+鲷	diao1	iao	1	遥条		2
+鲺	shi1	-i	1	一七		2
+鲻	zi1	-i	1	一七		2
+鲼	fen4	en	4	人辰		2
+鲽	die2	ie	2	乜斜		2
+鳄	e4	e	4	梭波		2
+鳅	qiu1	iou	1	由求		2
+鳆	fu4	u	4	姑苏		2
+鳇	huang2	uang	2	江阳		2
+鳊	bian1	ian	1	言前		2
+鳋	sao1	ao	1	遥条		2
+鳌	ao2	ao	2	遥条		2
+鳍	qi2	i	2	一七		2
+鳎	ta3	a	3	发花		2
+鳏	guan1	uan	1	言前		2
+鳐	yao2	iao	2	遥条		2
+鳓	le4	e	4	梭波		2
+鳔	biao4	iao	4	遥条		2
+鳕	xue3	ve	3	乜斜		2
+鳗	man2	an	2	言前		2
+鳘	min3	in	3	人辰		2
+鳙	yong1	iong	1	中东		2
+鳜	gui4	uei	4	灰堆		2
+鳝	shan4	an	4	言前		2
+鳟	zun1	uen	1	人辰		2
+鳢	li3	i	3	一七		2
+靼	da2	a	2	发花		2
+鞅	yang1	iang	1	江阳	yang4 yang3	2
+鞑	da2	a	2	发花		2
+鞒	qiao2	iao	2	遥条		2
+鞔	man2	an	2	言前	men4	2
+鞯	jian1	ian	1	言前		2
+鞫	ju1	v	1	一七	qu1	2
+鞣	rou2	ou	2	由求		2
+鞲	gou1	ou	1	由求		2
+鞴	bei4	ei	4	灰堆	fu2 bu4 bai4	2
+骱	jie4	ie	4	乜斜	jia2 xie4	2
+骰	tou2	ou	2	由求	gu3	2
+骷	ku1	u	1	姑苏		2
+鹘	gu3	u	3	姑苏	hu2	2
+骶	di3	i	3	一七		2
+骺	hou2	ou	2	由求		2
+骼	ge2	e	2	梭波		2
+髁	ke1	e	1	梭波	kua4	2
+髀	bi4	i	4	一七		2
+髅	lou2	ou	2	由求		2
+髂	qia4	ia	4	发花	ge2	2
+髋	kuan1	uan	1	言前		2
+髌	bin4	in	4	人辰		2
+髑	du2	u	2	姑苏		2
+魅	mei4	ei	4	灰堆		2
+魃	ba2	a	2	发花		2
+魇	yan3	ian	3	言前		2
+魉	liang3	iang	3	江阳		2
+魈	xiao1	iao	1	遥条		2
+魍	wang3	uang	3	江阳		2
+魑	chi1	-i	1	一七		2
+飨	xiang3	iang	3	江阳		2
+餍	yan4	ian	4	言前		2
+餮	tie4	ie	4	乜斜		2
+饕	tao1	ao	1	遥条		2
+饔	yong1	iong	1	中东		2
+髟	biao1	iao	1	遥条	piao4 shan1	2
+髡	kun1	uen	1	人辰		2
+髦	mao2	ao	2	遥条		2
+髯	ran2	an	2	言前		2
+髫	tiao2	iao	2	遥条		2
+髻	ji4	i	4	一七	jie2	2
+髭	zi1	-i	1	一七		2
+髹	xiu1	iou	1	由求		2
+鬈	quan2	van	2	言前		2
+鬏	jiu1	iou	1	由求		2
+鬓	bin4	in	4	人辰		2
+鬟	huan2	uan	2	言前		2
+鬣	lie4	ie	4	乜斜		2
+麽	mo2	o	2	梭波	ma2 ma5 me5	2
+麾	hui1	uei	1	灰堆		2
+縻	mi2	i	2	一七		2
+麂	ji3	i	3	一七		2
+麇	jun1	vn	1	人辰	qun2	2
+麈	zhu3	u	3	姑苏		2
+麋	mi2	i	2	一七		2
+麒	qi2	i	2	一七		2
+鏖	ao2	ao	2	遥条	biao1	2
+麝	she4	e	4	梭波		2
+麟	lin2	in	2	人辰		2
+黛	dai4	ai	4	怀来		2
+黜	chu4	u	4	姑苏		2
+黝	you3	iou	3	由求	yi1	2
+黠	xia2	ia	2	发花		2
+黟	yi1	i	1	一七		2
+黢	qu1	v	1	一七		2
+黩	du2	u	2	姑苏		2
+黧	li2	i	2	一七	lai2	2
+黥	qing2	ing	2	中东		2
+黪	can3	an	3	言前		2
+黯	an4	an	4	言前	an1	2
+鼢	fen2	en	2	人辰		2
+鼬	you4	iou	4	由求		2
+鼯	wu2	u	2	姑苏		2
+鼹	yan3	ian	3	言前		2
+鼷	xi1	i	1	一七		2
+鼽	qiu2	iou	2	由求		2
+鼾	han1	an	1	言前		2
+齄	zha1	a	1	发花		2

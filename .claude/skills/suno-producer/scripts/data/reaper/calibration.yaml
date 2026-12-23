@@ -1,0 +1,33 @@
+# ReaPlugs 的标定数据：在本机 REAPER 7.84 上用脉冲、正弦和真实分轨渲染出来量的（2026-12-22，48 kHz）。
+# session_fx.py 读这份文件做换算；换 REAPER 大版本后值得重量一次。
+schema: suno-reaper-calibration/1
+reaper_version: "7.84"
+
+reaverbate:
+  # room 是插件的原始值 0–1，damp=0.5；rt60_1k 单位秒，pink_db 是粉噪声居中送进去、湿声每声道相对输入的电平
+  room:     [0.0,   0.15,  0.30,  0.45,  0.60,  0.70,  0.75, 0.80,  0.85, 0.88,  0.92, 0.95,  1.0]
+  rt60_1k:  [0.216, 0.278, 0.351, 0.487, 0.697, 0.958, 1.13, 1.414, 1.84, 2.213, 2.97, 4.169, 10.5]
+  pink_room: [0.0,   0.15,  0.30,  0.45,  0.60,  0.70,  0.80, 0.88, 0.95]
+  pink_db:   [-3.33, -3.07, -2.71, -2.21, -1.47, -0.73, 0.39, 1.91, 4.42]
+  hp_hz:     [0, 200, 400, 800]      # 加高通、低通后湿声电平的变化
+  hp_db:     [0.0, -1.49, -1.91, -2.80]
+  lp_hz:     [4000, 6000, 9000, 12000, 20000]
+  lp_db:     [-0.45, -0.18, 0.0, 0.07, 0.05]
+  inherent_predelay_ms: 25.3         # Delay=0 时第一个反射就晚这么多，预延时要先减掉它
+  damp_per_hf_damp: 1.6              # fx 的 hf_damp 0.5（8 kHz 的 RT60 是 1 kHz 的 36%）约等于 damp 0.8
+
+reacomp:
+  # 6 组设置、5 条真实分轨（48 kHz）对着 fx 的 compressor 调到平均响度差最小
+  rms_threshold_offset_db: 1.2       # detector=rms：同样的 RMS 窗，阈值加这么多；平均差 -0.17 dB，单条 -0.34 到 +0.12
+  peak_as_rms_ms: 5.0                # detector=peak：ReaComp 的 0 ms 检波压得少，改用 5 ms RMS
+  peak_threshold_offset_db: -4.5     # 平均差 +0.12 dB，单条 -1.65（贝斯）到 +1.06（主唱）
+  ducker_threshold_offset_db: -3.0   # 闪避的键控检波另算：正弦的峰值比 RMS 高 3 dB
+
+realimit:
+  # 释放是每秒多少 dB；fx 的 release_ms 是时间常数，按压 3 dB 时走完 63% 的时间折算
+  reference_gr_db: 3.0
+
+readelay:
+  # ReaDelay 的高低切是 Q=1 的二阶滤波（截止点 0 dB），fx 的延时用巴特沃斯（截止点 -3 dB）。
+  # 截止频率往里收这么多倍时，两条曲线从截止点一半到 8 倍处的均方根差最小（1.1 dB）
+  cutoff_scale: 1.16

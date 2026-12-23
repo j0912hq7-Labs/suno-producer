@@ -1,0 +1,152 @@
+# sp.py session-mix 的默认计划：没有给 --from-plan 时按它生成 session-plan。以后由混音引擎生成计划时不走这里。
+# 所有数都是待确认假设，起点取自工作区调研的混音与人声参数表（r08、r12）；先测量，条件（when）不满足的步骤不加。
+# 动态处理写 target_gr_db：按这条轨自己的电平算阈值，不写死 dBFS。
+schema: suno-session-default/1
+status: assumption
+
+headroom_dbfs: -6.0        # 分轨直接相加的采样峰值超过它，就把每条轨的推子同样降下来（不改相对平衡）
+tail_s: 2.0
+hpf_max_loss_lu: 0.5       # 高通切掉的响度超过它就往下降频率（切到了真东西）
+level_percentile: 90       # 有声部分的这个百分位当作“常见的响处”
+
+buses:                     # 顺序就是工程里的顺序；没有轨的总线不建
+  - {id: lead_bus,  name: "主唱 LEAD",  parent: mix, roles: [lead_vocals]}
+  - {id: bgv_bus,   name: "和声 BGV",   parent: mix, roles: [backing_vocals]}
+  - {id: drum_bus, name: "鼓 DRUMS",   parent: mix, roles: [drums, percussion]}
+  - {id: bass_bus,  name: "贝斯 BASS",  parent: mix, roles: [bass]}
+  - {id: music_bus, name: "音乐 MUSIC", parent: mix, roles: [guitar, keyboard, strings, brass, woodwinds, synth, instrumental, other]}
+  - {id: fx_bus,    name: "效果 FX",    parent: mix, roles: [fx]}
+
+tracks:                    # 每条分轨的效果链
+  lead_vocals:
+    - {fx: hpf, freq_hz: 90, slope_db_oct: 12}
+    - {fx: peak, freq_hz: 350, gain_db: -2, q: 1.4, when: {metric: band_low_mid_db, op: ">", value: -4.0}}
+    - {fx: compressor, ratio: 3, attack_ms: 8, release_ms: 120, knee_db: 6, detector: rms, rms_ms: 5, target_gr_db: 3, makeup: match, when: {not_rule: vocal_overcomp}}
+    - {fx: deesser, freq_lo: 6000, ratio: 3, attack_ms: 1, release_ms: 50, knee_db: 3, threshold_mode: absolute, target_gr_db: 4, when: {rule: ess_loud}}
+    - {fx: high_shelf, freq_hz: 10000, gain_db: 1.0, q: 0.7071, when: {metric: spectral_tilt_db_oct, op: "<", value: -5.0}}
+  backing_vocals:
+    - {fx: hpf, freq_hz: 130, slope_db_oct: 12}
+    - {fx: compressor, ratio: 3, attack_ms: 5, release_ms: 100, knee_db: 6, detector: rms, rms_ms: 5, target_gr_db: 2.5, makeup: match}
+  drums:
+    - {fx: hpf, freq_hz: 30, slope_db_oct: 12}
+  percussion:
+    - {fx: hpf, freq_hz: 100, slope_db_oct: 12}
+  bass:
+    - {fx: hpf, freq_hz: 30, slope_db_oct: 12}
+    - {fx: compressor, ratio: 3, attack_ms: 12, release_ms: 150, knee_db: 6, detector: rms, rms_ms: 10, target_gr_db: 2.5, makeup: match}
+  guitar:
+    - {fx: hpf, freq_hz: 100, slope_db_oct: 12}
+  keyboard:
+    - {fx: hpf, freq_hz: 80, slope_db_oct: 12}
+  strings:
+    - {fx: hpf, freq_hz: 100, slope_db_oct: 12}
+  brass:
+    - {fx: hpf, freq_hz: 100, slope_db_oct: 12}
+  woodwinds:
+    - {fx: hpf, freq_hz: 120, slope_db_oct: 12}
+  synth:
+    - {fx: hpf, freq_hz: 80, slope_db_oct: 12}
+  fx:
+    - {fx: hpf, freq_hz: 100, slope_db_oct: 12}
+  instrumental: []
+  other: []
+
+bus_fx:
+  drum_bus:
+    - {fx: compressor, ratio: 2, attack_ms: 20, release_ms: 100, knee_db: 6, detector: rms, rms_ms: 5, target_gr_db: 1.5, makeup: match}
+  mix: []                  # 混音总线不压、不限；响度交给母带
+
+sidechains:                # 键控信号走 3/4 声道的推子前发送；depth_db 是最多让多少
+  - {id: kick_bass, from: drum_bus, to: bass_bus, depth_db: 3, ratio: 4, attack_ms: 3, release_ms: 100, key_hi_hz: 120, target_gr_db: 3}
+  - {id: vox_music, from: lead_bus, to: music_bus, depth_db: 1.5, ratio: 3, attack_ms: 15, release_ms: 250, key_lo_hz: 200, target_gr_db: 1.5}
+
+returns:
+  verb:
+    name: "混响 VERB"
+    bus: fx_bus
+    fx:
+      - {fx: reverb, kind: plate, decay_s: 1.6, predelay_ms: 30, hf_damp: 0.5, lf_cut_hz: 200, hf_cut_hz: 9000, mix: 1.0}
+    # 主唱分轨自带的混响尾已经长过 when 的值，就换成短的，免得两层长尾叠在一起
+    dry_alt:
+      when: {metric: reverb_tail_s, op: ">", value: 1.0}
+      decay_s: 0.8
+      send_offset_db: -4
+  delay:
+    name: "延迟 DELAY"
+    bus: fx_bus
+    fx:
+      - {fx: delay, note: "1/4", feedback: 0.25, lf_cut_hz: 300, hf_cut_hz: 5000, mix: 1.0}
+sends:
+  - {id: lead_verb, from: lead_bus, to: verb, db: -18}
+  - {id: bgv_verb, from: bgv_bus, to: verb, db: -15}
+  - {id: lead_delay, from: lead_bus, to: delay, db: -14, throw: true}   # throw：平时关着，只在句尾最后一个字打开
+
+rides:                     # 逐句骑行：主唱句子之间忽大忽小时才做，画在推子前（压缩之前）
+  when_any: [{rule: vocal_range}, {rule: vocal_ride}]
+  range_up_db: 2.5
+  range_down_db: 3.0
+  speed_db_s: 12
+  window_ms: 400
+  tolerance_db: 0.25       # 画点时允许的偏差，越小点越多
+sections:                  # 段落推子：副歌的音乐总线比主歌响得不够多时才抬
+  bus: music_bus
+  chorus_db: 0.7
+  min_contrast_lu: 3.0
+  ramp_s: 0.05
+throws:
+  window_ms: 350           # 只送最后这么长
+  ramp_ms: 20
+  min_gap_s: 0.8           # 后面空出这么久才甩
+  max_count: 12
+
+families:                  # 只写和上面不同的地方；键的写法是 “部分.名字.参数”
+  default: {}
+  pop: {}
+  rap:
+    tracks.lead_vocals.compressor.target_gr_db: 4
+    returns.verb.reverb.decay_s: 0.8
+    returns.verb.reverb.kind: room
+    returns.delay.delay.note: "1/8"
+    sends.lead_verb.db: -22
+    rides.range_up_db: 2.0
+    rides.range_down_db: 2.0
+  rnb:
+    tracks.lead_vocals.hpf.freq_hz: 80
+    returns.verb.reverb.decay_s: 1.4
+    returns.verb.reverb.predelay_ms: 50
+    returns.delay.delay.note: "1/8d"
+  rock:
+    tracks.lead_vocals.hpf.freq_hz: 110
+    tracks.lead_vocals.compressor.target_gr_db: 4
+    returns.verb.reverb.decay_s: 1.1
+    returns.verb.reverb.kind: room
+    sends.lead_verb.db: -20
+  edm:
+    returns.verb.reverb.decay_s: 1.8
+    returns.delay.delay.note: "1/8"
+    sidechains.kick_bass.depth_db: 4
+    sidechains.kick_bass.target_gr_db: 4
+  ballad:
+    tracks.lead_vocals.hpf.freq_hz: 85
+    tracks.lead_vocals.compressor.ratio: 2
+    tracks.lead_vocals.compressor.target_gr_db: 2
+    returns.verb.reverb.kind: hall
+    returns.verb.reverb.decay_s: 2.4
+    sends.lead_verb.db: -16
+    rides.range_up_db: 3.0
+    rides.range_down_db: 4.0
+    sidechains.kick_bass.depth_db: 1.5
+    sidechains.kick_bass.target_gr_db: 1.5
+  jazz_acoustic:
+    tracks.lead_vocals.compressor.ratio: 2
+    tracks.lead_vocals.compressor.target_gr_db: 1.5
+    bus_fx.drum_bus.compressor.target_gr_db: 0.5
+    returns.verb.reverb.kind: room
+    returns.verb.reverb.decay_s: 1.0
+    sidechains.kick_bass.depth_db: 0
+    sidechains.vox_music.depth_db: 0
+  cinematic:
+    returns.verb.reverb.kind: hall
+    returns.verb.reverb.decay_s: 2.6
+    bus_fx.drum_bus.compressor.target_gr_db: 0.5
+    sidechains.kick_bass.depth_db: 0
