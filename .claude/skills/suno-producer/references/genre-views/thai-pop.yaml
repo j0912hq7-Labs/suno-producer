@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: thai-pop
+label: 泰国流行
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 温暖、直接、处理很轻的抒情人声
+    any_of: [V.timbre.warm, V.fx.untreated]
+  - need: 指弹木吉他或钢琴、暖铺底撑起慢情歌
+    any_of: [T.artic.acoustic-fingerpicked, T.inst.grand-piano, T.synth.warm-analog-pad]
+  - need: 很长的前奏，慢慢推到最后一遍副歌
+    any_of: [F.open.instrumental-intro, E.contour.late-bloom]
+gravity:
+  - 现代泰国流行用韩流和欧美流行的侧链、叠唱、陷阱打击乐，借过来的新鲜感有限（来源 production、fits_korean）
+gravity_atoms: [P.dyn.sidechain-pump]
+taboo_in_exclude: [acoustic guitar, piano, synth pads]
+tempo_band: [60, 140]
+meter_feel: straight（慢情歌为主）
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: pop, weight: 0.6, dims: [H, M, X, F, E, V, L]}
+  - {from: k-pop, weight: 0.5}
+  - {from: mandopop-ballad, weight: 0.5}
+  - {from: city-pop, weight: 0.45}
+  - {from: rnb-soul, weight: 0.4, dims: [H, R, V]}
+evidence: []
+notes: 泰语有五个声调，旋律走向受声调影响，和粤语流行相近。ranat 木琴是修饰候选，但不是主流泰国流行的常备乐器（来源 reason），所以不进身份、也不进禁区。cultural_sensitivity 为 none。

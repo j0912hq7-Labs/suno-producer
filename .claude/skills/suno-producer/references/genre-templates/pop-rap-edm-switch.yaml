@@ -1,0 +1,46 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/pop-rap-edm-switch.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：流行 → Beat Switch → Trap / Jersey Club / EDM 串烧 —— 全部数值为「待确认假设」。
+id: pop-rap-edm-switch
+label: 流行转说唱再转 EDM（风格串烧）
+status: assumption
+language: Mandarin
+bpm_default: 105
+bpm_range: [100, 145]                # 前半约 105，切换后约 140（4:3 关系）；估计值可能落在任一侧
+time_signature: "4/4"
+target_duration_s: [220, 280]        # 3:40–4:40
+structure: "Intro – Chorus – Verse 女 – Verse 男 – Chorus – Break – Trap 女 – Jersey Club 男 – EDM Build/Drop – Outro"
+harmony_hint: "前半 E♭ 大调，切换后 C 小调（关系小调，音不变，便于拼接）；只作提示词软约束"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/pop-rap-edm-switch.md"
+instrumentation: [piano, finger snaps, funky bass, 808 bass, rolling hi-hats, chopped vocals, supersaw synth]
+vocal: "普通话男女对唱；女声冷艳从容，男声少年感、嘴欠"
+harmony_vocals: "第二遍副歌叠和声"
+prompt:                              # 单次生成时写进段落标签的提示；其余字段的写法见 _template.yaml
+  section_cues: {Intro: "warm piano, finger snaps", Chorus: "bright pop, both", Build: "short repeating lines, rising", "Beat Switch": "dark trap, half-time 808s, female rap", "Verse (Jersey club)": "Jersey club, male rap", Drop: "festival EDM, instrumental, supersaw"}
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"
+  weirdness: 50
+  style_influence: 65                # 风格切换依赖提示词权重，首轮调高；待实测
+  slider_range: {weirdness: [20, 40], style_influence: [50, 70]}   # 第二轮起的区间，取 style-vocab/_common.md 的嘻哈一行
+  # 这个组合是 105 接 140，不是倍速关系。优先用 Extend 换 Style 或分段生成后拼接（suno-prompting.md 第 6 节）。
+  # 下面是单次生成的写法：主导流派、点明切换、给出两段的 BPM。预检会提醒“多个速度”，属于预期。来源建议这种歌用 v6-wild（v6 时期的说法，现在对应 v6.1-wild），换模型要用户在 brief 里确认。音域两词是待确认假设。
+  # 下面的 style_box：A 档基线，B 档不得直接使用（2026-11-17）
+  style_box: "Bright and clear Mandarin male tenor and female alto duet, dual vocalists trading lines with playful rival banter. Bright Mandopop at 105 BPM that breaks into a hard beat switch, a dark trap and Jersey club rap section at 140 BPM, then a festival EDM drop. Warm piano and finger snaps, funky bass, punchy drums, a big sing-along chorus. Playful and confident with the energy stepping up at every switch. Punchy modern mix with the vocals forward and wide stereo drops."
+  exclude: []                        # 没有默认排除：逐首从 exclude-catalog.md 里选，或在输入卡里声明 exclude: none
+references: []                       # 每首歌的参考曲目写在 brief 第 4 节
+evidence: []                        # 每次实测后追加 {date, clip, worked, failed}
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [5.0, 12.0]                # 段落风格差异大，LRA 放宽
+  duration_s: [200.0, 300.0]
+  bpm: [100, 145]
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 150.0

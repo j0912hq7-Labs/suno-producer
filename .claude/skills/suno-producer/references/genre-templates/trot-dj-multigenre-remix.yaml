@@ -1,0 +1,46 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/trot-dj-multigenre-remix.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：트로트 DJ 多风格拼接 Remix（分段生成纯器乐 + 本地叠原唱）—— 全部数值为「待确认假设」。
+# 适用：把一首트로트歌改成多风格串烧的 DJ 版，只供个人试听。速度和调沿用原曲，先用 sp.py analyze 测；下面的 143 BPM、E 小调是默认值，按你的原曲改。
+# 路线：Suno 只按文字生成各风格段落（纯器乐；后半一段黑嗓与呼喊层用新写短句），原唱人声在本地 REAPER 叠加。
+# 不上传任何第三方音频或原歌词（rights-and-tos.md：他人歌曲只做本地分析；Remix 他人歌曲仅限个人非商用）。
+# 全曲同一速度，用 half-time（71.5 的感觉）切 Trap 与 Dubstep：suno-prompting.md 第 6 节的做法 1 + 做法 3。
+id: trot-dj-multigenre-remix
+label: 트로트 DJ 多风格拼接 Remix
+status: assumption
+language: Korean
+bpm_default: 143
+bpm_range: [140, 146]
+time_signature: "4/4"
+target_duration_s: [240, 320]
+structure: "Intro Trance – Verse A House – Verse B Trance 铺垫 – Chorus Jersey Club – Interlude Trap Break – Verse A House – Verse B Trance 铺垫 – Chorus Jersey Club ‖ Verse 3 摇滚+黑嗓 – Build – Drop Dubstep – Final Chorus Techno+EDM – Outro"
+harmony_hint: "E 小调（按你的原曲改）；只作提示词软约束。拼接前用色度对照原唱，和声冲突的段换 clip 或换段"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/trot-dj-multigenre-remix.md"
+instrumentation: [supersaw chords, plucked arpeggios, rolling offbeat bass, organ stabs, Jersey five-kick bounce, bed squeak, sliding 808, triplet hi-hats, down-tuned palm-muted guitars, double-kick drums, growl and wobble bass, distorted techno kick, rumble bass, acid 303, big room lead]
+vocal: "主唱是原唱录音（本地叠加，不进 Suno）；后半 Verse 3 叠黑嗓尖嘶与男声呼喊（Suno 生成，取人声分轨）"
+harmony_vocals: "无；呼喊层只放在原唱乐句的空隙里"
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "Off"             # 每段目标 ≤2:00；Max Mode 只在 >2:00、Cover、Voice 时要求（suno-prompting.md 第 5 节）
+  weirdness: 50
+  style_influence: 50
+  slider_range: {weirdness: [30, 55], style_influence: [45, 65]}   # 电子一行；摇滚段取 [20, 45] / [55, 75]
+  style_box: ""               # 七段各自的 Style 在项目的 03_suno_inputs/blocks/ 里
+  exclude: ["vocals", "singing"]   # 纯器乐段的默认值
+  exclude_candidates: [trap hi-hats, dubstep wobble, acoustic guitar, four-on-the-floor kick, clean vocals, autotune, rap, synths, piano]
+references: []                # 每首歌的参考曲目写在 brief 第 4 节
+evidence: []                  # 每次实测后追加 {date, clip, worked, failed}
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [4.0, 12.0]         # 七种风格切换，落差大，LRA 放宽
+  duration_s: [230.0, 330.0]
+  bpm: [70, 146]              # 估计值可能落在 half-time 71.5 或 143
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 120.0

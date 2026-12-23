@@ -1,0 +1,99 @@
+# 鼓的链预设。Suno 只给一条鼓轨，底鼓和军鼓的事靠分频段做；要单件就先跑 PRE.split.drum-parts。
+role: drums
+name: 鼓
+bus: drum_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.dc.mean
+      - PRE.hpf.subsonic
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.low-pair
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.new-take
+      - REP.clip.declip
+      - {atom: REP.click.isolated, params: {threshold: 20}, why: 鼓点本来就尖，门槛抬高}
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.res.static
+      - REP.bleed.expand
+      - REP.bleed.reseparate
+      - REP.stereo.comb-narrow
+      - REP.stereo.fold-narrow
+      - DRM.eq.kick-weight
+      - DRM.eq.kick-boom
+      - DRM.eq.box
+      - DRM.eq.snare-body
+      - DRM.eq.attack
+      - DRM.eq.air
+      - DRM.eq.cymbal-tame
+      - DRM.dyneq.hat-harsh
+      - DRM.env.attack
+      - DRM.env.tighten
+      - DRM.comp.punch
+      - DRM.comp.parallel
+      - DRM.sat.tape
+      - DRM.sub.small-speaker
+      - DRM.clip.peaks
+      - DRM.width.overheads
+      - BAS.low.mono
+      - PRE.gain.restore-level
+      - DRM.level.kit
+      - DRM.duck.cymbal-for-vocal
+    sends:
+      - {to: short-room, level_db: -18, skip_if: [{metric: reverb_level_db, op: ">", value: -10}]}
+  pop:
+    extends: default
+  rap:
+    extends: default
+    why: 底鼓军鼓要硬、要干
+    set:
+      DRM.env.attack: {preset: snap}
+      DRM.comp.punch: {preset: tight}
+      DRM.comp.parallel: {params: {mix: 0.25}}
+    set_sends:
+      short-room: {level_db: -24}
+  rnb:
+    extends: default
+    set:
+      DRM.comp.punch: {preset: slow}
+    set_sends:
+      short-room: {level_db: -20}
+  rock:
+    extends: default
+    why: 鼓要有房间
+    set:
+      DRM.comp.parallel: {params: {mix: 0.3}}
+    set_sends:
+      short-room: {level_db: -13}
+  edm:
+    extends: default
+    set:
+      DRM.env.attack: {preset: kick}
+      DRM.comp.punch: {preset: tight}
+      DRM.clip.peaks: {params: {max_shave_db: 3}}
+    set_sends:
+      short-room: {level_db: -24}
+  ballad:
+    extends: default
+    set:
+      DRM.comp.punch: {preset: slow}
+    set_sends:
+      short-room: null
+      hall: {level_db: -18}
+  jazz_acoustic:
+    extends: default
+    why: 不碰起音和峰值，鼓刷和镲的细节留着
+    remove: [DRM.comp.punch, DRM.sat.tape, DRM.clip.peaks, DRM.sub.small-speaker, DRM.env.tighten]
+    set_sends:
+      short-room: {level_db: -16}
+  cinematic:
+    extends: default
+    remove: [DRM.clip.peaks, DRM.env.tighten]
+    set_sends:
+      short-room: null
+      hall: {level_db: -12}

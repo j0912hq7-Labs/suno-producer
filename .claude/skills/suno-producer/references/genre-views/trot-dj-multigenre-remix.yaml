@@ -1,0 +1,39 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: trot-dj-multigenre-remix
+label: 트로트 DJ 多风格拼接 Remix
+kind: template
+sources: [genre-templates/trot-dj-multigenre-remix.yaml, creative/genre-identity/trot-dj-multigenre-remix.md]
+legacy_template: trot-dj-multigenre-remix
+identity:
+  - {need: 트로트主唱的明亮鼻音、宽颤音和꺾기始终在最前（原唱录音本地叠加）, any_of: [V.ornament.kkeokgi, V.vibrato.wide-slow, V.timbre.nasal, P.space.vocal-forward]}
+  - {need: 트로트的二拍子弹跳（뽕짝）作底色, any_of: [R.bass.two-beat, R.meter.two-beat-feel, T.artic.brass-stabs]}
+  - {need: 段与段之间风格切换（House、Trance、Jersey club 等），速度不变, any_of: [F.whole.genre-medley, F.transition.beat-switch, R.tempo.half-double-switch]}
+gravity:
+  - 滑成纯 EDM 串烧，主唱被当成切片
+  - 滑成普通 K-pop，二拍子丢掉
+gravity_atoms: [T.proc.pitched-vocal-chops, X.entry.drop-repeat, E.contour.ramp, R.kit.same-kit-throughout, V.stack.chorus-goes-group]
+taboo_in_exclude: [trot, vibrato, offbeat bass, Korean vocals]
+tempo_band: [140, 146]
+meter_feel: 二拍子弹跳（뽕짝）作底色；段段换鼓型（四拍底鼓、trance、Jersey、半速 trap），同一个速度
+typical_extra: {}
+reconstruct:
+  - {phrase: "supersaw chords", atoms: [T.synth.supersaw]}
+  - {phrase: "plucked arpeggios", atoms: [T.synth.arpeggiator, T.synth.pluck]}
+  - {phrase: "rolling offbeat bass", atoms: [R.bass.offbeat-rolling]}
+  - {phrase: "organ stabs", atoms: [T.synth.house-organ-stabs, X.answer.stab-punctuation]}
+  - {phrase: "jersey five-kick bounce", atoms: [R.kit.jersey-bounce]}
+  - {phrase: "bed squeak", atoms: [T.proc.bed-squeak-chops]}
+  - {phrase: "sliding 808", atoms: [T.inst.808-glide]}
+  - {phrase: "triplet hi-hats", atoms: [R.kit.hihat-rolls]}
+  - {phrase: "down-tuned palm-muted guitars", atoms: [T.inst.down-tuned-guitar, T.artic.palm-mute]}
+  - {phrase: "double-kick drums", atoms: [R.kit.double-kick]}
+  - {phrase: "growl and wobble bass", atoms: [T.synth.growl-bass, T.synth.wobble-bass]}
+  - {phrase: "distorted techno kick", atoms: [T.proc.distorted-kick, R.kit.four-on-the-floor]}
+  - {phrase: "rumble bass", atoms: [T.proc.rumble-kick]}
+  - {phrase: "acid 303", atoms: [T.gear.tb-303]}
+  - {phrase: "big room lead", atoms: [T.synth.big-room-lead]}
+evidence: []
+notes: >-
+  主唱是原唱录音（本地叠加，不进 Suno），Suno 生成的多是器乐段；音步沿用原唱，不改。拼接前用色度对照原唱。
+  四角色惯用：铺底＝supersaw 和弦或管风琴 stab；律动＝反拍贝斯加各段自己的鼓型；抬副歌＝Jersey club 底鼓 bounce；应答＝呼喊层，只放在原唱乐句的空隙。
+  这是给已有歌做的拼接 Remix（F.whole.reworked-cover 也常见于这里）。

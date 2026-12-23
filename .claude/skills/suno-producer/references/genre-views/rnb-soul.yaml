@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: rnb-soul
+label: R&B、Soul 与 Neo-soul
+kind: genre
+sources: [style-vocab/rnb-soul.md]
+identity:
+  - need: 往后坐、咬死的口袋律动，不贴网格（量化太直是头号破绽）
+    any_of: [R.micro.swing16-58, R.micro.behind-the-beat, R.micro.pocket-locked, V.timing.behind-beat]
+  - need: 一个年代对应的键盘和声中心（来源：必须写年代）
+    any_of: [T.inst.rhodes, T.inst.wurlitzer, T.inst.hammond-organ, H.color.min9-stack]
+  - need: 灵魂唱法的人声，转音只当起点
+    any_of: [V.timbre.velvety, V.timbre.silky, V.timbre.smoky, V.ornament.runs]
+gravity:
+  - 只写 R&B 跨了六十年，必须写年代；混写年代会糊
+  - 量化得太直是 AI 味的头号破绽
+  - 要了 brushed drums 和 upright bass，仍可能出编程鼓（v6 发布周的一条报告）
+  - melismatic runs 只能当起点，人声质量在各条之间波动大
+gravity_atoms: [R.micro.quantized-grid, T.inst.programmed-drums]
+taboo_in_exclude: [R&B, soul, Rhodes, electric piano]
+tempo_band: [60, 125]
+meter_feel: 摇摆十六分（swung 16ths）；trap-soul 半速
+typical_extra: {}
+evidence: []
+notes: 写 72 BPM 比写 slow groove 有效，加 groove 或 pocket 推律动。速度来自词库 BPM 笔记——trap-soul 65–80，经典 soul 快歌 100–125、慢歌 60–100，neo-soul 85–95，quiet storm 60–75。

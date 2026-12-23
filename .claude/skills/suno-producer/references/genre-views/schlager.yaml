@@ -1,0 +1,26 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: schlager
+label: 德语流行舞曲（schlager）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 四踩的 discofox 舞步，或民俗分支的华尔兹
+    any_of: [R.kit.four-on-the-floor, R.meter.waltz-3-4]
+  - need: 干净有力、咬字清楚、为全场齐唱设计的人声
+    any_of: [V.delivery.clear-diction, V.phonation.clean, V.projection.stadium]
+  - need: 人声最前、混响重
+    any_of: [P.space.vocal-forward, V.fx.reverb-drenched]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [accordion, synth keyboards, strings, brass]
+tempo_band: [60, 140]
+meter_feel: straight 四踩（discofox）；慢歌 60–80；民俗分支 3/4
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: pop, weight: 0.6, dims: [H, M, X, F, E, V]}
+  - {from: disco, weight: 0.5}
+  - {from: k-trot, weight: 0.4, dims: [M, V]}
+  - {from: dance-pop-house, weight: 0.45, dims: [R, T, F, E, P]}
+  - {from: musical-theatre, weight: 0.4, dims: [H, M, V]}
+evidence: []
+notes: 来源没写邻近滑坡。标志乐器是 accordion、明亮键盘、弦乐、铜管；男女对唱多（V.role.duet-trading）；现代版加入 EDM 的侧链、铺垫和 drop。fits_mandarin 为 partly：整套编配放进华语流行会显得过时。cultural_sensitivity 为 none。

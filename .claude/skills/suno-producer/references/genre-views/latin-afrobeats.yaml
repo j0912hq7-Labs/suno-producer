@@ -1,0 +1,25 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: latin-afrobeats
+label: 拉丁与非洲（reggaeton、bossa nova、afrobeats、amapiano）
+kind: genre
+sources: [style-vocab/latin-afrobeats.md]
+identity:
+  - need: 点名一条地区节奏型，不能只写 Latin 或 African（reggaeton 写 dembow，amapiano 写 log drum）
+    any_of: [R.kit.dembow, R.kit.logdrum, R.kit.afrobeats-syncopated, R.accent.batida, R.accent.son-clave]
+  - need: 切分的手鼓或沙锤层
+    any_of: [R.perc.shaker-sixteenths, T.inst.congas, T.inst.shekere, T.inst.bongos]
+  - need: 速度落在那条节奏型自己的速度带里（reggaeton 出了 88–100 律动就散）
+    any_of: [R.tempo.relaxed-80-100, R.tempo.mid-100-118]
+gravity:
+  - reggaeton 不写 dembow 会滑向通用拉丁流行
+  - 只写 Latin，或一次叠五种拉丁风格，都会糊（salsa 和 reggaeton 的节奏互相冲突）
+  - 只写 African 会得到泛泛的“世界音乐”打击乐；非洲各地区的节奏型不能互换
+  - 歌词语言不单独写明会被风格标签带偏，英语人声标签会改掉流派
+  - bossa nova 不写人声方向，人声随机
+gravity_atoms: []
+taboo_in_exclude: [dembow, log drum, clave, congas, shaker]
+tempo_band: [80, 180]
+meter_feel: 3+3+2 切分（tresillo）；son、salsa 围绕 clave；bossa 是 batida
+typical_extra: {}
+evidence: []
+notes: 歌词语言与风格标签相互独立，要单独写明。速度来自词库 BPM 笔记——reggaeton 88–100（多在 92–98），bossa nova 80 左右（Suno 库条目 85–120），afrobeats 100–110，amapiano 112–118，afro-house 120–124，bachata 120–124，cumbia 98，merengue 140，salsa 180。第三条只管速度带，不同节奏型各有自己的带。

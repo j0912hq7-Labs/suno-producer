@@ -1,0 +1,60 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/pop-mandopop.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板 A：华语流行（中速抒情）—— 全部数值为「待确认假设」(H2/H4/H5)。
+id: pop-mandopop
+label: 华语流行（中速抒情）
+status: assumption
+language: Mandarin
+bpm_default: 96
+bpm_range: [88, 104]
+time_signature: "4/4"
+target_duration_s: [200, 250]        # 3:20–4:10
+structure: "Intro – Verse 1 – Pre-Chorus – Chorus – Verse 2 – Pre-Chorus – Chorus – Bridge – Final Chorus（加和声） – Outro"
+harmony_hint: "主歌一个和弦撑住、和声换得慢，副歌换得更密；大调抒情。具体级数只写在 brief，不写进 Style（避开的套路进行见 references/ai-defaults.md 的 H1）；生成后用 sp.py audit 的分窗调与和声变化率粗检"
+harmony_density: "主歌一小节一和弦，副歌两拍一和弦（和声节奏加快一倍）"
+identity_ref: "creative/genre-identity/pop-mandopop.md"
+instrumentation: [piano, acoustic guitar, soft strings, tight drums, bass]
+vocal: "普通话主唱；性别待定（H9）；气声温暖、情绪真挚"
+harmony_vocals: "副歌叠 3–4 轨和声（以 Backing Vocals 分轨验收）"
+prompt:                              # Style 各句的材料；词取自 references/style-vocab/mandopop-guofeng.md 与 pop.md
+  vocal: "Warm and slightly breathy Mandarin female mezzo vocal, restrained and close-mic in the verses"
+  genre: "Mandopop mid-tempo ballad"
+  feel: "a steady laid-back groove"
+  instruments: "Warm felt piano holding long chords under fingerpicked acoustic guitar, a cello line answering each vocal phrase, brushed drums entering at the first chorus"
+  mood: "Wistful and tender, the chorus lifting into a higher register while the verses stay close"
+  production: "Modern polished production in an intimate studio room with the lead vocal forward and a wide stereo chorus"
+  use_case: ""
+  house_suffix: ""
+# 段落提示（2026-11-17 r3 移出 prompt：它不是 Style 材料）。只写进出，不写 quiet / rising / biggest 这类固定走向；按 brief 设计区的四角色改
+section_cues: {Verse 1: "piano and voice", Chorus: "brushes and cello answer enter", Verse 2: "guitar picks up, cello out", Bridge: "piano alone", Outro: "guitar alone"}
+suno:
+  model: latest-flagship             # 运行时读取模型选择器，选最新非 mini 旗舰
+  variety: "Off"
+  max_mode: "On"
+  weirdness: 50
+  style_influence: 50
+  slider_range: {weirdness: [10, 30], style_influence: [60, 80]}
+  # 三种人声方案各一个 Style 框（人声在最前；五句、9 个短语；不含艺人名/歌名；≤1000 字符）。哪种由 brief 的 A/B/C 决定。
+  # 下面的 style_box：A 档基线，B 档不得直接使用（2026-11-17）
+  style_box_female: "Warm and slightly breathy Mandarin female mezzo vocal, restrained and close-mic in the verses. Mandopop mid-tempo ballad at 96 BPM with a steady laid-back groove. Warm felt piano holding long chords under fingerpicked acoustic guitar, a cello line answering each vocal phrase, brushed drums entering at the first chorus. Wistful and tender, the chorus lifting into a higher register while the verses stay close. Modern polished production in an intimate studio room with the lead vocal forward and a wide stereo chorus."
+  style_box_male: "Warm and slightly husky Mandarin male baritone vocal, sincere and conversational in the verses. Mandopop mid-tempo ballad at 96 BPM with a steady laid-back groove. Warm felt piano holding long chords under fingerpicked acoustic guitar, a cello line answering each vocal phrase, brushed drums entering at the first chorus. Wistful and tender, the chorus lifting into a higher register while the verses stay close. Modern polished production in an intimate studio room with the lead vocal forward and a wide stereo chorus."
+  style_box_duet: "Warm and clear Mandarin male baritone and female mezzo duet, dual vocalists trading verses and harmonising the chorus. Mandopop mid-tempo ballad at 96 BPM with a steady laid-back groove. Warm felt piano holding long chords under fingerpicked acoustic guitar, a cello line answering each vocal phrase, brushed drums entering at the first chorus. Wistful and tender, the two voices meeting in a higher register on the chorus while the verses stay close. Modern polished production in an intimate studio room with both vocals forward and a wide stereo chorus."
+  exclude: ["rap", "autotune", "EDM drop"]
+  exclude_candidates: ["rap", "autotune", "EDM drop", "heavy drums", "gang vocals", "spoken intro", "trap hi-hats"]   # 华语没有带来源的排除清单，这一行从流行抒情的清单推导，未实测
+references:                          # 只记歌名；音频路径由你提供（合法持有）
+  - {title: "光年之外", path: null}
+  - {title: "演员", path: null}
+  - {title: "晴天", path: null}
+evidence: []
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [5.0, 9.0]
+  duration_s: [180.0, 275.0]
+  bpm: [88, 104]
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: [{freq: 3500, gain_db: -1.0, q: 1.0}]   # source: bitwize pop preset (high-mid -1.0 dB)
+  limiter_release_ms: 150.0

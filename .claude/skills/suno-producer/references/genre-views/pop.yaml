@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: pop
+label: 流行（含 synth-pop、indie pop、dance-pop）
+kind: genre
+sources: [style-vocab/pop.md]
+identity:
+  - need: 点名一件主奏乐器给子流派定音色（只写 pop 会落到平均值）
+    any_of: [T.synth.pluck, T.synth.arpeggiator, T.inst.jangly-electric, T.inst.grand-piano, T.gear.juno-106]
+  - need: 一个年代坐标（来源要求写子流派、年代、速度）
+    any_of: [P.era.1980s-glossy, P.era.1980s-drum-machine, P.era.2010s-indie, P.space.bedroom]
+  - need: 标题就是 hook，副歌每遍逐字相同、尽早出现
+    any_of: [M.hook.title-line, L.title.chorus-twice, F.open.hook-first]
+gravity:
+  - 只写 pop 会得到“AI 流行平均值”，并带偏亮偏年轻的人声倾向
+  - 互相矛盾的人声词（whispered 加 belt）会把人声弄糊
+  - whispered vocals 会拉低全曲能量，intimate 可能只被读成小声
+  - layered harmonies 有时只是把人声叠一遍；falsetto 不稳定
+gravity_atoms: [V.timbre.youthful, V.timbre.bright, V.timbre.generic-pop]
+taboo_in_exclude: [pop, chorus, lead vocal, melody]
+tempo_band: [60, 150]
+meter_feel: straight（4/4 直拍；dance-pop 四踩）
+typical_extra: {}
+evidence: []
+notes: 速度来自词库 BPM 笔记——慢歌 60–80，中速 90–110，dance-pop 115–130，高能 130–150。首个副歌尽早出现，短视频用途把 hook 放进前 8 秒。词库禁写 anthemic、soaring、radio-ready、catchy、lush strings、末遍升 key；要“大副歌”就写清加了哪件乐器、换了什么音区。

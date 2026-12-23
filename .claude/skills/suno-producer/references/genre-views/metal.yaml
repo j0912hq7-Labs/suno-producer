@@ -1,0 +1,25 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: metal
+label: 金属（heavy、thrash、metalcore、symphonic）
+kind: genre
+sources: [style-vocab/metal.md]
+identity:
+  - need: 先用演奏法写 riff（down-tuned、palm-muted、tremolo-picked），再说 heavy
+    any_of: [T.artic.palm-mute, T.artic.tremolo-picking, T.inst.down-tuned-guitar, R.accent.gallop]
+  - need: 高增益失真吉他墙
+    any_of: [T.proc.high-gain-wall, T.proc.double-tracked-guitars, T.artic.power-chords]
+  - need: 重的鼓：双踩、blast beat，或半速闷音重击
+    any_of: [R.kit.double-kick, R.kit.blast-beat, R.accent.breakdown-chug]
+  - need: 人声选一条路线：嘶吼、低吼，或干净高亢
+    any_of: [V.phonation.screamed, V.phonation.growl, V.role.clean-harsh-split, V.delivery.operatic]
+gravity:
+  - 只写 metal 会滑向通用重摇滚
+  - 嘶吼类提示不稳定，可能只出喊唱；growling 在金属语境之外基本无效
+  - 金属词搭配柔和情绪词会变软；想更凶就删掉 melodic、atmospheric、ambient
+gravity_atoms: [V.delivery.shouted]
+taboo_in_exclude: [metal, electric guitar, distorted guitar, heavy drums]
+tempo_band: [40, 250]
+meter_feel: straight 八分与马蹄型；breakdown 半速
+typical_extra: {}
+evidence: []
+notes: 速度来自词库 BPM 笔记——doom 40–80，heavy 100–140，thrash 150–220，death 140–280，black 120–200，power 140–180，metalcore breakdown 60–90。社区做法是首轮 v6-wild 再 Cover；本 skill 首轮仍用 v6，换 v6-wild 要用户同意。来源会在 Exclude 里按子流派排除 growls、screaming、blast beats，所以禁区不放这些。

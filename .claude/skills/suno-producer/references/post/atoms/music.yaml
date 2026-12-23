@@ -1,0 +1,724 @@
+# 后期原子：其余乐器和音色效果（stage: music）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: MUS.hpf.clear
+  name: 乐器高通
+  what: 不负责低音的乐器切掉低频，把那一段留给底鼓和贝斯
+  stage: music
+  roles: [keys, guitar, strings, winds, synth, fx, music_bus]
+  adapter: hpf
+  params:
+    freq_hz: {value: 100, unit: Hz, range: [35, 300]}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  presets:
+    guitar: {freq_hz: 95}
+    keys: {freq_hz: 80}
+    piano-solo: {freq_hz: 40}
+    strings: {freq_hz: 110}
+    pad: {freq_hz: 180}
+    fx: {freq_hz: 150}
+  amount: [freq_hz]
+  when: always
+  verify: {metric: band_sub_db, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.5}]}
+  fallback: halve
+  order: 10
+  conflicts: []
+  notes: 钢琴独奏或没有贝斯的段落里，低频就是它自己的，用 piano-solo。
+  source: r08 第 3.2 节 EQ-01 和各乐器行（吉他、键盘 100–110，铺底 150–250）
+  status: assumption
+
+- id: MUS.eq.mud
+  name: 减乐器的浑
+  what: 整首 150–400 Hz 堆得多，在占得最多的那条乐器上减，不在总线上减
+  stage: music
+  roles: [keys, guitar, strings, synth, music_bus]
+  adapter: peak
+  params:
+    freq_hz: {value: 280, unit: Hz, range: [180, 450]}
+    gain_db: {value: -3, unit: dB, range: [-4, -1.5]}
+    q: {value: 1.2, unit: 无, range: [0.9, 2.6]}
+  presets:
+    guitar: {freq_hz: 380, q: 2.5}
+    keys: {freq_hz: 340}
+    warm: {freq_hz: 250, gain_db: -2, q: 1.5}
+  amount: [gain_db]
+  when: {metric: band_low_mid_dev_db, op: ">", value: 2, of: mix, also: [{metric: band_low_mid_db, op: ">", value: -4}]}
+  verify: {metric: band_low_mid_db, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 20
+  conflicts: []
+  notes: 本机量过一首歌的吉他、键盘、弦乐：150–400 Hz 里的能量大半在 150–200 Hz（音本身的基频），中心放在 330 Hz 又窄时，整段只降 0.1 dB。所以默认放在 280 Hz、宽一点。
+  source: r08 第 3.2 节 EQ-08（-2 到 -4 dB、Q 1.5–2.5）和各乐器行；触发线推定
+  status: assumption
+
+- id: MUS.eq.honk
+  name: 减乐器的鼻音
+  what: 吉他、萨克斯、铜管在 600–1200 Hz 像捏着鼻子，减一点
+  stage: music
+  roles: [guitar, keys, winds, synth]
+  adapter: peak
+  params:
+    freq_hz: {value: 850, unit: Hz, range: [600, 1300]}
+    gain_db: {value: -2.5, unit: dB, range: [-4, -1.5]}
+    q: {value: 1.6, unit: 无, range: [1, 3]}
+  amount: [gain_db]
+  when: {metric: band_mid_db, op: ">", value: -4.5}
+  verify: {metric: band_mid_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 21
+  conflicts: []
+  source: r08 第 3.2 节木吉他行（815 Hz -3 dB）；触发线推定
+  status: assumption
+
+- id: MUS.eq.vocal-slot
+  name: 给人声让出 2–4 kHz
+  what: 人声被盖住时，在最挡路的乐器上宽宽地减一点
+  stage: music
+  roles: [keys, guitar, strings, winds, synth, music_bus]
+  adapter: peak
+  params:
+    freq_hz: {value: 2800, unit: Hz, range: [2000, 4000]}
+    gain_db: {value: -2, unit: dB, range: [-3, -1]}
+    q: {value: 0.8, unit: 无, range: [0.6, 1.2]}
+  amount: [gain_db]
+  when: {metric: vocal_masked_ratio, op: ">", value: 0.4, of: mix, rule: masking, also: [{metric: band_presence_db, op: ">", value: -16}]}
+  verify: {metric: band_presence_db, op: <=, value: -0.8, basis: delta}
+  fallback: halve
+  order: 22
+  conflicts: []
+  notes: 独奏段不要减，用 BUS.auto.solo-lift。
+  source: r08 第 3.1 节 GS-08（先降打架的轨）、第 3.4 节 VX-14
+  status: assumption
+
+- id: MUS.eq.presence
+  name: 提乐器的清晰度
+  what: 吉他、键盘埋在里面，1.5–3 kHz 宽宽地加一点
+  stage: music
+  roles: [guitar, keys, strings, winds]
+  adapter: peak
+  params:
+    freq_hz: {value: 2200, unit: Hz, range: [1500, 3500]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 0.9, unit: 无, range: [0.7, 1.2]}
+  amount: [gain_db]
+  when: {metric: band_presence_db, op: inside, value: [-32, -20], also: [{metric: stem_rel_lu, op: ">", value: -18}]}
+  skip_if:
+    - {metric: vocal_masked_ratio, op: ">", value: 0.4, of: mix}
+  verify: {metric: band_presence_db, op: ">=", value: 0.4, basis: delta}
+  fallback: halve
+  order: 23
+  conflicts: [MUS.eq.vocal-slot]
+  source: r08 第 3.2 节电吉他、键盘行（1.3–3 kHz +2.5 到 +3 dB、Q 1）；触发线推定
+  status: assumption
+
+- id: MUS.eq.air
+  name: 提乐器的高架
+  what: 木吉他、弦乐、钢琴发闷，6–10 kHz 以上轻轻加
+  stage: music
+  roles: [guitar, keys, strings, winds, synth]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 8000, unit: Hz, range: [6000, 11000]}
+    gain_db: {value: 1.5, unit: dB, range: [0.5, 3]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_high_db, op: inside, value: [-42, -30], also: [{metric: hf_cutoff_hz, op: ">", value: 15000}]}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_high_db, op: ">=", value: 0.5, basis: delta}
+  fallback: halve
+  order: 24
+  conflicts: []
+  notes: 低于 -42 dB 就是原来没有这一段，提了只有噪声；要亮用 MUS.sat.exciter-top。
+  source: r08 第 3.2 节吉他、键盘行；触发线推定
+  status: assumption
+
+- id: MUS.eq.harsh-dip
+  name: 减合成器的刺
+  what: 合成器、电吉他 3–6 kHz 发硬，减一点
+  stage: music
+  roles: [synth, guitar, keys, fx]
+  adapter: peak
+  params:
+    freq_hz: {value: 4000, unit: Hz, range: [2800, 6000]}
+    gain_db: {value: -2.5, unit: dB, range: [-4, -1.5]}
+    q: {value: 1.5, unit: 无, range: [1, 2.5]}
+  amount: [gain_db]
+  when: {metric: band_presence_db, op: ">", value: -10}
+  verify: {metric: band_presence_db, op: <=, value: -0.5, basis: delta}
+  fallback: halve
+  order: 25
+  conflicts: [MUS.eq.presence]
+  source: r08 第 3.2 节电吉他行（3–6 kHz 刺的时候切）；触发线推定
+  status: assumption
+
+- id: MUS.eq.bow-harsh
+  name: 收弓弦的沙声
+  what: 弦乐 7.5–10 kHz 的摩擦声刺耳，只在冒头时压
+  stage: music
+  roles: [strings, winds]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 8500, unit: Hz, range: [6000, 10500]}
+    q: {value: 1, unit: 无, range: [0.7, 2]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -26, unit: dB, range: [-34, -12]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 3, unit: 无, range: [2, 5]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+    attack_ms: {value: 5, unit: ms, range: [1, 15]}
+    release_ms: {value: 100, unit: ms, range: [50, 200]}
+  amount: [range_db]
+  when: {metric: band_high_db, op: ">", value: -18}
+  verify: {metric: band_high_db, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 26
+  conflicts: []
+  source: r08 第 3.2 节弦乐行（7.5–10 kHz）、铜管行（6–8 kHz）；触发线推定
+  status: assumption
+
+- id: MUS.eq.body
+  name: 补弦乐和铜管的厚度
+  what: 弦乐薄、像合成的，200–300 Hz 宽宽地加一点
+  stage: music
+  roles: [strings, winds, keys]
+  adapter: peak
+  params:
+    freq_hz: {value: 260, unit: Hz, range: [200, 350]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 0.8, unit: 无, range: [0.6, 1.2]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: <, value: -6.5}
+  verify: {metric: band_low_mid_db, op: ">=", value: 0.4, basis: delta}
+  fallback: halve
+  order: 27
+  conflicts: [MUS.eq.mud]
+  source: r08 第 3.2 节弦乐行（200–300 Hz）、铜管行（200–400 Hz）；触发线推定
+  status: assumption
+
+- id: MUS.eq.tilt-warm
+  name: 往暖倾斜
+  what: 整条乐器偏亮偏薄，绕 800 Hz 压高抬低
+  stage: music
+  roles: [keys, guitar, strings, winds, synth, fx, music_bus]
+  adapter: tilt
+  params:
+    pivot_hz: {value: 800, unit: Hz, range: [500, 1200]}
+    gain_db: {value: -2, unit: dB, range: [-5, -1]}
+  presets:
+    dark: {gain_db: -4}
+  amount: [gain_db]
+  when: request
+  verify: {metric: spectral_tilt_db_oct, op: <=, value: -0.1, basis: delta}
+  fallback: halve
+  order: 28
+  conflicts: []
+  source: r09 第 4.1 节；r15 第 6 节
+  status: assumption
+
+- id: MUS.eq.tilt-bright
+  name: 往亮倾斜
+  what: 整条乐器偏暗，绕 800 Hz 抬高压低
+  stage: music
+  roles: [keys, guitar, strings, winds, synth, fx, music_bus]
+  adapter: tilt
+  params:
+    pivot_hz: {value: 800, unit: Hz, range: [500, 1200]}
+    gain_db: {value: 2, unit: dB, range: [1, 5]}
+  amount: [gain_db]
+  when: request
+  verify: {metric: spectral_tilt_db_oct, op: ">=", value: 0.1, basis: delta}
+  fallback: halve
+  order: 29
+  conflicts: [MUS.eq.tilt-warm]
+  source: r09 第 4.1 节；r15 第 6 节
+  status: assumption
+
+- id: MUS.comp.guitar-acoustic
+  name: 木吉他压匀
+  what: 扫弦忽大忽小，慢起音压 2–3 dB，拨弦的头还在
+  stage: music
+  roles: [guitar]
+  adapter: compressor
+  params:
+    threshold_db: {value: -22, unit: dBFS, range: [-30, -14]}
+    ratio: {value: 2.5, unit: 无, range: [2, 4]}
+    knee_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 15, unit: ms, range: [10, 30]}
+    release_ms: {value: 110, unit: ms, range: [80, 250]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 15, unit: ms, range: [8, 30]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 8, also: [{metric: crest_db, op: ">", value: 12}, {metric: lra_lu, op: ">", value: 4}]}
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta, also: [{metric: crest_db, op: ">", value: 9}]}
+  fallback: halve
+  order: 40
+  conflicts: []
+  notes: 失真吉他默认不压（r08 CP-08）。
+  source: "r08 第 3.3 节木吉他行（2.5:1、10–20、100、2–3 dB）；触发线推定"
+  status: assumption
+
+- id: MUS.comp.even
+  name: 键盘和弦乐压匀
+  what: 音和音之间落差太大，用慢的光电式轻轻压
+  stage: music
+  roles: [keys, strings, winds, synth]
+  adapter: opto_leveler
+  params:
+    threshold_db: {value: -26, unit: dBFS, range: [-34, -18]}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    knee_db: {value: 12, unit: dB, range: [6, 18]}
+    attack_ms: {value: 20, unit: ms, range: [10, 60]}
+    release_fast_ms: {value: 100, unit: ms, range: [60, 250]}
+    release_slow_ms: {value: 900, unit: ms, range: [400, 2500]}
+    rms_ms: {value: 60, unit: ms, range: [30, 120]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 12, also: [{metric: crest_db, op: ">", value: 14}, {metric: lra_lu, op: ">", value: 4}]}
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 41
+  conflicts: []
+  source: r08 第 3.3 节 CP-01、键盘行（默认不压）；触发线推定
+  status: assumption
+
+- id: MUS.env.pick
+  name: 抬拨弦和击键的头
+  what: 吉他、钢琴的头被抹平了，抬起音那十几毫秒
+  stage: music
+  roles: [guitar, keys, synth]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: 3, unit: dB, range: [2, 6]}
+    sustain_db: {value: 0, unit: dB, range: [-2, 0]}
+    attack_ms: {value: 15, unit: ms, range: [8, 25]}
+    sustain_ms: {value: 250, unit: ms, range: [120, 500]}
+  amount: [attack_db]
+  when: {metric: transient_index_db, op: <, value: 3, also: [{metric: onset_density_hz, op: ">", value: 1.5}]}
+  verify: {metric: crest_db, op: ">=", value: 0.3, basis: delta, also: [{metric: transient_index_db, op: ">=", value: 0, basis: delta}]}
+  fallback: halve
+  order: 42
+  conflicts: []
+  ear: {question: 吉他或钢琴的头, options: [清楚了, 没变化, 太点]}
+  source: r08 第 5.4 节；r13 第 4.3 节；触发线推定
+  status: assumption
+
+- id: MUS.width.open
+  name: 乐器往两边开
+  what: 挤在中间和主唱打架的乐器，用左右互补频带铺开，折单声道等于原来
+  stage: music
+  roles: [keys, guitar, strings, synth, winds]
+  adapter: stereoize
+  params:
+    width: {value: 0.5, unit: 无, range: [0.2, 0.9]}
+    method: {value: bands, choices: [bands, decorrelate]}
+    lf_mono_hz: {value: 200, unit: Hz, range: [120, 400]}
+    bands_per_octave: {value: 1.5, unit: 无, range: [1, 3]}
+    decor_ms: {value: 12, unit: ms, range: [6, 20]}
+  presets:
+    wide: {width: 0.8}
+    smooth: {method: decorrelate, decor_ms: 12}
+  amount: [width]
+  when: {metric: stereo_corr, op: ">", value: 0.97}
+  verify: {metric: width_db, op: ">=", value: 1.5, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: halve
+  order: 60
+  conflicts: []
+  ear: {question: 乐器的位置, options: [让开中间了, 没变化, 发飘]}
+  source: r13 第 4.4 节；r08 第 3.9 节 SW-02、SW-05、第 5.7 节（已经有宽度的 AI 分轨不再加宽）；触发线推定
+  status: assumption
+
+- id: MUS.width.haas-guitar
+  name: 吉他一边晚一点
+  what: 单声道的吉他做成左右两把，右边晚十几毫秒；折单声道会有梳状缺口
+  stage: music
+  roles: [guitar, keys, synth]
+  adapter: haas
+  params:
+    delay_ms: {value: 14, unit: ms, range: [8, 25]}
+    side: {value: right, choices: [left, right]}
+    level_db: {value: -1, unit: dB, range: [-6, 0]}
+  when: request
+  verify: {metric: width_db, op: ">=", value: 3, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 3}]}
+  fallback: bypass
+  order: 61
+  conflicts: [MUS.width.open, REP.stereo.comb-narrow]
+  notes: 主唱、底鼓、贝斯不要用。
+  source: r08 第 3.9 节；r13 第 4.4 节
+  status: assumption
+
+- id: MUS.mod.chorus
+  name: 合唱
+  what: 两三份慢慢摆动的影子，声音变宽变软
+  stage: music
+  roles: [guitar, keys, synth, strings, winds, backing_vocals]
+  adapter: chorus
+  params:
+    rate_hz: {value: 0.6, unit: Hz, range: [0.2, 1.5]}
+    depth_ms: {value: 2, unit: ms, range: [1, 4]}
+    delay_ms: {value: 14, unit: ms, range: [8, 25]}
+    voices: {value: 3, unit: 无, range: [2, 4]}
+    width: {value: 1, unit: 无, range: [0.5, 1]}
+    lf_cut_hz: {value: 180, unit: Hz, range: [120, 300]}
+    mix: {value: 0.35, unit: 无, range: [0.2, 0.5]}
+  presets:
+    80s: {rate_hz: 0.8, depth_ms: 2.5, voices: 2, mix: 0.45}
+    subtle: {depth_ms: 1.2, mix: 0.2}
+  amount: [mix]
+  when: request
+  verify: {metric: width_db, op: ">=", value: 0.5, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 3}]}
+  fallback: halve
+  order: 70
+  conflicts: []
+  ear: {question: 合唱感, options: [正好, 听不出, 晃得头晕]}
+  source: r15 第 6 节；r08 第 3.4 节 VX-11
+  status: assumption
+
+- id: MUS.mod.flanger
+  name: 镶边
+  what: 短延时来回扫，像喷气声从头扫到尾
+  stage: music
+  roles: [guitar, keys, synth, fx, drums]
+  adapter: flanger
+  params:
+    rate_hz: {value: 0.2, unit: Hz, range: [0.05, 0.6]}
+    delay_ms: {value: 1, unit: ms, range: [0.5, 3]}
+    depth_ms: {value: 2.5, unit: ms, range: [1, 5]}
+    feedback: {value: 0.4, unit: 无, range: [0.2, 0.7]}
+    width: {value: 0.5, unit: 无, range: [0, 1]}
+    mix: {value: 0.45, unit: 无, range: [0.25, 0.6]}
+  amount: [mix, feedback]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -15, also: [{metric: click_count, op: <=, value: 0, basis: delta}]}
+  fallback: halve
+  order: 71
+  conflicts: []
+  ear: {question: 扫动, options: [正好, 不够, 太抢]}
+  source: r15 第 6 节
+  status: assumption
+
+- id: MUS.mod.phaser
+  name: 移相
+  what: 几个缺口慢慢上下扫，老电钢和放克吉他的那种旋
+  stage: music
+  roles: [guitar, keys, synth, strings]
+  adapter: phaser
+  params:
+    rate_hz: {value: 0.35, unit: Hz, range: [0.1, 1]}
+    freq_lo_hz: {value: 300, unit: Hz, range: [150, 600]}
+    freq_hi_hz: {value: 2400, unit: Hz, range: [1200, 5000]}
+    stages: {value: 4, unit: 无, range: [4, 8]}
+    feedback: {value: 0.3, unit: 无, range: [0, 0.6]}
+    width: {value: 0.25, unit: 无, range: [0, 0.8]}
+    mix: {value: 0.5, unit: 无, range: [0.3, 0.6]}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -15}
+  fallback: halve
+  order: 72
+  conflicts: []
+  ear: {question: 旋转感, options: [正好, 听不出, 太重]}
+  source: r15 第 6 节
+  status: assumption
+
+- id: MUS.mod.tremolo
+  name: 音量颤动
+  what: 音量按拍子起伏，老放大器或电钢的颤
+  stage: music
+  roles: [guitar, keys, synth, strings]
+  adapter: tremolo
+  params:
+    rate_hz: {value: 5, unit: Hz, range: [2, 8]}
+    note: {value: ""}
+    depth: {value: 0.4, unit: 无, range: [0.2, 0.7]}
+    shape: {value: sine, choices: [sine, triangle, square]}
+    stereo_phase_deg: {value: 0, unit: deg, range: [0, 180]}
+  presets:
+    eighth: {note: "1/8", depth: 0.5}
+    stereo: {stereo_phase_deg: 180, depth: 0.5}
+  amount: [depth]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -20, also: [{metric: crest_db, op: ">=", value: -1, basis: delta}]}
+  fallback: halve
+  order: 73
+  conflicts: []
+  ear: {question: 颤动, options: [正好, 听不出, 太抖]}
+  source: r15 第 6 节
+  status: assumption
+
+- id: MUS.mod.auto-pan
+  name: 左右来回走
+  what: 声音在左右之间慢慢走，等功率，折单声道音量不跳
+  stage: music
+  roles: [guitar, keys, synth, fx, percussion]
+  adapter: auto_pan
+  params:
+    rate_hz: {value: 0.25, unit: Hz, range: [0.05, 8]}
+    note: {value: ""}
+    depth: {value: 0.5, unit: 无, range: [0.2, 0.9]}
+    shape: {value: sine, choices: [sine, triangle, square]}
+  presets:
+    rotary: {rate_hz: 6, depth: 0.35}
+    bar: {note: "1/1", depth: 0.6}
+  amount: [depth]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -20, also: [{metric: mono_fold_loss_db, op: <=, value: 1, basis: delta}]}
+  fallback: halve
+  order: 74
+  conflicts: []
+  ear: {question: 左右走动, options: [正好, 听不出, 分心]}
+  source: r15 第 6 节；r08 第 3.9 节 SW-05
+  status: assumption
+
+- id: MUS.sat.warm
+  name: 乐器轻饱和
+  what: 合成得太干净的铺底和电钢，加一点电子管的偶次谐波
+  stage: music
+  roles: [keys, synth, guitar, strings, winds]
+  adapter: saturate
+  params:
+    kind: {value: tube, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 8, unit: dB, range: [3, 14]}
+    mix: {value: 0.2, unit: 无, range: [0.1, 0.35]}
+    bias: {value: 0.25, unit: 无, range: [0.1, 0.4]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: inside, value: [-40, -12], also: [{metric: crest_db, op: ">=", value: -1.5, basis: delta}]}
+  fallback: halve
+  order: 50
+  conflicts: []
+  source: r08 第 3.7 节 ST-02；r13 第 4.2 节
+  status: assumption
+
+- id: MUS.sat.exciter-top
+  name: 给闷的乐器补泛音
+  what: 高频根本没有内容，提高架没用，从中高频生成一点谐波
+  stage: music
+  roles: [guitar, keys, strings, synth, winds]
+  adapter: exciter
+  params:
+    freq_hz: {value: 4000, unit: Hz, range: [3000, 6000]}
+    amount_db: {value: -14, unit: dB, range: [-22, -10]}
+    drive_db: {value: 9, unit: dB, range: [4, 14]}
+    bias: {value: 0.3, unit: 无, range: [0.1, 0.5]}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [amount_db]
+  when: {metric: hf_cutoff_hz, op: <, value: 12000, also: [{metric: band_presence_db, op: ">", value: -30}]}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_high_db, op: ">=", value: 0.5, basis: delta}
+  fallback: halve
+  order: 51
+  conflicts: [MUS.eq.air]
+  ear: {question: 乐器亮度, options: [自然, 有沙沙声, 没变化]}
+  source: r08 第 3.7 节 ST-04；r13 第 4.2 节；触发线推定
+  status: assumption
+
+- id: MUS.fx.band-limit
+  name: 限带
+  what: 高低两头都切掉、中间一处突起，像电话、收音机或隔壁房间
+  stage: music
+  roles: [any]
+  adapter: eq
+  params:
+    bands: {value: [{type: hpf, freq: 300, slope: 24}, {type: lpf, freq: 3400, slope: 24}, {type: peak, freq: 1500, gain_db: 3, q: 0.8}]}
+  presets:
+    telephone: {bands: [{type: hpf, freq: 300, slope: 24}, {type: lpf, freq: 3400, slope: 24}, {type: peak, freq: 1500, gain_db: 3, q: 0.8}]}
+    am-radio: {bands: [{type: hpf, freq: 200, slope: 24}, {type: lpf, freq: 4500, slope: 24}, {type: peak, freq: 1100, gain_db: 4, q: 0.9}]}
+    next-room: {bands: [{type: lpf, freq: 700, slope: 24}, {type: peak, freq: 180, gain_db: 3, q: 0.8}]}
+    small-speaker: {bands: [{type: hpf, freq: 220, slope: 24}, {type: lpf, freq: 7500, slope: 12}, {type: peak, freq: 2600, gain_db: 3, q: 1}]}
+  when: request
+  verify: {metric: band_bass_db, op: <=, value: -3, basis: delta, also: [{metric: band_air_db, op: <=, value: -3, basis: delta}]}
+  fallback: revert
+  order: 80
+  conflicts: []
+  ear: {question: 限带效果, options: [一听就懂, 不够明显, 词听不清了]}
+  notes: next-room 切了高频，低频还在，验收看 air 那一条。
+  source: r15 第 6 节 L8；r12 第 6 节（电话音 300–3400 Hz）
+  status: assumption
+
+- id: MUS.fx.lofi-lpf
+  name: 压暗
+  what: 高频一刀往下，声音退到远处或旧磁带里
+  stage: music
+  roles: [any]
+  adapter: lpf
+  params:
+    freq_hz: {value: 5000, unit: Hz, range: [800, 9000]}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  presets:
+    tape: {freq_hz: 7000}
+    far: {freq_hz: 2500}
+    underwater: {freq_hz: 900, slope_db_oct: 24}
+  amount: [freq_hz]
+  when: request
+  verify: {metric: band_air_db, op: <=, value: -6, basis: delta}
+  fallback: halve
+  order: 81
+  conflicts: []
+  ear: {question: 暗度, options: [正好, 还是太亮, 太闷]}
+  source: r15 第 6 节；r08 第 3.9 节 SW-07（远的东西更暗）
+  status: assumption
+
+- id: MUS.fx.tape-wow
+  name: 磁带走带的抖
+  what: 整条音高慢慢地晃几音分，像旧磁带转速不稳
+  stage: music
+  roles: [any]
+  adapter: chorus
+  params:
+    rate_hz: {value: 0.6, unit: Hz, range: [0.2, 6]}
+    depth_ms: {value: 1.2, unit: ms, range: [0.1, 4]}
+    delay_ms: {value: 10, unit: ms, range: [5, 20]}
+    voices: {value: 1, unit: 无, range: [1, 1]}
+    width: {value: 0, unit: 无, range: [0, 0]}
+    lf_cut_hz: {value: 0, unit: Hz, range: [0, 60]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    warble: {rate_hz: 5, depth_ms: 0.15}
+    worn: {rate_hz: 0.35, depth_ms: 3}
+  amount: [depth_ms]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -15, also: [{metric: width_db, op: abs<=, value: 1.5, basis: delta}]}
+  fallback: halve
+  order: 82
+  conflicts: []
+  ear: {question: 走带抖, options: [有味道, 听不出, 像跑调]}
+  notes: 同一首里要抖就几条轨一起抖，或只抖一条当对比；主唱慎用。
+  source: r15 第 6 节（走带抖晃）；音高偏移 = 2π × 速率 × 摆幅，自拟换算
+  status: assumption
+
+- id: MUS.fx.bitcrush
+  name: 降位深降采样
+  what: 老采样机的颗粒，高频带着混叠的沙
+  stage: music
+  roles: [any]
+  adapter: bitcrush
+  params:
+    bits: {value: 12, unit: bit, range: [5, 14]}
+    rate_hz: {value: 26040, unit: Hz, range: [6000, 32000]}
+    mix: {value: 0.8, unit: 无, range: [0.3, 1]}
+  presets:
+    mpc: {bits: 12, rate_hz: 26040, mix: 0.8}
+    grit: {bits: 8, rate_hz: 16000, mix: 0.7}
+    broken: {bits: 5, rate_hz: 8000, mix: 0.9}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -40}
+  fallback: halve
+  order: 83
+  conflicts: []
+  ear: {question: 颗粒, options: [正好, 听不出, 太碎]}
+  source: r15 第 6 节 L3；老采样机的 12 位、26 kHz 是公开规格
+  status: assumption
+
+- id: MUS.fx.drive
+  name: 过载和失真
+  what: 从轻微破边到整墙失真，几档强度
+  stage: music
+  roles: [guitar, keys, synth, strings, winds, fx, drums, percussion]
+  adapter: saturate
+  params:
+    kind: {value: tube, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 14, unit: dB, range: [8, 34]}
+    mix: {value: 0.6, unit: 无, range: [0.3, 1]}
+    bias: {value: 0.25, unit: 无, range: [0, 0.5]}
+    knee: {value: 0.5, unit: 无, range: [0.1, 1]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  presets:
+    crunch: {kind: tube, drive_db: 14, mix: 0.6}
+    fuzz: {kind: softclip, drive_db: 30, mix: 0.9, knee: 0.2}
+    wall: {kind: tanh, drive_db: 26, mix: 0.85}
+    kick: {kind: softclip, drive_db: 24, mix: 0.8, knee: 0.3}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -20}
+  fallback: halve
+  order: 84
+  conflicts: []
+  ear: {question: 失真, options: [正好, 不够, 糊成一片]}
+  notes: 真正的吉他失真要接箱体；这里没有箱体模拟，失真后常要再接 MUS.fx.lofi-lpf（6 kHz 左右）。
+  source: r15 第 6 节 L6；r08 第 3.7 节 ST-03
+  status: assumption
+
+- id: MUS.fx.trem-gate
+  name: 按拍切断
+  what: 长音被十六分音符的方波切成一格一格
+  stage: music
+  roles: [synth, keys, guitar, strings, backing_vocals, fx]
+  adapter: tremolo
+  params:
+    rate_hz: {value: 8, unit: Hz, range: [2, 16]}
+    note: {value: "1/16"}
+    depth: {value: 1, unit: 无, range: [0.7, 1]}
+    shape: {value: square, choices: [sine, triangle, square]}
+    stereo_phase_deg: {value: 0, unit: deg, range: [0, 0]}
+  amount: [depth]
+  needs: [bpm]
+  when: request
+  verify: {metric: crest_db, op: ">=", value: 1, basis: delta}
+  fallback: halve
+  order: 85
+  conflicts: []
+  ear: {question: 切碎感, options: [正好, 太碎, 不够]}
+  source: r15 第 6 节
+  status: assumption
+
+- id: MUS.fx.reverse
+  name: 倒放
+  what: 一段声音倒过来放，从无到有涌进下一段
+  stage: music
+  roles: [any]
+  adapter: none
+  tool: sp.py moves apply（reverse_swell，reverb 写 false）
+  params: {}
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -10}
+  fallback: revert
+  order: 90
+  conflicts: []
+  ear: {question: 倒放的那一下, options: [接得上, 太突然, 不需要]}
+  source: r15 第 6 节；r18 第 2.6 节
+  status: assumption
+
+- id: MUS.fx.wah
+  name: 哇音
+  what: 一个窄峰随脚踏或包络上下扫，像在说话
+  stage: music
+  roles: [guitar, keys, synth]
+  adapter: none
+  tool: 没有命令：在 REAPER 里挂 JS 的哇音
+  params: {}
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -15}
+  fallback: revert
+  order: 91
+  conflicts: []
+  ear: {question: 哇音, options: [像真的, 不像, 太抢]}
+  source: r15 第 6 节
+  status: assumption
+
+- id: MUS.fx.chop
+  name: 切碎重排
+  what: 把一句切成几块换位置、重复，当新的动机用；每块不短于 1 秒
+  stage: music
+  roles: [any]
+  adapter: none
+  tool: sp.py cut --slices（切片）；重排没有命令，在 REAPER 里排，规则见 sp.py suno-prep 的切片说明
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: click_count, op: <=, value: 0, basis: delta}
+  fallback: revert
+  order: 92
+  conflicts: []
+  ear: {question: 切碎的那一句, options: [有意思, 听不懂, 打断了歌]}
+  source: r15 第 6 节 L9；SKILL.md 铁律 8（不做短于 1 秒的随机微切片）
+  status: assumption

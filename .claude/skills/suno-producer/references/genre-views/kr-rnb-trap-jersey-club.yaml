@@ -1,0 +1,33 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: kr-rnb-trap-jersey-club
+label: 韩语女声 R&B × trap × Jersey club
+kind: template
+sources: [genre-templates/kr-rnb-trap-jersey-club.yaml, creative/genre-identity/kr-rnb-trap-jersey-club.md]
+legacy_template: kr-rnb-trap-jersey-club
+identity:
+  - {need: 女声 R&B 转音（落在少数长音上）, any_of: [V.ornament.runs, V.timbre.silky, V.timbre.velvety]}
+  - {need: 半唱半说的旋律说唱, any_of: [V.flow.half-sung, V.delivery.sprechgesang]}
+  - {need: 半速 trap 的 808 与三连音镲, any_of: [R.kit.trap-half-time, T.inst.808-glide, R.kit.hihat-rolls]}
+  - {need: Jersey club 五下底鼓加床垫吱声切片, any_of: [R.kit.jersey-bounce, T.proc.bed-squeak-chops]}
+gravity:
+  - 滑成普通 K-pop 舞曲（说唱变唱、Jersey 消失）
+  - 滑成男声 trap（人声性别跑偏）
+  - 转音被修音压成台阶
+gravity_atoms: [R.kit.same-kit-throughout, V.stack.chorus-goes-group, V.ornament.even-sprinkle, V.fx.autotune-hard, V.phonation.dead-center-pitch, V.stack.female-group]
+taboo_in_exclude: ["808", trap hi-hats, Jersey club, rap, female vocals, R&B]
+tempo_band: [134, 146]
+meter_feel: half-time（主歌、桥段）/ Jersey club bounce（副歌），同一个 140 BPM
+typical_extra: {}
+reconstruct:
+  - {phrase: "sliding 808", atoms: [T.inst.808-glide]}
+  - {phrase: "triplet hi-hat rolls", atoms: [R.kit.hihat-rolls]}
+  - {phrase: "jersey club stutter kick", atoms: [R.kit.jersey-bounce]}
+  - {phrase: "bed squeak chops", atoms: [T.proc.bed-squeak-chops]}
+  - {phrase: "warm rhodes", atoms: [T.inst.rhodes, X.role.chordal-bed]}
+  - {phrase: "soft-mallet vibraphone", atoms: [T.inst.vibraphone]}
+evidence: []
+notes: >-
+  人声：韩语女中音（V.part.mezzo），半唱半说的旋律说唱加 R&B 转音；模板只有乐器表、没有 style_box，所以人声原子不在 reconstruct 里：转音、半唱说唱写在身份里，女中音给 V.part.mezzo 补了 seen_in。
+  音步错落，旋律说唱为主；副歌更短、可跟唱。
+  四角色惯用：铺底＝Rhodes；律动＝808 加各段鼓型；抬副歌＝吱声切片；应答＝签名乐器（模板里是软槌颤音琴）。
+  AI 默认跑偏另有 P2：同义词堆（不是原子）。

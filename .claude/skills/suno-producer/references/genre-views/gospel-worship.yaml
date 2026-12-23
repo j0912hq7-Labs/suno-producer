@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: gospel-worship
+label: 福音与敬拜
+kind: genre
+sources: [style-vocab/gospel-worship.md]
+identity:
+  - need: 风琴和钢琴配对作和声中心（先写 organ，再与 piano 配对）
+    any_of: [T.inst.hammond-organ, T.proc.leslie-rotary-organ, T.artic.gospel-piano]
+  - need: 领唱与合唱的应答，写清规模和角色
+    any_of: [V.role.call-response, V.role.improv-over-refrain, V.stack.backing-choir, V.stack.congregational, V.stack.massed-choir]
+  - need: 现场房间、松的鼓感，不要无菌
+    any_of: [P.space.live-room, R.micro.unquantized]
+gravity:
+  - 不先写 organ 并与 piano 配对，organ 可能被丢
+  - pristine、crystal-clear、flawless 会显得无菌
+  - 只写 choir，不写规模和角色
+  - 情绪互相矛盾（sombre 加 triumphant，reverent 加 aggressive）
+gravity_atoms: [P.texture.radio-polish]
+taboo_in_exclude: [organ, Hammond organ, piano, gospel]
+tempo_band: [60, 150]
+meter_feel: 慢的 soul-gospel 是 12/8 摇摆；shout 是 4/4 快 shuffle；当代敬拜是 straight
+typical_extra: {}
+evidence: []
+notes: 控制在 6–7 个描述词。不写真实唱诗班名、教派和经文原句。soul-gospel 的 Exclude 来源会排除 mass choir，所以禁区不放 choir。速度来自词库 BPM 笔记——传统 66–88，shout 128–150，当代 76–110，敬拜 60–120。

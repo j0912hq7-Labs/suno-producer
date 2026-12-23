@@ -1,0 +1,28 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: space-disco
+label: 太空迪斯科
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 机器般规整的四踩加开镲
+    any_of: [R.kit.four-on-the-floor, R.kit.disco-open-hat]
+  - need: 一刻不停的排序器琶音贝斯
+    any_of: [R.bass.sequenced-arp-bass, R.bass.octave-disco]
+  - need: 弦乐机和相位、镶边效果的太空音色
+    any_of: [T.gear.string-machine, T.proc.phaser-swirl, P.texture.modulation-fx]
+gravity:
+  - 琶音贝斯和 synthwave 太像（来源 fits_korean，所以修饰只取弦乐机）
+gravity_atoms: []
+taboo_in_exclude: [string machine, vocoder, synth bass, four-on-the-floor]
+tempo_band: [100, 130]
+meter_feel: straight 四踩
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: disco, weight: 0.75}
+  - {from: synthwave, weight: 0.55}
+  - {from: electronic, weight: 0.5, dims: [H, M, X, F, E, P]}
+  - {from: house, weight: 0.5}
+  - {from: krautrock, weight: 0.5}
+  - {from: pop, weight: 0.4, dims: [M]}
+evidence: []
+notes: 很多曲子全程器乐；人声常用声码器（V.fx.vocoder），或当一层电子质感。1970 年代末欧洲录音室：长混响和延迟，鼓机和真鼓混用。cultural_sensitivity 为 none。

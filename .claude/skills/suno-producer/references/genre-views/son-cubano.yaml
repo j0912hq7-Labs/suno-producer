@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: son-cubano
+label: 古巴颂乐（son cubano）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 一切围绕 clave 组织
+    any_of: [R.accent.son-clave, R.accent.son-clave-2-3, V.timing.clave-locked]
+  - need: 提前落音、跨过下一小节正拍一的 tumbao 贝斯
+    any_of: [R.bass.tumbao, R.bass.tresillo-bass]
+  - need: tres 吉他的 guajeo，后半首进 montuno 呼应段
+    any_of: [T.inst.cuban-tres, R.accent.montuno-guajeo, V.role.improv-over-refrain]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [tres guitar, bongos, claves, maracas]
+tempo_band: [100, 160]
+meter_feel: clave 切分摇摆
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: salsa, weight: 0.75}
+  - {from: latin-afrobeats, weight: 0.6, dims: [H, M, X, F, E, V, P]}
+  - {from: cha-cha, weight: 0.6}
+  - {from: jazz, weight: 0.4, dims: [H, X]}
+  - {from: folk-acoustic, weight: 0.4, dims: [F, E]}
+  - {from: pop, weight: 0.4, dims: [M, F, E, P]}
+evidence: []
+notes: 来源没写邻近滑坡。每件乐器各管一个节奏角色，律动只在合奏里成立。主唱（sonero）在 montuno 段即兴，合唱（coro）重复固定短句。cultural_sensitivity 为 none。

@@ -1,0 +1,28 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: ragtime
+label: 拉格泰姆（ragtime）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 左手稳定地跨步，低音和和弦交替
+    any_of: [T.artic.stride-piano, R.bass.two-beat]
+  - need: 右手的切分旋律压在反拍上
+    any_of: [M.onset.syncopated-offbeat, R.accent.charleston]
+  - need: 明亮、击弦感强的立式钢琴，战前原声的房间声
+    any_of: [T.inst.upright-piano, T.inst.honky-tonk-piano, P.era.prewar-acoustic]
+gravity:
+  - 只写 stride piano 和 jazz 词库分不开，新鲜点靠 ragtime 这个流派词（来源 cultural_sensitivity.reason 备注）
+gravity_atoms: []
+taboo_in_exclude: [piano, upright piano, banjo, tuba]
+tempo_band: [80, 140]
+meter_feel: 2/4 进行曲式，右手切分
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: jazz, weight: 0.5, dims: [H, M, X, F]}
+  - {from: new-orleans, weight: 0.6}
+  - {from: musical-theatre, weight: 0.45, dims: [H, M, F, E, V]}
+  - {from: blues, weight: 0.5, dims: [H, M, F]}
+  - {from: big-band, weight: 0.45, dims: [X, H, V]}
+  - {from: pop, weight: 0.4, dims: [E, P]}
+evidence: []
+notes: 像进行曲那样分成几段、每段 16 小节（本组提案的 F.whole.march-strains，放在中心不进身份）。以器乐为核心；歌曲版用口语化、带幽默的唱法。cultural_sensitivity 为 none，但 reason 写明：早期有一类丑化黑人的方言歌曲，不借那种唱法和歌词。M.onset.syncopated-offbeat 也是本组提案的新原子。

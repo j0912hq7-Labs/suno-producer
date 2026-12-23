@@ -1,0 +1,25 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: lofi
+label: Lo-fi 与 chillhop
+kind: genre
+sources: [style-vocab/lofi.md]
+identity:
+  - need: 磨损质感（黑胶噼啪、磁带），不写就是干净数字声
+    any_of: [P.texture.vinyl-crackle, P.texture.tape-saturation, P.texture.tape-wobble, P.texture.dusty-samples]
+  - need: 柔的爵士鼓（鼓刷或 jazzy drum kit），只写 drums 会偏硬
+    any_of: [T.artic.brushed-drums, R.kit.boom-bap, R.micro.swing16-58]
+  - need: 七和弦电钢或切片采样的循环
+    any_of: [T.inst.rhodes, T.proc.chopped-sample, H.color.major-seventh, H.color.min9-stack]
+gravity:
+  - 不写 vinyl crackle 等质感词会得到干净的数字声
+  - 只写 drums 会偏硬
+  - 不写 instrumental 会冒出人声
+  - upbeat、energetic、driving 与 lo-fi 冲突
+  - v6 上短标签列表容易漂，用描述句
+gravity_atoms: [P.texture.radio-polish, P.dyn.punchy-compressed]
+taboo_in_exclude: [lo-fi, vinyl crackle, tape hiss, Rhodes]
+tempo_band: [62, 90]
+meter_feel: 轻摇摆十六分
+typical_extra: {}
+evidence: []
+notes: 速度来自词库 BPM 笔记——整体 65–90，约 75 最典型；一份来源说低于 65 太慢、高于 85 不再像 lo-fi；lo-fi house 110 是例外。行内的 -autotune、no vocals 只是显示，否定写进 Exclude。lo-fi ambient 的来源会排除 drums，所以禁区不放 drums。

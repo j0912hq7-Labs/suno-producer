@@ -1,0 +1,579 @@
+# 后期原子：鼓和打击乐（stage: drums）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: DRM.hpf.percussion
+  name: 打击乐高通
+  what: 铃鼓、沙锤一类没有低频内容，把漏进来的底鼓和次声切掉
+  stage: drums
+  roles: [percussion]
+  adapter: hpf
+  params:
+    freq_hz: {value: 200, unit: Hz, range: [120, 400]}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  amount: [freq_hz]
+  when: {metric: band_bass_db, op: ">", value: -20}
+  verify: {metric: band_bass_db, op: <=, value: -2, basis: delta}
+  fallback: halve
+  order: 10
+  conflicts: []
+  source: r08 第 3.2 节打击乐行（400 Hz）；起点取低是因为 Suno 的打击乐轨常带手鼓、康加；触发线推定
+  status: assumption
+
+- id: DRM.eq.kick-weight
+  name: 补底鼓下潜
+  what: 鼓轨 20–60 Hz 不够时，在 60 Hz 附近加一点
+  stage: drums
+  roles: [drums]
+  adapter: peak
+  params:
+    freq_hz: {value: 62, unit: Hz, range: [50, 80]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 1.2, unit: 无, range: [0.8, 2]}
+  amount: [gain_db]
+  when: {metric: band_sub_db, op: <, value: -8}
+  verify: {metric: band_sub_db, op: ">=", value: 0.4, basis: delta}
+  fallback: halve
+  order: 20
+  conflicts: []
+  notes: 先看贝斯占不占这一段（low_pairs），两个都加会糊。
+  source: r08 第 3.2 节鼓行（60–80 Hz +2 dB、Q 1）；触发线推定（本机鼓轨 -2.9）
+  status: assumption
+
+- id: DRM.eq.kick-boom
+  name: 收底鼓的嗡
+  what: 80–120 Hz 拖着嗡的时候，窄一点减
+  stage: drums
+  roles: [drums]
+  adapter: peak
+  params:
+    freq_hz: {value: 95, unit: Hz, range: [75, 130]}
+    gain_db: {value: -2.5, unit: dB, range: [-4, -1]}
+    q: {value: 2, unit: 无, range: [1.2, 3]}
+  amount: [gain_db]
+  when: {metric: band_bass_db, op: ">", value: -3}
+  verify: {metric: band_bass_db, op: <=, value: -0.4, basis: delta}
+  fallback: halve
+  order: 21
+  conflicts: []
+  source: r08 第 3.2 节 EQ-02（衰减 Q 2–4、-3 dB）；触发线推定（本机鼓轨 -5.3）
+  status: assumption
+
+- id: DRM.eq.box
+  name: 减鼓的箱声
+  what: 300–500 Hz 像敲纸箱，窄一点减
+  stage: drums
+  roles: [drums, percussion]
+  adapter: peak
+  params:
+    freq_hz: {value: 400, unit: Hz, range: [300, 500]}
+    gain_db: {value: -3, unit: dB, range: [-4.5, -1.5]}
+    q: {value: 2, unit: 无, range: [1.4, 3]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: ">", value: -9}
+  verify: {metric: band_low_mid_db, op: <=, value: -0.4, basis: delta}
+  fallback: halve
+  order: 22
+  conflicts: []
+  source: r08 第 3.2 节鼓行（300–500 Hz -3 dB、Q 2）；触发线推定（本机鼓轨 -11.5）
+  status: assumption
+
+- id: DRM.eq.snare-body
+  name: 补军鼓的身体
+  what: 军鼓只有脆没有肉，200 Hz 附近宽宽地加一点
+  stage: drums
+  roles: [drums]
+  adapter: peak
+  params:
+    freq_hz: {value: 200, unit: Hz, range: [150, 250]}
+    gain_db: {value: 1.5, unit: dB, range: [0.5, 3]}
+    q: {value: 1, unit: 无, range: [0.7, 1.6]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: <, value: -15}
+  verify: {metric: band_low_mid_db, op: ">=", value: 0.3, basis: delta}
+  fallback: halve
+  order: 23
+  conflicts: [DRM.eq.box]
+  source: r08 第 3.2 节军鼓行（身体 150–250 Hz）；触发线推定
+  status: assumption
+
+- id: DRM.eq.attack
+  name: 提鼓的起音频段
+  what: 鼓点不清楚，3–5 kHz 宽宽地加一点
+  stage: drums
+  roles: [drums, percussion]
+  adapter: peak
+  params:
+    freq_hz: {value: 4000, unit: Hz, range: [2500, 5500]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 1, unit: 无, range: [0.7, 1.5]}
+  amount: [gain_db]
+  when: {metric: band_presence_db, op: <, value: -16}
+  verify: {metric: band_presence_db, op: ">=", value: 0.6, basis: delta}
+  fallback: halve
+  order: 24
+  conflicts: []
+  source: r08 第 3.2 节鼓行（3–5 kHz +2 dB、Q 1）；触发线推定（本机鼓轨 -14.4）
+  status: assumption
+
+- id: DRM.eq.air
+  name: 提镲的亮度
+  what: 镲片发闷，8–10 kHz 以上高架加一点
+  stage: drums
+  roles: [drums, percussion]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 9000, unit: Hz, range: [7500, 12000]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_air_db, op: <, value: -26}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_air_db, op: ">=", value: 0.8, basis: delta}
+  fallback: halve
+  order: 25
+  conflicts: []
+  source: r08 第 3.2 节鼓行（8–10 kHz 高架 +2 dB，前提是没有金属感细线）；触发线推定（本机鼓轨 -24.3）
+  status: assumption
+
+- id: DRM.eq.cymbal-tame
+  name: 收镲的刺
+  what: 镲片整体太亮，盖住人声的齿音区，高架减一点
+  stage: drums
+  roles: [drums, percussion]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 8000, unit: Hz, range: [6000, 10000]}
+    gain_db: {value: -2, unit: dB, range: [-3.5, -1]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_high_db, op: ">", value: -13}
+  verify: {metric: band_high_db, op: <=, value: -0.4, basis: delta}
+  fallback: halve
+  order: 26
+  conflicts: []
+  source: r08 第 3.2 节镲行；触发线推定（本机鼓轨 -16.2）
+  status: assumption
+
+- id: DRM.dyneq.hat-harsh
+  name: 踩镲一下一下刺，只在那时压
+  what: 3.5–5 kHz 的刺只在打镲时出现，用动态的压
+  stage: drums
+  roles: [drums, percussion]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 4200, unit: Hz, range: [3200, 6000]}
+    q: {value: 1.5, unit: 无, range: [1, 3]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -9, unit: dB, range: [-16, -4]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 3, unit: dB, range: [1.5, 5]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 5]}
+    release_ms: {value: 60, unit: ms, range: [30, 120]}
+  amount: [range_db]
+  when: {metric: band_presence_db, op: ">", value: -11}
+  verify: {metric: band_presence_db, op: <=, value: -0.3, basis: delta, also: [{metric: transient_index_db, op: ">", value: 5}]}
+  fallback: halve
+  order: 27
+  conflicts: [DRM.eq.attack]
+  ear: {question: 镲, options: [不刺了, 还刺, 鼓变闷了]}
+  source: r08 第 3.2 节 EQ-09、镲行（4 kHz 附近的刺）；触发线推定
+  status: assumption
+
+- id: DRM.env.attack
+  name: 抬起音
+  what: 鼓点发糊，把每一下的前十几毫秒抬起来，和电平无关
+  stage: drums
+  roles: [drums, percussion]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: 4, unit: dB, range: [2, 6]}
+    sustain_db: {value: 0, unit: dB, range: [-2, 0]}
+    attack_ms: {value: 15, unit: ms, range: [8, 25]}
+    sustain_ms: {value: 200, unit: ms, range: [100, 400]}
+  presets:
+    snap: {attack_db: 5, attack_ms: 8}
+    kick: {attack_db: 4, attack_ms: 25}
+  amount: [attack_db]
+  when: {metric: transient_index_db, op: <, value: 8, rule: soft_drums}
+  verify: {metric: transient_index_db, op: ">=", value: 0.3, basis: delta, also: [{metric: crest_db, op: ">", value: 8}]}
+  fallback: halve
+  order: 30
+  conflicts: []
+  ear: {question: 鼓点, options: [有劲了, 没变化, 太点、像敲桌子]}
+  source: r08 第 3.5 节 DR-03（上限 +3 到 +6 dB）、第 5.4 节；r13 第 4.3 节
+  status: assumption
+
+- id: DRM.env.tighten
+  name: 收鼓的余音
+  what: 鼓的余响拖得长，把衰减的尾巴压短一点
+  stage: drums
+  roles: [drums, percussion]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: 0, unit: dB, range: [0, 2]}
+    sustain_db: {value: -4, unit: dB, range: [-8, -2]}
+    attack_ms: {value: 20, unit: ms, range: [10, 40]}
+    sustain_ms: {value: 250, unit: ms, range: [120, 500]}
+  amount: [sustain_db]
+  when: {metric: reverb_level_db, op: ">", value: -12}
+  verify: {metric: transient_index_db, op: ">=", value: 0.3, basis: delta, also: [{metric: reverb_level_db, op: <=, value: 0, basis: delta}]}
+  fallback: halve
+  order: 31
+  conflicts: []
+  notes: 开放踩镲和镲片的长尾也会被压短。
+  source: r08 第 3.5 节；r13 第 4.3 节；触发线推定（本机鼓轨 -16.6）
+  status: assumption
+
+- id: DRM.env.room-up
+  name: 把鼓的房间声抬起来
+  what: 想要鼓在一个空间里，把每一下后面的余音抬高
+  stage: drums
+  roles: [drums]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: -1, unit: dB, range: [-3, 0]}
+    sustain_db: {value: 5, unit: dB, range: [2, 9]}
+    attack_ms: {value: 20, unit: ms, range: [10, 40]}
+    sustain_ms: {value: 400, unit: ms, range: [200, 800]}
+  amount: [sustain_db]
+  when: request
+  verify: {metric: transient_index_db, op: <=, value: -0.5, basis: delta}
+  fallback: halve
+  order: 32
+  conflicts: [DRM.env.tighten]
+  source: r13 第 4.3 节；r15 第 6 节
+  status: assumption
+
+- id: DRM.env.soften
+  name: 磨掉起音
+  what: 想要软一点的鼓，把每一下的起头压低几 dB
+  stage: drums
+  roles: [drums, percussion]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: -4, unit: dB, range: [-8, -2]}
+    sustain_db: {value: 0, unit: dB, range: [0, 3]}
+    attack_ms: {value: 20, unit: ms, range: [10, 40]}
+    sustain_ms: {value: 250, unit: ms, range: [120, 500]}
+  amount: [attack_db]
+  when: request
+  verify: {metric: transient_index_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 33
+  conflicts: [DRM.env.attack]
+  source: r15 第 6 节 L10；r13 第 4.3 节
+  status: assumption
+
+- id: DRM.comp.punch
+  name: 鼓组压缩出冲劲
+  what: 起音放慢让头出来，压后面的身体，鼓更整齐
+  stage: drums
+  roles: [drums]
+  adapter: compressor
+  params:
+    threshold_db: {value: -15, unit: dBFS, range: [-24, -8]}
+    ratio: {value: 3, unit: 无, range: [2, 4]}
+    knee_db: {value: 6, unit: dB, range: [2, 10]}
+    attack_ms: {value: 22, unit: ms, range: [10, 35]}
+    release_ms: {value: 90, unit: ms, range: [50, 150]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 8, unit: ms, range: [3, 20]}
+    sc_hpf_hz: {value: 60, unit: Hz, range: [0, 120]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+  presets:
+    tight: {attack_ms: 30, release_ms: 60, ratio: 4}
+    slow: {attack_ms: 15, release_ms: 150, ratio: 2}
+  amount: [range_db]
+  when: {metric: crest_db, op: ">", value: 12}
+  verify: {metric: crest_db, op: ">=", value: -3, basis: delta, also: [{metric: crest_db, op: ">", value: 9}, {metric: transient_index_db, op: ">", value: -1, basis: delta}]}
+  fallback: halve
+  order: 40
+  conflicts: []
+  notes: 阈值按 -18 LUFS 工作电平写。
+  source: "r08 第 3.3 节整套鼓行、第 3.5 节 DR-01（2–4:1、10–30、50–150、1–3 dB）；触发线推定（本机鼓轨 14.1）"
+  status: assumption
+
+- id: DRM.comp.parallel
+  name: 鼓并联重压
+  what: 压扁一份垫在下面，鼓更密，原来的起音不丢
+  stage: drums
+  roles: [drums]
+  family: [pop, rap, rock, edm, rnb]
+  adapter: compressor
+  params:
+    threshold_db: {value: -34, unit: dBFS, range: [-44, -26]}
+    ratio: {value: 10, unit: 无, range: [8, 30]}
+    knee_db: {value: 2, unit: dB, range: [0, 6]}
+    attack_ms: {value: 0.3, unit: ms, range: [0, 3]}
+    release_ms: {value: 80, unit: ms, range: [40, 150]}
+    detector: {value: peak, choices: [peak, rms]}
+    range_db: {value: 20, unit: dB, range: [12, 26]}
+    auto_makeup: {value: true}
+    mix: {value: 0.2, unit: 无, range: [0.1, 0.4]}
+    lookahead_ms: {value: 2, unit: ms, range: [0, 5]}
+  amount: [mix]
+  when: {metric: crest_db, op: ">", value: 13}
+  recheck: [DRM.comp.punch, DRM.env.attack]
+  verify: {metric: transient_index_db, op: <=, value: -0.3, basis: delta, also: [{metric: crest_db, op: <=, value: 2, basis: delta}, {metric: crest_db, op: ">", value: 9}]}
+  fallback: halve
+  order: 41
+  conflicts: []
+  ear: {question: 鼓的厚度, options: [更厚更响, 没变化, 糊了、喘]}
+  notes: 要用峰值检测加 2 毫秒前瞻：用 5 毫秒均方根检测时，每一下的头会漏过去再被自动补偿放大，本机鼓轨的峰均比反而涨了 4.3 dB。
+  source: "r08 第 3.8 节 PL-01（比率 10:1 以上、压 20 dB 以上）；触发线推定"
+  status: assumption
+
+- id: DRM.comp.split
+  name: 按频段分开压鼓
+  what: 只有一条鼓轨时，用分频代替逐件处理：底鼓、军鼓身体、镲各压各的
+  stage: drums
+  roles: [drums]
+  adapter: multiband_comp
+  params:
+    crossovers_hz: {value: [120, 400, 5000]}
+    threshold_db: {value: -24, unit: dBFS, range: [-34, -16]}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    knee_db: {value: 6, unit: dB, range: [3, 10]}
+    attack_ms: {value: 20, unit: ms, range: [8, 30]}
+    release_ms: {value: 90, unit: ms, range: [50, 150]}
+    range_db: {value: 3, unit: dB, range: [2, 5]}
+    rms_ms: {value: 8, unit: ms, range: [4, 20]}
+  amount: [range_db]
+  when: request
+  verify: {metric: crest_db, op: ">=", value: -3, basis: delta, also: [{metric: crest_db, op: ">", value: 9}]}
+  fallback: halve
+  order: 42
+  conflicts: [DRM.comp.punch]
+  notes: bands 可以按段覆盖阈值，见 sp.py fx show multiband_comp。
+  source: r08 第 3.5 节 DR-08（分频点 120、400、5000 Hz）
+  status: assumption
+
+- id: DRM.comp.percussion
+  name: 打击乐压匀
+  what: 沙锤、铃鼓忽大忽小，慢一点压匀
+  stage: drums
+  roles: [percussion]
+  adapter: compressor
+  params:
+    threshold_db: {value: -20, unit: dBFS, range: [-32, -10]}
+    ratio: {value: 2.5, unit: 无, range: [2, 4]}
+    knee_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 12, unit: ms, range: [5, 25]}
+    release_ms: {value: 80, unit: ms, range: [40, 150]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 10, unit: ms, range: [5, 30]}
+    range_db: {value: 5, unit: dB, range: [3, 8]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 8, also: [{metric: crest_db, op: <, value: 24}]}
+  verify: {metric: lufs_m_max, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 43
+  conflicts: []
+  notes: 很稀的打击乐（峰均比 24 dB 以上）绝对阈值没有意义，不压。
+  source: r08 第 3.3 节 CP-01、CP-03；触发线推定
+  status: assumption
+
+- id: DRM.sat.tape
+  name: 鼓轻磁带饱和
+  what: 圆一点峰、多一点厚度，驱动以峰均比下降不超过 1 dB 左右为限
+  stage: drums
+  roles: [drums, percussion]
+  adapter: saturate
+  params:
+    kind: {value: tape, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 5, unit: dB, range: [3, 9]}
+    mix: {value: 0.3, unit: 无, range: [0.15, 0.5]}
+    bias: {value: 0.15, unit: 无, range: [0, 0.3]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [drive_db]
+  when: {metric: crest_db, op: ">", value: 12, also: [{metric: hf_ring_count, op: <=, value: 0}]}
+  verify: {metric: null_residual_db, op: inside, value: [-40, -12], also: [{metric: crest_db, op: ">=", value: -1.5, basis: delta}]}
+  fallback: halve
+  order: 50
+  conflicts: []
+  ear: {question: 鼓的颗粒, options: [更厚, 没变化, 发毛]}
+  source: r08 第 3.7 节 ST-02、ST-03、ST-05
+  status: assumption
+
+- id: DRM.clip.peaks
+  name: 削掉最尖的几个峰
+  what: 只削最高的一点点，给整首留出响度空间；后面必须还有真峰值限幅
+  stage: drums
+  roles: [drums, percussion, bass]
+  adapter: clipper
+  params:
+    ceiling_db: {value: -6, unit: dBFS, range: [-14, -1], from: {metric: sample_peak_dbfs, offset: -1.5}}
+    knee: {value: 0.3, unit: 无, range: [0.1, 0.6]}
+    max_shave_db: {value: 2, unit: dB, range: [1, 3]}
+    drive_db: {value: 0, unit: dB, range: [0, 3]}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [max_shave_db]
+  when: {metric: crest_db, op: ">", value: 15}
+  verify: {metric: crest_db, op: <=, value: -0.5, basis: delta, also: [{metric: crest_db, op: ">", value: 9}, {metric: transient_index_db, op: ">", value: -1, basis: delta}]}
+  fallback: halve
+  order: 60
+  conflicts: []
+  ear: {question: 重击, options: [一样有力, 变软了, 有破音]}
+  source: r09 第 2.1、3.4 节；r08 第 3.1 节；触发线推定
+  status: assumption
+
+- id: DRM.sub.small-speaker
+  name: 底鼓在小喇叭上听得见
+  what: 由底鼓的低频生成上方谐波，手机上也能听到那一下
+  stage: drums
+  roles: [drums]
+  adapter: sub_harmonic
+  params:
+    freq_hz: {value: 95, unit: Hz, range: [70, 130]}
+    amount_db: {value: -14, unit: dB, range: [-22, -8]}
+    harmonics: {value: both, choices: [even, odd, both]}
+  amount: [amount_db]
+  when: {metric: band_sub_db, op: ">", value: -3, also: [{metric: band_low_mid_db, op: <, value: -13}]}
+  verify: {metric: band_low_mid_db, op: ">=", value: 0.2, basis: delta, also: [{metric: crest_db, op: ">", value: -2, basis: delta}]}
+  fallback: halve
+  order: 51
+  conflicts: []
+  source: r08 第 3.6 节 LF-05；r13 第 4.1 节；触发线推定
+  status: assumption
+
+- id: DRM.width.overheads
+  name: 镲片往两边放一点
+  what: 鼓组太窄，只把 5 kHz 以上的侧声道抬一点，底鼓军鼓不动
+  stage: drums
+  roles: [drums, percussion]
+  adapter: ms_eq
+  params:
+    side_hp_hz: {value: 200, unit: Hz, range: [120, 400]}
+    side_high_hz: {value: 6000, unit: Hz, range: [4000, 9000]}
+    side_high_db: {value: 2.5, unit: dB, range: [1, 4]}
+    phase: {value: zero, choices: [zero, minimum]}
+  amount: [side_high_db]
+  when: {metric: width_db, op: <, value: -16, also: [{metric: stereo_corr, op: <, value: 0.995}]}
+  verify: {metric: width_db, op: ">=", value: 0.1, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: halve
+  order: 70
+  conflicts: []
+  notes: 完全单声道的鼓（相关 1.0）没有侧声道可抬，跳过。
+  source: r08 第 3.9 节 SW-01、SW-02（其余鼓 0.242、高频最宽）；触发线推定（本机鼓轨 -18）
+  status: assumption
+
+- id: DRM.level.kit
+  name: 鼓的推子
+  what: 鼓对整曲的响度差越出区间，推回区间内侧
+  stage: drums
+  roles: [drums, drum_bus]
+  adapter: gain
+  params:
+    gain_db: {value: 0, unit: dB, range: [-3, 3], from: {metric: stem_rel_lu, scale: -1, offset: edge}}
+  amount: [gain_db]
+  when: {metric: stem_rel_lu, op: outside, value: [-11, -4], rule: drum_level}
+  verify: {metric: stem_rel_lu, value: -7.5, by: 0.3, basis: toward, rule: drum_level}
+  fallback: halve
+  order: 80
+  conflicts: []
+  source: r08 第 3.5 节 DR-06、第 4.3 节；阈值见 targets 的 drum_level
+  status: assumption
+
+- id: DRM.duck.cymbal-for-vocal
+  name: 唱的时候镲往后退
+  what: 主唱在唱时，只把鼓轨 5 kHz 以上带下去 1–2 dB
+  stage: drums
+  roles: [drums, percussion]
+  adapter: ducker
+  params:
+    threshold_db: {value: -32, unit: dBFS, range: [-42, -22]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 2, unit: dB, range: [1, 3]}
+    attack_ms: {value: 20, unit: ms, range: [5, 60]}
+    hold_ms: {value: 80, unit: ms, range: [20, 200]}
+    release_ms: {value: 250, unit: ms, range: [120, 500]}
+    freq_lo_hz: {value: 5000, unit: Hz, range: [4000, 7000]}
+  amount: [range_db]
+  key_from: lead_vocals
+  when: {metric: band_high_db, op: ">", value: -13, also: [{metric: stem_rel_lu, op: ">", value: -20}]}
+  verify: {metric: band_high_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 85
+  conflicts: []
+  source: r08 第 3.4 节 VX-14；触发线推定
+  status: assumption
+
+- id: DRM.perc.presence
+  name: 打击乐提清晰
+  what: 沙锤铃鼓埋在里面，5 kHz 附近宽宽地加一点
+  stage: drums
+  roles: [percussion]
+  adapter: peak
+  params:
+    freq_hz: {value: 5200, unit: Hz, range: [3500, 7000]}
+    gain_db: {value: 3, unit: dB, range: [1.5, 4]}
+    q: {value: 1, unit: 无, range: [0.7, 1.5]}
+  amount: [gain_db]
+  when: {metric: band_presence_db, op: <, value: -13}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_presence_db, op: ">=", value: 0.8, basis: delta}
+  fallback: halve
+  order: 28
+  conflicts: [DRM.eq.attack]
+  source: r08 第 3.2 节打击乐行（5.2 kHz +4 dB）；触发线推定
+  status: assumption
+
+- id: DRM.perc.mid-dip
+  name: 打击乐减中频
+  what: 康加、木鱼一类和人声抢 1 kHz，窄一点减
+  stage: drums
+  roles: [percussion]
+  adapter: peak
+  params:
+    freq_hz: {value: 1100, unit: Hz, range: [800, 1600]}
+    gain_db: {value: -3, unit: dB, range: [-4, -1.5]}
+    q: {value: 1.5, unit: 无, range: [1, 2.5]}
+  amount: [gain_db]
+  when: {metric: band_mid_db, op: ">", value: -5}
+  verify: {metric: band_mid_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 29
+  conflicts: []
+  source: r08 第 3.2 节打击乐行（1.1 kHz -3 dB）；触发线推定
+  status: assumption
+
+- id: DRM.fx.flam
+  name: 做成装饰音
+  what: 在每一下重音前 20 毫秒左右补一下轻的
+  stage: drums
+  roles: [drums]
+  adapter: none
+  tool: 没有命令：在 REAPER 里把那几下鼓复制一份提前 15–30 毫秒、压低 8 dB
+  params: {}
+  when: request
+  verify: {metric: onset_density_hz, op: ">=", value: 0.2, basis: delta}
+  fallback: revert
+  order: 90
+  conflicts: []
+  ear: {question: 装饰音, options: [有人味, 听不出, 像打错了]}
+  source: r13 第 3.2、3.4 节
+  status: assumption
+
+- id: DRM.time.groove
+  name: 改鼓的摇摆
+  what: 把十六分音符的后半拍往后挪几毫秒，不动小节线
+  stage: drums
+  roles: [drums, percussion]
+  adapter: none
+  tool: 没有命令：用 sp.py notes 扒出鼓的 MIDI，改了时间再 sp.py render-midi 重演
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: onset_density_hz, op: abs<=, value: 0.2, basis: delta, also: [{metric: click_count, op: <=, value: 0, basis: delta}]}
+  fallback: revert
+  order: 91
+  conflicts: []
+  ear: {question: 律动, options: [更摇了, 没变化, 乱了]}
+  source: r13 第 3.2、3.4 节；r15 第 6 节
+  status: assumption

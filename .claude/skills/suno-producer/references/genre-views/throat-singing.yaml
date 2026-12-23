@@ -1,0 +1,28 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: throat-singing
+label: 喉音唱（呼麦、katajjaq）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 同一口气的低音持续音（Suno 只能近似成低音嗡鸣）
+    any_of: [V.phonation.overtone-drone, X.relation.drone-bed]
+  - need: 马头琴或口簧
+    any_of: [T.inst.morin-khuur, T.inst.jaw-harp]
+  - need: 稳、不急的骑马步子；kargyraa 更慢
+    any_of: [R.accent.gallop, R.tempo.very-slow-40-62]
+gravity:
+  - Suno 做不出真正的泛音唱法，只能近似低音嗡鸣的冥想感（来源 vocal_habits）
+gravity_atoms: [T.synth.sub-drone]
+taboo_in_exclude: [throat singing, drone, jaw harp, horsehead fiddle]
+tempo_band: [40, 80]
+meter_feel: 稳的步子拍；因纽特 katajjaq 是两人互锁的快节奏（100–140，在速度带外）
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: mongolian, weight: 0.75}
+  - {from: drone, weight: 0.6}
+  - {from: folk-acoustic, weight: 0.45, dims: [M, X, F, E]}
+  - {from: ambient, weight: 0.5, dims: [H, X, F, E, P]}
+  - {from: nordic-folk, weight: 0.5}
+  - {from: pop, weight: 0.4, dims: [E, P]}
+evidence: []
+notes: 慎用。cultural_sensitivity 为 caution——图瓦、蒙古的呼麦和因纽特的 katajjaq 是民族传统，有的场合带萨满和仪式意味；只在题材相关时作为主体使用，不当异域点缀。modifier_example 也只在题材相关、作为主体时用。传统录音重自然声学、极少处理，近距离拾音保留泛音细节（P.space.close-miked）。

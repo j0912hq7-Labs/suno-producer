@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: zydeco
+label: 柴迪科（zydeco）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 钢琴手风琴领奏，或搓板的金属刮擦
+    any_of: [T.inst.accordion, T.inst.rubboard]
+  - need: two-step 或 shuffle 的强反拍舞曲律动
+    any_of: [R.bass.two-beat, R.kit.shuffle]
+  - need: 念唱般骑在律动上，呼应、招呼舞者
+    any_of: [V.role.crowd-hype, V.role.call-response]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [accordion, rubboard, washboard, electric bass]
+tempo_band: [110, 160]
+meter_feel: two-step 或 shuffle，强反拍；新派用更重的 funk 鼓型（double clutching）
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: blues, weight: 0.6}
+  - {from: country, weight: 0.5, dims: [H, M, F, E, V, L]}
+  - {from: rnb-soul, weight: 0.4, dims: [R, V]}
+  - {from: folk-acoustic, weight: 0.5, dims: [X, F, E, P]}
+  - {from: rockabilly, weight: 0.5}
+  - {from: pop, weight: 0.4, dims: [E]}
+evidence: []
+notes: 来源没写邻近滑坡。英语、路易斯安那克里奥尔法语，或两者混用。现场出汗的舞厅感，搓板在混音里很突出，贝斯饱满推进。cultural_sensitivity 为 none。

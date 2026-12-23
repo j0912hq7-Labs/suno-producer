@@ -1,0 +1,25 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: mandopop-guofeng
+label: 华语流行与国风（含 Cantopop、华语说唱、华语民谣）
+kind: genre
+sources: [style-vocab/mandopop-guofeng.md]
+identity:
+  - need: 华语人声，语言写进人声短语，咬字清楚
+    any_of: [V.delivery.clear-diction, L.prosody.zh-tone-match]
+  - need: 一件和声中心乐器：华语流行用钢琴或木吉他，国风用点名的民族弹拨乐
+    any_of: [T.inst.grand-piano, T.inst.felt-piano, T.artic.acoustic-fingerpicked, T.inst.guzheng, T.inst.pipa, T.inst.guqin]
+  - need: 国风方向时，点名民族旋律乐器或五声音阶（只写“国风”会变成普通慢歌）
+    any_of: [T.inst.dizi, T.inst.erhu, T.inst.xiao, H.mode.pentatonic-harmony]
+gravity:
+  - 国风只写“国风”会变成普通慢歌，必须写乐器和意象
+  - 笛子不写 dizi 或 bamboo flute 会出西洋长笛
+  - 全曲戏腔会变成尖叫；戏腔只放副歌
+  - 副歌靠末遍升 key、铺满弦乐“变大”
+  - suona 和方言标签（川话、闽南语等）基本不生效，京剧、豫剧等剧种名时灵时不灵
+gravity_atoms: [T.inst.flute, H.mod.half-step-up-final, T.inst.string-section]
+taboo_in_exclude: [Mandarin vocals, Chinese, guzheng, dizi, erhu, pipa]
+tempo_band: [60, 126]
+meter_feel: straight
+typical_extra: {}
+evidence: []
+notes: 第三条只在国风方向适用，华语流行、华语说唱不需要。速度来自词库 BPM 笔记——抒情慢板 68，华语 R&B 85，校园民谣 86，国风 60–126（禅意 65，江南 78，国风流行 82，仙侠 86–90，戏腔流行 96，武侠 108–126，国潮 116–120）。副歌要拉开时按 creative/arrangement-roles.md 第 6 节（抬副歌乐器、句间应答、音区拉开），弦乐只选一种写法。多音字先改词绕开。中文来源多为第三方平台手册，没有在 suno.com 的 v6 上实测。

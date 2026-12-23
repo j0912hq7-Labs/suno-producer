@@ -1,0 +1,302 @@
+# 后期原子：总线（stage: bus）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: BUS.vocal.glue
+  name: 人声总线轻压
+  what: 主唱和和声一起轻压 1–2 dB，听起来是一组
+  stage: bus
+  roles: [vocal_bus]
+  adapter: opto_leveler
+  params:
+    threshold_db: {value: -22, unit: dBFS, range: [-30, -14]}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    knee_db: {value: 12, unit: dB, range: [6, 18]}
+    attack_ms: {value: 20, unit: ms, range: [10, 40]}
+    release_fast_ms: {value: 80, unit: ms, range: [50, 150]}
+    release_slow_ms: {value: 800, unit: ms, range: [400, 2000]}
+    range_db: {value: 3, unit: dB, range: [2, 5]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 9, also: [{metric: lra_lu, op: ">", value: 3}]}
+  verify: {metric: lra_lu, op: <=, value: -0.1, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 20
+  conflicts: []
+  source: r12 第 3.10 节；r08 第 3.4 节；触发线推定
+  status: assumption
+
+- id: BUS.vocal.duck-music-own
+  name: 说话声下面的伴奏整体退
+  what: 念白或说唱段，伴奏整体往下带一点，念完再回来
+  stage: bus
+  roles: [music_bus]
+  adapter: ducker
+  params:
+    threshold_db: {value: -32, unit: dBFS, range: [-42, -22]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 3, unit: dB, range: [1.5, 5]}
+    attack_ms: {value: 25, unit: ms, range: [10, 60]}
+    hold_ms: {value: 120, unit: ms, range: [40, 300]}
+    release_ms: {value: 450, unit: ms, range: [250, 900]}
+  amount: [range_db]
+  key_from: lead_vocals
+  when: request
+  verify: {metric: vocal_to_inst_db, op: ">=", value: 0.05, basis: delta}
+  fallback: halve
+  order: 41
+  conflicts: [BUS.music.duck-presence]
+  source: r08 第 3.4 节 VX-14；r15 第 6 节
+  status: assumption
+
+- id: BUS.drum.glue
+  name: 鼓总线胶水
+  what: 鼓和打击乐一起轻压 1–3 dB，散的几件拢成一套
+  stage: bus
+  roles: [drum_bus]
+  adapter: compressor
+  params:
+    threshold_db: {value: -16, unit: dBFS, range: [-24, -8]}
+    ratio: {value: 2, unit: 无, range: [2, 4]}
+    knee_db: {value: 6, unit: dB, range: [3, 10]}
+    attack_ms: {value: 25, unit: ms, range: [10, 40]}
+    release_ms: {value: 100, unit: ms, range: [50, 180]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 15, unit: ms, range: [5, 30]}
+    sc_hpf_hz: {value: 80, unit: Hz, range: [0, 150]}
+    range_db: {value: 3, unit: dB, range: [2, 5]}
+  amount: [range_db]
+  when: {metric: crest_db, op: ">", value: 11}
+  verify: {metric: crest_db, op: ">=", value: -2, basis: delta, also: [{metric: crest_db, op: ">", value: 9}, {metric: transient_index_db, op: ">", value: -1, basis: delta}]}
+  fallback: halve
+  order: 21
+  conflicts: []
+  source: r08 第 3.5 节 DR-01；触发线推定
+  status: assumption
+
+- id: BUS.music.glue
+  name: 乐器总线胶水
+  what: 吉他、键盘、弦乐、合成器一起轻压，像同一次录的
+  stage: bus
+  roles: [music_bus]
+  adapter: compressor
+  params:
+    threshold_db: {value: -20, unit: dBFS, range: [-28, -12]}
+    ratio: {value: 1.8, unit: 无, range: [1.5, 2.5]}
+    knee_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 40, unit: ms, range: [20, 80]}
+    release_ms: {value: 180, unit: ms, range: [100, 350]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 30, unit: ms, range: [10, 60]}
+    sc_hpf_hz: {value: 100, unit: Hz, range: [0, 200]}
+    range_db: {value: 3, unit: dB, range: [2, 4]}
+  amount: [range_db]
+  when: {metric: crest_db, op: ">", value: 12, also: [{metric: lra_lu, op: ">", value: 5}]}
+  verify: {metric: crest_db, op: ">=", value: -2, basis: delta, also: [{metric: lra_lu, op: <=, value: 0, basis: delta}]}
+  fallback: halve
+  order: 22
+  conflicts: []
+  source: r08 第 3.12 节 MB-01、第 3.8 节 PL-04；触发线推定
+  status: assumption
+
+- id: BUS.music.duck-presence
+  name: 人声出来时伴奏让出 2–5 kHz
+  what: 主唱唱的时候，只把伴奏的咬字频段往下带 1–2 dB，停下来就回来
+  stage: bus
+  roles: [music_bus, keys, guitar, synth, strings, winds]
+  adapter: ducker
+  params:
+    threshold_db: {value: -32, unit: dBFS, range: [-42, -22]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 2, unit: dB, range: [1, 3]}
+    knee_db: {value: 8, unit: dB, range: [4, 14]}
+    attack_ms: {value: 12, unit: ms, range: [5, 30]}
+    hold_ms: {value: 40, unit: ms, range: [10, 120]}
+    release_ms: {value: 180, unit: ms, range: [100, 350]}
+    freq_lo_hz: {value: 2000, unit: Hz, range: [1200, 2500]}
+    freq_hi_hz: {value: 5000, unit: Hz, range: [4000, 6500]}
+  presets:
+    mid: {freq_lo_hz: 1200, freq_hi_hz: 4000, range_db: 2.5}
+  amount: [range_db]
+  key_from: lead_vocals
+  when: {metric: vocal_masked_ratio, op: ">", value: 0.4, of: mix, rule: masking}
+  verify: {metric: band_presence_db, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 40
+  conflicts: []
+  ear: {question: 人声和伴奏, options: [词清楚了, 没变化, 伴奏在喘]}
+  source: r08 第 3.1 节 GS-08、第 3.4 节 VX-14（1–2 dB）；r12 第 3.10 节
+  status: assumption
+
+- id: BUS.music.mid-scoop
+  name: 伴奏中间挖一点
+  what: 只在伴奏的中间声道减 2–4 kHz，两边不动，给主唱腾位置
+  stage: bus
+  roles: [music_bus]
+  adapter: ms_eq
+  params:
+    mid_peak_hz: {value: 2800, unit: Hz, range: [1800, 4000]}
+    mid_peak_db: {value: -2, unit: dB, range: [-3, -1]}
+    mid_peak_q: {value: 0.8, unit: 无, range: [0.5, 1.4]}
+    phase: {value: zero, choices: [zero, minimum]}
+  amount: [mid_peak_db]
+  when: {metric: vocal_masked_ratio, op: ">", value: 0.6, of: mix, also: [{metric: width_db, op: ">", value: -15}]}
+  verify: {metric: band_presence_db, op: <=, value: -0.3, basis: delta, also: [{metric: width_db, op: ">=", value: 0, basis: delta}]}
+  fallback: halve
+  order: 42
+  conflicts: []
+  notes: 动态让位（BUS.music.duck-presence）做了还盖住一大半时才用。
+  source: r09 第 4.6 节；r08 第 3.4 节 VX-14；触发线推定
+  status: assumption
+
+- id: BUS.music.side-lift
+  name: 伴奏两边抬一点
+  what: 1 kHz 以上的侧声道加 1–2 dB，中间留给人声
+  stage: bus
+  roles: [music_bus, mixbus, master]
+  adapter: ms_eq
+  params:
+    side_hp_hz: {value: 0, unit: Hz, range: [0, 200]}
+    side_low_hz: {value: 250, unit: Hz, range: [150, 400]}
+    side_low_db: {value: 0, unit: dB, range: [-4, 0]}
+    side_high_hz: {value: 1000, unit: Hz, range: [1000, 8000]}
+    side_high_db: {value: 2, unit: dB, range: [0.5, 3]}
+    phase: {value: zero, choices: [zero, minimum]}
+  amount: [side_high_db]
+  when: {metric: width_db, op: <, value: -14, also: [{metric: stereo_corr, op: <, value: 0.995}]}
+  verify: {metric: width_db, op: ">=", value: 0.1, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: halve
+  order: 31
+  conflicts: []
+  ear: {question: 宽度, options: [打开了, 没变化, 发飘]}
+  source: r08 第 3.9 节 SW-02、SW-06；r13 第 4.4 节（侧声道 +1 到 +3 dB）；触发线推定
+  status: assumption
+
+- id: BUS.duck.pump
+  name: 抽吸感
+  what: 跟着底鼓明显地一沉一浮，当律动用，不是为了藏住
+  stage: bus
+  roles: [music_bus, synth, keys, strings, bass, bass_bus, returns, fx]
+  adapter: ducker
+  params:
+    threshold_db: {value: -34, unit: dBFS, range: [-46, -24]}
+    ratio: {value: 20, unit: 无, range: [8, 50]}
+    range_db: {value: 8, unit: dB, range: [4, 14]}
+    knee_db: {value: 2, unit: dB, range: [0, 6]}
+    attack_ms: {value: 2, unit: ms, range: [0.5, 8]}
+    hold_ms: {value: 30, unit: ms, range: [0, 80]}
+    release_ms: {value: 220, unit: ms, range: [120, 400]}
+    key_hi_hz: {value: 130, unit: Hz, range: [90, 200]}
+  presets:
+    light: {range_db: 4, release_ms: 160}
+    hard: {range_db: 12, release_ms: 280}
+  amount: [range_db]
+  key_from: drums
+  when: request
+  verify: {metric: momentary_spread_lu, op: ">=", value: 0.3, basis: delta}
+  fallback: halve
+  order: 45
+  conflicts: []
+  ear: {question: 一沉一浮, options: [正好, 不够, 晕]}
+  notes: 释放时间按速度走：四分音符长度的一半左右。
+  source: r15 第 6 节 L4；r08 第 3.6 节 LF-03
+  status: assumption
+
+- id: BUS.auto.chorus-lift
+  name: 副歌抬半个到一个半 dB
+  what: 主歌副歌一样响时，用段落推子把副歌的伴奏抬起来，不靠压缩
+  stage: bus
+  roles: [music_bus, mixbus]
+  adapter: none
+  tool: sp.py moves apply（gain）；整曲可以用 sp.py master 链里的段落增益
+  params: {}
+  when: {metric: lra_lu, op: <, value: 3, of: mix, rule: lra_low}
+  verify: {metric: lra_lu, op: ">=", value: 0.3, basis: delta}
+  fallback: bypass
+  order: 60
+  conflicts: []
+  ear: {question: 副歌, options: [抬起来了, 没感觉, 突然变大]}
+  source: r08 第 3.11 节 AU-02（+0.5 到 +1.5 dB）
+  status: assumption
+
+- id: BUS.auto.width-lift
+  name: 主歌窄副歌宽
+  what: 同一条总线，主歌侧声道低 1–2 dB，副歌放回来
+  stage: bus
+  roles: [music_bus, mixbus]
+  adapter: none
+  tool: sp.py mix --want BUS.auto.width-lift（按段落自动做）；只改几小节用 sp.py moves apply（width）
+  params: {}
+  when: request
+  verify: {metric: width_db, op: abs<=, value: 2, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: bypass
+  order: 61
+  conflicts: []
+  ear: {question: 副歌的宽, options: [打开了, 没感觉, 两边太吵]}
+  source: r08 第 3.9 节 SW-09、第 3.11 节 AU-04（1–3 dB）
+  status: assumption
+
+- id: BUS.auto.vocal-section-yield
+  name: 某几段伴奏让一让
+  what: 只有个别段落人声被盖住，在那几段把伴奏带下去 1–2 dB
+  stage: bus
+  roles: [music_bus]
+  adapter: none
+  tool: sp.py mix（段落推子，量到主唱被盖住就做）；手工用 sp.py moves apply（gain）
+  params: {}
+  when: {metric: vocal_masked_ratio, op: ">", value: 0.5, scope: section, rule: masking_section}
+  verify: {metric: vocal_masked_ratio, op: <=, value: -0.02, basis: delta}
+  fallback: bypass
+  order: 62
+  conflicts: []
+  source: r08 第 3.1 节 GS-08、第 3.11 节 AU-02；阈值见 targets 的 masking_section
+  status: assumption
+
+- id: BUS.auto.effects-ride
+  name: 主歌干副歌湿
+  what: 混响和延迟的发送量跟着段落走，主歌收，副歌和尾奏放
+  stage: bus
+  roles: [returns]
+  adapter: none
+  tool: sp.py mix --want BUS.auto.effects-ride（返回按段落走）
+  params: {}
+  when: request
+  verify: {metric: rms_dbfs, op: abs<=, value: 4, basis: delta}
+  fallback: bypass
+  order: 63
+  conflicts: []
+  ear: {question: 副歌的空间, options: [打开了, 没感觉, 主唱变远了]}
+  source: r08 第 3.11 节 AU-03
+  status: assumption
+
+- id: BUS.auto.solo-lift
+  name: 独奏抬一点
+  what: 间奏独奏时，把那件乐器抬 1–2 dB，别的让一点
+  stage: bus
+  roles: [guitar, keys, winds, strings, synth]
+  adapter: none
+  tool: sp.py mix --want BUS.auto.solo-lift（段落推子）；手工用 sp.py moves apply（gain）
+  params: {}
+  when: request
+  verify: {metric: stem_rel_lu, op: ">=", value: 0.2, basis: delta}
+  fallback: bypass
+  order: 64
+  conflicts: []
+  ear: {question: 独奏, options: [站出来了, 还埋着, 太响]}
+  source: r08 第 3.11 节 AU-05
+  status: assumption
+
+- id: BUS.pan.layout
+  name: 定声像
+  what: 成对的分两边、最强的居中：吉他左右、键盘偏一侧、打击乐对着放
+  stage: bus
+  roles: [music_bus]
+  adapter: none
+  tool: sp.py mix --want BUS.pan.layout，或在 mix-plan.yaml 里写 pan；REAPER 里做用 sp.py session-mix
+  params: {}
+  when: request
+  verify: {metric: balance_db, op: abs<=, value: 1, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: bypass
+  order: 10
+  conflicts: []
+  notes: 已经带立体声内容的 AI 分轨，平移会丢一边，先收窄再摆。
+  source: r08 第 3.9 节 SW-01、SW-05
+  status: assumption

@@ -1,0 +1,26 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: jersey-club
+label: 泽西俱乐部（Jersey club）
+kind: genre
+sources: ['awesome-suno-prompts jersey-club.md；r07、r15 调研']
+identity:
+  - need: 五下切分底鼓
+    any_of: [R.kit.jersey-bounce]
+  - need: 人声或采样切片当节奏
+    any_of: [T.proc.pitched-vocal-chops, T.proc.bed-squeak-chops, V.role.shout-chop-answers]
+gravity:
+  - 滑成普通四踩舞曲
+  - 滑成 trap（底鼓变稀）
+gravity_atoms: [R.kit.four-on-the-floor, R.kit.trap-half-time]
+taboo_in_exclude: [chops, kick, club]
+tempo_band: [130, 145]
+meter_feel: 一小节五下的底鼓切分（两下直的加三连味的三下）
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: baltimore-club, weight: 0.6}
+  - {from: house, weight: 0.5, dims: [H, M, X, F, E, P]}
+  - {from: electronic, weight: 0.55, dims: [X, F, E, P]}
+  - {from: rnb-soul, weight: 0.5, dims: [H, V]}
+  - {from: hip-hop, weight: 0.5, dims: [V, L, F, M]}
+evidence: []
+notes: 和说唱混的三份模板（kr-rap-jersey-club-dj-remix 等）是用户自己的配方；这份是纯 Jersey club 的中心。

@@ -1,0 +1,54 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: pop-mandopop
+label: 华语中速抒情
+kind: template
+sources: [genre-templates/pop-mandopop.yaml, creative/genre-identity/pop-mandopop.md]
+legacy_template: pop-mandopop
+identity:
+  - {need: 普通话近麦主唱、咬字清楚，主歌像说话, any_of: [V.projection.close-mic, V.projection.conversational, V.delivery.clear-diction, V.delivery.restrained]}
+  - {need: 副歌落在一句可哼的题眼上, any_of: [M.hook.title-line, M.hook.rhythmic-cell, M.hook.title-peak]}
+  - {need: 钢琴或木吉他是和声中心, any_of: [T.inst.felt-piano, T.inst.grand-piano, T.artic.acoustic-fingerpicked, T.inst.acoustic-guitar, T.inst.nylon-guitar]}
+  - {need: 副歌一字一音为主，转音只留给少数长音, any_of: [M.phrase.syllabic, V.ornament.unadorned]}
+gravity:
+  - 只写 ballad 会被平均成英文的通用 power ballad（满弦乐、末段升半音）
+  - 写多了 R&B 词会滑成转音很多的 R&B 抒情
+gravity_atoms: [H.mod.half-step-up-final, E.contrast.louder-only, V.ornament.runs, V.ornament.even-sprinkle, H.prog.axis-loop, X.entry.identical-choruses, V.stack.chorus-goes-group]
+taboo_in_exclude: [piano, acoustic guitar, ballad, Mandarin vocals, soft strings]
+tempo_band: [88, 104]
+meter_feel: straight（4/4，稳、略往后坐）
+typical_extra: {}
+reconstruct:
+  - {phrase: "warm and slightly breathy mandarin female mezzo vocal", atoms: [V.timbre.warm, V.timbre.breathy, V.part.mezzo]}
+  - {phrase: "restrained and close-mic in the verses", atoms: [V.delivery.restrained, V.projection.close-mic]}
+  - {phrase: "mandopop mid-tempo ballad at 96 bpm with a steady laid-back groove", atoms: [R.tempo.relaxed-80-100, R.meter.straight-44, R.micro.behind-the-beat]}
+  - {phrase: "warm felt piano holding long chords under fingerpicked acoustic guitar", atoms: [T.inst.felt-piano, X.role.chordal-bed, T.artic.acoustic-fingerpicked]}
+  - {phrase: "a cello line answering each vocal phrase", atoms: [T.inst.cello, X.answer.gap-answer]}
+  - {phrase: "brushed drums entering at the first chorus", atoms: [T.artic.brushed-drums, X.entry.chorus-only-lift]}
+  - {phrase: "wistful and tender", atoms: [P.tone.warm-round, V.projection.soft-sung, V.breath.long-gaps], note: 情绪词，按 lexicon-mood 的 wistful、tender 两条落到这几个原子}
+  - {phrase: "the chorus lifting into a higher register while the verses stay close", atoms: [M.range.low-verse-high-chorus, E.contrast.peak-by-register]}
+  - {phrase: "modern polished production in an intimate studio room with the lead vocal forward and a wide stereo chorus", atoms: [P.texture.radio-polish, P.space.close-miked, P.space.vocal-forward, P.stereo.doubled-wide-chorus]}
+  - {phrase: "warm and slightly husky mandarin male baritone vocal", atoms: [V.timbre.warm, V.timbre.husky, V.part.baritone]}
+  - {phrase: "sincere and conversational in the verses", atoms: [V.projection.conversational, V.fx.untreated]}
+  - {phrase: "warm and clear mandarin male baritone and female mezzo duet", atoms: [V.timbre.warm, V.delivery.clear-diction, V.part.baritone, V.part.mezzo, V.role.duet-trading]}
+  - {phrase: "dual vocalists trading verses and harmonising the chorus", atoms: [V.role.duet-trading, V.stack.two-part]}
+  - {phrase: "the two voices meeting in a higher register on the chorus while the verses stay close", atoms: [M.range.low-verse-high-chorus, V.stack.two-part, E.contrast.peak-by-register]}
+  - {phrase: "modern polished production in an intimate studio room with both vocals forward and a wide stereo chorus", atoms: [P.texture.radio-polish, P.space.close-miked, P.space.vocal-forward, P.stereo.doubled-wide-chorus]}
+  - {phrase: "mandopop mid-tempo ballad", atoms: [R.tempo.relaxed-80-100, M.phrase.syllabic, V.ornament.unadorned, M.hook.title-line], note: 流派名拆成身份原子；普通话由歌词语言承担}
+  - {phrase: "a steady laid-back groove", atoms: [R.micro.behind-the-beat, R.meter.straight-44]}
+  - {phrase: "piano", atoms: [T.inst.grand-piano, T.inst.felt-piano]}
+  - {phrase: "acoustic guitar", atoms: [T.inst.acoustic-guitar]}
+  - {phrase: "soft strings", atoms: [T.inst.string-section]}
+  - {phrase: "tight drums", atoms: [T.inst.live-drums, P.dyn.punchy-compressed]}
+  - {phrase: "bass", atoms: [T.inst.fingerstyle-electric-bass]}
+  - {phrase: "piano and voice", atoms: [X.density.two-layer, T.inst.felt-piano]}
+  - {phrase: "brushes and cello answer enter", atoms: [T.artic.brushed-drums, T.inst.cello, X.answer.gap-answer, X.entry.mid-song-entry]}
+  - {phrase: "guitar picks up", atoms: [X.entry.mid-song-entry, T.artic.acoustic-fingerpicked]}
+  - {phrase: "cello out", atoms: [X.entry.early-exit]}
+  - {phrase: "piano alone", atoms: [F.unit.stripped-bridge, X.density.two-layer]}
+  - {phrase: "guitar alone", atoms: [F.close.strip-per-pass, X.density.two-layer]}
+evidence: []
+notes: >-
+  音步对称：主歌约 8–11 字、相邻行差不超过 2 字，副歌更短更齐或重音更密（L.meter.three-feet）。
+  四角色惯用：铺底＝钢琴长和弦或指弹木吉他；律动＝贝斯加轻鼓（主歌可以只有底鼓或鼓刷）；抬副歌＝扫弦或鼓刷，二选一；应答＝一句电钢或弦乐拨奏，只在换气处。
+  模板的三个 style_box 只差人声句，所以女声、男声、对唱三组人声短语都在 reconstruct 里。
+  P.texture.radio-polish 是 ai-defaults P1，模板原样用了它；重建时照记，写卡时按需换掉。

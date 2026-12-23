@@ -1,0 +1,499 @@
+# 后期原子：修复（stage: repair）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: REP.click.isolated
+  name: 去孤立的咔哒
+  what: 只在找到的几个尖点上用两边的波形补，不整条过滤
+  stage: repair
+  roles: [any]
+  adapter: declick
+  params:
+    threshold: {value: 12, unit: 倍, range: [8, 20]}
+    isolation_db: {value: 9, unit: dB, range: [6, 15]}
+    max_ms: {value: 0.5, unit: ms, range: [0.1, 2]}
+    passes: {value: 2, unit: 无, range: [1, 3]}
+    max_repairs: {value: 500, unit: 无, range: [50, 2000]}
+  when: {metric: click_count, op: ">", value: 10, rule: click}
+  verify: {metric: click_count, op: <=, value: -5, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: revert
+  order: 10
+  conflicts: []
+  notes: 人声轨把 threshold 提到 16 以上：爆破音和舌音会被当成咔哒。
+  source: r18 第 2.2 节；r03 第 4 节；触发线推定（本机整曲 0–6 个）
+  status: assumption
+
+- id: REP.clip.declip
+  name: 修削波
+  what: 顶被削平的几段重建出圆顶，再进压缩和提亮
+  stage: repair
+  roles: [any]
+  adapter: none
+  tool: sp.py upgrade --what repair（ffmpeg 的 adeclip）
+  params: {}
+  when: {metric: clip_runs, op: ">", value: 0, rule: clip}
+  verify: {metric: clip_runs, op: <=, value: 0}
+  fallback: bypass
+  order: 5
+  conflicts: []
+  notes: 先找没削波的 take，修出来的顶不是原来的顶。
+  source: r18 第 2.3 节；r10 第 6.2 节
+  status: assumption
+
+- id: REP.clip.new-take
+  name: 削得太长，换源
+  what: 一次削平几十个样本以上，补不出来，换 take 或重做这一段
+  stage: repair
+  roles: [any]
+  adapter: none
+  tool: 用户操作：换一个 take，或在 Suno 里重做这一段
+  params: {}
+  when: {metric: clip_longest_samples, op: ">", value: 48}
+  verify: {metric: clip_longest_samples, op: <=, value: 4}
+  fallback: bypass
+  order: 4
+  conflicts: [REP.clip.declip]
+  source: r18 第 2.3 节；触发线推定（48 kHz 下 1 毫秒）
+  status: assumption
+
+- id: REP.squash.new-take
+  name: 整首已经压扁
+  what: 峰值和响度只差几个 dB，压缩和限幅拿不回起伏，换动态更足的 take
+  stage: repair
+  roles: [mixbus]
+  adapter: none
+  tool: 用户操作：换一个 take；或对原 take 用 Suno 的 Remaster 出一版再量
+  params: {}
+  when: {metric: plr_db, op: <, value: 6}
+  verify: {metric: plr_db, op: ">=", value: 8}
+  fallback: bypass
+  order: 3
+  conflicts: []
+  source: r08 第 5.8 节；r10 第 6.2 节（去限幅的权重不可商用）；触发线推定
+  status: assumption
+
+- id: REP.hum.mains
+  name: 去电源哼声
+  what: 找 50 或 60 Hz 和它的倍频，找到才挖，找不到就不动
+  stage: repair
+  roles: [stems]
+  adapter: dehum
+  params:
+    freq_hz: {value: 0, unit: Hz, range: [0, 70]}
+    harmonics: {value: 8, unit: 无, range: [4, 16]}
+    min_prominence_db: {value: 12, unit: dB, range: [9, 20]}
+    width_hz: {value: 2, unit: Hz, range: [1, 4]}
+    max_cut_db: {value: 30, unit: dB, range: [10, 40]}
+  when: {metric: noise_floor_dbfs, op: ">", value: -45, also: [{metric: gap_level_db, op: ">", value: -30}]}
+  verify: {metric: noise_floor_dbfs, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.5}]}
+  fallback: revert
+  order: 20
+  conflicts: []
+  notes: Suno 生成的轨很少有哼声，主要给用户自己录的素材。贝斯轨默认不做，低音会被当成哼声。
+  source: r18 第 2.4 节；触发线推定
+  status: assumption
+
+- id: REP.ring.notch
+  name: 挖掉高频固定细线
+  what: 高频里一直响的窄线，用很窄的陷波一条一条挖
+  stage: repair
+  roles: [any]
+  adapter: notch
+  params:
+    freq_hz: {value: 12000, unit: Hz, range: [5000, 20000], from: {detail: hf_rings.0.hz}}
+    q: {value: 30, unit: 无, range: [15, 40]}
+    harmonics: {value: 1, unit: 个, range: [1, 1]}
+  amount: [q]
+  when: {metric: hf_ring_count, op: ">", value: 0, rule: hf_ring}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 1}
+  verify: {metric: hf_ring_count, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: halve
+  order: 30
+  conflicts: []
+  notes: 位置在 detail.hf_rings。只管单独的一条；两条以上用 REP.ring.comb。
+  source: r08 第 5.3 节 AI-HF；r10 第 6.3 节；6 dB 的判定线自拟
+  status: assumption
+
+- id: REP.ring.comb
+  name: 成排的高频细线一次挖掉
+  what: 几条细线排在 400 Hz 的整数倍上，每条用一段很窄的陷波挖掉
+  stage: repair
+  roles: [any]
+  adapter: eq
+  params:
+    bands: {value: [{type: notch, freq: 8000, q: 40}, {type: notch, freq: 16000, q: 40}], from: {detail: hf_rings, grid_hz: 400, tol_hz: 6, q: 40}}
+  when: {metric: hf_ring_count, op: ">", value: 1}
+  verify: {metric: hf_ring_count, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: bypass
+  order: 31
+  conflicts: [REP.ring.notch]
+  ear: {question: 高频的金属感, options: [没了, 轻了还在, 声音变闷了]}
+  notes: 不在 400 Hz 倍数上的细线多半是长音的谐波，不挖；一条都不在倍数上就跳过。试过用动态共振抑制压，三条真实分轨的细线都没变。
+  source: r08 第 5.3 节；r10 第 6.3 节；400 Hz 的间隔是本机一首歌的分轨量到的；触发线推定
+  status: assumption
+
+- id: REP.ring.cut-empty
+  name: 没有内容的高频直接切
+  what: 这条轨本来就没有高频，那里只剩假细线，用低通去掉
+  stage: repair
+  roles: [bass, keys, synth, guitar]
+  adapter: lpf
+  params:
+    freq_hz: {value: 6000, unit: Hz, range: [3500, 16000], from: {metric: hf_cutoff_hz, scale: 2}}
+    slope_db_oct: {value: 24, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  when: {metric: hf_ring_count, op: ">", value: 2, also: [{metric: band_high_db, op: <, value: -40}]}
+  verify: {metric: band_high_db, op: <=, value: -6, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: bypass
+  order: 29
+  conflicts: [REP.ring.notch, REP.ring.comb]
+  source: r08 第 5.3 节（先清理再提高频）；触发线推定（本机贝斯轨 -76 dB，细线 7 条）
+  status: assumption
+
+- id: REP.res.static
+  name: 切固定共振
+  what: 鼓桶、箱体这类一直在同一个频率响的，用窄的静态衰减
+  stage: repair
+  roles: [drums, percussion, fx]
+  adapter: peak
+  params:
+    freq_hz: {value: 500, unit: Hz, range: [80, 8000], from: {metric: resonance_max_hz}}
+    gain_db: {value: -4, unit: dB, range: [-6, -2]}
+    q: {value: 6, unit: 无, range: [4, 16]}
+  amount: [gain_db]
+  when: {metric: resonance_max_db, op: ">", value: 6, rule: vocal_res}
+  verify: {metric: resonance_max_db, op: <=, value: -1, basis: delta}
+  fallback: halve
+  order: 40
+  conflicts: []
+  notes: 有音高的乐器不做：量到的“共振”多半就是和弦音。
+  source: r08 第 3.2 节 EQ-06、第 5.3 节
+  status: assumption
+
+- id: REP.res.dynamic
+  name: 动态压人声共振
+  what: 某个频率唱到才突出，用窄的动态均衡只在冒头时压
+  stage: repair
+  roles: [lead_vocals, rap_vocal]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 900, unit: Hz, range: [200, 8000], from: {metric: resonance_max_hz}}
+    q: {value: 4, unit: 无, range: [2, 8]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -14, unit: dB, range: [-24, -6]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+    attack_ms: {value: 5, unit: ms, range: [1, 20]}
+    release_ms: {value: 100, unit: ms, range: [50, 200]}
+  amount: [range_db]
+  when: {metric: resonance_max_db, op: ">", value: 6, rule: vocal_res}
+  verify: {metric: resonance_max_db, op: <=, value: -0.5, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 41
+  conflicts: []
+  source: r08 第 3.2 节 EQ-09；r12 第 3.4 节
+  status: assumption
+
+- id: REP.noise.gap
+  name: 压停顿处的底噪
+  what: 从停顿里学噪声的样子，全曲减几 dB，不追求干净
+  stage: repair
+  roles: [stems]
+  adapter: denoise
+  params:
+    reduction_db: {value: 4, unit: dB, range: [2, 6]}
+    quantile: {value: 0.05, unit: 无, range: [0.02, 0.1]}
+    min_range_db: {value: 30, unit: dB, range: [20, 50]}
+  amount: [reduction_db]
+  when: {metric: noise_floor_dbfs, op: ">", value: -45, also: [{metric: gap_level_db, op: ">", value: -25}]}
+  verify: {metric: noise_floor_dbfs, op: <=, value: -1.5, basis: delta, also: [{metric: midband_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 50
+  conflicts: [REP.gap.expand]
+  notes: Suno 人声默认不降噪：会带走气声和中频。处理后 1–4 kHz 掉 2 dB 以上就退回。
+  source: r18 第 2.5 节；r08 第 3.4 节 VX-02（不超过 3–6 dB）；触发线推定
+  status: assumption
+
+- id: REP.noise.hiss-quiet
+  name: 压安静处的嘶声
+  what: 高频只在很轻的时候再往下压，唱着和弹着的时候不动
+  stage: repair
+  roles: [lead_vocals, rap_vocal, backing_vocals, guitar, keys, strings, winds]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 8500, unit: Hz, range: [6500, 11000]}
+    q: {value: 0.7, unit: 无, range: [0.5, 1]}
+    shape: {value: high_shelf, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_below, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -58, unit: dB, range: [-70, -48]}
+    threshold_mode: {value: absolute, choices: [absolute, relative]}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    range_db: {value: 6, unit: dB, range: [3, 9]}
+    attack_ms: {value: 5, unit: ms, range: [2, 20]}
+    release_ms: {value: 200, unit: ms, range: [100, 400]}
+    rms_ms: {value: 20, unit: ms, range: [10, 50]}
+  amount: [range_db]
+  when: {metric: noise_floor_dbfs, op: ">", value: -55, also: [{metric: band_air_db, op: ">", value: -16}]}
+  verify: {metric: noise_floor_dbfs, op: <=, value: -0.5, basis: delta, also: [{metric: above8k_change_db, op: ">", value: -1.5}]}
+  fallback: halve
+  order: 51
+  conflicts: []
+  source: r08 第 5.3 节（闪烁和嘶声用动态处理）；r18 第 2.5 节；触发线推定
+  status: assumption
+
+- id: REP.gap.expand
+  name: 停顿处往下压
+  what: 不唱不打的地方电平往下带几 dB，留一点，不切成死静
+  stage: repair
+  roles: [lead_vocals, rap_vocal, backing_vocals, drums, percussion]
+  adapter: gate_expander
+  params:
+    threshold_db: {value: -30, unit: dBFS, range: [-46, -24], from: {metric: gap_level_db, scale: 1, offset: -8}}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    range_db: {value: 8, unit: dB, range: [4, 18]}
+    knee_db: {value: 6, unit: dB, range: [3, 12]}
+    attack_ms: {value: 2, unit: ms, range: [0.5, 5]}
+    hold_ms: {value: 50, unit: ms, range: [30, 200]}
+    release_ms: {value: 150, unit: ms, range: [80, 400]}
+    lookahead_ms: {value: 4, unit: ms, range: [2, 10]}
+  amount: [range_db]
+  when: {metric: gap_level_db, op: ">", value: -20, rule: vocal_gap}
+  verify: {metric: gap_level_db, op: <=, value: -1.5, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.5}]}
+  fallback: halve
+  order: 52
+  conflicts: []
+  notes: 停顿里是混响尾时量要小，否则尾巴会一抽一抽。
+  source: r12 第 3.1 节（空隙外 -12 到 -24 dB）；r08 第 5.5 节
+  status: assumption
+
+- id: REP.bleed.expand
+  name: 压串音
+  what: 自己不响时把漏进来的别的声音往下带
+  stage: repair
+  roles: [drums, percussion, bass, guitar, keys, strings, winds, synth, fx]
+  adapter: gate_expander
+  params:
+    threshold_db: {value: -36, unit: dBFS, range: [-52, -24], from: {metric: gap_level_db, scale: 1, offset: -13}}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    range_db: {value: 8, unit: dB, range: [4, 12]}
+    knee_db: {value: 6, unit: dB, range: [3, 12]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 5]}
+    hold_ms: {value: 60, unit: ms, range: [30, 200]}
+    release_ms: {value: 150, unit: ms, range: [60, 400]}
+    lookahead_ms: {value: 4, unit: ms, range: [2, 10]}
+  amount: [range_db]
+  when: {metric: bleed_db, op: ">", value: -20, rule: bleed}
+  skip_if:
+    - {metric: shared_db, op: ">", value: -10}
+  verify: {metric: gap_level_db, op: <=, value: -1.5, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.5}]}
+  fallback: halve
+  order: 53
+  conflicts: []
+  notes: shared_db 很高时不是串音，是同一个声音拆成了两条，按 PRE.group.shared 处理。
+  source: "r08 第 5.5 节（向下扩展 2:1，-6 到 -10 dB）"
+  status: assumption
+
+- id: REP.bleed.reseparate
+  name: 串音太重，重新分
+  what: 漏进来的和自己差不多响，门限和均衡都救不了，对这条轨再分一次
+  stage: repair
+  roles: [drums, percussion, bass, guitar, keys, strings, winds, synth, fx]
+  adapter: none
+  tool: sp.py separate（对整曲重分，或只对这条轨再分一次）
+  params: {}
+  when: {metric: bleed_db, op: ">", value: -6}
+  verify: {metric: bleed_db, op: <=, value: -3, basis: delta}
+  fallback: bypass
+  order: 54
+  conflicts: [REP.bleed.expand]
+  source: r10 第 8.3 节；触发线推定
+  status: assumption
+
+- id: REP.plosive.local
+  name: 压喷麦
+  what: 只在找到的那几下爆破音上临时压低频，其余时间不动
+  stage: repair
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: deplosive
+  params:
+    freq_hz: {value: 140, unit: Hz, range: [100, 200]}
+    threshold_db: {value: 12, unit: dB, range: [8, 18]}
+    max_cut_db: {value: 12, unit: dB, range: [6, 18]}
+    max_ms: {value: 180, unit: ms, range: [80, 300]}
+  amount: [max_cut_db]
+  when: {metric: plosive_count, op: ">", value: 3, rule: plosive}
+  verify: {metric: plosive_count, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: halve
+  order: 60
+  conflicts: []
+  notes: 只给人声轨用。
+  source: r12 第 3.1 节；r08 第 3.4 节 VX-02；触发线推定
+  status: assumption
+
+- id: REP.room.light
+  name: 减掉一点自带混响
+  what: 人声轨里烤着混响，把尾巴压几 dB，再加自己的空间
+  stage: repair
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: dereverb_light
+  params:
+    rt60_s: {value: 0.8, unit: s, range: [0.3, 2.5], from: {metric: reverb_tail_s}}
+    late_ms: {value: 60, unit: ms, range: [40, 120]}
+    amount: {value: 0.7, unit: 无, range: [0.3, 0.8]}
+    max_cut_db: {value: 6, unit: dB, range: [2, 8]}
+    freq_lo_hz: {value: 150, unit: Hz, range: [100, 300]}
+  amount: [amount, max_cut_db]
+  when: {metric: reverb_level_db, op: ">", value: -6, rule: vocal_wet}
+  verify: {metric: reverb_level_db, op: <=, value: -0.4, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 70
+  conflicts: []
+  ear: {question: 人声的房间感, options: [近了, 没变化, 声音发空、有水声]}
+  source: r08 第 3.4 节 VX-03；r10 第 4.6 节；r12 第 4.1 节
+  status: assumption
+
+- id: REP.stereo.comb-narrow
+  name: 收掉延迟式展宽
+  what: 左右差了零点几毫秒，折单声道会有梳状缺口，收窄侧声道
+  stage: repair
+  roles: [any]
+  adapter: ms_width
+  params:
+    width: {value: 0.7, unit: 无, range: [0.4, 0.9]}
+  when: {metric: lr_lag_ms, op: "abs>", value: 0.5, rule: lr_lag}
+  verify: {metric: mono_fold_loss_db, op: <=, value: -0.2, basis: delta}
+  fallback: bypass
+  order: 80
+  conflicts: []
+  notes: 不要再加宽这条轨。
+  source: r18 第 3 节；r08 第 5.7 节
+  status: assumption
+
+- id: REP.stereo.fold-narrow
+  name: 折单声道掉太多，收窄
+  what: 侧声道占得多，手机单喇叭播放时这条会变小，收一点
+  stage: repair
+  roles: [any]
+  adapter: ms_width
+  params:
+    width: {value: 0.75, unit: 无, range: [0.5, 0.95]}
+  when: {metric: mono_fold_loss_db, op: ">", value: 1.5, rule: fold}
+  verify: {metric: mono_fold_loss_db, op: <=, value: -0.3, basis: delta}
+  fallback: bypass
+  order: 81
+  conflicts: [REP.stereo.comb-narrow, PRE.polarity.channel]
+  source: r18 第 3 节；r08 第 3.9 节 SW-04
+  status: assumption
+
+- id: REP.hf.extend
+  name: 补被截断的高频
+  what: 测到高频一刀切断才做，用低一段的频谱推着补上去
+  stage: repair
+  roles: [lead_vocals, backing_vocals, strings, winds, mixbus, master]
+  adapter: hf_extend
+  params:
+    amount_db: {value: -3, unit: dB, range: [-9, 0]}
+    max_cutoff_hz: {value: 17500, unit: Hz, range: [12000, 18500]}
+    top_hz: {value: 20000, unit: Hz, range: [16000, 20000]}
+    min_drop_db: {value: 25, unit: dB, range: [20, 40]}
+  when: {metric: hf_cutoff_hz, op: <, value: 15000, rule: hf_missing}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: hf_cutoff_hz, op: ">=", value: 1000, basis: delta, also: [{metric: below8k_diff_db, op: <=, value: -40}]}
+  fallback: revert
+  order: 90
+  conflicts: []
+  ear: {question: 补完的高频, options: [自然, 有沙沙声, 听不出差别]}
+  notes: 不改采样率，输出是新文件。源是有损文件时先换官方 WAV（PRE.check.lossy-source）。
+  source: r10 第 6.1 节；r13 第 9.2 节；upgrade-spec 第 3 节铁律 11
+  status: assumption
+
+- id: REP.tail.fade
+  name: 结尾淡出
+  what: 文件末尾还有声音，做一段淡出收住
+  stage: repair
+  roles: [mixbus, master]
+  adapter: fade
+  params:
+    fade_in_ms: {value: 0, unit: ms, range: [0, 20]}
+    fade_out_ms: {value: 2500, unit: ms, range: [800, 8000], from: {metric: tail_rms_dbfs, scale: 200, offset: 10500, raw: true}}
+    curve: {value: cosine, choices: [linear, cosine]}
+  when: {metric: tail_rms_dbfs, op: ">", value: -50, rule: tail}
+  verify: {metric: tail_rms_dbfs, op: <=, value: -50}
+  fallback: revert
+  order: 95
+  conflicts: []
+  ear: {question: 结尾, options: [自然收住, 收得太快, 像被切断]}
+  notes: 长度跟着结尾有多响走：最后 1 秒越响，淡得越长，才压得到 -50 dBFS 以下（-43 dBFS 约 1.9 秒，-18 dBFS 约 7 秒）。结尾很响多半是文件被切断，先听一下，再决定淡出还是用 REP.tail.rebuild 补尾巴。
+  source: r18 第 2.6、2.7 节；阈值取自 common.DEFAULT_QC
+  status: assumption
+
+- id: REP.tail.rebuild
+  name: 结尾被切断，补尾巴
+  what: 最后一个音还很响就断了，接一段混响尾再淡出
+  stage: repair
+  roles: [mixbus]
+  adapter: none
+  tool: 没有命令：在 REAPER 里把最后 300 毫秒送进混响，和淡出拼接
+  params: {}
+  when: {metric: tail_rms_dbfs, op: ">", value: -30, also: [{metric: tail_silence_s, op: <=, value: 0.1}]}
+  verify: {metric: tail_rms_dbfs, op: <=, value: -50}
+  fallback: bypass
+  order: 94
+  conflicts: [REP.tail.fade]
+  ear: {question: 补上的尾巴, options: [像原来就有, 听得出接缝, 不如直接淡出]}
+  source: r18 第 2.6、14.2 节 tail-rebuild；触发线推定
+  status: assumption
+
+- id: REP.head.trim
+  name: 剪短开头静音
+  what: 开头空太久，剪到半秒以内
+  stage: repair
+  roles: [mixbus, master]
+  adapter: none
+  tool: sp.py cut（从第一个声音前 0.2 秒开始截）
+  params: {}
+  when: {metric: lead_silence_s, op: ">", value: 1.5, rule: lead_in}
+  verify: {metric: lead_silence_s, op: <=, value: 0.5}
+  fallback: revert
+  order: 96
+  conflicts: []
+  notes: 所有分轨要剪同样的长度，否则对不齐。
+  source: r18 第 2.7 节；阈值取自 common.DEFAULT_QC
+  status: assumption
+
+- id: REP.dropout.redo
+  name: 中间断音，重做这一段
+  what: 曲子中间出现数字静音，补不出来，单独重做这一段
+  stage: repair
+  roles: [mixbus]
+  adapter: none
+  tool: 用户操作：在 Suno 的 Song Editor 里重做这一段
+  params: {}
+  when: {metric: digital_silence_ratio, op: ">", value: 0.05}
+  verify: {metric: digital_silence_ratio, op: <=, value: 0.01}
+  fallback: bypass
+  order: 2
+  conflicts: []
+  notes: 先排除有意的全体停顿。
+  source: SOP 第 4 节步骤 6；触发线推定
+  status: assumption
+
+- id: REP.model.bandwidth
+  name: 用模型补频宽
+  what: 截断很低（12 kHz 以下）时频谱搬移补不自然，换独立环境里的修复模型
+  stage: repair
+  roles: [mixbus, lead_vocals]
+  adapter: none
+  tool: 没有命令：能找到的模型权重多是非商用，只能试听不能进成品；补高频用 sp.py upgrade --what bandwidth
+  params: {}
+  when: {metric: hf_cutoff_hz, op: <, value: 12000}
+  verify: {metric: hf_cutoff_hz, op: ">=", value: 3000, basis: delta, also: [{metric: below8k_diff_db, op: <=, value: -30}]}
+  fallback: revert
+  order: 91
+  conflicts: [REP.hf.extend]
+  ear: {question: 模型补出来的高频, options: [自然, 有假的嘶声, 不如原来]}
+  source: r10 第 6.1 节；触发线推定
+  status: assumption

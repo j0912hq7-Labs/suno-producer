@@ -1,0 +1,29 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: amapiano
+label: 阿马皮亚诺（amapiano）
+kind: genre
+sources: ['awesome-suno-prompts afrobeats.md；r07、r15 调研']
+identity:
+  - need: log drum 切分低音当主角
+    any_of: [R.kit.logdrum]
+  - need: 稀疏底鼓加十六分沙锤
+    any_of: [R.kit.amapiano-three-step, R.perc.shaker-sixteenths, R.kit.three-step]
+  - need: 爵士色彩的和弦铺在上面
+    any_of: [H.color.major-seventh, H.color.thirteenth]
+gravity:
+  - 滑成普通 deep house（四踩底鼓盖过 log drum）
+  - 滑成 afrobeats（节奏型变成切分鼓组，低音退到后面）
+gravity_atoms: [R.kit.four-on-the-floor, R.kit.afrobeats-syncopated]
+taboo_in_exclude: [log drum, shakers, bass, percussion]
+tempo_band: [108, 120]
+meter_feel: 四四拍，底鼓稀，十六分沙锤一直走；重量在 log drum 的切分低音上
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: afro-house, weight: 0.65}
+  - {from: deep-house, weight: 0.65}
+  - {from: house, weight: 0.6}
+  - {from: afrobeats, weight: 0.6, dims: [H, M, R, T, X, V]}
+  - {from: electronic, weight: 0.5, dims: [X, F, E, P]}
+  - {from: rnb-soul, weight: 0.4, dims: [H, V]}
+evidence: []
+notes: 人声常是短句和呼应，留白多；段落长、变化慢。Style 里点名 log drum，只写 amapiano 有时得到普通 house（社区说法）。

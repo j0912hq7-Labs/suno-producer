@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: rocksteady
+label: rocksteady（牙买加慢反拍）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 混得很大、旋律化的贝斯领着走
+    any_of: [X.register.bass-melody-lead, R.bass.one-drop-hole]
+  - need: 比斯卡慢得多的反拍闷音吉他
+    any_of: [R.accent.offbeat-skank, R.kit.one-drop]
+  - need: 顺滑、真诚的三声部和声
+    any_of: [V.stack.three-part-close, V.timbre.silky]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [bass guitar, offbeat guitar, organ, harmonies]
+tempo_band: [80, 100]
+meter_feel: straight，反拍；鼓强调鼓边和踩镲
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: reggae, weight: 0.75}
+  - {from: ska, weight: 0.5}
+  - {from: soul, weight: 0.6, dims: [H, M, X, F, E, V]}
+  - {from: dub, weight: 0.4, dims: [P]}
+  - {from: doo-wop, weight: 0.5, dims: [H, V]}
+  - {from: pop, weight: 0.4, dims: [F, E]}
+evidence: []
+notes: 来源没写邻近滑坡。1960 年代后期牙买加录音棚：温暖模拟录音，几乎不加效果（dub 还没出现），单声道或早期立体声。唱法接近灵魂乐和 doo-wop。cultural_sensitivity 为 none。

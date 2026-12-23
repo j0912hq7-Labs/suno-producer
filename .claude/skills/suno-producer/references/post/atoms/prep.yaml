@@ -1,0 +1,333 @@
+# 后期原子：准备（stage: prep）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: PRE.dc.mean
+  name: 去直流
+  what: 每个声道减去自己的平均值，后面的压缩和饱和才不会两边不对称
+  stage: prep
+  roles: [any]
+  adapter: dc_remove
+  params:
+    mode: {value: mean, choices: [mean, hpf]}
+    freq_hz: {value: 5, unit: Hz, range: [2, 10]}
+  when: {metric: dc_offset, op: ">", value: 0.001, rule: dc}
+  verify: {metric: dc_offset, op: <=, value: 0.0005}
+  fallback: revert
+  order: 10
+  conflicts: []
+  notes: 直流会随时间慢慢飘的，把 mode 换成 hpf，这时才看 freq_hz。
+  source: r18 第 2.1 节；r09 第 2.1 节；阈值取自 common.DEFAULT_QC
+  status: assumption
+
+- id: PRE.hpf.subsonic
+  name: 切掉次声
+  what: 20 Hz 以下听不见但占余量，还会带着压缩器抽动，用陡的高通切掉
+  stage: prep
+  roles: [any]
+  adapter: hpf
+  params:
+    freq_hz: {value: 25, unit: Hz, range: [20, 32]}
+    slope_db_oct: {value: 24, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  when: {metric: subsonic_share_db, op: ">", value: -25, rule: subsonic}
+  verify: {metric: subsonic_share_db, op: <=, value: -6, basis: delta}
+  fallback: bypass
+  order: 20
+  conflicts: []
+  source: r08 第 3.2 节 EQ-07、第 3.6 节 LF-02；r09 第 2.1 节；r13 第 4.1 节
+  status: assumption
+
+- id: PRE.gain.work-level
+  name: 工作电平
+  what: 先把这条轨拉到同一个响度，后面各步写的绝对阈值才对得上；链尾再还原
+  stage: prep
+  roles: [stems, vocal_bus, drum_bus, bass_bus, music_bus, returns]
+  adapter: lufs_gain
+  params:
+    target_lufs: {value: -18, unit: LUFS, range: [-24, -14]}
+    to: {value: target, choices: [target, reference]}
+    max_boost_db: {value: 30, unit: dB, range: [12, 36]}
+    max_cut_db: {value: 24, unit: dB, range: [0, 40]}
+  when: always
+  verify: {metric: lufs_i, op: inside, value: [-18.5, -17.5]}
+  fallback: revert
+  order: 30
+  conflicts: []
+  notes: 处理是 32 位浮点，峰值超过 0 dBFS 不会削；很稀疏的轨（打击乐、木管）拉完峰值会高出不少，后面不要接看绝对峰值的步骤。
+  source: r08 第 3.1 节 GS-01、GS-02（单轨工作电平），改用响度口径是自拟
+  status: assumption
+
+- id: PRE.gain.restore-level
+  name: 还原相对电平
+  what: 链跑完把响度放回处理前的数，分轨之间的平衡不因为单轨处理而变
+  stage: prep
+  roles: [stems, vocal_bus, drum_bus, bass_bus, music_bus, returns]
+  adapter: lufs_gain
+  params:
+    target_lufs: {value: -18, unit: LUFS, range: [-60, -5], from: {metric: lufs_i, raw: true}}
+    to: {value: target, choices: [target, reference]}
+    max_boost_db: {value: 24, unit: dB, range: [0, 40]}
+    max_cut_db: {value: 40, unit: dB, range: [0, 60]}
+  when: always
+  verify: {metric: gain_match_db, op: abs<=, value: 0.5, basis: chain}
+  fallback: revert
+  order: 900
+  conflicts: []
+  notes: 要改平衡的（推子、让位）放在这一步之后，或交给混音引擎。声音很稀疏的轨，LUFS 的绝对门限会随电平放进或挡掉轻的块，还原后会差零点几 dB。
+  source: r08 第 3.1 节 GS-03（等响后再比较）
+  status: assumption
+
+- id: PRE.gain.headroom
+  name: 留余量
+  what: 峰值太靠近 0 dBFS 时整条往下降，给后面的处理留空间
+  stage: prep
+  roles: [any]
+  adapter: gain
+  params:
+    gain_db: {value: -3, unit: dB, range: [-24, 0], from: {metric: sample_peak_dbfs, scale: -1, offset: -6, raw: true}}
+  when: {metric: sample_peak_dbfs, op: ">", value: -1}
+  verify: {metric: sample_peak_dbfs, op: <=, value: -5.5}
+  fallback: revert
+  order: 25
+  conflicts: []
+  notes: 分轨要一起降同样的量；只降一条会改平衡。
+  source: r08 第 3.1 节 GS-01（直通相加后峰值约 -6 dBFS）
+  status: assumption
+
+- id: PRE.polarity.stem
+  name: 翻回反相的轨
+  what: 这条轨和整曲极性相反，加回去会互相抵消，整条反相
+  stage: prep
+  roles: [stems]
+  adapter: polarity
+  params:
+    channel: {value: both, choices: [both, left, right]}
+  when: {metric: mix_corr, op: <, value: -0.1, rule: stem_polarity}
+  verify: {metric: mix_corr, op: ">", value: 0.1}
+  fallback: revert
+  order: 40
+  conflicts: [PRE.polarity.low-pair]
+  source: r18 第 3 节；r08 第 5.6 节
+  status: assumption
+
+- id: PRE.polarity.low-pair
+  name: 低频互相抵消时翻一条
+  what: 两条轨在 40–200 Hz 相加反而变小，把其中较轻的一条反相
+  stage: prep
+  roles: [drums, percussion, bass, synth, keys, guitar]
+  adapter: polarity
+  params:
+    channel: {value: both, choices: [both, left, right]}
+  needs: [low_pair_pick]
+  when: {metric: low_pair_sum_gain_db, op: <, value: -1, rule: low_polarity}
+  verify: {metric: low_pair_sum_gain_db, op: ">=", value: -0.5}
+  fallback: revert
+  order: 41
+  conflicts: []
+  notes: 哪两条看测量结果的 detail.low_pairs。只翻一条，翻两条等于没翻。
+  source: r08 指标 M13、第 5.6 节；r13 第 6.3 节（正反相各试一次取能量大的）
+  status: assumption
+
+- id: PRE.polarity.channel
+  name: 左右声道反相
+  what: 一条轨自己的左右两边大面积反相，折成单声道会消失
+  stage: prep
+  roles: [stems]
+  adapter: polarity
+  params:
+    channel: {value: right, choices: [both, left, right]}
+  when: {metric: stereo_corr, op: <, value: -0.5}
+  verify: {metric: stereo_corr, op: ">", value: 0, also: [{metric: mono_fold_loss_db, op: <=, value: -1, basis: delta}]}
+  fallback: revert
+  order: 42
+  conflicts: []
+  notes: "-0.5 到 0 之间多半是有意做宽的铺底，不翻，按折叠损失处理。"
+  source: r18 第 3 节；触发线推定
+  status: assumption
+
+- id: PRE.time.stem-align
+  name: 单条轨对齐整曲
+  what: 这条轨比整曲早或晚，整体平移回去
+  stage: prep
+  roles: [stems]
+  adapter: time_shift
+  params:
+    shift_ms: {value: 0, unit: ms, range: [-100, 100], from: {metric: mix_lag_ms, scale: -1}}
+    shift_samples: {value: 0, unit: 采样, range: [-4800, 4800]}
+  when: {metric: mix_lag_ms, op: "abs>", value: 1, rule: stem_lag}
+  verify: {metric: mix_lag_ms, op: abs<=, value: 0.1}
+  fallback: revert
+  order: 45
+  conflicts: []
+  source: r18 第 3 节；r13 第 6.1 节
+  status: assumption
+
+- id: PRE.time.all-stems
+  name: 全部分轨一起对齐
+  what: 分轨之和整体比整曲早或晚，所有轨移同样的量
+  stage: prep
+  roles: [stems]
+  adapter: time_shift
+  params:
+    shift_ms: {value: 0, unit: ms, range: [-100, 100], from: {metric: stems_lag_ms, scale: -1}}
+    shift_samples: {value: 0, unit: 采样, range: [-4800, 4800]}
+  when: {metric: stems_lag_ms, op: "abs>", value: 1, rule: stems_lag}
+  verify: {metric: stems_lag_ms, op: abs<=, value: 0.1}
+  fallback: revert
+  order: 44
+  conflicts: [PRE.time.stem-align]
+  source: r10 第 8.5 节；r13 第 6.1 节
+  status: assumption
+
+- id: PRE.fade.edges
+  name: 首尾微淡
+  what: 开头结尾各淡几毫秒，剪辑点和新做的层不出咔哒
+  stage: prep
+  roles: [any]
+  adapter: fade
+  params:
+    fade_in_ms: {value: 5, unit: ms, range: [1, 20]}
+    fade_out_ms: {value: 20, unit: ms, range: [5, 100]}
+    curve: {value: cosine, choices: [linear, cosine]}
+  when: request
+  verify: {metric: click_count, op: <=, value: 0, basis: delta, also: [{metric: lead_silence_s, op: <, value: 60}]}
+  fallback: revert
+  order: 910
+  conflicts: []
+  notes: 剪过、拼过、重新渲染过的文件都做；原样处理的整轨不用。
+  source: r18 第 2.6 节
+  status: assumption
+
+- id: PRE.balance.center
+  name: 左右摆正
+  what: 主唱、贝斯或整首偏到一边，把两边增益调平
+  stage: prep
+  roles: [lead_vocals, rap_vocal, bass, mixbus]
+  adapter: none
+  tool: sp.py mix（混音总线上的左右增益，量到偏了就做）
+  params: {}
+  when: {metric: balance_db, op: "abs>", value: 1.5, rule: balance}
+  verify: {metric: balance_db, op: abs<=, value: 0.5}
+  fallback: bypass
+  order: 46
+  conflicts: []
+  notes: 先看编曲：双吉他只剩一边时偏是对的。
+  source: r08 第 3.9 节 SW-01；触发线推定
+  status: assumption
+
+- id: PRE.check.other-take
+  name: 分轨和整曲不是同一个演绎
+  what: 相加减去整曲剩得太多，说明不是逐样本拆出来的：只能各用各的
+  stage: prep
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py ingest（核对分轨是不是这个 take 的；重下一次仍然这样，就按两个演绎处理）
+  params: {}
+  when: {metric: stems_residual_db, op: ">", value: -10, rule: other_take}
+  verify: {metric: stems_residual_fit_db, op: <=, value: -20}
+  fallback: bypass
+  order: 1
+  conflicts: []
+  notes: 没解决以前：不做“整曲减某条轨”，不把整曲和分轨混着用，交付说明写“分轨和主版本不完全一致”。
+  source: r10 第 8.1、8.5 节；阈值取自 common.DEFAULT_QC
+  status: assumption
+
+- id: PRE.check.wrong-song
+  name: 分轨不是这首歌
+  what: 和声内容对不上，先停下核对文件
+  stage: prep
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py ingest（核对文件名和 take）
+  params: {}
+  when: {metric: stems_chroma_corr, op: <, value: 0.3, rule: wrong_song}
+  verify: {metric: stems_chroma_corr, op: ">=", value: 0.6}
+  fallback: bypass
+  order: 0
+  conflicts: []
+  source: common.DEFAULT_QC chroma_corr_min；r10 第 8.5 节
+  status: assumption
+
+- id: PRE.check.lossy-source
+  name: 源是有损文件
+  what: 高频在 17 kHz 以下一刀切断，多半是 MP3 转出来的，换官方 WAV
+  stage: prep
+  roles: [mixbus]
+  adapter: none
+  tool: 用户操作：从 Suno 官方重新下载 WAV，放进 inbox 再跑 sp.py ingest
+  params: {}
+  when: {metric: hf_cutoff_hz, op: <, value: 17500, also: [{metric: hf_cliff_db, op: ">=", value: 12}]}
+  verify: {metric: hf_cutoff_hz, op: ">=", value: 19000}
+  fallback: bypass
+  order: 2
+  conflicts: []
+  source: r10 第 6.1 节；r18 第 1.3 节（本机 Suno 整曲都到 20 kHz）；触发线推定
+  status: assumption
+
+- id: PRE.group.shared
+  name: 同一个声音拆成了两条轨
+  what: 两条轨里有大量相同成分，编成一组，用同样的量处理
+  stage: prep
+  roles: [stems]
+  adapter: none
+  tool: sp.py mix（自动认出来，编成一组一起推）
+  params: {}
+  when: {metric: shared_db, op: ">", value: -10}
+  verify: {metric: stems_corr, op: ">=", value: 0.9}
+  fallback: bypass
+  order: 3
+  conflicts: []
+  notes: 分开提亮、加宽或反相都会让两份对不齐。detail.bleed 和 shared_with 写着是哪两条。
+  source: r08 第 5.5 节；触发线推定（本机一首歌的 11 条轨量到 -4.7 到 -17.4）
+  status: assumption
+
+- id: PRE.split.instruments
+  name: 本地拆成乐器轨
+  what: 手里没有官方分轨时，把整曲拆成人声、鼓、贝斯、吉他、钢琴和其余
+  stage: prep
+  roles: [mixbus]
+  adapter: none
+  tool: "sp.py separate <整曲.wav> --out <目录>"
+  params: {}
+  when: request
+  verify: {metric: stems_residual_db, op: <=, value: -25}
+  fallback: bypass
+  order: 4
+  conflicts: []
+  notes: 官方分轨优先。拆出来的轨高频会缺，别单独提亮。
+  source: r10 第 4、8 节；本机实测（2026-12-22）
+  status: assumption
+
+- id: PRE.split.lead-backing
+  name: 主唱和和声拆开
+  what: 主唱轨里混着和声（或反过来），分开才能各自处理
+  stage: prep
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: none
+  tool: 没有命令：本机没装能用在成品里的主唱和声分离模型；和声单独的分轨在 Suno 里取
+  params: {}
+  when: {metric: shared_db, op: ">", value: -6}
+  verify: {metric: shared_db, op: <=, value: -3, basis: delta}
+  fallback: bypass
+  order: 5
+  conflicts: []
+  ear: {question: 主唱轨里听得到和声吗, options: [听不到, 副歌里有一点, 一直有]}
+  source: r10 第 4.2 节；触发线推定（本机主唱 -5.1、和声 -4.7）
+  status: assumption
+
+- id: PRE.split.drum-parts
+  name: 鼓拆成单件
+  what: 要单独动底鼓、军鼓或镲时，把鼓轨再拆一层
+  stage: prep
+  roles: [drums]
+  adapter: none
+  tool: 没有命令：本机没装能用在成品里的拆鼓模型；Suno 的 12 轨分轨里鼓和打击乐已经分开
+  params: {}
+  when: request
+  verify: {metric: stems_residual_db, op: <=, value: -20}
+  fallback: bypass
+  order: 6
+  conflicts: []
+  notes: 拆不开就用 DRM.comp.split 按频段处理代替。
+  source: r10 第 4.4 节；r08 第 3.5 节 DR-08
+  status: assumption

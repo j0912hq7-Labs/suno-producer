@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: zouk
+label: zouk（法属安的列斯舞曲）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 带摇摆的鼓边切分律动
+    any_of: [R.kit.slow-swung-rim-groove, T.artic.cross-stick, R.accent.cinquillo]
+  - need: 温暖合成器铺底配康加
+    any_of: [T.synth.warm-analog-pad, T.inst.congas]
+  - need: 叠和声与呼应；zouk love 顺滑、长音多
+    any_of: [V.stack.layered-harmonies, V.breath.sustained]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [rim clicks, synth pads, congas, bass guitar]
+tempo_band: [80, 145]
+meter_feel: 带摇摆的切分，四踩感强；zouk love 慢，派对 zouk 快
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: kuduro, weight: 0.5}
+  - {from: afrobeats, weight: 0.5, dims: [H, M, R, X, V]}
+  - {from: rnb-soul, weight: 0.5, dims: [H, M, F, E, V]}
+  - {from: latin-afrobeats, weight: 0.55, dims: [H, M, X, F, E, V]}
+  - {from: dance-pop-house, weight: 0.4, dims: [T, F, E, P]}
+  - {from: pop, weight: 0.4, dims: [X, E, P]}
+evidence: []
+notes: 来源没写邻近滑坡。以安的列斯克里奥尔语为主。cultural_sensitivity 为 none。

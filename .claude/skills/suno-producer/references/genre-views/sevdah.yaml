@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: sevdah
+label: 塞夫达（sevdah，波斯尼亚抒情民歌）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 歌手定速度的自由速度，乐队跟着走
+    any_of: [R.tempo.rubato-throughout, V.timing.rubato]
+  - need: 装饰很多的花腔：颤音、倚音、滑音
+    any_of: [V.ornament.maqam-melisma, V.ornament.slides, V.vibrato.wide-slow]
+  - need: accordion、saz 或小提琴的原声伴奏，人声永远在中心
+    any_of: [T.inst.accordion, T.inst.baglama-saz, P.space.vocal-forward]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [accordion, saz, violin, clarinet]
+tempo_band: [50, 100]
+meter_feel: rubato，慢到中慢
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: balkan, weight: 0.7}
+  - {from: folk-acoustic, weight: 0.55, dims: [H, M, X, F, E, V, P]}
+  - {from: middle-eastern, weight: 0.5, dims: [H, M, V]}
+  - {from: chanson, weight: 0.5}
+  - {from: flamenco, weight: 0.4, dims: [H, M, V]}
+  - {from: pop, weight: 0.4, dims: [F, E]}
+evidence: []
+notes: 来源没写邻近滑坡。分节歌，没有标准副歌（F.whole.strophic）。传统上无伴奏或只配 saz；原声、亲密的录音，避开重压缩和电子元素。cultural_sensitivity 为 none。

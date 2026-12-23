@@ -1,0 +1,26 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: jazz
+label: 爵士（swing、bebop、smooth、jazz-hop）
+kind: genre
+sources: [style-vocab/jazz.md]
+identity:
+  - need: 摇摆八分（Suno 默认直拍，不写 swing 会发僵）
+    any_of: [R.micro.swing-eighths, V.timing.swung, T.artic.ride-cymbal]
+  - need: 写明编制（trio、quartet、big band）
+    any_of: [T.ensemble.jazz-combo, T.ensemble.big-band-horns]
+  - need: 行进低音加钢琴或吉他伴奏的节奏组
+    any_of: [R.bass.walking, X.relation.walk-and-comp, T.artic.jazz-piano-comping]
+  - need: 七和弦以上的功能和声（ii–V–I 一类，走 MIDI 或只写在 brief）
+    any_of: [H.prog.two-five-one-major, H.prog.ii-v-expansion, H.voicing.rootless, H.voicing.shell]
+gravity:
+  - 只写 jazz 默认成 smooth jazz
+  - Suno 默认直拍，不写 swing 或 swung groove 节奏会发僵
+  - bebop 不把速度明确写高就出不来
+  - bebop 和 smooth jazz 的光泽混写会让输出混乱
+gravity_atoms: [R.meter.straight-44]
+taboo_in_exclude: [swing, upright bass, walking bass, ride cymbal]
+tempo_band: [60, 250]
+meter_feel: swing（摇摆八分）；bossa、lounge、jazz-hop 是例外
+typical_extra: {}
+evidence: []
+notes: 速度来自词库 BPM 笔记——smooth 76–100，bebop 168–240，hard bop 152，cool 120，big band 130–168，gypsy 200，深夜慢歌 64 rubato，jazz rap 80–100；速度写成区间或感觉，不当保证。独奏只是作曲草图；歌词行要短，多用开口元音。gypsy jazz 的规格里没有鼓，bebop 有时把 smooth jazz 放进 Exclude，所以禁区不放 drums、jazz。“写明编制”这条用的 T.ensemble.jazz-combo 是本组提案的新原子。

@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: country
+label: 乡村（modern、outlaw、bluegrass）
+kind: genre
+sources: [style-vocab/country.md]
+identity:
+  - need: 一件根源乡村标志乐器（太流行时加 steel guitar、fiddle）
+    any_of: [T.inst.pedal-steel, T.inst.fiddle, T.inst.telecaster-twang, T.inst.banjo]
+  - need: 鼻音、拖腔、讲故事的人声
+    any_of: [V.timbre.twang, V.delivery.drawl, V.projection.storytelling]
+  - need: 二拍、train beat 或 shuffle 的乡村律动
+    any_of: [R.bass.two-beat, R.kit.train-beat, R.kit.shuffle]
+gravity:
+  - 不写子流派，或加电子制作词，容易变成混乱的流行
+  - 缺 twangy、traditional、acoustic、steel guitar、fiddle 时听起来太流行
+  - Suno 默认偏干净；根源风格不主动写粗粝和现场感就太干净
+  - yodeling 基本出不来
+gravity_atoms: [P.texture.radio-polish]
+taboo_in_exclude: [country, acoustic guitar, fiddle, twang]
+tempo_band: [60, 180]
+meter_feel: two-beat 或 shuffle；bluegrass 是 2/4 感
+typical_extra: {}
+evidence: []
+notes: 必须写子流派。速度来自词库 BPM 笔记——慢歌 60–80，中速叙事 90–120，快歌 130–160，bluegrass 炫技到 180 以上，bro-country 120–140。bluegrass 的 Exclude 来源会排除 pedal steel、drums、electric guitar，所以禁区不放这些。

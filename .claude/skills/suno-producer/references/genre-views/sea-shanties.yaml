@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: sea-shanties
+label: 水手号子（sea shanty）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 领唱唱主歌，众人用固定的副歌回应
+    any_of: [V.role.call-response, V.role.improv-over-refrain]
+  - need: 跺脚和拍手就是鼓
+    any_of: [R.perc.stomp-and-clap, R.perc.group-clapping, T.inst.bodhran]
+  - need: 粗嗓往外放、不求训练，一群人一起现场录
+    any_of: [V.projection.open-throat, V.phonation.raw, P.edit.one-take]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [stomps, claps, group vocals, concertina]
+tempo_band: [80, 140]
+meter_feel: 跟着劳动动作走的强拍；拉帆索的号子快，绞盘号子稳
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: celtic, weight: 0.65}
+  - {from: folk-acoustic, weight: 0.65}
+  - {from: a-cappella, weight: 0.6}
+  - {from: choral, weight: 0.4, dims: [X, V]}
+  - {from: children, weight: 0.4, dims: [M, F]}
+  - {from: pop, weight: 0.4, dims: [F, E]}
+evidence: []
+notes: 来源没写邻近滑坡。传统上无伴奏（V.role.a-cappella），多是男声三度和声的群唱；不逐轨叠录。cultural_sensitivity 为 none。

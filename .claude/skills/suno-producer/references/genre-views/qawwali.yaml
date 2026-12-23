@@ -1,0 +1,29 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: qawwali
+label: 卡瓦里（qawwali）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 从安静的慢开头一路加速到狂喜的高潮，加速本身就是结构
+    any_of: [R.tempo.accelerando, E.contour.ramp]
+  - need: harmonium 的簧片持续音，配 tabla、dholak
+    any_of: [T.inst.harmonium, T.inst.tabla, T.inst.dholak]
+  - need: 主唱即兴（taan、meend、sargam），众人合唱副歌并拍手
+    any_of: [V.ornament.taan-sargam, V.role.improv-over-refrain, R.perc.group-clapping]
+gravity:
+  - 被当成有劲的世界音乐（来源 cultural_sensitivity：上游写明不要这样用）
+gravity_atoms: []
+taboo_in_exclude: [harmonium, tabla, hand claps, qawwali]
+tempo_band: [60, 160]
+meter_feel: keherwa、dadra 一类的拍；众人拍手从慢脉冲变成急促的推进
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: indian-classical, weight: 0.7}
+  - {from: bollywood, weight: 0.5}
+  - {from: gospel, weight: 0.4, dims: [F, E, X, V]}
+  - {from: middle-eastern, weight: 0.45, dims: [H, M, X]}
+  - {from: chant, weight: 0.5}
+  - {from: folk-acoustic, weight: 0.4, dims: [F, E]}
+  - {from: pop, weight: 0.4, dims: [F, E, P]}
+evidence: []
+notes: 慎用。cultural_sensitivity 为 caution——苏菲派伊斯兰的宗教礼拜音乐，用来赞颂真主、先知和圣徒；只在题材相关时作为主体使用，不当异域点缀。它从 60–80 加速到 120–160，和一个 Style 只写一个 BPM 冲突，要按 suno-prompting.md 第 6 节的顺序处理（倍速切换、Extend 换 Style、分段生成）。

@@ -1,0 +1,488 @@
+# 后期原子：交付（stage: deliver）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: DLV.master.streaming
+  name: 流媒体主版本
+  what: "-14 LUFS、真峰值不超过 -1 dBTP，48 kHz 24-bit，给平台的就这一个"
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py finish（或 sp.py master 单独做）
+  params: {}
+  when: always
+  verify: {metric: lufs_i, op: inside, value: [-14.5, -13.5], also: [{metric: true_peak_dbtp, op: <=, value: -1}]}
+  fallback: revert
+  order: 10
+  conflicts: []
+  source: SKILL.md 铁律 11、12；r18 第 6、7.1 节
+  status: assumption
+
+- id: DLV.master.dynamic
+  name: 动态版
+  what: 目标 -16，少压一点，给在意起伏的听众和存档用
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py master --target -16
+  params: {}
+  when: request
+  verify: {metric: lufs_i, op: inside, value: [-16.5, -15.5], also: [{metric: plr_db, op: ">=", value: 9}, {metric: true_peak_dbtp, op: <=, value: -1}]}
+  fallback: revert
+  order: 11
+  conflicts: []
+  ear: {question: 和主版本比, options: [更有起伏, 分不出, 太小声]}
+  source: r18 第 6 节
+  status: assumption
+
+- id: DLV.master.broadcast
+  name: 广播版
+  what: "-23 LUFS，只做增益不限幅，送电台或影视用"
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py master --target -23
+  params: {}
+  when: request
+  verify: {metric: lufs_i, op: inside, value: [-23.5, -22.5], also: [{metric: true_peak_dbtp, op: <=, value: -1}]}
+  fallback: revert
+  order: 12
+  conflicts: []
+  notes: 数值是二手资料，送审前按对方的规格单核对。
+  source: r18 第 6 节（EBU R128）
+  status: assumption
+
+- id: DLV.master.loud
+  name: 响版
+  what: 俱乐部或用户点名要更响的，真峰值留到 -2 dBTP
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py master --target -9 --tp -2
+  params: {}
+  when: request
+  verify: {metric: lufs_i, op: inside, value: [-9.5, -8.5], also: [{metric: true_peak_dbtp, op: <=, value: -2}, {metric: psr_min_db, op: ">=", value: 5}]}
+  fallback: revert
+  order: 13
+  conflicts: []
+  ear: {question: 响版, options: [有劲, 太扁, 破了]}
+  notes: 平台会把它拉回 -14，听起来不会更响，只会更平。交平台的仍然是主版本。
+  source: r18 第 6 节（比 -14 响的母带真峰值留到 -2 dBTP）
+  status: assumption
+
+- id: DLV.version.instrumental
+  name: 纯伴奏
+  what: 去掉主唱和和声，用和主版本同样的母带设置再出一份
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py finish（02_instrumental）
+  params: {}
+  when: always
+  verify: {metric: pair_corr, op: inside, value: [-0.1, 0.1], also: [{metric: lufs_i, op: inside, value: [-14.5, -13.5]}]}
+  fallback: revert
+  order: 20
+  conflicts: []
+  source: r18 第 5.1 节；pair_corr 拿伴奏和主唱分轨比，线是推定
+  status: assumption
+
+- id: DLV.version.acapella
+  name: 清唱
+  what: 主唱和和声，按混音里的电平导出，和伴奏加起来等于母带前的混音
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py finish（03_vocals），或 sp.py mix 的 acapella.wav（和混音同起点、同长度）
+  params: {}
+  when: always
+  verify: {metric: stems_residual_db, op: <=, value: -60}
+  fallback: revert
+  order: 21
+  conflicts: []
+  notes: 只有自己从分轨混的版本能做到；Suno 的分轨和原整曲加不回去。
+  source: r18 第 5.2 节（相加后残差低 60 dB 以上）
+  status: assumption
+
+- id: DLV.version.tv
+  name: 带和声的伴奏
+  what: 只拿掉主唱，和声留着，翻唱和上节目用
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py deliver（TV 版），或 sp.py mix 的 instrumental_with_bgv.wav 再过 sp.py master
+  params: {}
+  when: request
+  verify: {metric: pair_corr, op: inside, value: [-0.15, 0.15], also: [{metric: true_peak_dbtp, op: <=, value: -1}]}
+  fallback: revert
+  order: 22
+  conflicts: []
+  source: r18 第 5.3 节
+  status: assumption
+
+- id: DLV.version.vocal-up
+  name: 人声大一点的版本
+  what: 主唱抬 1 dB 左右再过一遍母带，留给用户和发行方选
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py mix（在 mix-plan.yaml 里把 vocal_bus 的 gain_db 加 1）再过 sp.py master
+  params: {}
+  when: request
+  verify: {metric: vocal_to_inst_db, op: inside, value: [0.5, 1.5], basis: delta, also: [{metric: lufs_i, op: inside, value: [-14.5, -13.5]}]}
+  fallback: revert
+  order: 23
+  conflicts: []
+  ear: {question: 两版, options: [人声大的好, 原来的好, 分不出]}
+  source: r18 第 5.4 节（+0.5 到 +1.5 dB，数值未核实）
+  status: assumption
+
+- id: DLV.version.radio-edit
+  name: 电台版
+  what: 剪到三分钟左右：前奏缩短、删一遍重复，分轨同步剪
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py cut（按小节截）；几段接起来没有命令，在 REAPER 里接
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: click_count, op: <=, value: 0, basis: delta, also: [{metric: lufs_i, op: inside, value: [-14.5, -13.5]}]}
+  fallback: revert
+  order: 24
+  conflicts: []
+  ear: {question: 剪接处, options: [听不出, 听得出, 少了要紧的一段]}
+  source: r18 第 5.5 节
+  status: assumption
+
+- id: DLV.version.clean
+  name: 干净版
+  what: 脏字先改词重唱；没法重唱时只在人声轨上把那个字静掉 100–200 毫秒
+  stage: deliver
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: none
+  tool: sp.py moves apply（mute）；要换词就回 Suno 改词重唱那一句
+  params: {}
+  when: request
+  verify: {check: 屏蔽词表里的词在转写里一个都不出现，伴奏那一刻没有凹陷}
+  fallback: revert
+  order: 25
+  conflicts: []
+  source: r18 第 5.6 节
+  status: assumption
+
+- id: DLV.version.sped-up
+  name: 加速版
+  what: "速度和音高一起升 25% 左右，变速后重新量响度和真峰值"
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: 没有命令：在 REAPER 里把播放速率调快、不勾保持音高；只变速不变调用 sp.py stretch
+  params: {}
+  when: request
+  verify: {metric: lufs_i, op: inside, value: [-14.5, -13.5], also: [{metric: true_peak_dbtp, op: <=, value: -1}]}
+  fallback: revert
+  order: 26
+  conflicts: []
+  ear: {question: 加速版, options: [有意思, 太快, 人声像卡通]}
+  source: r18 第 5.7 节（1.25 倍约升 3.9 个半音）
+  status: assumption
+
+- id: DLV.version.slowed
+  name: 放慢加混响版
+  what: 速度和音高一起降到 0.85 倍左右，再加两秒半以上的混响
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: 没有命令：在 REAPER 里把播放速率调慢、不勾保持音高，再用 sp.py fx apply 加长混响
+  params: {}
+  when: request
+  verify: {metric: lufs_i, op: inside, value: [-14.5, -13.5], also: [{metric: true_peak_dbtp, op: <=, value: -1}, {metric: tail_rms_dbfs, op: <=, value: -50}]}
+  fallback: revert
+  order: 27
+  conflicts: []
+  ear: {question: 放慢版, options: [有氛围, 糊, 太慢]}
+  source: r18 第 5.8 节（0.80–0.90 倍，未核实）
+  status: assumption
+
+- id: DLV.version.dj-edges
+  name: DJ 加长版
+  what: 前后各加 16 小节只有鼓的部分，方便接歌
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py cut（从鼓分轨截小节循环）；接到头尾没有命令，在 REAPER 里接
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: click_count, op: <=, value: 0, basis: delta, also: [{metric: lead_silence_s, op: <=, value: 0.01}]}
+  fallback: revert
+  order: 28
+  conflicts: []
+  ear: {question: 前奏接正歌, options: [顺, 听得出接缝, 鼓点对不上]}
+  notes: 速度漂得多就先用 sp.py stretch 对到固定速度。
+  source: r18 第 5.9 节
+  status: assumption
+
+- id: DLV.version.clip-short
+  name: 短视频切片
+  what: 从母带上切 15 或 30 秒，从副歌或题眼起，不重新归一响度
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py cut（--section 或 --bars）
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: true_peak_dbtp, op: <=, value: -1, also: [{metric: click_count, op: <=, value: 0, basis: delta}, {metric: lead_silence_s, op: <=, value: 0.05}]}
+  fallback: revert
+  order: 29
+  conflicts: []
+  ear: {question: 这 15 秒, options: [抓得住, 起点该再早一点, 换一段]}
+  source: r18 第 5.10 节
+  status: assumption
+
+- id: DLV.version.loop
+  name: 可循环片段
+  what: 整小节的一段，尾巴交叉淡化进开头，连着放不断
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py cut --loop（按小节，接缝交叉淡化）
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: click_count, op: <=, value: 0, basis: delta, also: [{metric: tail_silence_s, op: <=, value: 0.005}, {metric: lead_silence_s, op: <=, value: 0.005}]}
+  fallback: revert
+  order: 30
+  conflicts: []
+  ear: {question: 连放三遍, options: [听不出接缝, 有一下顿, 有咔哒声]}
+  source: r18 第 5.10 节；r15 第 6 节
+  status: assumption
+
+- id: DLV.version.minus-one
+  name: 少一件乐器的版本
+  what: 去掉一件（比如吉他），给人跟着练或现场自己弹
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py mix（在 mix-plan.yaml 里把那条轨的 gain_db 写 -60，做法用 rebuild）再过 sp.py master
+  params: {}
+  when: request
+  verify: {metric: pair_corr, op: inside, value: [-0.15, 0.15], also: [{metric: true_peak_dbtp, op: <=, value: -1}]}
+  fallback: revert
+  order: 31
+  conflicts: []
+  source: r18 第 5 节
+  status: assumption
+
+- id: DLV.pack.stems
+  name: 分轨包
+  what: 每条轨同起点、同长度、同格式，按混音里的电平导出
+  stage: deliver
+  roles: [stems]
+  adapter: none
+  tool: sp.py pack（05_stems）
+  params: {}
+  when: always
+  verify: {metric: pair_lag_samples, op: abs<=, value: 1, also: [{metric: lead_silence_s, op: <, value: 60}]}
+  fallback: revert
+  order: 40
+  conflicts: []
+  notes: 说明里写清“分轨和主版本不完全一致”。
+  source: r18 第 5、10 节；upgrade-spec 第 3 节铁律 9
+  status: assumption
+
+- id: DLV.pack.reaper
+  name: REAPER 工程
+  what: 每条轨摆好，推子、声像、发送和段落标记都在
+  stage: deliver
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py session（或 sp.py pack 带的工程）
+  params: {}
+  when: always
+  verify: {check: 工程能打开，轨数和分轨文件数一致，渲染一次与成品响度差不超过 0.5 LU}
+  fallback: revert
+  order: 41
+  conflicts: []
+  source: r14；r18 第 10 节
+  status: assumption
+
+- id: DLV.pack.side-by-side
+  name: 并排试听页
+  what: 同一首的几个版本拉到一样响放在一起，盲听用
+  stage: deliver
+  roles: [mixbus, master]
+  adapter: none
+  tool: sp.py deliver
+  params: {}
+  when: request
+  verify: {metric: pair_level_diff_lu, op: abs<=, value: 0.3}
+  fallback: revert
+  order: 42
+  conflicts: []
+  ear: {question: 哪一版更好, options: [第一版, 第二版, 分不出]}
+  source: upgrade-spec 第 3 节；r18 第 10 节
+  status: assumption
+
+- id: DLV.format.flac
+  name: FLAC 副本
+  what: 和 24-bit 主版本逐样本一样的无损压缩件
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py pack
+  params: {}
+  when: request
+  verify: {metric: null_residual_db, op: <=, value: -120}
+  fallback: revert
+  order: 50
+  conflicts: []
+  source: r18 第 7 节
+  status: assumption
+
+- id: DLV.format.mp3
+  name: 320k 试听件
+  what: 传给人听的小文件，编码后再量一次真峰值
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py pack
+  params: {}
+  when: request
+  verify: {metric: true_peak_dbtp, op: <=, value: 0}
+  fallback: revert
+  order: 51
+  conflicts: []
+  source: r18 第 6、7 节
+  status: assumption
+
+- id: DLV.format.cd
+  name: CD 规格
+  what: 转到 44.1 kHz、重量真峰值、最后抖动到 16-bit；只在专辑压片时做
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py deliver --cd
+  params: {}
+  when: request
+  verify: {metric: true_peak_dbtp, op: <=, value: -1, also: [{metric: tail_silence_s, op: <, value: 5}]}
+  fallback: revert
+  order: 52
+  conflicts: []
+  source: r18 第 7.2 节；SKILL.md 铁律 11（主版本不重采样）
+  status: assumption
+
+- id: DLV.format.vinyl-premaster
+  name: 黑胶预母带
+  what: 混音不过限幅器，低频收中、齿音先压，留给刻纹师
+  stage: deliver
+  roles: [mixbus]
+  adapter: none
+  tool: 没有命令：交 sp.py mix 的 mix_premaster.wav，低频单声道和齿音按刻片厂的要求改
+  params: {}
+  when: request
+  verify: {metric: sample_peak_dbfs, op: <=, value: -3, also: [{metric: low_corr, op: ">=", value: 0.95}, {metric: stereo_corr_p5, op: ">=", value: 0}]}
+  fallback: revert
+  order: 53
+  conflicts: []
+  notes: 每面时长和收中的频率各厂不同，以对方规格为准。
+  source: r18 第 7.3 节
+  status: assumption
+
+- id: DLV.meta.tags
+  name: 写标签
+  what: 歌名、艺人、年份、流派、速度、调写进文件，音频数据一个样本都不动
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py deliver（标签）
+  params: {}
+  needs: [key, bpm]
+  when: always
+  verify: {metric: null_residual_db, op: <=, value: -120}
+  fallback: revert
+  order: 60
+  conflicts: []
+  source: r18 第 8 节
+  status: assumption
+
+- id: DLV.meta.provenance
+  name: 写明是 AI 生成
+  what: 披露用什么模型生成、后期做了什么；原来带的标记原样保留
+  stage: deliver
+  roles: [master]
+  adapter: none
+  tool: sp.py deliver（披露）
+  params: {}
+  when: always
+  verify: {check: 交付说明里写了模型、日期、后期改动；源文件里的标记还在}
+  fallback: revert
+  order: 61
+  conflicts: []
+  source: r18 第 8.5 节；SKILL.md 铁律 7
+  status: assumption
+
+- id: DLV.lyric.line-times
+  name: 逐行歌词时间轴
+  what: 每行歌词的起止时间写成 LRC 和 SRT
+  stage: deliver
+  roles: [lead_vocals]
+  adapter: none
+  tool: sp.py deliver（时间来自 sp.py transcribe）
+  params: {}
+  when: always
+  verify: {check: 随机抽十行，标的时间和唱的差不超过 0.3 秒；歌词文字和定稿逐字相同}
+  fallback: revert
+  order: 62
+  conflicts: []
+  source: r18 第 9 节
+  status: assumption
+
+- id: DLV.lyric.word-times
+  name: 逐字歌词时间轴
+  what: 逐字的时间，给逐字高亮的播放器用
+  stage: deliver
+  roles: [lead_vocals]
+  adapter: none
+  tool: sp.py deliver（要逐词时间戳）
+  params: {}
+  when: request
+  verify: {check: 随机抽二十个字，差不超过 0.15 秒；字数和定稿相同}
+  fallback: revert
+  order: 63
+  conflicts: []
+  source: r18 第 9 节
+  status: assumption
+
+- id: DLV.score.leadsheet
+  name: 旋律谱和和弦谱
+  what: 主旋律、歌词、和弦写成一页谱，给乐手看
+  stage: deliver
+  roles: [lead_vocals, keys, guitar]
+  adapter: none
+  tool: sp.py notes 再 sp.py score
+  params: {}
+  needs: [key, bpm]
+  when: request
+  verify: {check: 小节数和歌曲结构一致，随机抽八小节的和弦和 sp.py chords 的结果一致}
+  fallback: revert
+  order: 64
+  conflicts: []
+  source: r11
+  status: assumption
+
+- id: DLV.archive.project
+  name: 存档
+  what: 原始下载、分轨、工程、配方、歌词和校验值打成一包，半年后还能重做
+  stage: deliver
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py pack
+  params: {}
+  when: always
+  verify: {check: 每个文件的 SHA256 都对得上，原始下载在包里且没被改过}
+  fallback: revert
+  order: 70
+  conflicts: []
+  source: r18 第 11 节
+  status: assumption

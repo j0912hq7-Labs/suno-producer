@@ -1,0 +1,25 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: taarab
+label: 塔拉布（taarab，斯瓦希里海岸）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: qanun 或 oud 在前景
+    any_of: [T.inst.qanun, T.inst.oud]
+  - need: 带 maqam 色彩和花腔的独唱
+    any_of: [V.ornament.maqam-melisma, M.scale.hijaz]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [qanun, oud, violins, dumbak]
+tempo_band: [80, 130]
+meter_feel: 温和的摇曳律动；古典 taarab 偏慢，kidumbak 更有推进
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: arabic-classical, weight: 0.65}
+  - {from: middle-eastern, weight: 0.6}
+  - {from: west-african, weight: 0.4, dims: [R, X]}
+  - {from: classical, weight: 0.35, dims: [X, E]}
+  - {from: folk-acoustic, weight: 0.4, dims: [F, E, V]}
+  - {from: pop, weight: 0.4, dims: [F, E, P]}
+evidence: []
+notes: 来源没写邻近滑坡。很多乐团传统上是女声，用斯瓦希里语或阿拉伯语；现代 taarab 有合唱回应（V.role.call-response），换成合成器和程序节奏。古典 taarab 追求现场合奏的温暖和自然混响，oud、qanun、小提琴共享前景。cultural_sensitivity 为 none。

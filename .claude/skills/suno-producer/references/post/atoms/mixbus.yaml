@@ -1,0 +1,188 @@
+# 后期原子：混音总线（stage: mixbus）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: MIX.comp.glue
+  name: 混音总线胶水
+  what: 整首轻压 1–2 dB，让几条总线一起动；已经压扁的不做
+  stage: mixbus
+  roles: [mixbus, master]
+  adapter: compressor
+  params:
+    threshold_db: {value: -16, unit: dBFS, range: [-30, -6], from: {metric: active_rms_dbfs, offset: 2}}
+    ratio: {value: 1.5, unit: 无, range: [1.3, 2.5]}
+    knee_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 40, unit: ms, range: [25, 60]}
+    release_ms: {value: 180, unit: ms, range: [100, 300]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 30, unit: ms, range: [10, 60]}
+    sc_hpf_hz: {value: 100, unit: Hz, range: [60, 150]}
+    range_db: {value: 2, unit: dB, range: [1, 3]}
+  amount: [range_db]
+  when: {metric: plr_db, op: ">", value: 13, also: [{metric: psr_min_db, op: ">", value: 9}]}
+  skip_if:
+    - {metric: plr_db, op: <, value: 9}
+  verify: {metric: crest_db, op: ">=", value: -1.5, basis: delta, also: [{metric: psr_min_db, op: ">=", value: 7}]}
+  fallback: halve
+  order: 20
+  conflicts: []
+  ear: {question: 整首的整体感, options: [更紧了, 没变化, 变闷变平]}
+  source: r08 第 3.12 节 MB-01、MB-02；r09 第 2.1 节第 5 步（Suno 整曲多半已经压过，默认不碰）；触发线推定
+  status: assumption
+
+- id: MIX.sat.tape
+  name: 混音总线轻饱和
+  what: 很轻地推一点磁带，峰圆一点、低频厚一点
+  stage: mixbus
+  roles: [mixbus, master]
+  adapter: saturate
+  params:
+    kind: {value: tape, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 4, unit: dB, range: [2, 8]}
+    mix: {value: 0.15, unit: 无, range: [0.1, 0.25]}
+    bias: {value: 0.15, unit: 无, range: [0, 0.3]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [mix]
+  when: {metric: plr_db, op: ">", value: 14, also: [{metric: hf_ring_count, op: <=, value: 0}]}
+  skip_if:
+    - {metric: plr_db, op: <, value: 9}
+  verify: {metric: null_residual_db, op: <=, value: -20, also: [{metric: plr_db, op: ">=", value: -1, basis: delta}]}
+  fallback: halve
+  order: 30
+  conflicts: []
+  ear: {question: 整首的质感, options: [更厚, 没变化, 发毛]}
+  source: "r09 第 2.1 节第 7 步（并联 10–20%）；r08 第 3.7 节；触发线推定"
+  status: assumption
+
+- id: MIX.strategy.delta
+  name: 整曲加改动量
+  what: 不把分轨从头加起来，而是在 Suno 原整曲上，加上“处理后的分轨减处理前的分轨”
+  stage: mixbus
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py mix（--mode anchor，默认）
+  params: {}
+  when: {metric: stems_residual_db, op: ">", value: -20}
+  verify: {metric: below8k_diff_db, op: <=, value: -6}
+  fallback: bypass
+  order: 2
+  conflicts: []
+  ear: {question: 改过的和原整曲, options: [改过的好, 原来的好, 分不出]}
+  notes: 分轨和整曲不是同一个演绎时，改动量里带着时间差，大改会有重影，只做小改。
+  source: r10 第 8.1 节；upgrade-spec 第 9 节；触发线推定（本机 -7.9：分轨相加和整曲差很多）
+  status: assumption
+
+- id: MIX.strategy.side-by-side
+  name: 原整曲并排交付
+  what: 重新混的永远和 Suno 原整曲的母带一起给，等响，让人选
+  stage: mixbus
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py post（两版母带都留）
+  params: {}
+  when: always
+  verify: {metric: pair_level_diff_lu, op: abs<=, value: 0.3}
+  fallback: bypass
+  order: 1
+  conflicts: []
+  ear: {question: 两版盲听, options: [第一版好, 第二版好, 分不出]}
+  source: upgrade-spec 第 3、9 节
+  status: assumption
+
+- id: MIX.ref.match
+  name: 往参考曲的音色靠一半
+  what: 有合法的参考曲时，把整体频谱的大轮廓往它拉一半，单处不超过 2 dB
+  stage: mixbus
+  roles: [mixbus, master]
+  adapter: match_eq
+  params:
+    basis: {value: psd, choices: [psd, octave_band]}
+    strength: {value: 0.5, unit: 无, range: [0.2, 0.6]}
+    max_boost_db: {value: 2, unit: dB, range: [1, 3]}
+    max_cut_db: {value: 2, unit: dB, range: [1, 3]}
+    smooth_oct: {value: 1, unit: 倍频程, range: [0.5, 2]}
+    freq_lo_hz: {value: 50, unit: Hz, range: [30, 120]}
+    freq_hi_hz: {value: 12000, unit: Hz, range: [8000, 14000]}
+  amount: [strength]
+  needs: [reference]
+  when: request
+  verify: {metric: below8k_diff_db, op: <=, value: -8, also: [{metric: midband_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 40
+  conflicts: []
+  ear: {question: 和参考曲比, options: [更像了, 没变化, 不像这首歌了]}
+  source: r09 第 4.8、8 节；r08 第 3.12 节 MB-04、MB-05
+  status: assumption
+
+- id: MIX.stereo.mid-lift
+  name: 中间抬一点让人声往前
+  what: 只有整曲没有分轨时，中间声道的 2–4 kHz 抬 1 dB 左右
+  stage: mixbus
+  roles: [mixbus]
+  adapter: ms_eq
+  params:
+    mid_peak_hz: {value: 2800, unit: Hz, range: [2000, 4000]}
+    mid_peak_db: {value: 1, unit: dB, range: [0.5, 1.5]}
+    mid_peak_q: {value: 0.7, unit: 无, range: [0.5, 1.2]}
+    phase: {value: zero, choices: [zero, minimum]}
+  amount: [mid_peak_db]
+  when: request
+  verify: {metric: band_presence_db, op: ">=", value: 0.1, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: halve
+  order: 25
+  conflicts: []
+  ear: {question: 主唱, options: [往前了, 没变化, 整首变硬]}
+  notes: 有分轨就推主唱（VOC.level.lead），不用这个。
+  source: r09 第 4.6 节；r08 第 3.12 节 MB-04
+  status: assumption
+
+- id: MIX.auto.section-arc
+  name: 把段落的强弱差还回去
+  what: 各轨各总线都压过以后，主歌和副歌会越来越一样响；照原整曲的段落强弱，用慢推子把差还回去，只往下拉
+  stage: mixbus
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py mix（自动，要有三段以上的段落信息）；不要就 --skip MIX.auto.section-arc
+  params: {}
+  when: always
+  verify: {metric: lra_lu, op: ">=", value: 0.1, basis: delta}
+  fallback: bypass
+  order: 80
+  conflicts: []
+  notes: 触发线和幅度在 mix-defaults.yaml 的 automation.section_arc。副歌、独奏另外抬过，或者计划里手写了段落推子、整段加减音量时不做。
+  source: 2026-12-22 一首真实歌曲重混后响度范围从 6.3 掉到 4.2 LU；r08 AU-02（段落之间的推子）
+  status: assumption
+
+- id: MIX.level.headroom
+  name: 混音文件留余量
+  what: 送母带前峰值不高于 -3 dBFS，不上限幅器
+  stage: mixbus
+  roles: [mixbus]
+  adapter: gain
+  params:
+    gain_db: {value: -3, unit: dB, range: [-18, 0], from: {metric: sample_peak_dbfs, scale: -1, offset: -4, raw: true}}
+  when: {metric: sample_peak_dbfs, op: ">", value: -3}
+  verify: {metric: sample_peak_dbfs, op: <=, value: -3}
+  fallback: revert
+  order: 90
+  conflicts: [PRE.gain.headroom]
+  source: r08 第 3.1 节 GS-04、GS-06、第 3.12 节 MB-03
+  status: assumption
+
+- id: MIX.check.versions
+  name: 两个 take 拼成一首
+  what: 主歌用一个、副歌用另一个时，先核对速度、调和响度，再在小节线上接
+  stage: mixbus
+  roles: [mixbus]
+  adapter: none
+  tool: sp.py stretch 和 sp.py cut（对齐速度和小节）；拼接没有命令，在 REAPER 里接
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: pair_level_diff_lu, op: abs<=, value: 1, also: [{metric: pair_lag_ms, op: abs<=, value: 10}]}
+  fallback: revert
+  order: 3
+  conflicts: []
+  ear: {question: 接缝处, options: [听不出, 听得出但能接受, 断了]}
+  source: r18 第 5 节、第 2.6 节
+  status: assumption

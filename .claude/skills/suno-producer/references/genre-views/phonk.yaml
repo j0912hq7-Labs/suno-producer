@@ -1,0 +1,29 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: phonk
+label: 漂移 phonk（drift phonk）
+kind: genre
+sources: ['awesome-suno-prompts phonk.md；r15 调研']
+identity:
+  - need: 牛铃旋律当主角
+    any_of: [R.perc.offbeat-cowbell, R.perc.downbeat-cowbell, T.inst.cowbell]
+  - need: 失真、压满的低频
+    any_of: [T.inst.808-glide, P.medium.bass-boosted-blowout, P.dyn.hard-clipped-master, P.texture.tape-saturation]
+  - need: 低音调的人声切片或旧磁带说唱采样
+    any_of: [T.proc.pitched-vocal-chops, P.edit.chopped-screwed, V.fx.screwed]
+gravity:
+  - 滑成普通 trap（牛铃没了）
+  - 滑成通用 EDM
+gravity_atoms: [T.synth.supersaw, F.unit.drop-as-chorus]
+taboo_in_exclude: [cowbell, distortion, '808']
+tempo_band: [130, 170]
+meter_feel: 反拍牛铃和四踩底鼓往前冲；也有半速写法
+typical_extra: {H.mode.minor: 0.8}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: memphis-rap, weight: 0.75}
+  - {from: trap, weight: 0.6}
+  - {from: electronic, weight: 0.55, dims: [X, F, E, M]}
+  - {from: hip-hop, weight: 0.5, dims: [M, X, V, P, L]}
+  - {from: lofi, weight: 0.4, dims: [H, P, T]}
+  - {from: pop, weight: 0.4, dims: [H]}
+evidence: []
+notes: 失真是音色，真峰值照旧守 −1 dBTP。慢速的 Memphis 一路看 memphis-rap 视图。

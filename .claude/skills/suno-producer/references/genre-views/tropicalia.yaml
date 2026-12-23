@@ -1,0 +1,28 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: tropicalia
+label: 热带主义（tropicália）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 巴西 samba、baião 或 bossa 的切分垫底
+    any_of: [R.kit.samba-drumset, R.kit.baiao, R.accent.batida]
+  - need: 上面叠摇滚的反拍和暖的 fuzz 电吉他
+    any_of: [T.proc.fuzz-guitar, R.kit.backbeat-live]
+  - need: 一件巴西民间打击或弓弦乐器
+    any_of: [T.inst.cuica, T.inst.berimbau]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [fuzz guitar, cuica, berimbau, strings]
+tempo_band: [80, 130]
+meter_feel: 巴西切分上叠摇滚反拍，带迷幻的松散感
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: mpb, weight: 0.75}
+  - {from: bossa-nova, weight: 0.65}
+  - {from: samba, weight: 0.6}
+  - {from: psych-rock, weight: 0.6}
+  - {from: art-pop, weight: 0.5, dims: [X, F, E]}
+  - {from: pop, weight: 0.4, dims: [M, F, E]}
+  - {from: pop, weight: 0.4, dims: [X]}
+evidence: []
+notes: 来源没写邻近滑坡。两套传统之间的拉扯本身就是身份。1960 年代末巴西录音棚的拼贴：磁带剪接、倒放（P.edit.tape-collage），低保真段和干净段故意对撞；管弦乐弦乐和铜管也是标志。cultural_sensitivity 为 none。

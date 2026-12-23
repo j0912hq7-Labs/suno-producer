@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: ambient-newage
+label: 氛围与新世纪（meditation、sleep、drone、healing）
+kind: genre
+sources: [style-vocab/ambient-newage.md]
+identity:
+  - need: 无鼓、没有节拍网格（Style 写 beatless，鼓类放进 Exclude）
+    any_of: [R.perc.beatless, R.tempo.very-slow-40-62]
+  - need: 质感乐器当主角（比旋律乐器有效）
+    any_of: [T.inst.bowed-glass, T.inst.singing-bowls, T.synth.evolving-pad, T.proc.field-recording, T.synth.sub-drone]
+  - need: 长尾空间和持续音铺底，层次慢慢漂
+    any_of: [P.space.long-tail, X.relation.drone-bed, H.rhythm.glacial-changes, F.whole.layer-drift]
+gravity:
+  - 默认会加轻鼓
+  - 写起伏和高潮会变成影视配乐
+  - ambient 不适合人声发展；要成歌就是 ambient pop
+  - BPM 只被松散遵循；严格速度（如 100 BPM）和泛泛的 relaxing music 没用
+gravity_atoms: [E.dynamics.crescendo, F.whole.three-act-cue]
+taboo_in_exclude: [ambient, pads, drone, reverb, texture]
+tempo_band: [40, 80]
+meter_feel: free（无拍）；要脉冲时 50–80
+typical_extra: {}
+evidence: []
+notes: 来源在 Style 里写 no drums，v6 上以 Exclude 为准：drums、kick、snare、hi-hats 放进 Exclude。层数不超过 2–3。速度来自词库 BPM 笔记——通常无固定速度，要脉冲时 50–80，sleep 45。

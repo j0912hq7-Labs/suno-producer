@@ -1,0 +1,30 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: norteno-banda
+label: 北部风与班达（norteño、banda）
+kind: genre
+sources: ['awesome-suno-prompts regional-mexican.md']
+identity:
+  - need: 手风琴配 bajo sexto，或整支铜管乐队
+    any_of: [T.inst.accordion, T.inst.bajo-sexto, T.ensemble.banda-sinaloense]
+  - need: 低音强拍、和弦弱拍
+    any_of: [R.meter.waltz-3-4, T.inst.tuba-bass, T.inst.tololoche]
+  - need: 两部齐唱或呼喊（grito）
+    any_of: [V.stack.two-part, V.delivery.grito]
+gravity:
+  - 滑成 mariachi（小提琴和小号抢前面）
+  - 滑成通用拉丁流行
+gravity_atoms: [R.kit.dembow]
+taboo_in_exclude: [accordion, brass, tuba]
+tempo_band: [80, 190]
+meter_feel: 波尔卡两拍或华尔兹三拍，低音踩强拍、和弦踩弱拍
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: corridos-tumbados, weight: 0.6}
+  - {from: country, weight: 0.6, dims: [H, M, F, V, L]}
+  - {from: folk-acoustic, weight: 0.5, dims: [H, M, X, F, E, P]}
+  - {from: latin-afrobeats, weight: 0.5, dims: [R, X, V]}
+  - {from: cumbia, weight: 0.6}
+  - {from: brass-band, weight: 0.6, dims: [R, T, X]}
+  - {from: pop, weight: 0.4, dims: [E]}
+evidence: []
+notes: norteño 是小编制（手风琴），banda 是大铜管，一首选一种当主角。

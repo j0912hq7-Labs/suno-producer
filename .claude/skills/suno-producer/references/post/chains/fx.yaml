@@ -1,0 +1,33 @@
+# 音效轨的链预设。常常只有几下，动得越少越好。
+role: fx
+name: 音效
+bus: music_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.dc.mean
+      - PRE.hpf.subsonic
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.declip
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.bleed.expand
+      - REP.stereo.comb-narrow
+      - {atom: REP.stereo.fold-narrow, when: {metric: mono_fold_loss_db, op: ">", value: 3, rule: stem_fold}}
+      - MUS.eq.harsh-dip
+      - PRE.gain.restore-level
+    sends:
+      - {to: hall, level_db: -20}
+  rap:
+    extends: default
+    set_sends:
+      hall: {level_db: -26}
+  cinematic:
+    extends: default
+    set_sends:
+      hall: {level_db: -10}

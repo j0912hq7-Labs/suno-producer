@@ -1,0 +1,85 @@
+# 和声与垫声的链预设：比主唱切得高、压得重、去齿音更狠，铺到两边，给主唱让位。
+role: backing_vocals
+name: 和声与垫声
+bus: vocal_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.split.lead-backing
+      - PRE.dc.mean
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.declip
+      - {atom: REP.click.isolated, params: {threshold: 16}}
+      - REP.ring.notch
+      - REP.ring.comb
+      - REP.gap.expand
+      - REP.plosive.local
+      - REP.room.light
+      - REP.stereo.comb-narrow
+      - {atom: REP.stereo.fold-narrow, when: {metric: mono_fold_loss_db, op: ">", value: 3, rule: stem_fold}, why: 和声本来就该宽，放松到 3 dB}
+      - VOC.tune.global-offset
+      - {atom: VOC.tune.light, preset: backing}
+      - VOC.hpf.backing
+      - VOC.eq.backing-mud
+      - VOC.deess.backing
+      - VOC.breath.backing
+      - VOC.comp.backing
+      - VOC.eq.backing-dip
+      - VOC.eq.backing-air
+      - VOC.sat.tape
+      - VOC.stereo.backing-wide
+      - PRE.gain.restore-level
+      - VOC.duck.backing-under-lead
+      - VOC.pan.stack
+    sends:
+      - {to: plate, level_db: -12}
+  pop:
+    extends: default
+    set_sends:
+      hall: {level_db: -18}
+  rap:
+    extends: default
+    why: 垫句要跟主唱贴在一起，不要湿
+    set:
+      VOC.comp.backing: {params: {ratio: 4, threshold_db: -28}}
+    set_sends:
+      plate: {level_db: -20}
+  rnb:
+    extends: default
+    why: 厚的和声是这一族的标志，齿音收得更多、尾巴更长
+    set:
+      VOC.deess.backing: {params: {max_reduction_db: 10}}
+    set_sends:
+      plate: {level_db: -10}
+  rock:
+    extends: default
+    set_sends:
+      plate: {level_db: -16}
+  edm:
+    extends: default
+    set:
+      VOC.stereo.backing-wide: {params: {width: 0.7}}
+    set_sends:
+      hall: {level_db: -14}
+  ballad:
+    extends: default
+    set_sends:
+      plate: null
+      hall: {level_db: -11}
+  jazz_acoustic:
+    extends: default
+    remove: [VOC.breath.backing]
+    set:
+      VOC.comp.backing: {params: {ratio: 2, range_db: 4}}
+    set_sends:
+      plate: null
+      chamber: {level_db: -15}
+  cinematic:
+    extends: ballad
+    set_sends:
+      hall: {level_db: -8}

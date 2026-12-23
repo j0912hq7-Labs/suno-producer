@@ -1,0 +1,1090 @@
+# 后期原子：人声（stage: vocal）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: VOC.tune.global-offset
+  name: 整条人声音高偏移
+  what: 整条人声比标准音高高或低一点，平移回来，不逐音修
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: pitch_shift
+  params:
+    semitones: {value: 0, unit: 半音, range: [-0.6, 0.6], from: {metric: tuning_offset_cents, scale: -0.01}}
+    method: {value: vocoder, choices: [vocoder, psola]}
+    formant_semitones: {value: 0, unit: 半音, range: [-0.5, 0.5]}
+  when: {metric: tuning_offset_cents, op: "abs>", value: 15}
+  verify: {metric: tuning_offset_cents, op: abs<=, value: 8, also: [{metric: consonant_loss_db, op: <, value: 1}]}
+  fallback: revert
+  order: 5
+  conflicts: [VOC.tune.hard]
+  notes: 先看伴奏是不是也偏同样多：整首都偏就不要动人声。
+  source: r12 第 2 节；r13 第 6.2 节；触发线推定（本机主唱 0.4 音分）
+  status: assumption
+
+- id: VOC.tune.light
+  name: 轻度修音
+  what: 只把明显跑的音拉回一半，滑音和颤音留着
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: pitch_correct
+  params:
+    key: {value: C}
+    scale: {value: major}
+    strength: {value: 0.6, unit: 无, range: [0.3, 0.9]}
+    speed_ms: {value: 80, unit: ms, range: [20, 150]}
+    keep_vibrato: {value: 1, unit: 无, range: [0.7, 1]}
+    max_shift_cents: {value: 80, unit: cent, range: [50, 120]}
+    tolerance_cents: {value: 12, unit: cent, range: [4, 25]}
+    keep_slides: {value: 0.7, unit: 无, range: [0.4, 1]}
+  presets:
+    tight: {strength: 0.85, speed_ms: 25, tolerance_cents: 5, keep_slides: 0.5}
+    backing: {strength: 0.8, speed_ms: 30, tolerance_cents: 6}
+  amount: [strength]
+  needs: [key, scale]
+  when: {metric: pitch_dev_p90_cents, op: ">", value: 30}
+  verify: {metric: pitch_dev_p90_cents, op: <=, value: -3, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 10
+  conflicts: [VOC.tune.hard]
+  ear: {question: 修完的人声, options: [准了、听不出修过, 有机器味, 还有跑调的地方]}
+  notes: "调给错时，不在音阶里的音会被拉离原位，验收会不过（本机用错的调试过，偏差从 31 涨到 46 音分）：先核对调，拿不准就把 scale 设成 chromatic。原来就准（90% 分位 10 音分以内）时不要跑，会反而多出几音分。"
+  source: r12 第 2.3 节；触发线推定（本机主唱 90 分位 8.6 音分，不需要修）
+  status: assumption
+
+- id: VOC.tune.hard
+  name: 硬修音
+  what: 音高瞬间跳到最近的音，机械的台阶感就是效果
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: pitch_correct
+  params:
+    key: {value: C}
+    scale: {value: major}
+    strength: {value: 1, unit: 无, range: [0.95, 1]}
+    speed_ms: {value: 0, unit: ms, range: [0, 10]}
+    keep_vibrato: {value: 0, unit: 无, range: [0, 0.3]}
+    max_shift_cents: {value: 200, unit: cent, range: [100, 400]}
+    tolerance_cents: {value: 0, unit: cent, range: [0, 5]}
+    keep_slides: {value: 0, unit: 无, range: [0, 0.2]}
+  needs: [key, scale]
+  when: request
+  verify: {metric: pitch_dev_cents, op: <=, value: 6}
+  fallback: revert
+  order: 11
+  conflicts: []
+  ear: {question: 机器味, options: [正好是要的, 不够明显, 太过]}
+  source: r12 第 2.3 节
+  status: assumption
+
+- id: VOC.hpf.body
+  name: 主唱高通
+  what: 切掉人声最低音以下的隆隆声，截止点跟着量到的最低音走
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, vocal_bus]
+  adapter: hpf
+  params:
+    freq_hz: {value: 90, unit: Hz, range: [70, 130], from: {metric: f0_low_hz, scale: 0.75}}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  presets:
+    steep: {slope_db_oct: 24}
+  when: always
+  verify: {metric: band_sub_db, op: <=, value: -3, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.5}]}
+  fallback: bypass
+  order: 20
+  conflicts: []
+  source: r12 第 3.4 节（男 80–90、女 100–120）；r08 第 3.4 节 VX-04；跟着最低音走是自拟
+  status: assumption
+
+- id: VOC.hpf.backing
+  name: 和声高通
+  what: 和声比主唱切得高，低频让给主唱和贝斯
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: hpf
+  params:
+    freq_hz: {value: 150, unit: Hz, range: [110, 220]}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  amount: [freq_hz]
+  when: always
+  verify: {metric: band_bass_db, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.7}]}
+  fallback: halve
+  order: 21
+  conflicts: []
+  source: r08 第 3.2 节（110–190 Hz，MixParams 自己统计）
+  status: assumption
+
+- id: VOC.eq.mud
+  name: 减浑浊
+  what: 150–400 Hz 堆得多、人声发闷时宽宽地减一点
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, vocal_bus]
+  adapter: peak
+  params:
+    freq_hz: {value: 250, unit: Hz, range: [180, 350]}
+    gain_db: {value: -2.5, unit: dB, range: [-4, -1]}
+    q: {value: 1.2, unit: 无, range: [0.8, 2]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: ">", value: -2.5, also: [{metric: spectral_tilt_db_oct, op: <, value: -5}]}
+  verify: {metric: band_low_mid_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 25
+  conflicts: [VOC.eq.chest]
+  source: r12 第 3.4 节（150–350 Hz，-2 到 -3）；触发线推定（本机主唱 -4.1、倾斜 -4.4）
+  status: assumption
+
+- id: VOC.eq.box
+  name: 减箱声
+  what: 300–500 Hz 有一处突起，像在盒子里唱，窄一点减
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: peak
+  params:
+    freq_hz: {value: 400, unit: Hz, range: [300, 500], from: {metric: resonance_max_hz}}
+    gain_db: {value: -2, unit: dB, range: [-3.5, -1]}
+    q: {value: 1.8, unit: 无, range: [1.2, 3]}
+  amount: [gain_db]
+  when: {metric: resonance_max_db, op: ">", value: 4, also: [{metric: resonance_max_hz, op: inside, value: [300, 500]}]}
+  verify: {metric: resonance_max_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 26
+  conflicts: []
+  source: r08 第 3.2 节主唱行（-2 dB、Q 1.5）、第 3.4 节 VX-05；触发线推定
+  status: assumption
+
+- id: VOC.eq.nasal
+  name: 减鼻音
+  what: 500–1200 Hz 有一处突起，像捏着鼻子，窄一点减
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: peak
+  params:
+    freq_hz: {value: 900, unit: Hz, range: [500, 1200], from: {metric: resonance_max_hz}}
+    gain_db: {value: -2.5, unit: dB, range: [-4, -1.5]}
+    q: {value: 3, unit: 无, range: [2, 4]}
+  amount: [gain_db]
+  when: {metric: resonance_max_db, op: ">", value: 4, also: [{metric: resonance_max_hz, op: inside, value: [500, 1200]}]}
+  verify: {metric: resonance_max_db, op: <=, value: -0.5, basis: delta}
+  fallback: halve
+  order: 27
+  conflicts: [REP.res.dynamic]
+  source: r08 第 3.2 节主唱行（500–1200 Hz、-3 dB、Q 3）；触发线推定
+  status: assumption
+
+- id: VOC.eq.chest
+  name: 补胸腔
+  what: 人声单薄，200 Hz 附近宽宽地加一点
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: peak
+  params:
+    freq_hz: {value: 200, unit: Hz, range: [160, 260]}
+    gain_db: {value: 1.5, unit: dB, range: [0.5, 2.5]}
+    q: {value: 0.8, unit: 无, range: [0.6, 1.2]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: <, value: -7}
+  verify: {metric: band_low_mid_db, op: ">=", value: 0.4, basis: delta}
+  fallback: halve
+  order: 28
+  conflicts: []
+  ear: {question: 人声厚薄, options: [刚好, 还是薄, 发闷了]}
+  source: r12 第 3.4 节；触发线推定（本机主唱 -4.1）
+  status: assumption
+
+- id: VOC.dyneq.proximity
+  name: 压近讲的低频起伏
+  what: 贴着话筒的字低频突然变大，只在那时压
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 160, unit: Hz, range: [110, 240]}
+    q: {value: 1, unit: 无, range: [0.7, 1.5]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -6, unit: dB, range: [-14, -2]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 3, unit: 无, range: [2, 5]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+    attack_ms: {value: 10, unit: ms, range: [3, 30]}
+    release_ms: {value: 150, unit: ms, range: [80, 300]}
+  amount: [range_db]
+  when: {metric: band_bass_db, op: ">", value: -12}
+  verify: {metric: band_bass_db, op: <=, value: -0.4, basis: delta}
+  fallback: halve
+  order: 29
+  conflicts: []
+  source: r12 第 3.4 节；r08 第 3.2 节 EQ-09；触发线推定（本机主唱 -21.6）
+  status: assumption
+
+- id: VOC.deess.split-band
+  name: 分频去齿音
+  what: 齿音出现时只压高频段，元音不动；频段跟着量到的齿音频率走
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, vocal_bus]
+  adapter: deesser
+  params:
+    freq_lo: {value: 5500, unit: Hz, range: [4000, 8000], from: {metric: sibilance_hz, scale: 0.75}}
+    freq_hi: {value: 10500, unit: Hz, range: [9000, 14000]}
+    threshold_db: {value: -3, unit: dB, range: [-8, 2]}
+    ratio: {value: 4, unit: 无, range: [3, 8]}
+    max_reduction_db: {value: 6, unit: dB, range: [2, 8]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 3]}
+    release_ms: {value: 50, unit: ms, range: [30, 80]}
+    mode: {value: split, choices: [split, wide]}
+  amount: [max_reduction_db]
+  when: {metric: sibilance_ratio_db, op: ">", value: -14, rule: sibilance}
+  verify: {metric: sibilance_ratio_db, op: <=, value: -0.8, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 30
+  conflicts: [VOC.deess.wide]
+  ear: {question: 齿音, options: [不刺了, 还刺, 像大舌头]}
+  source: r08 第 3.4 节 VX-06；r12 第 3.3 节；阈值见 targets 的 sibilance
+  status: assumption
+
+- id: VOC.deess.wide
+  name: 整条压齿音
+  what: 齿音整体比元音响，齿音那一下整条人声一起压低，不改音色
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: deesser
+  params:
+    freq_lo: {value: 5500, unit: Hz, range: [4000, 8000], from: {metric: sibilance_hz, scale: 0.75}}
+    freq_hi: {value: 10500, unit: Hz, range: [9000, 14000]}
+    threshold_db: {value: -3, unit: dB, range: [-8, 2]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    max_reduction_db: {value: 4, unit: dB, range: [2, 6]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 3]}
+    release_ms: {value: 60, unit: ms, range: [30, 100]}
+    mode: {value: wide, choices: [split, wide]}
+  amount: [max_reduction_db]
+  when: {metric: ess_to_vowel_db, op: ">", value: -3, rule: ess_loud}
+  verify: {metric: ess_to_vowel_db, op: <=, value: -0.5, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 2.5}]}
+  fallback: halve
+  order: 31
+  conflicts: []
+  source: r12 第 3.3、6 节（齿音比元音 -10 到 -4 常见）
+  status: assumption
+
+- id: VOC.deess.backing
+  name: 和声去齿音
+  what: 几个人的 s 对不齐会变成一片沙，和声压得比主唱重
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: deesser
+  params:
+    freq_lo: {value: 5500, unit: Hz, range: [4000, 8000], from: {metric: sibilance_hz, scale: 0.6}}
+    freq_hi: {value: 11000, unit: Hz, range: [9000, 14000]}
+    threshold_db: {value: -5, unit: dB, range: [-10, 0]}
+    ratio: {value: 6, unit: 无, range: [4, 10]}
+    max_reduction_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 3]}
+    release_ms: {value: 60, unit: ms, range: [30, 100]}
+    mode: {value: split, choices: [split, wide]}
+  amount: [max_reduction_db]
+  when: {metric: sibilance_ratio_db, op: ">", value: -18}
+  verify: {metric: sibilance_ratio_db, op: <=, value: -0.8, basis: delta}
+  fallback: halve
+  order: 32
+  conflicts: []
+  source: r12 第 3.13 节；触发线推定（本机和声 -17.0）
+  status: assumption
+
+- id: VOC.deess.after-tone
+  name: 提亮后再去一次齿音
+  what: 临场和空气提上来以后齿音又冒头，再轻轻压一次
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: deesser
+  params:
+    freq_lo: {value: 6000, unit: Hz, range: [5000, 8000], from: {metric: sibilance_hz, scale: 0.75}}
+    freq_hi: {value: 11000, unit: Hz, range: [9000, 14000]}
+    threshold_db: {value: -1, unit: dB, range: [-6, 3]}
+    ratio: {value: 3, unit: 无, range: [2, 5]}
+    max_reduction_db: {value: 3, unit: dB, range: [1, 4]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 3]}
+    release_ms: {value: 50, unit: ms, range: [30, 80]}
+    mode: {value: split, choices: [split, wide]}
+  amount: [max_reduction_db]
+  when: {metric: sibilance_ratio_db, op: ">", value: -14, rule: sibilance}
+  recheck: [VOC.deess.split-band, VOC.deess.wide, VOC.eq.presence, VOC.eq.air, VOC.eq.bright-tame, VOC.dyneq.harsh, VOC.sat.tape, VOC.exciter.air, REP.hf.extend]
+  verify: {metric: sibilance_ratio_db, op: <=, value: -0.3, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 80
+  conflicts: []
+  source: r08 第 3.4 节 VX-10；r12 第 3.3 节
+  status: assumption
+
+- id: VOC.breath.tame
+  name: 压低气口
+  what: 换气声比唱词低得不够多，压下去几 dB，不删掉
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: breath_control
+  params:
+    reduction_db: {value: 6, unit: dB, range: [3, 12]}
+    min_ms: {value: 120, unit: ms, range: [80, 200]}
+    max_ms: {value: 700, unit: ms, range: [400, 1000]}
+    below_db: {value: 8, unit: dB, range: [6, 16]}
+  presets:
+    ballad: {reduction_db: 4}
+    rap: {reduction_db: 10}
+  amount: [reduction_db]
+  when: {metric: breath_level_db, op: ">", value: -10, rule: breath_loud}
+  verify: {metric: breath_level_db, op: <=, value: -2, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 35
+  conflicts: []
+  ear: {question: 换气声, options: [自然, 还是抢, 像没呼吸]}
+  notes: below_db 要比触发线低，不然触发的正是它不碰的那些气口。
+  source: r12 第 3.2 节（流行 -6 到 -9、抒情 -3 到 -6、说唱 -9 到 -12）
+  status: assumption
+
+- id: VOC.breath.backing
+  name: 和声去气口
+  what: 和声的换气声和主唱对不齐，压到几乎听不见
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: breath_control
+  params:
+    reduction_db: {value: 15, unit: dB, range: [10, 20]}
+    min_ms: {value: 120, unit: ms, range: [80, 200]}
+    max_ms: {value: 700, unit: ms, range: [400, 1000]}
+    below_db: {value: 8, unit: dB, range: [6, 16]}
+  amount: [reduction_db]
+  when: {metric: breath_level_db, op: ">", value: -20, also: [{metric: breath_count, op: ">", value: 3}]}
+  verify: {metric: breath_level_db, op: <=, value: -1, basis: delta}
+  fallback: halve
+  order: 36
+  conflicts: []
+  notes: 气口已经比唱词低 20 dB 以上就不用动。和声里测量和处理认出的气口段不完全是同一批，量到的下降比实际压的少，验收线因此放低。
+  source: r12 第 3.13 节；触发线推定
+  status: assumption
+
+- id: VOC.ride.phrase
+  name: 逐句骑行
+  what: 句和句响度差得多，像推子一样慢慢拉平，再进压缩；每段拉向自己的中位数，副歌比主歌响的那点差留着
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: vocal_rider
+  params:
+    target: {value: section, choices: [section, median, fixed, follow]}
+    keep_sections: {value: 0.7, unit: 无, range: [0, 1]}
+    range_up_db: {value: 3, unit: dB, range: [1, 5]}
+    range_down_db: {value: 4, unit: dB, range: [2, 6]}
+    speed_db_s: {value: 6, unit: dB/s, range: [3, 12]}
+    window_ms: {value: 1200, unit: ms, range: [800, 2000]}
+    sensitivity_db: {value: -18, unit: dB, range: [-24, -12]}
+  amount: [range_up_db, range_down_db]
+  when: {metric: lra_lu, op: ">", value: 9, rule: vocal_range}
+  verify: {metric: phrase_spread_change_lu, op: <=, value: -0.4}
+  fallback: halve
+  order: 40
+  conflicts: []
+  source: r08 第 3.11 节 AU-01；r12 第 3.8 节
+  status: assumption
+
+- id: VOC.ride.word
+  name: 逐字骑行
+  what: 一句里个别字突出或吃掉，用短窗口轻轻推
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: vocal_rider
+  params:
+    target: {value: section, choices: [section, median, fixed, follow]}
+    keep_sections: {value: 1, unit: 无, range: [0, 1]}
+    range_up_db: {value: 2.5, unit: dB, range: [1, 4]}
+    range_down_db: {value: 3, unit: dB, range: [2, 5]}
+    speed_db_s: {value: 20, unit: dB/s, range: [10, 40]}
+    window_ms: {value: 400, unit: ms, range: [250, 600]}
+    sensitivity_db: {value: -15, unit: dB, range: [-20, -10]}
+  amount: [range_up_db, range_down_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 10, rule: vocal_ride, also: [{metric: lra_lu, op: ">", value: 3}]}
+  recheck: [VOC.ride.phrase]
+  verify: {metric: phrase_spread_change_lu, op: <=, value: -0.3}
+  fallback: halve
+  order: 41
+  conflicts: []
+  notes: 推完整体可能变响或变小，链尾的还原电平会补。
+  source: r12 第 3.8、7 节（正负 2–4 dB）
+  status: assumption
+
+- id: VOC.ride.follow-band
+  name: 跟着伴奏骑行
+  what: 伴奏变大时人声跟着往上推，变小时往下收，保持差距
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: vocal_rider
+  params:
+    target: {value: follow, choices: [median, fixed, follow]}
+    over_music_db: {value: 2, unit: dB, range: [0, 6]}
+    range_up_db: {value: 3, unit: dB, range: [1, 5]}
+    range_down_db: {value: 3, unit: dB, range: [1, 5]}
+    speed_db_s: {value: 6, unit: dB/s, range: [3, 12]}
+    window_ms: {value: 1500, unit: ms, range: [800, 3000]}
+    sensitivity_db: {value: -18, unit: dB, range: [-24, -12]}
+  key_from: music_bus
+  when: request
+  verify: {metric: vocal_to_inst_db, op: inside, value: [-1.5, 6.5], rule: vocal_level}
+  fallback: bypass
+  order: 92
+  conflicts: [VOC.ride.phrase]
+  notes: 放在还原电平之后。进来的伴奏也要是混音里的真实电平。
+  source: r12 第 3.8 节
+  status: assumption
+
+- id: VOC.comp.fast-peak
+  name: 快压接峰
+  what: 第一级：起音快、只抓冒头的峰，让第二级不被峰带着跑
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: compressor
+  params:
+    threshold_db: {value: -12, unit: dBFS, range: [-20, -6]}
+    ratio: {value: 4, unit: 无, range: [3, 8]}
+    knee_db: {value: 6, unit: dB, range: [2, 10]}
+    attack_ms: {value: 1.5, unit: ms, range: [0.5, 5]}
+    release_ms: {value: 60, unit: ms, range: [40, 120]}
+    detector: {value: peak, choices: [peak, rms]}
+    sc_hpf_hz: {value: 100, unit: Hz, range: [60, 150]}
+    range_db: {value: 6, unit: dB, range: [3, 10]}
+    lookahead_ms: {value: 1, unit: ms, range: [0, 3]}
+  presets:
+    catch: {threshold_db: -8, ratio: 8, attack_ms: 0.5, range_db: 4}
+    rap: {threshold_db: -14, ratio: 6, attack_ms: 1, release_ms: 45}
+  amount: [range_db]
+  when: {metric: crest_db, op: ">", value: 16, rule: vocal_crest}
+  verify: {metric: crest_db, op: <=, value: -0.8, basis: delta, also: [{metric: crest_db, op: ">", value: 8}, {metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 50
+  conflicts: []
+  notes: 阈值按 -18 LUFS 工作电平写。
+  source: "r12 第 3.5 节（4:1、0.5–3 毫秒、40–80 毫秒、峰上 3–4 dB）；r08 第 3.3 节 CP-05"
+  status: assumption
+
+- id: VOC.comp.slow-level
+  name: 慢压匀音量
+  what: 第二级：光电式慢压，平均压 2–3 dB，把字和字拉近
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, vocal_bus]
+  adapter: opto_leveler
+  params:
+    threshold_db: {value: -24, unit: dBFS, range: [-32, -16]}
+    ratio: {value: 2.5, unit: 无, range: [2, 4]}
+    knee_db: {value: 10, unit: dB, range: [6, 16]}
+    attack_ms: {value: 10, unit: ms, range: [5, 30]}
+    release_fast_ms: {value: 60, unit: ms, range: [40, 120]}
+    release_slow_ms: {value: 800, unit: ms, range: [400, 2000]}
+    rms_ms: {value: 40, unit: ms, range: [20, 80]}
+    range_db: {value: 6, unit: dB, range: [3, 8]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 7, also: [{metric: lra_lu, op: ">", value: 4.5}]}
+  skip_if:
+    - {metric: crest_db, op: <, value: 8, rule: vocal_overcomp}
+  recheck: [VOC.ride.phrase, VOC.ride.word]
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta, also: [{metric: crest_db, op: ">", value: 8}]}
+  fallback: halve
+  order: 55
+  conflicts: []
+  source: "r12 第 3.5 节（2–3:1，平均 2–3 dB）；r08 第 3.4 节 VX-07；触发线推定"
+  status: assumption
+
+- id: VOC.comp.parallel
+  name: 人声并联重压
+  what: 复制一份压扁的垫在下面，人声更实，峰值不再往上走
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  family: [pop, rap, edm, rock]
+  adapter: compressor
+  params:
+    threshold_db: {value: -36, unit: dBFS, range: [-44, -28]}
+    ratio: {value: 10, unit: 无, range: [6, 20]}
+    knee_db: {value: 4, unit: dB, range: [0, 8]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 5]}
+    release_ms: {value: 120, unit: ms, range: [60, 200]}
+    detector: {value: peak, choices: [peak, rms]}
+    range_db: {value: 18, unit: dB, range: [10, 24]}
+    auto_makeup: {value: true}
+    mix: {value: 0.25, unit: 无, range: [0.1, 0.4]}
+    lookahead_ms: {value: 2, unit: ms, range: [0, 5]}
+  amount: [mix]
+  when: {metric: momentary_spread_lu, op: ">", value: 8, also: [{metric: crest_db, op: ">", value: 11}, {metric: lra_lu, op: ">", value: 4}]}
+  recheck: [VOC.ride.phrase, VOC.ride.word, VOC.comp.fast-peak, VOC.comp.slow-level]
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta, also: [{metric: crest_db, op: <, value: 1, basis: delta}, {metric: noise_floor_dbfs, op: <, value: 6, basis: delta}]}
+  fallback: halve
+  order: 57
+  conflicts: [VOC.comp.upward]
+  ear: {question: 人声的密度, options: [更实了, 没变化, 憋得慌]}
+  notes: 和鼓的并联重压一样用峰值检测加前瞻：均方根检测会让字头漏过去再被自动补偿放大，本机主唱整首的峰均比涨了 2 dB。
+  source: "r12 第 3.7 节（8–20:1，压 10–15 dB，低 8–14 dB 混回）；r08 第 3.8 节 PL-01；触发线推定"
+  status: assumption
+
+- id: VOC.comp.upward
+  name: 抬起轻的字
+  what: 只把轻的字往上托，响的地方不碰
+  stage: vocal
+  roles: [lead_vocals]
+  family: [ballad, jazz_acoustic, rnb, cinematic]
+  adapter: upward_comp
+  params:
+    threshold_db: {value: -20, unit: dBFS, range: [-32, -14]}
+    ratio: {value: 2, unit: 无, range: [1.2, 2.5]}
+    max_boost_db: {value: 5, unit: dB, range: [2, 6]}
+    floor_db: {value: -48, unit: dBFS, range: [-60, -42]}
+    attack_ms: {value: 8, unit: ms, range: [3, 20]}
+    release_ms: {value: 200, unit: ms, range: [100, 400]}
+    rms_ms: {value: 30, unit: ms, range: [15, 60]}
+  amount: [max_boost_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 9, also: [{metric: lra_lu, op: ">", value: 4}]}
+  recheck: [VOC.ride.phrase, VOC.ride.word, VOC.comp.fast-peak, VOC.comp.slow-level]
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta, also: [{metric: breath_level_db, op: <, value: 3, basis: delta}]}
+  fallback: halve
+  order: 58
+  conflicts: []
+  notes: 气口也会被抬，先做 VOC.breath.tame。
+  source: r12 第 3.7 节；触发线推定
+  status: assumption
+
+- id: VOC.comp.backing
+  name: 和声压匀
+  what: 和声压得比主唱重，贴在后面当一层，不跳出来
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: compressor
+  params:
+    threshold_db: {value: -26, unit: dBFS, range: [-34, -18]}
+    ratio: {value: 3, unit: 无, range: [2, 5]}
+    knee_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 3, unit: ms, range: [1, 8]}
+    release_ms: {value: 100, unit: ms, range: [60, 200]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 15, unit: ms, range: [5, 30]}
+    sc_hpf_hz: {value: 120, unit: Hz, range: [80, 200]}
+    range_db: {value: 8, unit: dB, range: [4, 12]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 8, also: [{metric: lra_lu, op: ">", value: 5}]}
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 56
+  conflicts: []
+  source: "r08 第 3.3 节和声行（3:1、3–5 毫秒、100 毫秒、3–6 dB）；触发线推定"
+  status: assumption
+
+- id: VOC.env.articulate
+  name: 让字头清楚
+  what: 字头糊的时候把起音那几十毫秒抬一点
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: 2, unit: dB, range: [1, 4]}
+    sustain_db: {value: 0, unit: dB, range: [-2, 0]}
+    attack_ms: {value: 15, unit: ms, range: [8, 30]}
+    sustain_ms: {value: 200, unit: ms, range: [100, 400]}
+  amount: [attack_db]
+  when: {metric: transient_index_db, op: <, value: 1.5}
+  verify: {metric: transient_index_db, op: ">=", value: 0.1, basis: delta, also: [{metric: ess_to_vowel_db, op: <, value: 1.5, basis: delta}]}
+  fallback: halve
+  order: 59
+  conflicts: []
+  ear: {question: 咬字, options: [清楚了, 没变化, 爆破音太冲]}
+  source: r08 第 5.4 节；触发线推定（本机主唱 2.2）
+  status: assumption
+
+- id: VOC.eq.presence
+  name: 提临场
+  what: 人声被伴奏盖住、听不清字，2.5–4.5 kHz 宽宽地加一点
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: peak
+  params:
+    freq_hz: {value: 3500, unit: Hz, range: [2500, 4500]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 1, unit: 无, range: [0.7, 1.4]}
+  amount: [gain_db]
+  when: {metric: vocal_masked_ratio, op: ">", value: 0.4, rule: masking}
+  skip_if:
+    - {metric: band_presence_db, op: ">", value: -11}
+  verify: {metric: band_presence_db, op: ">=", value: 0.8, basis: delta, also: [{metric: vocal_masked_ratio, op: <=, value: -0.01, basis: delta}]}
+  fallback: halve
+  order: 60
+  conflicts: []
+  notes: 先让伴奏让位（BUS.music.duck-presence），还不够再提人声。
+  source: r08 第 3.4 节 VX-09（2–5 kHz、+2 到 +3、Q 1）；r12 第 3.4 节
+  status: assumption
+
+- id: VOC.eq.air
+  name: 加空气感
+  what: 人声偏暗，12 kHz 附近高架加一点
+  stage: vocal
+  roles: [lead_vocals, backing_vocals, vocal_bus]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 12000, unit: Hz, range: [9000, 14000]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_air_db, op: <, value: -22}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+    - {metric: hf_cutoff_hz, op: <, value: 16000}
+  verify: {metric: band_air_db, op: ">=", value: 0.8, basis: delta}
+  fallback: halve
+  order: 61
+  conflicts: [VOC.eq.bright-tame, VOC.eq.warm-tilt]
+  source: r12 第 3.4 节（12 kHz +2 到 +3，之后再去齿音）；触发线推定（本机主唱 -17.5，不需要）
+  status: assumption
+
+- id: VOC.eq.bright-tame
+  name: 收一点高频
+  what: 人声高频过亮、发硬，7 kHz 以上高架减一点
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals, vocal_bus]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 7000, unit: Hz, range: [5500, 9000]}
+    gain_db: {value: -2, unit: dB, range: [-3, -1]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_high_db, op: ">", value: -14}
+  verify: {metric: band_high_db, op: <=, value: -0.8, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 62
+  conflicts: []
+  source: r12 第 3.4、9.4 节（Suno 人声偏亮，7 kHz 高架 -2）；触发线推定（本机主唱 -18.2）
+  status: assumption
+
+- id: VOC.eq.warm-tilt
+  name: 整体往暖倾斜
+  what: 从低到高的斜度太平，听着薄而亮，绕 1 kHz 轻轻压高抬低
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, vocal_bus]
+  adapter: tilt
+  params:
+    pivot_hz: {value: 1000, unit: Hz, range: [650, 1500]}
+    gain_db: {value: -1.5, unit: dB, range: [-3, -0.5]}
+  amount: [gain_db]
+  when: {metric: spectral_tilt_db_oct, op: ">", value: -3}
+  verify: {metric: spectral_tilt_db_oct, op: <=, value: -0.1, basis: delta}
+  fallback: halve
+  order: 63
+  conflicts: []
+  source: r09 第 4.1 节的倾斜写法；触发线推定（本机主唱 -4.4）
+  status: assumption
+
+- id: VOC.dyneq.harsh
+  name: 压刺耳的 3 kHz
+  what: 喊到高音时 2.5–4.5 kHz 发硬，只在那时压
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 3200, unit: Hz, range: [2300, 4500]}
+    q: {value: 1.2, unit: 无, range: [0.8, 2]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -10, unit: dB, range: [-18, -4]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 3, unit: dB, range: [1.5, 5]}
+    attack_ms: {value: 4, unit: ms, range: [1, 10]}
+    release_ms: {value: 90, unit: ms, range: [50, 200]}
+  amount: [range_db]
+  when: {metric: band_presence_db, op: ">", value: -11.5}
+  verify: {metric: band_presence_db, op: <=, value: -0.3, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 64
+  conflicts: [VOC.eq.presence]
+  ear: {question: 高音那几句, options: [不刺了, 还刺, 变闷了]}
+  source: r08 第 3.2 节 EQ-09；r12 第 3.4 节；触发线推定（本机主唱 -14.5）
+  status: assumption
+
+- id: VOC.sat.tape
+  name: 人声轻磁带饱和
+  what: 加一点偶次谐波，声音更实，量以峰均比几乎不变为限
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals, vocal_bus]
+  adapter: saturate
+  params:
+    kind: {value: tape, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 12, unit: dB, range: [4, 16]}
+    mix: {value: 0.25, unit: 无, range: [0.1, 0.35]}
+    bias: {value: 0.15, unit: 无, range: [0, 0.3]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  presets:
+    tube: {kind: tube, drive_db: 8, mix: 0.15, bias: 0.25}
+  amount: [mix]
+  when: {metric: crest_db, op: ">", value: 11, also: [{metric: hf_ring_count, op: <=, value: 0}]}
+  verify: {metric: null_residual_db, op: inside, value: [-44, -14], also: [{metric: crest_db, op: ">", value: -2, basis: delta}, {metric: consonant_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 70
+  conflicts: []
+  ear: {question: 人声质感, options: [更实, 没变化, 发毛]}
+  source: "r12 第 3.6 节（湿 10–25%）；r08 第 3.7 节 ST-02、ST-05（有细线先清理再饱和）"
+  status: assumption
+
+- id: VOC.exciter.air
+  name: 用谐波补亮
+  what: 源里 15 kHz 以上没有东西，硬提高架没用，从中高频生成一点谐波
+  stage: vocal
+  roles: [lead_vocals, backing_vocals]
+  adapter: exciter
+  params:
+    freq_hz: {value: 6500, unit: Hz, range: [5000, 8000]}
+    amount_db: {value: -16, unit: dB, range: [-24, -12]}
+    drive_db: {value: 9, unit: dB, range: [4, 14]}
+    bias: {value: 0.3, unit: 无, range: [0.1, 0.5]}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [amount_db]
+  when: {metric: hf_cutoff_hz, op: <, value: 15000, rule: hf_missing}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_air_db, op: ">=", value: 0.5, basis: delta, also: [{metric: sibilance_ratio_db, op: <, value: 1.5, basis: delta}]}
+  fallback: halve
+  order: 71
+  conflicts: [REP.hf.extend, VOC.eq.air]
+  ear: {question: 人声亮度, options: [自然, 有沙沙声, 没变化]}
+  source: r12 第 3.6 节；r08 第 3.7 节 ST-04
+  status: assumption
+
+- id: VOC.double.adt
+  name: 做一层叠声
+  what: 复制出左右两份微微错开音高和时间，很轻地铺在主唱两边
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: doubler
+  params:
+    detune_cents: {value: 7, unit: cent, range: [4, 15]}
+    delay_ms: {value: 12, unit: ms, range: [8, 30]}
+    spread_ms: {value: 5, unit: ms, range: [2, 20]}
+    mode: {value: detune, choices: [detune, drift]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [150, 400]}
+    hf_cut_hz: {value: 7000, unit: Hz, range: [5000, 10000]}
+    level_db: {value: -14, unit: dB, range: [-22, -6]}
+    width: {value: 1, unit: 无, range: [0.3, 1]}
+  presets:
+    wide: {detune_cents: 9, delay_ms: 18, spread_ms: 12, level_db: -9}
+    thick: {mode: drift, detune_cents: 6, delay_ms: 22, spread_ms: 8, level_db: -8, width: 0.4}
+  amount: [level_db]
+  when: {metric: width_db, op: <, value: -25}
+  verify: {metric: width_db, op: ">=", value: 2, basis: delta, also: [{metric: mono_fold_loss_db, op: <, value: 0.6, basis: delta}]}
+  fallback: halve
+  order: 90
+  conflicts: []
+  ear: {question: 主唱两边, options: [更宽更厚, 没变化, 像两个人、糊字]}
+  source: r12 第 3.11 节（5–9 音分、10–20 毫秒、低 10–15 dB）；触发线推定（本机主唱 -12.9，已经有宽度）
+  status: assumption
+
+- id: VOC.stereo.lead-center
+  name: 主唱收回中间
+  what: 主唱自带的宽度太大，中间不实，收窄
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: ms_width
+  params:
+    width: {value: 0.6, unit: 无, range: [0.3, 0.85]}
+  when: {metric: width_db, op: ">", value: -8}
+  verify: {metric: width_db, op: <=, value: -2, basis: delta}
+  fallback: bypass
+  order: 88
+  conflicts: [VOC.double.adt]
+  source: r08 第 3.9 节 SW-01；触发线推定（本机主唱 -12.9）
+  status: assumption
+
+- id: VOC.stereo.backing-wide
+  name: 和声铺到两边
+  what: 和声挤在中间和主唱打架，用左右互补的频带铺开
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: stereoize
+  params:
+    width: {value: 0.5, unit: 无, range: [0.2, 0.8]}
+    method: {value: bands, choices: [bands, decorrelate]}
+    lf_mono_hz: {value: 250, unit: Hz, range: [150, 400]}
+    bands_per_octave: {value: 1.5, unit: 无, range: [1, 3]}
+  amount: [width]
+  when: {metric: width_db, op: <, value: -14}
+  skip_if:
+    - {metric: stereo_corr, op: <, value: 0.5}
+  verify: {metric: width_db, op: ">=", value: 1.5, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 2}]}
+  fallback: halve
+  order: 89
+  conflicts: []
+  source: r08 第 3.4 节 VX-12（声像 28–100）；r12 第 3.13 节；触发线推定（本机和声 -8.8，已经够宽）
+  status: assumption
+
+- id: VOC.eq.backing-mud
+  name: 和声减低中频
+  what: 几层人声叠在 275–450 Hz 会糊，窄一点减
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: peak
+  params:
+    freq_hz: {value: 350, unit: Hz, range: [275, 450]}
+    gain_db: {value: -3, unit: dB, range: [-5, -1.5]}
+    q: {value: 1.6, unit: 无, range: [1, 2.5]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: ">", value: -4}
+  verify: {metric: band_low_mid_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 24
+  conflicts: []
+  source: r08 第 3.2 节和声行（275–450 Hz、-3 dB、Q 2）；触发线推定（本机和声 -3.0）
+  status: assumption
+
+- id: VOC.eq.backing-dip
+  name: 和声给主唱让出临场
+  what: 和声太靠前时减 2–5 kHz，字留给主唱
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: peak
+  params:
+    freq_hz: {value: 3000, unit: Hz, range: [2200, 4500]}
+    gain_db: {value: -2, unit: dB, range: [-4, -1]}
+    q: {value: 0.9, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: bgv_to_lead_db, op: ">", value: -3}
+  verify: {metric: band_presence_db, op: <=, value: -0.8, basis: delta}
+  fallback: halve
+  order: 65
+  conflicts: []
+  source: r12 第 3.13 节；触发线推定（本机 -3.8）
+  status: assumption
+
+- id: VOC.eq.backing-air
+  name: 和声提一点高架
+  what: 和声闷在后面，6–8 kHz 以上轻轻提，像一层光
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 7500, unit: Hz, range: [6000, 10000]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_high_db, op: <, value: -22}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_high_db, op: ">=", value: 0.8, basis: delta}
+  fallback: halve
+  order: 66
+  conflicts: []
+  source: r08 第 3.2 节和声行（6.7 kHz 高架 +3）；触发线推定（本机和声 -18.4）
+  status: assumption
+
+- id: VOC.duck.backing-under-lead
+  name: 和声给主唱让路
+  what: 主唱唱的时候和声往下带 2 dB 左右，主唱停下来再回来
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: ducker
+  params:
+    threshold_db: {value: -30, unit: dBFS, range: [-40, -20]}
+    ratio: {value: 3, unit: 无, range: [2, 6]}
+    range_db: {value: 2.5, unit: dB, range: [1, 4]}
+    attack_ms: {value: 15, unit: ms, range: [5, 40]}
+    hold_ms: {value: 60, unit: ms, range: [20, 150]}
+    release_ms: {value: 250, unit: ms, range: [120, 500]}
+  amount: [range_db]
+  key_from: lead_vocals
+  when: {metric: bgv_to_lead_db, op: ">", value: 0, rule: bgv_level}
+  verify: {metric: bgv_to_lead_db, op: <=, value: -0.5, basis: delta}
+  fallback: halve
+  order: 93
+  conflicts: []
+  notes: 放在还原电平之后。
+  source: r12 第 3.13 节；r08 第 3.4 节 VX-12
+  status: assumption
+
+- id: VOC.level.lead
+  name: 主唱推子
+  what: 主唱对伴奏的响度差越出这个流派族的区间，推到区间内侧
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: gain
+  params:
+    gain_db: {value: 0, unit: dB, range: [-3, 3], from: {metric: vocal_to_inst_db, scale: -1, offset: edge}}
+  amount: [gain_db]
+  when: {metric: vocal_to_inst_db, op: outside, value: [-1.5, 6.5], rule: vocal_level}
+  skip_if:
+    - {metric: shared_db, op: ">", value: -6}
+  verify: {metric: vocal_to_inst_db, value: 2.5, by: 0.3, basis: toward, rule: vocal_level}
+  fallback: halve
+  order: 95
+  conflicts: []
+  ear: {question: 主唱和伴奏, options: [刚好, 主唱小, 主唱大]}
+  notes: 主唱和和声多半是同一个声音拆成两条时（shared_db 高于 -6）不单独推主唱，改看 VOC.level.vocal-bus。
+  source: r12 第 6、9.1 节；r08 第 3.4 节 VX-15、第 4.3 节
+  status: assumption
+
+- id: VOC.level.vocal-bus
+  name: 人声总线推子
+  what: 主唱加和声一起，对伴奏的响度差越出区间，整组推回区间内侧
+  stage: vocal
+  roles: [vocal_bus]
+  adapter: gain
+  params:
+    gain_db: {value: 0, unit: dB, range: [-3, 3], from: {metric: vocals_to_inst_db, scale: -1, offset: edge}}
+  amount: [gain_db]
+  when: {metric: vocals_to_inst_db, op: outside, value: [0, 8]}
+  verify: {metric: vocals_to_inst_db, value: 4, by: 0.3, basis: toward}
+  fallback: halve
+  order: 95
+  conflicts: []
+  ear: {question: 人声和伴奏, options: [刚好, 人声小, 人声大]}
+  source: r12 第 6 节；区间是主唱的区间整体上移 1.5，推定
+  status: assumption
+
+- id: VOC.level.section
+  name: 分段推主唱
+  what: 只有某几段主唱被盖住，只在那几段推 1–2 dB
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: none
+  tool: sp.py mix（段落推子，某一段主唱低于目标就做）；手工用 sp.py moves apply（gain）
+  params: {}
+  when: {metric: vocal_to_inst_db, op: <, value: -3, scope: section, rule: vocal_level_section}
+  verify: {metric: vocal_to_inst_db, op: ">=", value: 0.2, basis: delta}
+  fallback: bypass
+  order: 96
+  conflicts: []
+  ear: {question: 被盖住的那几段, options: [听清了, 还不清楚, 主唱突然变大]}
+  source: r08 第 3.11 节 AU-01、AU-02；阈值见 targets 的 vocal_level_section
+  status: assumption
+
+- id: VOC.align.backing
+  name: 和声对齐主唱
+  what: 和声的字头字尾和主唱差得多，按句子平移或伸缩对齐
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: none
+  tool: 没有命令：在 REAPER 里按句挪和声轨
+  params: {}
+  when: request
+  verify: {metric: pair_env_corr, op: ">=", value: 0.05, basis: delta}
+  fallback: revert
+  order: 12
+  conflicts: []
+  ear: {question: 和声的字头, options: [齐了, 还散, 齐过头、像复制的]}
+  source: r12 第 3.11 节
+  status: assumption
+
+- id: VOC.pan.stack
+  name: 和声左右摆位
+  what: 和声只有一堆在中间，分成左右几份摆开
+  stage: vocal
+  roles: [backing_vocals]
+  adapter: none
+  tool: sp.py mix --want VOC.pan.stack
+  params: {}
+  when: {metric: width_db, op: <, value: -20}
+  verify: {metric: width_db, op: ">=", value: 3, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 1.5}]}
+  fallback: bypass
+  order: 94
+  conflicts: [VOC.stereo.backing-wide]
+  source: r08 第 3.4 节 VX-12、第 3.9 节 SW-05；触发线推定
+  status: assumption
+
+- id: VOC.layer.harmony
+  name: 用主唱做一条和声
+  what: 副歌缺和声时，把主唱按调内三度或五度移一份，保住共振峰
+  stage: vocal
+  roles: [lead_vocals]
+  adapter: none
+  tool: sp.py vocal --make-harmony 3rd-above（按调内音级逐音移调；也可以在 mix-plan.yaml 的 harmony 里打开）
+  params: {}
+  needs: [key, scale]
+  when: request
+  verify: {metric: bgv_to_lead_db, op: inside, value: [-14, -3]}
+  fallback: revert
+  order: 97
+  conflicts: []
+  ear: {question: 加的和声, options: [像另一个人唱的, 听得出是机器, 不和谐]}
+  source: r12 第 3.12 节
+  status: assumption
+
+- id: VOC.fx.distort
+  name: 人声失真
+  what: 推进过载，带破碎的毛边；和干声混着用
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: saturate
+  params:
+    kind: {value: tube, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 18, unit: dB, range: [8, 30]}
+    mix: {value: 0.45, unit: 无, range: [0.15, 0.9]}
+    bias: {value: 0.25, unit: 无, range: [0, 0.5]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  presets:
+    edge: {drive_db: 12, mix: 0.25}
+    broken: {kind: softclip, drive_db: 28, mix: 0.85}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -25, also: [{metric: consonant_loss_db, op: <, value: 3}]}
+  fallback: halve
+  order: 72
+  conflicts: [VOC.sat.tape]
+  ear: {question: 失真, options: [正好, 不够, 听不清词]}
+  source: r12 第 3.6、6 节；r15 第 6 节 L8
+  status: assumption
+
+- id: VOC.fx.formant
+  name: 改喉咙大小
+  what: 音高不变，只移共振峰，像换了一副嗓子
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: formant_shift
+  params:
+    semitones: {value: -2, unit: 半音, range: [-4, 4]}
+  presets:
+    brighter: {semitones: 1.5}
+    deep: {semitones: -3.5}
+  when: request
+  verify: {metric: null_residual_db, op: ">", value: -20, also: [{metric: f0_median_hz, op: abs<=, value: 6, basis: delta}]}
+  fallback: revert
+  order: 13
+  conflicts: []
+  ear: {question: 嗓子, options: [像要的那种, 变化太小, 像卡通]}
+  source: r12 第 2.4 节
+  status: assumption
+
+- id: VOC.fx.pitch
+  name: 整条移调
+  what: 人声整体升高或降低几个半音，当效果层用
+  stage: vocal
+  roles: [lead_vocals, rap_vocal, backing_vocals]
+  adapter: pitch_shift
+  params:
+    semitones: {value: -4, unit: 半音, range: [-7, 7]}
+    method: {value: vocoder, choices: [vocoder, psola]}
+    formant_semitones: {value: -1, unit: 半音, range: [-4, 4]}
+  presets:
+    up: {semitones: 4, formant_semitones: 2}
+    chipmunk: {semitones: 7, formant_semitones: 4}
+  when: request
+  verify: {metric: f0_median_hz, op: "abs>", value: 8, basis: delta}
+  fallback: revert
+  order: 14
+  conflicts: []
+  notes: 主唱移调会和伴奏的调对不上，只当垫层，或者移八度内和谐的音程。
+  source: r12 第 2.4 节；r15 第 6 节 L10
+  status: assumption
+
+- id: VOC.fx.slowed
+  name: 降速降调的人声
+  what: 截出一句放慢，音高一起往下掉，叠在原位后面
+  stage: vocal
+  roles: [lead_vocals, rap_vocal]
+  adapter: none
+  tool: sp.py stretch（--from-bpm、--to-bpm，再配变调）
+  params: {}
+  when: request
+  verify: {metric: f0_median_hz, op: <=, value: -8, basis: delta}
+  fallback: revert
+  order: 98
+  conflicts: []
+  ear: {question: 放慢的那一句, options: [有味道, 太糊, 不搭]}
+  source: r15 第 6 节 L10
+  status: assumption

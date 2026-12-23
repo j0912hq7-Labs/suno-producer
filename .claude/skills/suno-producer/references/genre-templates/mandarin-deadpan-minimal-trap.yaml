@@ -1,0 +1,61 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/mandarin-deadpan-minimal-trap.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：华语冷幽默极简 Trap 说唱（念白主歌 + 停拍包袱 + 重 autotune 副歌）—— 全部数值为「待确认假设」。
+# 没有参考音频：BPM、调是按“慵懒念白加停拍包袱”这种演唱方式选的，不是从参考曲量来的。
+# 路线：全曲同一速度（140，half-time 70 的慵懒感）。包袱前的停拍写成短的 [Break - beat stops, ...] 段落；
+#       副歌只换唱法（重 autotune 的煽情旋律演唱）和密度（加暖 pad），不换流派、不换速度，所以不涉及 suno-prompting.md 第 6 节。
+id: mandarin-deadpan-minimal-trap
+label: 华语冷幽默极简 Trap 说唱
+status: assumption
+language: Mandarin
+bpm_default: 140
+bpm_range: [130, 150]
+time_signature: "4/4"
+target_duration_s: [75, 150]          # 念白说唱字数少，成品偏短，见 qc.duration_s
+structure: "Intro 念白 – Verse 1 – Break 停拍包袱 – Verse 2 – Break 停拍包袱 – Verse 3 – Verse 4 – Break 停拍耳语 – Chorus 重 autotune 演唱 – Outro 干脆收"
+harmony_hint: "G 小调；主歌只有 808 根音和一条拨弦铃声动机，副歌加暖 pad；只作提示词软约束"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/mandarin-deadpan-minimal-trap.md"
+instrumentation: [deep sparse 808 bass, dry finger snaps, plucked bell melody, warm synth pads]
+vocal: "普通话男声，偏低、略带鼻音；主歌慵懒、面无表情的念白式说唱；包袱处停拍后喊出、讽刺或快速耳语；副歌改成重 autotune 的煽情旋律演唱"
+harmony_vocals: "副歌可叠 autotune 和声；行尾括号里的语气词是应答层 ad-lib"
+prompt:
+  vocal: "Husky and slightly nasal Mandarin male baritone vocal, lazy deadpan talk-rap and spoken word"
+  genre: "Minimal Mandarin trap rap"
+  feel: "a laid-back half-time bounce"
+  instruments: "Deep sparse 808 bass entering after a bare intro, dry finger snaps and a lone plucked bell melody, warm pads swelling under the chorus"
+  mood: "Playful and cheeky, the beat cutting out before each punchline, then an over-the-top emotional sung chorus"
+  production: "Modern minimal production in a dead vocal booth with the rap dry and upfront, heavy autotune and wide stereo on the chorus vocal"
+  use_case: ""
+  house_suffix: ""
+  section_cues: {Intro: "spoken word, minimal beat", Verse: "conversational rap", Break: "beat stops, shouted", Chorus: "heavy autotune, emotional singing", Outro: "short, dead stop"}
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"              # 整首预计 2:00 以上
+  weirdness: 50
+  style_influence: 50
+  slider_range: {weirdness: [20, 40], style_influence: [50, 70]}   # 嘻哈一行，见 style-vocab/_common.md
+  # 下面的 style_box：A 档基线，B 档不得直接使用（2026-11-17）
+  style_box: "Husky and slightly nasal Mandarin male baritone vocal, lazy deadpan talk-rap and spoken word. Minimal Mandarin trap rap at 140 BPM in G minor with a laid-back half-time bounce. Deep sparse 808 bass entering after a bare intro, dry finger snaps and a lone plucked bell melody, warm pads swelling under the chorus. Playful and cheeky, the beat cutting out before each punchline, then an over-the-top emotional sung chorus. Modern minimal production in a dead vocal booth with the rap dry and upfront, heavy autotune and wide stereo on the chorus vocal."
+  exclude: [female vocals, EDM drop, hi-hat rolls, long intro]
+  exclude_candidates: [gang vocals, choir, live drums, orchestral strings, distorted guitar]   # 不要排除 autotune：副歌要它
+references: []                # 没有参考音频；每首歌的参考写在 brief 第 4 节
+evidence:                     # 每次实测后追加 {date, clip, worked, failed}
+  - clip: "一轮验证生成（v6，Max Mode On，Variety Off，50/50）；只有一个提示词，还不够改 status"
+    worked: "写成短的 [Break - beat stops, ...] 段落时停拍做得出来：底鼓与 808 掉 40–56 dB，持续 0.9–1.5 秒；[Spoken] 标出的短喊词、停拍后面的短词会唱出来；副歌写两遍就唱两遍；速度落在 140 BPM"
+    failed: "耳语句的停拍可能从后半句才开始；停拍后的短词后面可能空出几秒没有人声；240 字左右的歌词成品约 1:20，按字数估时长要偏短估；Suno 分轨结尾约 30 毫秒有边缘杂音，伴奏版要做结尾淡出"
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [4.0, 12.0]         # 停拍、念白和副歌之间落差大
+  duration_s: [70.0, 180.0]   # 约 240 字的歌词成品在 1:20 上下，下限放到 70 秒
+  internal_silence_max_s: 3.5 # 本流派的停拍包袱是设计，伴奏版在停拍处会静音两三秒（完整版那里有人声）。
+                              # 3.5 s 约等于 140 BPM 下两小节；更长的静音仍判否决。完整版同样用这个值，要靠试听兜底
+  bpm: [65, 150]              # 估计值可能落在 half-time 70 或 140
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 150.0

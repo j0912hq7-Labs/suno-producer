@@ -1,0 +1,32 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: dark-edm-cover-remix
+label: 暗黑 EDM DJ Remix（Cover 通道）
+kind: template
+sources: [genre-templates/dark-edm-cover-remix.yaml, creative/genre-identity/dark-edm-cover-remix.md]
+legacy_template: dark-edm-cover-remix
+identity:
+  - {need: 原曲旋律还在（Cover 保旋律和段落）, any_of: [F.whole.reworked-cover, X.relation.vocal-double, M.hook.instrument-motif]}
+  - {need: 约 140 BPM 的暗色电子低频（滚动贝斯或 wobble）推着走, any_of: [R.bass.psy-rolling, T.synth.wobble-bass, T.synth.growl-bass, T.synth.reese]}
+  - {need: drop 段有一件器乐主角（失真管风琴、民乐 lead、合成器）, any_of: [T.inst.pipe-organ, T.inst.erhu, T.inst.suona, T.gear.tb-303, M.hook.instrument-motif]}
+gravity:
+  - 滑成通用 dubstep 或 big room（旋律被 drop 吃掉）
+  - Cover 跑回原曲的编曲，只换了音色
+gravity_atoms: [T.synth.big-room-lead, F.unit.drop-as-chorus, X.entry.drop-repeat, E.contour.ramp, V.stack.chorus-goes-group]
+taboo_in_exclude: [bass, synth, drop, EDM, dark]
+tempo_band: [136, 145]
+meter_feel: straight（4/4，十六分滚动低音推着走；Cover 沿用原曲的拍感）
+typical_extra: {}
+reconstruct:
+  - {phrase: "rolling psy bass or growl wobble bass", atoms: [R.bass.psy-rolling, T.synth.growl-bass, T.synth.wobble-bass]}
+  - {phrase: "acid 303", atoms: [T.gear.tb-303]}
+  - {phrase: "distorted church organ", atoms: [T.inst.pipe-organ, P.texture.saturated-edge]}
+  - {phrase: "supersaw risers", atoms: [T.synth.supersaw, T.sfx.white-noise-riser]}
+  - {phrase: "erhu", atoms: [T.inst.erhu]}
+  - {phrase: "suona", atoms: [T.inst.suona]}
+  - {phrase: "chopped chant vocal stabs", atoms: [T.proc.pitched-vocal-chops, V.delivery.chanting]}
+  - {phrase: "occult monk choir", atoms: [V.stack.male-chant-choir, V.delivery.plainchant]}
+evidence: []
+notes: >-
+  Cover 沿用上传音频的旋律和段落结构（suno-prompting.md 第 5 节），Style 只写一个声音世界；音步沿用原曲，新加的段落随原曲的句长。
+  四角色惯用：铺底＝暗色 pad 或管风琴；律动＝滚动贝斯加底鼓；抬副歌＝supersaw 上扬或一件民乐 lead（二胡、唢呐），二选一；应答＝人声切片 stab。
+  AI 默认跑偏另有 P2：dark / evil / sinister 同义词堆（不是原子）。模板没有 style_box，重建只覆盖乐器表。

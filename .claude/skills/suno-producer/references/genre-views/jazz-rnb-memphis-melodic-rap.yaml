@@ -1,0 +1,40 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: jazz-rnb-memphis-melodic-rap
+label: 爵士 R&B 转孟菲斯旋律说唱
+kind: template
+sources: [genre-templates/jazz-rnb-memphis-melodic-rap.yaml, creative/genre-identity/jazz-rnb-memphis-melodic-rap.md]
+legacy_template: jazz-rnb-memphis-melodic-rap
+identity:
+- need: 前半是爵士 R&B：电钢的扩展和弦、低音提琴、鼓刷，人声在拍子后面
+  any_of: [T.inst.rhodes, H.color.min9-stack, T.inst.upright-bass, T.artic.brushed-drums, V.timing.behind-beat]
+- need: 后半是孟菲斯：牛铃、三连音 hi-hat、失真 808
+  any_of: [R.perc.offbeat-cowbell, T.inst.cowbell, R.kit.hihat-rolls, T.proc.distorted-808]
+- need: 全曲一个速度（72 的半速对 144），切换不变速
+  any_of: [R.tempo.half-double-switch, F.transition.beat-switch]
+gravity: [前半只写 jazz 会被平均成 smooth jazz 或 lounge, 后半写多了 emo 会滑成通用 emo trap，牛铃和三连音丢掉]
+gravity_atoms: [T.inst.alto-sax, P.texture.radio-polish, V.flow.half-sung, V.fx.autotune-hard, R.micro.quantized-grid, L.meter.uniform-lines, X.entry.identical-choruses]
+taboo_in_exclude: [jazz, brushed drums, Rhodes, '808', cowbell]
+tempo_band: [66, 78]
+meter_feel: 前半 swing、拍后（鼓刷、低音提琴）；后半 half-time 孟菲斯（三连音 hi-hat）；全曲同一个速度
+typical_extra: {}
+reconstruct:
+- phrase: warm electric piano
+  atoms: [T.inst.rhodes, H.color.min9-stack]
+- phrase: upright bass
+  atoms: [T.inst.upright-bass]
+- phrase: brushed drums
+  atoms: [T.artic.brushed-drums]
+- phrase: muted trumpet
+  atoms: [T.inst.muted-trumpet]
+- phrase: sad jazz piano loop
+  atoms: [T.proc.piano-loop, H.color.min9-stack, H.mode.minor]
+- phrase: distorted 808 bass
+  atoms: [T.proc.distorted-808, T.inst.808-bass]
+- phrase: memphis cowbell
+  atoms: [R.perc.offbeat-cowbell, T.inst.cowbell]
+- phrase: triplet hi-hats
+  atoms: [R.kit.hihat-rolls]
+- phrase: pitched soul vocal chops
+  atoms: [T.proc.pitched-vocal-chops, T.proc.chopped-sample]
+evidence: []
+notes: 音步：前半错落（爵士句长本来就不齐，写成四句等长就成了流行模具）；后半说唱密度高，每小节韵数要变（V.flow.rhyme-count-switch）。 四角色惯用：铺底＝电钢；律动＝前半低音提琴加鼓刷，后半 808 加牛铃；抬副歌＝一句弱音小号；应答＝小号短句或灵魂乐人声切片。 模板 bpm_range 66–78 是半速读数；后半孟菲斯段体感约 144（R.tempo.half-double-switch）。AI 默认跑偏另有 P2：sad / emo 同义词堆（不是原子）。

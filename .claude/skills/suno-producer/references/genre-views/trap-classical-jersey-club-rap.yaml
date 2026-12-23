@@ -1,0 +1,35 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: trap-classical-jersey-club-rap
+label: 古典 Trap × Jersey Club 殿堂说唱
+kind: template
+sources: [genre-templates/trap-classical-jersey-club-rap.yaml, creative/genre-identity/trap-classical-jersey-club-rap.md]
+legacy_template: trap-classical-jersey-club-rap
+identity:
+  - {need: 管风琴或巴洛克弦乐的固定音型压在半速 808 上, any_of: [T.inst.pipe-organ, T.artic.low-string-ostinato, T.artic.staccato-strings, R.kit.hybrid-orchestral-pulse]}
+  - {need: 有一段 Jersey club 的五下底鼓 bounce, any_of: [R.kit.jersey-bounce, F.transition.beat-switch]}
+  - {need: 推销员式的口语说唱, any_of: [V.flow.talk-rap, V.projection.conversational, V.flow.on-top]}
+gravity:
+  - 古典写多了滑成预告片 epic
+  - Jersey 段被 trap 吞掉，全曲只剩一种律动
+gravity_atoms: [T.sfx.sub-boom-impacts, T.ensemble.full-orchestra, R.kit.same-kit-throughout, X.density.static-lineup, V.stack.chorus-goes-group]
+taboo_in_exclude: [organ, strings, harpsichord, "808", Jersey club, choir]
+tempo_band: [134, 146]
+meter_feel: half-time trap，Jersey 段换五下底鼓 bounce；同一个 140 BPM
+typical_extra: {}
+reconstruct:
+  - {phrase: "cathedral pipe organ", atoms: [T.inst.pipe-organ, P.space.cathedral]}
+  - {phrase: "baroque string ostinato", atoms: [T.artic.low-string-ostinato, T.artic.staccato-strings, H.prog.baroque-descent]}
+  - {phrase: "harpsichord", atoms: [T.inst.harpsichord]}
+  - {phrase: "operatic choir", atoms: [V.stack.massed-choir, V.delivery.operatic]}
+  - {phrase: "timpani", atoms: [T.inst.timpani]}
+  - {phrase: "brass fanfare", atoms: [T.artic.brass-fanfare]}
+  - {phrase: "808 bass", atoms: [T.inst.808-bass]}
+  - {phrase: "trap hi-hat rolls", atoms: [R.kit.hihat-rolls, R.kit.trap-half-time]}
+  - {phrase: "jersey club five-kick pattern", atoms: [R.kit.jersey-bounce]}
+  - {phrase: "chopped vocal stabs", atoms: [T.proc.pitched-vocal-chops]}
+evidence: []
+notes: >-
+  人声优先用用户本人的 Voices，性别和音域不写进 Style；普通话说唱，韩语短句点缀（一段一种语言）。
+  音步错落，说唱为主；hook 短。
+  四角色惯用：铺底＝管风琴；律动＝808 加 hi-hat，Jersey 段换五下底鼓；抬副歌＝古典合唱（不叠同一人声）；应答＝羽管键琴或人声切片。
+  和声中心是小调的巴洛克式下行（H.prog.baroque-descent、H.mode.harmonic-minor）。AI 默认跑偏另有 P1：epic（不是原子）。

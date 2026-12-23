@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: rebetiko
+label: 雷贝蒂卡（rebetiko）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: bouzouki 和人声互相应答
+    any_of: [T.inst.bouzouki, X.answer.gap-answer]
+  - need: 生糙、沙哑、有生活痕迹的人声，带调式花腔
+    any_of: [V.phonation.raw, V.timbre.raspy, V.timbre.weathered]
+  - need: zeibekiko 的 9/8 或 hasapiko 的 2/4 舞曲拍
+    any_of: [R.meter.9-8-aksak, R.meter.two-beat-feel]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [bouzouki, baglamas, nylon guitar, violin]
+tempo_band: [60, 140]
+meter_feel: 9/8（zeibekiko，慢、沉、内省）或 2/4（hasapiko）；tsifteteli 是肚皮舞拍子
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: balkan, weight: 0.6}
+  - {from: middle-eastern, weight: 0.5, dims: [H, M, R, X]}
+  - {from: folk-acoustic, weight: 0.5, dims: [X, F, E, V, P]}
+  - {from: blues, weight: 0.4, dims: [F, E, V, L]}
+  - {from: flamenco, weight: 0.4, dims: [H, M, V]}
+  - {from: pop, weight: 0.4, dims: [F, E]}
+evidence: []
+notes: 来源没写邻近滑坡。1920 到 1950 年代小录音棚的原声录音：几乎不加处理，混响很少，乐器串音和房间声都在，声像窄。cultural_sensitivity 为 none。

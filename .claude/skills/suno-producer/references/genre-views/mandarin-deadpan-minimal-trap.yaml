@@ -1,0 +1,51 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: mandarin-deadpan-minimal-trap
+label: 华语冷幽默极简 Trap 说唱
+kind: template
+sources: [genre-templates/mandarin-deadpan-minimal-trap.yaml, creative/genre-identity/mandarin-deadpan-minimal-trap.md]
+legacy_template: mandarin-deadpan-minimal-trap
+identity:
+  - {need: 极简：808 根音、一条拨弦铃声动机、干响指，主歌几乎没有别的, any_of: [H.static.implied-by-root, T.inst.808-bass, T.inst.bell-melody, R.perc.finger-snaps, X.density.two-layer]}
+  - {need: 慵懒、面无表情的念白式说唱, any_of: [V.delivery.deadpan, V.flow.talk-rap, V.phonation.speech-like, V.delivery.spoken-word]}
+  - {need: 包袱前停拍（beat 停下再进）, any_of: [F.break.measured-silence, V.flow.rest-after-punchline]}
+gravity:
+  - 加料会滑成满编 trap（hi-hat 滚奏、合成器铺满），冷幽默没了
+  - 写多了“搞笑”会滑成喊麦或 novelty 歌
+gravity_atoms: [R.kit.hihat-rolls, X.density.static-lineup, E.contour.ramp, R.micro.quantized-grid, V.delivery.uniform-intensity, V.stack.gang-vocals]
+taboo_in_exclude: ["808", autotune, spoken word, finger snaps]
+tempo_band: [130, 150]
+meter_feel: half-time（140 BPM 上的慵懒半速）
+typical_extra: {}
+reconstruct:
+  - {phrase: "husky and slightly nasal mandarin male baritone vocal", atoms: [V.timbre.husky, V.timbre.nasal, V.part.baritone]}
+  - {phrase: "lazy deadpan talk-rap and spoken word", atoms: [V.delivery.deadpan, V.flow.talk-rap, V.timing.laid-back, V.delivery.spoken-word]}
+  - {phrase: "minimal mandarin trap rap at 140 bpm in g minor with a laid-back half-time bounce", atoms: [R.kit.trap-half-time, R.tempo.drive-130-150, H.mode.minor, R.meter.half-time-feel, R.micro.behind-the-beat, X.density.two-layer]}
+  - {phrase: "deep sparse 808 bass entering after a bare intro", atoms: [T.inst.808-bass, H.static.implied-by-root, X.entry.mid-song-entry]}
+  - {phrase: "dry finger snaps and a lone plucked bell melody", atoms: [R.perc.finger-snaps, T.inst.bell-melody, M.hook.instrument-motif]}
+  - {phrase: "warm pads swelling under the chorus", atoms: [T.synth.warm-analog-pad, X.entry.chorus-only-lift]}
+  - {phrase: "playful and cheeky", atoms: [P.dyn.crisp-transients, F.break.measured-silence, V.delivery.deadpan], note: 情绪词；lexicon-mood 的 playful、cheeky 落到 crisp-transients，这首的俏皮主要靠停拍和面无表情的反差}
+  - {phrase: "the beat cutting out before each punchline", atoms: [F.break.measured-silence, V.flow.rest-after-punchline]}
+  - {phrase: "then an over-the-top emotional sung chorus", atoms: [V.delivery.belting, V.ornament.cry-breaks, E.contrast.sudden, F.whole.chorus-withheld]}
+  - {phrase: "modern minimal production in a dead vocal booth with the rap dry and upfront", atoms: [P.space.dry-small, V.fx.dry-exposed, P.space.vocal-forward]}
+  - {phrase: "heavy autotune and wide stereo on the chorus vocal", atoms: [V.fx.autotune-hard, P.stereo.doubled-wide-chorus]}
+  - {phrase: "minimal mandarin trap rap", atoms: [R.kit.trap-half-time, V.flow.rap-vocal, X.density.two-layer]}
+  - {phrase: "a laid-back half-time bounce", atoms: [R.meter.half-time-feel, R.micro.behind-the-beat]}
+  - {phrase: "deep sparse 808 bass", atoms: [T.inst.808-bass]}
+  - {phrase: "dry finger snaps", atoms: [R.perc.finger-snaps]}
+  - {phrase: "plucked bell melody", atoms: [T.inst.bell-melody]}
+  - {phrase: "warm synth pads", atoms: [T.synth.warm-analog-pad]}
+  - {phrase: "spoken word", atoms: [V.delivery.spoken-word, F.open.spoken-intro]}
+  - {phrase: "minimal beat", atoms: [X.density.two-layer, R.perc.sparse-percussion]}
+  - {phrase: "conversational rap", atoms: [V.flow.talk-rap, V.projection.conversational]}
+  - {phrase: "beat stops", atoms: [F.break.measured-silence]}
+  - {phrase: "shouted", atoms: [V.delivery.shouted]}
+  - {phrase: "heavy autotune", atoms: [V.fx.autotune-hard]}
+  - {phrase: "emotional singing", atoms: [V.delivery.belting, V.ornament.cry-breaks]}
+  - {phrase: "short", atoms: [F.close.dead-stop, M.phrase.end-clipped], note: 尾奏段落提示“short, dead stop”的前半}
+  - {phrase: "dead stop", atoms: [F.close.dead-stop]}
+evidence:
+  - {source: 模板 evidence（一轮验证生成，v6）, note: 停拍段落做得出来，速度落在 140 BPM；身份三条没有逐条做过听题}
+notes: >-
+  音步错落：说唱主歌行长不等；副歌短而齐，改成旋律演唱（V.delivery.uniform-intensity 是滑坡：念白和副歌同一强度，反差就是笑点）。
+  四角色惯用：铺底＝只在副歌进来的暖 pad（主歌没有铺底本身就是身份）；律动＝808 加响指；抬副歌＝pad 加 autotune 和声；应答＝铃声动机，放在包袱之后。
+  停拍包袱会碰到 QC 的 internal_silence_max_s，模板已放宽到 3.5 秒。AI 默认跑偏另有 P5：参数词（不是原子）。

@@ -1,0 +1,26 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: rock
+label: 摇滚
+kind: genre
+sources: [style-vocab/rock.md, creative/genre-identity/rock.md]
+identity:
+  - {need: 失真电吉他的 riff 或强力和弦, any_of: [T.artic.power-chords, T.proc.high-gain-wall, T.proc.crunch-overdrive, T.proc.fuzz-guitar, M.hook.instrument-motif]}
+  - {need: 真鼓组，军鼓反拍有冲击, any_of: [R.kit.backbeat-live, T.inst.live-drums, T.artic.rimshot-snare]}
+  - {need: 贝斯跟底鼓咬紧, any_of: [X.relation.bass-kick-lock, R.micro.pocket-locked, R.bass.driving-eighths]}
+gravity:
+  - 滑成抛光的 pop-rock（吉他缩到背景、鼓变电子）
+  - 写多了 heavy 会滑成金属
+  - 来源称 v6 在摇滚里人声容易漂向通用音色（suno-prompting.md 第 5 节，社区）
+gravity_atoms: [P.texture.radio-polish, T.inst.programmed-drums, V.timbre.generic-pop, R.kit.double-kick, R.accent.breakdown-chug, V.phonation.screamed, E.contour.ramp, F.unit.instrumental-solo]
+taboo_in_exclude: [electric guitar, distorted guitar, live drums, drums, guitar solo]
+tempo_band: [90, 140]
+meter_feel: straight 4/4，军鼓落 2、4 拍；half-time 和 shuffle 也常见
+typical_extra: {}
+evidence: []
+notes: >-
+  速度带取词库来源笔记的中心：中速 90–120、推进 120–140；抒情 power ballad 60–80、朋克 150–200 在带外，按子流派另看。
+  音步：对称为主；朋克更短更密。
+  四角色惯用：铺底＝节奏吉他强力和弦（或管风琴）；律动＝鼓加贝斯咬紧；抬副歌＝第二把吉他叠奏或开镲；应答＝主音吉他的短句，只在句间。
+  AI 默认跑偏：V1 通用人声（V.timbre.generic-pop）、P1 anthemic、每首都给吉他独奏（F.unit.instrumental-solo）、A2 一路上升（E.contour.ramp）。
+  主歌安静副歌响（E.contrast.quiet-loud）在 grunge、alt-rock 里是身份，不算 A3，但要写明是有意的。
+  Exclude 禁区里 guitar solo 只在用到独奏时才算。

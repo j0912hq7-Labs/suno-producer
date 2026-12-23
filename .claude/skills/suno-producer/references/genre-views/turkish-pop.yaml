@@ -1,0 +1,26 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: turkish-pop
+label: 土耳其流行
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 一件土耳其民间乐器当质感层（saz、ney、kanun）
+    any_of: [T.inst.baglama-saz, T.inst.ney, T.inst.qanun]
+  - need: 铺满的弦乐
+    any_of: [T.inst.string-section, T.artic.string-swells]
+  - need: 带 makam 小转音和滑音的人声，但不做满古典装饰
+    any_of: [V.ornament.maqam-melisma, V.ornament.slides]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [saz, baglama, ney, kanun, strings]
+tempo_band: [60, 150]
+meter_feel: straight 4/4 为主，偶尔 9/8 aksak
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: pop, weight: 0.55, dims: [H, M, X, F, E, V]}
+  - {from: middle-eastern, weight: 0.6}
+  - {from: ottoman-classical, weight: 0.6}
+  - {from: dance-pop-house, weight: 0.45, dims: [R, T, F, E, P]}
+  - {from: balkan, weight: 0.4, dims: [M, R]}
+evidence: []
+notes: 来源没写邻近滑坡。合成器和程序鼓为底，saz、ney 出现时当质感层混在后面。fits_mandarin 为 partly：转音会和华语咬字冲突，只借乐器。cultural_sensitivity 为 none。

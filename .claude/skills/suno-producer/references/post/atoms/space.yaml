@@ -1,0 +1,563 @@
+# 后期原子：空间（stage: space）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: SPC.room.glue
+  name: 公用短房间
+  what: 一个小房间给大家都送一点，几条轨像在同一个屋里
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: room, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 0.6, unit: s, range: [0.3, 1]}
+    predelay_ms: {value: 5, unit: ms, range: [0, 15]}
+    hf_damp: {value: 0.5, unit: 无, range: [0.3, 0.8]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [180, 400]}
+    hf_cut_hz: {value: 8000, unit: Hz, range: [6000, 10000]}
+    width: {value: 1, unit: 无, range: [0.6, 1.2]}
+    early_level: {value: 0, unit: dB, range: [-6, 4]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    drum: {decay_s: 0.8, predelay_ms: 12, hf_cut_hz: 9000}
+    tight: {decay_s: 0.35, predelay_ms: 0}
+  when: always
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 10
+  conflicts: []
+  ear: {question: 几件乐器, options: [像在一个房间里, 没变化, 变远了]}
+  source: r08 第 3.10 节 RV-01、RV-02、第 3.5 节 DR-04
+  status: assumption
+
+- id: SPC.plate.vocal
+  name: 人声板式
+  what: 短而亮的板式，预延迟把主唱留在前面
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: plate, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 1.6, unit: s, range: [0.8, 2.6]}
+    predelay_ms: {value: 30, unit: ms, range: [15, 60]}
+    hf_damp: {value: 0.5, unit: 无, range: [0.3, 0.8]}
+    lf_cut_hz: {value: 220, unit: Hz, range: [180, 400]}
+    hf_cut_hz: {value: 9000, unit: Hz, range: [6000, 11000]}
+    width: {value: 1, unit: 无, range: [0, 1.2]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    short: {decay_s: 0.9, predelay_ms: 20}
+    long: {decay_s: 2.4, predelay_ms: 45}
+    mono: {width: 0}
+  when: always
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 11
+  conflicts: []
+  ear: {question: 主唱的空间, options: [刚好, 太干, 太湿、退到后面了]}
+  source: r08 第 3.10 节 RV-04、RV-05、RV-13（主唱 1.6 秒、20–50 毫秒）；r12 第 4.1 节
+  status: assumption
+
+- id: SPC.hall.wide
+  name: 大厅
+  what: 长而宽的厅堂，给慢歌、弦乐和铺底
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: hall, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 2.6, unit: s, range: [1.8, 4]}
+    predelay_ms: {value: 35, unit: ms, range: [20, 80]}
+    hf_damp: {value: 0.55, unit: 无, range: [0.3, 0.8]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [180, 450]}
+    hf_cut_hz: {value: 8000, unit: Hz, range: [5000, 10000]}
+    width: {value: 1.1, unit: 无, range: [0.8, 1.3]}
+    early_level: {value: 0, unit: dB, range: [-12, 4]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    strings: {decay_s: 2.8, predelay_ms: 25}
+    stadium: {decay_s: 3.5, predelay_ms: 80, early_level: -6}
+  when: always
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 12
+  conflicts: []
+  ear: {question: 大厅感, options: [刚好, 听不出, 糊了]}
+  source: r08 第 3.10 节 RV-05、RV-13
+  status: assumption
+
+- id: SPC.chamber.mid
+  name: 混响室
+  what: 中等长度、偏暖，弦乐和老派人声常用
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: chamber, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 1.3, unit: s, range: [0.8, 2]}
+    predelay_ms: {value: 20, unit: ms, range: [5, 50]}
+    hf_damp: {value: 0.55, unit: 无, range: [0.3, 0.8]}
+    lf_cut_hz: {value: 220, unit: Hz, range: [180, 400]}
+    hf_cut_hz: {value: 7500, unit: Hz, range: [5000, 9000]}
+    width: {value: 0.9, unit: 无, range: [0.5, 1.2]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  when: always
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 13
+  conflicts: []
+  source: r08 第 3.10 节 RV-13
+  status: assumption
+
+- id: SPC.spring.retro
+  name: 弹簧
+  what: 老吉他音箱里的弹簧，有一点“叮”的弹跳
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: spring, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 1.6, unit: s, range: [0.8, 3]}
+    predelay_ms: {value: 5, unit: ms, range: [0, 20]}
+    hf_damp: {value: 0.5, unit: 无, range: [0.3, 0.8]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [180, 400]}
+    hf_cut_hz: {value: 5000, unit: Hz, range: [3500, 6500]}
+    width: {value: 0.3, unit: 无, range: [0, 0.8]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  when: request
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 14
+  conflicts: []
+  ear: {question: 弹簧, options: [像老音箱, 听不出, 太响]}
+  source: r15 第 6 节；r08 第 3.10 节 RV-13
+  status: assumption
+
+- id: SPC.long.cathedral
+  name: 很长的尾巴
+  what: 四秒以上的长混响，只给稀疏的段落
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: hall, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 5, unit: s, range: [3.5, 8]}
+    predelay_ms: {value: 60, unit: ms, range: [10, 120]}
+    hf_damp: {value: 0.6, unit: 无, range: [0.3, 0.85]}
+    lf_cut_hz: {value: 300, unit: Hz, range: [200, 500]}
+    hf_cut_hz: {value: 6500, unit: Hz, range: [4500, 8500]}
+    width: {value: 1.2, unit: 无, range: [0.9, 1.4]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    temple: {decay_s: 4, hf_damp: 0.7, hf_cut_hz: 5000}
+    stairwell: {kind: chamber, decay_s: 3.5, predelay_ms: 15, hf_damp: 0.35}
+  when: request
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 15
+  conflicts: []
+  ear: {question: 长尾, options: [有气势, 不够长, 盖住后面的词了]}
+  source: r15 第 6 节；r08 第 3.10 节 RV-05、RV-12
+  status: assumption
+
+- id: SPC.ir.custom
+  name: 用真实空间的冲激响应
+  what: 有合法来源的冲激响应文件时，用它代替合成的混响
+  stage: space
+  roles: [returns]
+  adapter: ir_reverb
+  use: return
+  params:
+    path: {value: ""}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+    predelay_ms: {value: 15, unit: ms, range: [0, 60]}
+    gain_db: {value: 0, unit: dB, range: [-12, 6]}
+    normalize: {value: true}
+    trim_onset: {value: true}
+    lf_cut_hz: {value: 220, unit: Hz, range: [150, 400]}
+    hf_cut_hz: {value: 9000, unit: Hz, range: [6000, 12000]}
+    max_s: {value: 6, unit: s, range: [1, 12]}
+  needs: [ir_path]
+  when: request
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 16
+  conflicts: []
+  notes: 冲激响应的采样率要和素材相同，不同就报错，不重采样。
+  source: r08 第 3.10 节；许可按文件自带的说明走
+  status: assumption
+
+- id: SPC.echo.sync
+  name: 同步延迟
+  what: 按拍子重复几下，越来越小越来越暗
+  stage: space
+  roles: [returns]
+  adapter: delay
+  use: return
+  params:
+    note: {value: "1/4"}
+    feedback: {value: 0.3, unit: 无, range: [0.1, 0.5]}
+    lf_cut_hz: {value: 300, unit: Hz, range: [200, 600]}
+    hf_cut_hz: {value: 4000, unit: Hz, range: [2500, 6000]}
+    spread_ms: {value: 0, unit: ms, range: [-20, 20]}
+    ping_pong: {value: false}
+    duck_db: {value: 6, unit: dB, range: [0, 10]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    quarter: {note: "1/4"}
+    dotted: {note: 1/8d, feedback: 0.35}
+    eighth: {note: "1/8", feedback: 0.25}
+    pingpong: {note: 1/8d, ping_pong: true, feedback: 0.4}
+  needs: [bpm]
+  when: always
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 20
+  conflicts: []
+  ear: {question: 回声, options: [刚好, 听不出, 抢词]}
+  source: r08 第 3.10 节 RV-09（滤到约 300 Hz–4 kHz、按音符长度）；r12 第 4.2 节
+  status: assumption
+
+- id: SPC.echo.slap
+  name: 单次短回声
+  what: 一百毫秒左右只弹一下，老摇滚和干人声常用
+  stage: space
+  roles: [returns]
+  adapter: slapback
+  use: return
+  params:
+    time_ms: {value: 110, unit: ms, range: [70, 150]}
+    spread_ms: {value: 0, unit: ms, range: [-15, 15]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [150, 500]}
+    hf_cut_hz: {value: 4500, unit: Hz, range: [3000, 6500]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    tight: {time_ms: 80}
+    wide: {time_ms: 95, spread_ms: 12}
+  when: always
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: pair_lag_ms, op: outside, value: [-60, 60]}, {metric: band_sub_db, op: <=, value: -6, basis: delta}]}
+  fallback: bypass
+  order: 21
+  conflicts: []
+  notes: "验收里的时间差要用 measure_pair(…, max_ms=250) 量，默认只找 100 毫秒以内。"
+  source: r08 第 3.10 节 RV-09；r12 第 4.2 节
+  status: assumption
+
+- id: SPC.echo.dub
+  name: 磁带回声
+  what: 反馈里带饱和和抖晃，越转越暗越糊
+  stage: space
+  roles: [returns]
+  adapter: tape_echo
+  use: return
+  params:
+    time_ms: {value: 320, unit: ms, range: [100, 900]}
+    note: {value: 1/8d}
+    feedback: {value: 0.55, unit: 无, range: [0.1, 0.8]}
+    drive_db: {value: 8, unit: dB, range: [3, 14]}
+    wow_cents: {value: 8, unit: cent, range: [3, 20]}
+    flutter_cents: {value: 3, unit: cent, range: [1, 8]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [150, 500]}
+    hf_cut_hz: {value: 3200, unit: Hz, range: [2000, 5000]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  presets:
+    rockabilly: {note: "", time_ms: 120, feedback: 0.15, drive_db: 5}
+  amount: [feedback]
+  needs: [bpm]
+  when: request
+  verify: {metric: pair_corr_zero, op: inside, value: [-0.2, 0.2], also: [{metric: band_sub_db, op: <=, value: -2, basis: delta}]}
+  fallback: halve
+  order: 22
+  conflicts: []
+  ear: {question: 磁带回声, options: [有味道, 太多, 不搭]}
+  source: r15 第 6 节；r12 第 4.2 节
+  status: assumption
+
+- id: SPC.echo.throw
+  name: 句尾甩一下
+  what: 只在句子最后一个字打开延迟发送，唱的时候不响
+  stage: space
+  roles: [returns]
+  adapter: none
+  tool: sp.py mix --want SPC.echo.throw（自动找副歌句尾）；指定哪一拍用 sp.py moves apply（throw）
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: gap_level_db, op: ">=", value: 1, basis: delta}
+  fallback: bypass
+  order: 23
+  conflicts: []
+  ear: {question: 句尾的回声, options: [刚好, 太多句都有, 听不见]}
+  source: r08 第 3.10 节 RV-11、第 3.11 节 AU-03
+  status: assumption
+
+- id: SPC.gate.return
+  name: 门限混响
+  what: 混响响到一半突然关掉，八十年代的大鼓声
+  stage: space
+  roles: [returns]
+  adapter: gate_expander
+  use: return
+  params:
+    threshold_db: {value: -30, unit: dBFS, range: [-42, -18]}
+    ratio: {value: 20, unit: 无, range: [10, 50]}
+    range_db: {value: 50, unit: dB, range: [30, 70]}
+    knee_db: {value: 2, unit: dB, range: [0, 6]}
+    attack_ms: {value: 0.5, unit: ms, range: [0, 3]}
+    hold_ms: {value: 180, unit: ms, range: [80, 300]}
+    release_ms: {value: 40, unit: ms, range: [15, 90]}
+    key: {value: sidechain, choices: [self, sidechain]}
+  key_from: drums
+  when: request
+  verify: {metric: reverb_tail_s, op: <=, value: -0.05, basis: delta}
+  fallback: bypass
+  order: 30
+  conflicts: []
+  ear: {question: 门限混响, options: [就是那个年代的感觉, 不够明显, 太假]}
+  notes: 放在鼓混响的后面，用干的鼓来开门。
+  source: r15 第 6 节；r13 第 4.5 节
+  status: assumption
+
+- id: SPC.send.deess
+  name: 送进混响前先去齿音
+  what: s 进了混响会拖成一片沙，发送路上先压一次
+  stage: space
+  roles: [returns]
+  adapter: deesser
+  use: return
+  params:
+    freq_lo: {value: 5000, unit: Hz, range: [4000, 7000]}
+    freq_hi: {value: 11000, unit: Hz, range: [9000, 14000]}
+    threshold_db: {value: -6, unit: dB, range: [-12, 0]}
+    ratio: {value: 6, unit: 无, range: [4, 10]}
+    max_reduction_db: {value: 9, unit: dB, range: [4, 12]}
+    attack_ms: {value: 0.5, unit: ms, range: [0.2, 3]}
+    release_ms: {value: 60, unit: ms, range: [30, 120]}
+    mode: {value: split, choices: [split, wide]}
+  amount: [max_reduction_db]
+  when: {metric: sibilance_ratio_db, op: ">", value: -18, of: source}
+  verify: {metric: band_high_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 3
+  conflicts: []
+  source: r08 第 3.10 节 RV-07；r12 第 4.1 节
+  status: assumption
+
+- id: SPC.send.soften
+  name: 送进混响前先磨掉起音
+  what: 尖的起音进了混响会“啪”一下，发送路上压低
+  stage: space
+  roles: [returns]
+  adapter: transient_shaper
+  use: return
+  params:
+    attack_db: {value: -5, unit: dB, range: [-9, -2]}
+    sustain_db: {value: 0, unit: dB, range: [0, 2]}
+    attack_ms: {value: 20, unit: ms, range: [10, 40]}
+    sustain_ms: {value: 250, unit: ms, range: [150, 500]}
+  amount: [attack_db]
+  when: {metric: transient_index_db, op: ">", value: 9, of: source}
+  verify: {metric: transient_index_db, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 4
+  conflicts: []
+  source: r08 第 3.10 节 RV-07
+  status: assumption
+
+- id: SPC.return.eq
+  name: 返回轨切两头
+  what: 混响里的低频和最亮的高频都不要，留中间
+  stage: space
+  roles: [returns]
+  adapter: eq
+  use: return
+  params:
+    bands: {value: [{type: hpf, freq: 200, slope: 12}, {type: lpf, freq: 10000, slope: 12}]}
+  presets:
+    narrow: {bands: [{type: hpf, freq: 600, slope: 12}, {type: lpf, freq: 6000, slope: 12}, {type: peak, freq: 2000, gain_db: -2, q: 0.9}]}
+  when: always
+  verify: {metric: band_sub_db, op: <=, value: -3, basis: delta, also: [{metric: band_air_db, op: <=, value: -1, basis: delta}]}
+  fallback: bypass
+  order: 40
+  conflicts: []
+  notes: 混响自己的 lf_cut 和 hf_cut 已经切过的，用 narrow 或不加。
+  source: r08 第 3.10 节 RV-03（高通 200、低通约 10 kHz；另有 600 Hz 和 6 kHz 的做法）
+  status: assumption
+
+- id: SPC.return.duck
+  name: 唱的时候混响退下去
+  what: 主唱在唱时返回轨往下带几 dB，句子停下来再浮上来
+  stage: space
+  roles: [returns]
+  adapter: ducker
+  use: return
+  params:
+    threshold_db: {value: -32, unit: dBFS, range: [-42, -22]}
+    ratio: {value: 4, unit: 无, range: [2, 8]}
+    range_db: {value: 4, unit: dB, range: [3, 6]}
+    attack_ms: {value: 15, unit: ms, range: [5, 40]}
+    hold_ms: {value: 40, unit: ms, range: [10, 120]}
+    release_ms: {value: 280, unit: ms, range: [200, 450]}
+  amount: [range_db]
+  key_from: lead_vocals
+  when: {metric: vocal_masked_ratio, op: ">", value: 0.25, of: mix}
+  verify: {metric: rms_dbfs, op: <=, value: -0.3, basis: delta}
+  fallback: halve
+  order: 50
+  conflicts: []
+  notes: 验收看的是返回轨自己的平均电平真的降了，也就是键控接对了；让得够不够，要看整曲里人声还埋不埋。
+  source: r08 第 3.10 节 RV-08（3–6 dB、200–400 毫秒）；触发线推定
+  status: assumption
+
+- id: SPC.return.warm
+  name: 返回轨加一点饱和
+  what: 混响太干净、粘不上干声，发送上轻轻推一下
+  stage: space
+  roles: [returns]
+  adapter: saturate
+  use: return
+  params:
+    kind: {value: tape, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 8, unit: dB, range: [4, 14]}
+    mix: {value: 0.4, unit: 无, range: [0.2, 0.6]}
+    bias: {value: 0.15, unit: 无, range: [0, 0.3]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: inside, value: [-40, -8]}
+  fallback: halve
+  order: 41
+  conflicts: []
+  source: r08 第 3.10 节 RV-16
+  status: assumption
+
+- id: SPC.return.mono
+  name: 混响收成单声道
+  what: 想让主唱靠前又有空间，人声混响用单声道
+  stage: space
+  roles: [returns]
+  adapter: ms_width
+  use: return
+  params:
+    width: {value: 0, unit: 无, range: [0, 0.4]}
+  when: request
+  verify: {metric: width_db, op: <=, value: -15}
+  fallback: bypass
+  order: 60
+  conflicts: []
+  source: r08 第 3.9 节 SW-08
+  status: assumption
+
+- id: SPC.return.widen
+  name: 混响推到两边
+  what: 干声在中间、混响在两边，中间不糊
+  stage: space
+  roles: [returns]
+  adapter: mid_side_gain
+  use: return
+  params:
+    mid_db: {value: -3, unit: dB, range: [-8, -1]}
+    side_db: {value: 1, unit: dB, range: [0, 3]}
+  amount: [mid_db, side_db]
+  when: request
+  verify: {metric: width_db, op: ">=", value: 1, basis: delta}
+  fallback: halve
+  order: 61
+  conflicts: [SPC.return.mono]
+  source: r08 第 3.9 节 SW-02；r13 第 4.5 节
+  status: assumption
+
+- id: SPC.insert.room
+  name: 直接套一个小房间
+  what: 太干、像贴在耳边的轨，直接混一点点短房间进去，不走发送
+  stage: space
+  roles: [stems]
+  adapter: reverb
+  params:
+    kind: {value: room, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 0.45, unit: s, range: [0.2, 0.8]}
+    predelay_ms: {value: 3, unit: ms, range: [0, 12]}
+    hf_damp: {value: 0.5, unit: 无, range: [0.3, 0.8]}
+    lf_cut_hz: {value: 250, unit: Hz, range: [150, 400]}
+    hf_cut_hz: {value: 7500, unit: Hz, range: [5000, 10000]}
+    width: {value: 1, unit: 无, range: [0.4, 1.2]}
+    mix: {value: 0.12, unit: 无, range: [0.04, 0.25]}
+  presets:
+    wood: {decay_s: 0.55, hf_damp: 0.7, mix: 0.12}
+    bedroom: {decay_s: 0.3, hf_damp: 0.65, mix: 0.1}
+    booth: {decay_s: 0.2, mix: 0.06}
+  amount: [mix]
+  when: request
+  verify: {metric: null_residual_db, op: inside, value: [-32, -8], also: [{metric: stereo_corr, op: <=, value: 0, basis: delta}, {metric: consonant_loss_db, op: <, value: 1.5}]}
+  fallback: halve
+  order: 70
+  conflicts: []
+  ear: {question: 房间感, options: [自然, 听不出, 像浴室]}
+  source: r15 第 6 节 L1；r08 第 3.10 节
+  status: assumption
+
+- id: SPC.rumble.body
+  name: 底鼓拖出来的轰隆
+  what: 把底鼓送进长混响，只留低频，再推一点失真，当低音用
+  stage: space
+  roles: [returns]
+  adapter: reverb
+  use: return
+  params:
+    kind: {value: hall, choices: [plate, room, hall, chamber, spring]}
+    decay_s: {value: 1.8, unit: s, range: [1, 3]}
+    predelay_ms: {value: 40, unit: ms, range: [10, 120]}
+    hf_damp: {value: 0.95, unit: 无, range: [0.8, 1]}
+    lf_cut_hz: {value: 35, unit: Hz, range: [25, 50]}
+    hf_cut_hz: {value: 160, unit: Hz, range: [110, 300]}
+    width: {value: 0, unit: 无, range: [0, 0.2]}
+    mix: {value: 1, unit: 无, range: [1, 1]}
+  when: request
+  verify: {metric: band_high_db, op: <=, value: -30, also: [{metric: low_corr, op: ">=", value: 0.9}]}
+  fallback: bypass
+  order: 17
+  conflicts: [SPC.return.eq]
+  ear: {question: 底鼓后面的轰隆, options: [有压迫感, 糊成一片, 听不出]}
+  notes: 后面接 BUS.duck.pump，用原底鼓压它，每一下才清楚。
+  source: r15 第 6 节
+  status: assumption
+
+- id: SPC.shimmer.octave
+  name: 混响里高八度的光
+  what: 混响的尾巴里叠一层高八度，越来越亮
+  stage: space
+  roles: [returns]
+  adapter: none
+  tool: 没有命令：在 REAPER 的混响发送上挂高八度移调
+  params: {}
+  when: request
+  verify: {metric: band_high_db, op: ">=", value: 2, basis: delta}
+  fallback: bypass
+  order: 18
+  conflicts: []
+  ear: {question: 闪光感, options: [好看, 听不出, 太假]}
+  source: r15 第 6 节
+  status: assumption
+
+- id: SPC.reverse.swell
+  name: 倒混响涌进来
+  what: 下一个字的混响倒着放在它前面，像被吸进来
+  stage: space
+  roles: [returns]
+  adapter: none
+  tool: sp.py moves apply（reverse_swell），落点写歌词那个字的位置
+  params: {}
+  when: request
+  verify: {metric: gap_level_db, op: ">=", value: 2, basis: delta}
+  fallback: revert
+  order: 19
+  conflicts: []
+  ear: {question: 倒混响, options: [接得上, 太早, 不需要]}
+  source: r15 第 6 节；r12 第 6 节
+  status: assumption

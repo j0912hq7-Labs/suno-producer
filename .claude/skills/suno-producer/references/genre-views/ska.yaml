@@ -1,0 +1,29 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: ska
+label: 斯卡（ska）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 吉他在每个反拍上闷音上扫（skank）
+    any_of: [R.accent.offbeat-skank, R.kit.skank-beat]
+  - need: 混音里靠前的小号、长号铜管
+    any_of: [T.ensemble.horn-section, T.inst.trumpet]
+  - need: 呼应与群唱，或有节奏的念白（toasting）
+    any_of: [V.role.call-response, V.flow.toasting]
+gravity:
+  - 整套律动会把歌拉成复古派对曲（来源 fits_korean）
+gravity_atoms: []
+taboo_in_exclude: [offbeat guitar, horns, trumpet, trombone]
+tempo_band: [110, 170]
+meter_feel: straight，重音在反拍；底鼓接近四踩、第 3 拍打鼓边
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: rocksteady, weight: 0.55}
+  - {from: reggae, weight: 0.6}
+  - {from: punk, weight: 0.5, dims: [H, M, F, E, V, P]}
+  - {from: pop-punk, weight: 0.5}
+  - {from: big-band, weight: 0.4, dims: [T, X]}
+  - {from: rock, weight: 0.4, dims: [M, F, E]}
+  - {from: pop, weight: 0.4, dims: [X, E]}
+evidence: []
+notes: 走动贝斯（R.bass.walking）和 organ skank 也是标志；比雷鬼快，也更直。fits_mandarin 为 partly：华语一字一拍，填词时要给反拍留空。cultural_sensitivity 为 none。

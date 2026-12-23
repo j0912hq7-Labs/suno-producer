@@ -1,0 +1,25 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: electronic
+label: 电子（house、techno、trance、DnB、dubstep、future bass、synthwave、festival EDM）
+kind: genre
+sources: [style-vocab/electronic.md]
+identity:
+  - need: 点名一种合成器音色，它本身就是子流派（acid house 必须写 303）
+    any_of: [T.gear.tb-303, T.synth.supersaw, T.synth.reese, T.synth.wobble-bass, T.synth.arpeggiator, T.synth.pluck]
+  - need: 一种机器鼓型，速度对准子流派（DnB 要写 breakbeat）
+    any_of: [R.kit.four-on-the-floor, R.kit.dnb-breakbeat, R.kit.garage-2-step, T.gear.tr-909]
+  - need: 段落靠积累和释放推进（build、drop 或 breakdown）
+    any_of: [F.whole.build-drop-arc, F.unit.breakdown-electronic, P.edit.filter-sweep, R.accent.snare-roll-build]
+gravity:
+  - 只写 EDM 得到音乐节填充曲
+  - BPM 写错会破坏子流派：DnB 写 128 就不再是 DnB
+  - DnB 不写 breakbeat 会回到四四拍
+  - 能量词互相冲突会糊（chill dubstep；暗黑 techno 写 melodic、uplifting、euphoric；deep house 写 hard、aggressive）
+  - 超过 10 个标签会稀释焦点
+gravity_atoms: []
+taboo_in_exclude: [synths, synth bass, electronic, drum machine]
+tempo_band: [80, 176]
+meter_feel: straight（house、techno、trance 四踩）；DnB、garage 是碎拍；dubstep、future bass 是半速感
+typical_extra: {}
+evidence: []
+notes: 速度来自词库 BPM 笔记——house 118–128，techno 128–135，trance 132–140，DnB 170–176，dubstep 140–150 半速，future bass 140–160 半速，synthwave 80–118（避开 150 以上），big room 126–132。来源的 Exclude 例子会排除 supersaws、vocal chops、pads、wobble、four-on-the-floor kick（按子流派），所以禁区只放大类词。

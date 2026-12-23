@@ -1,0 +1,523 @@
+# 后期原子：母带（stage: master）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: MST.prep.dc-subsonic
+  name: 母带前去次声
+  what: 20 Hz 以下全切，后面的限幅器才不会为听不见的东西让路
+  stage: master
+  roles: [mixbus, master]
+  adapter: hpf
+  params:
+    freq_hz: {value: 20, unit: Hz, range: [16, 28]}
+    slope_db_oct: {value: 24, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  when: {metric: subsonic_share_db, op: ">", value: -35}
+  verify: {metric: subsonic_share_db, op: <=, value: -2, basis: delta, also: [{metric: band_bass_db, op: abs<=, value: 0.3, basis: delta}]}
+  fallback: bypass
+  order: 5
+  conflicts: [PRE.hpf.subsonic]
+  source: r09 第 2.1 节第 1 步
+  status: assumption
+
+- id: MST.eq.band-sub
+  name: 次低频小修
+  what: 和这个流派族比，20–60 Hz 多了或少了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: low_shelf
+  params:
+    freq_hz: {value: 45, unit: Hz, range: [35, 60]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1], from: {metric: band_sub_dev_db, scale: -0.4}}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.9]}
+  amount: [gain_db]
+  when: {metric: band_sub_dev_db, op: outside, value: [-7, 6], rule: band.sub}
+  verify: {metric: band_sub_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 10
+  conflicts: []
+  source: r09 第 2.2 节（1 dB 上下为常态）；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-bass
+  name: 低频小修
+  what: 和这个流派族比，60–150 Hz 多了或少了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: peak
+  params:
+    freq_hz: {value: 95, unit: Hz, range: [70, 130]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_bass_dev_db, scale: -0.4}}
+    q: {value: 0.9, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_bass_dev_db, op: outside, value: [-5, 4], rule: band.bass}
+  verify: {metric: band_bass_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 11
+  conflicts: []
+  source: r09 第 2.2 节；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-low-mid
+  name: 低中频小修
+  what: 和这个流派族比，150–400 Hz 糊了或空了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: peak
+  params:
+    freq_hz: {value: 250, unit: Hz, range: [200, 350]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_low_mid_dev_db, scale: -0.4}}
+    q: {value: 0.9, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_dev_db, op: outside, value: [-4, 4], rule: band.low_mid}
+  verify: {metric: band_low_mid_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 12
+  conflicts: []
+  notes: 先回分轨上修（MUS.eq.mud），总线上只收尾。
+  source: r09 第 2.1 节第 2 步、第 2.2 节（300 Hz -1 dB）；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-mid
+  name: 中频小修
+  what: 和这个流派族比，400 Hz–1 kHz 偏了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: peak
+  params:
+    freq_hz: {value: 630, unit: Hz, range: [450, 900]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_mid_dev_db, scale: -0.4}}
+    q: {value: 0.9, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_mid_dev_db, op: outside, value: [-4, 4], rule: band.mid}
+  verify: {metric: band_mid_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 13
+  conflicts: []
+  source: r09 第 2.2 节；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-upper-mid
+  name: 上中频小修
+  what: 和这个流派族比，1–2 kHz 偏了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: peak
+  params:
+    freq_hz: {value: 1400, unit: Hz, range: [1000, 2000]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_upper_mid_dev_db, scale: -0.4}}
+    q: {value: 1, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_upper_mid_dev_db, op: outside, value: [-3.5, 3.5], rule: band.upper_mid}
+  verify: {metric: band_upper_mid_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 14
+  conflicts: []
+  source: r09 第 2.2 节；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-presence
+  name: 临场小修
+  what: 和这个流派族比，2–5 kHz 刺了或钝了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: peak
+  params:
+    freq_hz: {value: 3200, unit: Hz, range: [2300, 4500]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_presence_dev_db, scale: -0.4}}
+    q: {value: 0.9, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_presence_dev_db, op: outside, value: [-3.5, 3.5], rule: band.presence}
+  verify: {metric: band_presence_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 15
+  conflicts: []
+  source: r09 第 2.1 节第 2 步（3–4 kHz）、第 2.2 节；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-high
+  name: 高频小修
+  what: 和这个流派族比，5–10 kHz 偏了，只修回一小半
+  stage: master
+  roles: [mixbus, master]
+  adapter: peak
+  params:
+    freq_hz: {value: 7000, unit: Hz, range: [5500, 9000]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_high_dev_db, scale: -0.4}}
+    q: {value: 0.9, unit: 无, range: [0.6, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_high_dev_db, op: outside, value: [-4, 4], rule: band.high}
+  verify: {metric: band_high_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 16
+  conflicts: []
+  source: r09 第 2.2 节；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.band-air
+  name: 空气小修
+  what: 和这个流派族比，10–20 kHz 偏了，只修回一小半；源里本来没有就不提
+  stage: master
+  roles: [mixbus, master]
+  adapter: high_shelf
+  params:
+    freq_hz: {value: 11000, unit: Hz, range: [9000, 13000]}
+    gain_db: {value: 0, unit: dB, range: [-1.5, 1.5], from: {metric: band_air_dev_db, scale: -0.4}}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.8]}
+  amount: [gain_db]
+  when: {metric: band_air_dev_db, op: outside, value: [-6, 6], rule: band.air}
+  skip_if:
+    - {metric: hf_cutoff_hz, op: <, value: 15000, rule: hf_missing}
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_air_dev_db, value: 0, by: 0.2, basis: toward}
+  fallback: halve
+  order: 17
+  conflicts: []
+  source: r09 第 2.1 节第 8 步（10–12 kHz +1 dB）；目标见 targets 的 band_target
+  status: assumption
+
+- id: MST.eq.tilt
+  name: 整体倾斜
+  what: 从低到高的斜度明显偏了，绕 650 Hz 转半个 dB
+  stage: master
+  roles: [mixbus, master]
+  adapter: tilt
+  params:
+    pivot_hz: {value: 650, unit: Hz, range: [500, 900]}
+    gain_db: {value: 0, unit: dB, range: [-1, 1], from: {metric: spectral_tilt_db_oct, scale: -0.35, offset: -1.6}}
+  amount: [gain_db]
+  when: {metric: spectral_tilt_db_oct, op: outside, value: [-6, -3]}
+  verify: {metric: spectral_tilt_db_oct, value: -4.5, by: 0.02, basis: toward}
+  fallback: halve
+  order: 18
+  conflicts: []
+  notes: 各频带已经各修各的时，这一步通常不再触发。
+  source: r09 第 2.1 节（正负 0.5 dB、支点 650 Hz）、第 9 节；区间和换算推定（本机整曲 -5.28）
+  status: assumption
+
+- id: MST.dyn.deess
+  name: 整曲的轻去齿音
+  what: 没有分轨可修时，整曲上只压齿音那一带，量要很小
+  stage: master
+  roles: [mixbus, master]
+  adapter: deesser
+  params:
+    freq_lo: {value: 6000, unit: Hz, range: [5000, 7500]}
+    freq_hi: {value: 11000, unit: Hz, range: [9000, 14000]}
+    threshold_db: {value: 1, unit: dB, range: [-2, 6]}
+    ratio: {value: 3, unit: 无, range: [2, 4]}
+    max_reduction_db: {value: 2.5, unit: dB, range: [1, 3.5]}
+    attack_ms: {value: 1, unit: ms, range: [0.5, 3]}
+    release_ms: {value: 25, unit: ms, range: [20, 60]}
+    mode: {value: split, choices: [split, wide]}
+  amount: [max_reduction_db]
+  when: {metric: band_high_dev_db, op: ">", value: 3, also: [{metric: band_presence_dev_db, op: ">", value: -2}]}
+  verify: {metric: band_high_db, op: <=, value: -0.1, basis: delta, also: [{metric: crest_db, op: ">", value: -1, basis: delta}]}
+  fallback: halve
+  order: 20
+  conflicts: []
+  notes: 默认阈值放在整曲上会有三成多的时间在压（fx_core 自测记录），所以这里抬高了；有分轨就修主唱轨。
+  source: "r09 第 2.1 节第 3 步（6.5 kHz 正负 2 kHz、4:1、最多 3–4 dB）；触发线推定"
+  status: assumption
+
+- id: MST.dyn.harsh
+  name: 整曲压刺
+  what: 2.5–4 kHz 只在副歌刺，用动态的压 1–2 dB
+  stage: master
+  roles: [mixbus, master]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 3200, unit: Hz, range: [2500, 4500]}
+    q: {value: 1.2, unit: 无, range: [0.8, 2]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -12, unit: dB, range: [-18, -6]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 2, unit: 无, range: [1.5, 3]}
+    range_db: {value: 2, unit: dB, range: [1, 3]}
+    attack_ms: {value: 5, unit: ms, range: [2, 20]}
+    release_ms: {value: 100, unit: ms, range: [60, 200]}
+  amount: [range_db]
+  when: {metric: band_presence_dev_db, op: ">", value: 2.5}
+  verify: {metric: band_presence_db, op: <=, value: -0.1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 21
+  conflicts: [MST.eq.band-presence]
+  source: r09 第 4.5 节；r08 第 3.2 节 EQ-09；触发线推定
+  status: assumption
+
+- id: MST.dyn.low-band
+  name: 只压低频段
+  what: 低频忽大忽小带着整首晃，只在 120 Hz 以下轻压
+  stage: master
+  roles: [mixbus, master]
+  adapter: multiband_comp
+  params:
+    crossovers_hz: {value: [120]}
+    bands: {value: [{}, {ratio: 1}]}
+    threshold_db: {value: -20, unit: dBFS, range: [-32, -10], from: {metric: active_rms_dbfs, offset: -1}}
+    ratio: {value: 1.8, unit: 无, range: [1.5, 2.5]}
+    knee_db: {value: 6, unit: dB, range: [3, 10]}
+    attack_ms: {value: 40, unit: ms, range: [20, 80]}
+    release_ms: {value: 180, unit: ms, range: [100, 300]}
+    range_db: {value: 3, unit: dB, range: [2, 4]}
+  amount: [range_db]
+  when: {metric: band_bass_dev_db, op: ">", value: 2, also: [{metric: plr_db, op: ">", value: 12}]}
+  verify: {metric: crest_db, op: ">=", value: -1.5, basis: delta, also: [{metric: lra_lu, op: <=, value: 0.2, basis: delta}]}
+  fallback: halve
+  order: 22
+  conflicts: []
+  notes: bands 里第二段比率 1，不动。
+  source: r09 第 2.1 节第 6 步（低频松散时只开低段）；触发线推定
+  status: assumption
+
+- id: MST.dyn.multiband
+  name: 三段轻压
+  what: 动态太大、限幅器会很忙时，三段各压一点
+  stage: master
+  roles: [mixbus, master]
+  adapter: multiband_comp
+  params:
+    crossovers_hz: {value: [200, 5000]}
+    threshold_db: {value: -22, unit: dBFS, range: [-34, -12], from: {metric: active_rms_dbfs, offset: -4}}
+    ratio: {value: 1.5, unit: 无, range: [1.3, 2]}
+    knee_db: {value: 8, unit: dB, range: [4, 12]}
+    attack_ms: {value: 30, unit: ms, range: [20, 60]}
+    release_ms: {value: 150, unit: ms, range: [100, 300]}
+    range_db: {value: 3, unit: dB, range: [2, 4]}
+  amount: [range_db]
+  when: {metric: plr_db, op: ">", value: 15}
+  verify: {metric: lra_lu, op: <=, value: -0.1, basis: delta, also: [{metric: plr_db, op: <, value: 1.5, basis: delta}, {metric: psr_min_db, op: ">=", value: 7}]}
+  fallback: halve
+  order: 23
+  conflicts: [MST.dyn.low-band, MIX.comp.glue]
+  source: r09 第 2.1 节第 6 步、第 4.4 节；触发线推定（本机整曲 13.2）
+  status: assumption
+
+- id: MST.dyn.upward
+  name: 抬起轻的地方
+  what: 主歌的细节太小，只往上托轻的部分，响的不动
+  stage: master
+  roles: [mixbus, master]
+  adapter: upward_comp
+  params:
+    threshold_db: {value: -30, unit: dBFS, range: [-40, -20], from: {metric: active_rms_dbfs, offset: -8}}
+    ratio: {value: 1.3, unit: 无, range: [1.2, 1.6]}
+    max_boost_db: {value: 2, unit: dB, range: [1, 3]}
+    floor_db: {value: -55, unit: dBFS, range: [-65, -45]}
+    attack_ms: {value: 20, unit: ms, range: [10, 60]}
+    release_ms: {value: 300, unit: ms, range: [150, 600]}
+    rms_ms: {value: 50, unit: ms, range: [20, 120]}
+  amount: [max_boost_db]
+  when: {metric: lra_lu, op: ">", value: 11}
+  verify: {metric: lra_lu, op: <=, value: -0.1, basis: delta, also: [{metric: plr_db, op: ">=", value: -1.5, basis: delta}]}
+  fallback: halve
+  order: 24
+  conflicts: []
+  ear: {question: 主歌的细节, options: [听得见了, 没变化, 不够安静了]}
+  source: r09 第 2.1 节；r12 第 3.7 节；触发线推定
+  status: assumption
+
+- id: MST.exciter.air
+  name: 整曲补一点谐波亮度
+  what: 高频没有内容时提高架没用，从 5–8 kHz 生成很少的谐波
+  stage: master
+  roles: [mixbus, master]
+  adapter: exciter
+  params:
+    freq_hz: {value: 7000, unit: Hz, range: [5000, 9000]}
+    amount_db: {value: -18, unit: dB, range: [-28, -14]}
+    drive_db: {value: 8, unit: dB, range: [4, 12]}
+    bias: {value: 0.3, unit: 无, range: [0.1, 0.5]}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [amount_db]
+  when: {metric: hf_cutoff_hz, op: <, value: 15000, rule: hf_missing}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: band_air_db, op: ">=", value: 0.3, basis: delta, also: [{metric: below8k_diff_db, op: <=, value: -25}]}
+  fallback: halve
+  order: 26
+  conflicts: [MST.eq.band-air]
+  ear: {question: 整首的亮度, options: [自然, 有沙沙声, 没变化]}
+  source: r09 第 4.7 节；r13 第 4.2 节
+  status: assumption
+
+- id: MST.stereo.fold-band
+  name: 折单声道掉得最多的频段收窄
+  what: 某一段反相严重，只在侧声道上减那一段
+  stage: master
+  roles: [mixbus, master]
+  adapter: ms_eq
+  params:
+    side_peak_hz: {value: 300, unit: Hz, range: [80, 8000], from: {metric: mono_fold_worst_hz}}
+    side_peak_db: {value: -2.5, unit: dB, range: [-5, -1]}
+    side_peak_q: {value: 1, unit: 无, range: [0.6, 2]}
+    phase: {value: zero, choices: [zero, minimum]}
+  amount: [side_peak_db]
+  when: {metric: mono_fold_worst_db, op: ">", value: 3, rule: fold_band}
+  verify: {metric: mono_fold_worst_db, op: <=, value: -0.1, basis: delta}
+  fallback: halve
+  order: 30
+  conflicts: []
+  source: r18 第 3 节；r09 第 4.6 节
+  status: assumption
+
+- id: MST.stereo.width
+  name: 整体宽一点或窄一点
+  what: 按用户的听感把侧声道乘 0.9–1.2
+  stage: master
+  roles: [mixbus, master]
+  adapter: ms_width
+  params:
+    width: {value: 1.1, unit: 无, range: [0.5, 1.2]}
+  when: request
+  verify: {metric: mono_fold_loss_db, op: <=, value: 1.5, also: [{metric: low_corr, op: ">=", value: 0.9}]}
+  fallback: bypass
+  order: 31
+  conflicts: []
+  ear: {question: 宽度, options: [正好, 还想宽, 太散]}
+  source: r09 第 2.1 节第 9 步（0.9–1.2）
+  status: assumption
+
+- id: MST.clip.soft
+  name: 限幅前削掉最尖的几下
+  what: 到目标响度时限幅器要压 4 dB 以上，先削最多 1–1.5 dB
+  stage: master
+  roles: [mixbus, master]
+  adapter: clipper
+  params:
+    ceiling_db: {value: -4, unit: dBFS, range: [-16, -0.5], from: {metric: sample_peak_dbfs, offset: -1.5}}
+    knee: {value: 0.2, unit: 无, range: [0.1, 0.5]}
+    max_shave_db: {value: 1.2, unit: dB, range: [0.5, 1.5]}
+    drive_db: {value: 0, unit: dB, range: [0, 2]}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [max_shave_db]
+  when: {metric: plr_db, op: ">", value: 16}
+  skip_if:
+    - {metric: hf_ring_count, op: ">", value: 0}
+  verify: {metric: plr_db, op: <=, value: -0.3, basis: delta, also: [{metric: clip_longest_samples, op: <=, value: 8, basis: delta}]}
+  fallback: halve
+  order: 40
+  conflicts: []
+  ear: {question: 重击处, options: [一样有力, 软了, 有破音]}
+  notes: 目标 -14、天花板 -1 时，衰减大约等于 PLR 减 13。后面必须接 MST.limit.true-peak。
+  source: r09 第 2.1 节第 10 步、第 3.4 节（软削最多 1.5 dB，要的衰减不到 3 dB 不开）；触发线推定
+  status: assumption
+
+- id: MST.loud.target
+  name: 拉到目标响度
+  what: 整首拉到 -14 LUFS；会超的峰交给后面的真峰值限幅
+  stage: master
+  roles: [mixbus, master]
+  adapter: lufs_gain
+  params:
+    target_lufs: {value: -14, unit: LUFS, range: [-24, -8]}
+    to: {value: target, choices: [target, reference]}
+    max_boost_db: {value: 20, unit: dB, range: [6, 24]}
+    max_cut_db: {value: 20, unit: dB, range: [6, 30]}
+  presets:
+    dynamic: {target_lufs: -16}
+    club: {target_lufs: -9}
+    broadcast: {target_lufs: -23}
+  when: always
+  verify: {metric: lufs_i, op: inside, value: [-14.5, -13.5]}
+  fallback: revert
+  order: 50
+  conflicts: []
+  notes: 限幅会吃掉一点响度，差超过 0.2 LU 就补一次再限。club 档要用户点名，真峰值留到 -2 dBTP。
+  source: SKILL.md 铁律 12；r09 第 5 节；r18 第 6 节
+  status: assumption
+
+- id: MST.limit.true-peak
+  name: 真峰值限幅
+  what: 最后一道：真峰值不超过 -1 dBTP
+  stage: master
+  roles: [mixbus, master]
+  adapter: limiter_tp
+  params:
+    ceiling_db: {value: -1.3, unit: dBTP, range: [-3, -1]}
+    gain_db: {value: 0, unit: dB, range: [0, 6]}
+    lookahead_ms: {value: 5, unit: ms, range: [3, 8]}
+    hold_ms: {value: 20, unit: ms, range: [10, 30]}
+    release_ms: {value: 150, unit: ms, range: [60, 400]}
+    slow_mix: {value: 0, unit: 无, range: [0, 0.5]}
+    slow_release_ms: {value: 600, unit: ms, range: [300, 1200]}
+    oversample: {value: 8, unit: 倍, range: [4, 16]}
+  presets:
+    punch: {release_ms: 70, lookahead_ms: 3}
+    acoustic: {release_ms: 280, slow_mix: 0.3}
+    loud-tp2: {ceiling_db: -2.3}
+  when: always
+  verify: {metric: true_peak_dbtp, op: <=, value: -1, also: [{metric: psr_min_db, op: ">=", value: 6}]}
+  fallback: revert
+  order: 60
+  conflicts: []
+  notes: 正式出片走 sp.py master（同一个算法，另带自检）；这里是链里的写法。
+  source: SKILL.md 铁律 12；r09 第 3.1、3.2 节（透明 5/20/120–150、冲击 60–100、原声 250–300）
+  status: assumption
+
+- id: MST.dither.16bit
+  name: 降到 16-bit 时加抖动
+  what: 只在最后存 16-bit 文件时做一次，后面不能再动电平
+  stage: master
+  roles: [mixbus, master]
+  adapter: dither
+  params:
+    bits: {value: 16, unit: bit, range: [16, 16]}
+    noise: {value: tpdf, choices: [tpdf, shaped]}
+  when: request
+  verify: {metric: null_residual_db, op: <=, value: -80}
+  fallback: revert
+  order: 90
+  conflicts: []
+  notes: 24-bit 主版本不做。
+  source: r09 第 4.9 节、第 2.1 节第 13 步
+  status: assumption
+
+- id: MST.check.codec
+  name: 转码后会不会爆
+  what: 用 AAC 和 MP3 各编码再解码一次，看真峰值
+  stage: master
+  roles: [master]
+  adapter: none
+  tool: sp.py gates（编码回环）
+  params: {}
+  when: always
+  verify: {metric: true_peak_dbtp, op: <=, value: 0}
+  fallback: bypass
+  order: 95
+  conflicts: []
+  source: r09 第 4.10 节；r18 第 6 节
+  status: assumption
+
+- id: MST.check.overlimited
+  name: 限幅器压得太狠
+  what: 冲击力指标掉到 7 dB 以下，退回：降目标响度，或先回混音减峰
+  stage: master
+  roles: [master, mixbus]
+  adapter: none
+  tool: sp.py master（换低一档的目标响度重做），或回分轨上处理最尖的峰
+  params: {}
+  when: {metric: psr_min_db, op: <, value: 7, rule: psr_low}
+  verify: {metric: psr_min_db, op: ">=", value: 7}
+  fallback: bypass
+  order: 96
+  conflicts: []
+  ear: {question: 最响的那几下, options: [有冲击力, 有点平, 糊成一片]}
+  source: r09 第 2.1 节；阈值见 targets 的 psr_low
+  status: assumption
+
+- id: MST.check.dense-source
+  name: 源已经很扁，少做
+  what: PLR 低于 8 时，压缩、饱和、削波全都跳过，只做响度和真峰值
+  stage: master
+  roles: [master, mixbus]
+  adapter: none
+  tool: sp.py master（不加 --chain，只走默认的增益和限幅）
+  params: {}
+  when: {metric: plr_db, op: <, value: 8, rule: plr_low}
+  verify: {metric: plr_db, op: ">=", value: -0.5, basis: delta}
+  fallback: bypass
+  order: 1
+  conflicts: []
+  source: r08 第 3.12 节 MB-02、第 5.8 节；阈值见 targets 的 plr_low
+  status: assumption

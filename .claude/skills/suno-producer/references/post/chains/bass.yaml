@@ -1,0 +1,71 @@
+# 贝斯的链预设：先和底鼓分工，再匀音符，再让小喇叭听得见。
+role: bass
+name: 贝斯
+bus: bass_bus
+families:
+  default:
+    steps:
+      - PRE.group.shared
+      - PRE.dc.mean
+      - PRE.gain.work-level
+      - PRE.polarity.stem
+      - PRE.polarity.low-pair
+      - PRE.polarity.channel
+      - PRE.time.all-stems
+      - PRE.time.stem-align
+      - REP.clip.new-take
+      - REP.clip.declip
+      - {atom: REP.click.isolated, params: {threshold: 20}}
+      - REP.ring.cut-empty
+      - REP.ring.notch
+      - REP.bleed.expand
+      - REP.bleed.reseparate
+      - REP.stereo.comb-narrow
+      - REP.stereo.fold-narrow
+      - BAS.hpf.clean
+      - BAS.eq.sub-tame
+      - BAS.eq.sub-lift
+      - BAS.eq.kick-slot
+      - BAS.eq.mud
+      - BAS.eq.growl
+      - BAS.eq.top-lpf
+      - BAS.sat.small-speaker
+      - BAS.sat.grit
+      - BAS.env.kick-suppress
+      - BAS.comp.level
+      - BAS.dyneq.note-boom
+      - BAS.duck.kick
+      - BAS.duck.kick-modern
+      - BAS.low.mono
+      - PRE.gain.restore-level
+      - BAS.level.bass
+    sends: []
+  pop:
+    extends: default
+  rap:
+    extends: default
+    why: 808 的尾巴就是旋律，压得少，小喇叭上听得见最要紧
+    set:
+      BAS.sat.small-speaker: {preset: edge, when: {metric: band_low_mid_db, op: "<", value: -10}}
+      BAS.comp.level: {params: {ratio: 3, range_db: 3}}
+  rock:
+    extends: default
+    set:
+      BAS.comp.level: {preset: tight}
+  edm:
+    extends: default
+    set:
+      BAS.duck.kick-modern: {params: {range_db: 6, release_ms: 160}}
+  ballad:
+    extends: default
+    set:
+      BAS.comp.level: {preset: slow}
+  jazz_acoustic:
+    extends: default
+    why: 低音提琴的弦声和起伏要留
+    remove: [BAS.eq.top-lpf]
+    set:
+      BAS.comp.level: {params: {ratio: 3, range_db: 3, attack_ms: 25}}
+      BAS.sat.small-speaker: {preset: warm, params: {amount_db: -16}}
+  cinematic:
+    extends: ballad

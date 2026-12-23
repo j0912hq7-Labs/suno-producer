@@ -1,0 +1,518 @@
+# 后期原子：伴奏升级（stage: upgrade）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: UPG.midi.transcribe
+  name: 分轨转 MIDI
+  what: 把一条轨转成音符，后面的重演和叠层都从它来
+  stage: upgrade
+  roles: [bass, keys, guitar, strings, winds, synth, lead_vocals, drums]
+  adapter: none
+  tool: sp.py audio2midi
+  params: {}
+  when: request
+  verify: {metric: pair_env_corr, op: ">=", value: 0.5}
+  fallback: revert
+  order: 10
+  conflicts: []
+  notes: 验收时把 MIDI 渲成简单音色，和原轨比包络。和弦乐器错音最多，要抽查。
+  source: r11；r13 第 6.1 节
+  status: assumption
+
+- id: UPG.midi.offset
+  name: 校正 MIDI 的整体偏移
+  what: 官方 MIDI 和音频之间常差一截固定时间，先量再平移
+  stage: upgrade
+  roles: [bass, keys, guitar, strings, winds, synth, drums]
+  adapter: none
+  tool: sp.py render-midi（渲染后和分轨互相关，得到偏移再平移）
+  params: {}
+  when: request
+  verify: {metric: pair_lag_ms, op: abs<=, value: 5}
+  fallback: revert
+  order: 11
+  conflicts: []
+  source: r13 第 6.1 节（本机一次测得 0.164 秒，每首重测）
+  status: assumption
+
+- id: UPG.midi.clean
+  name: 清掉幽灵音
+  what: 太短、太轻、原轨那一刻没声的音符删掉，力度按原轨起音重算
+  stage: upgrade
+  roles: [bass, keys, guitar, strings, winds, synth, drums]
+  adapter: none
+  tool: sp.py notes（清理碎音、重复音、八度鬼音）
+  params: {}
+  when: request
+  verify: {metric: onset_density_hz, op: <=, value: -0.05, basis: delta}
+  fallback: revert
+  order: 12
+  conflicts: []
+  source: r13 第 6.4 节；r11
+  status: assumption
+
+- id: UPG.bass.sub-follow
+  name: 跟着贝斯走的低音正弦
+  what: 原贝斯没有下潜时，跟着它的基频加一条正弦，低 6–12 dB 垫在下面
+  stage: upgrade
+  roles: [bass, bass_bus]
+  adapter: none
+  tool: sp.py upgrade（层 bass-sub）
+  params: {}
+  when: {metric: band_sub_db, op: <, value: -10, also: [{metric: stem_rel_lu, op: ">", value: -14}]}
+  verify: {metric: band_sub_db, op: ">=", value: 1.5, basis: delta, also: [{metric: pair_low_sum_gain_db, op: ">=", value: 0}]}
+  fallback: revert
+  order: 20
+  conflicts: []
+  ear: {question: 低音, options: [更沉了, 没变化, 轰]}
+  source: r13 第 4.1、6.5 节；触发线推定
+  status: assumption
+
+- id: UPG.bass.sub-octave
+  name: 加低八度
+  what: 贝斯的音都在 90 Hz 以上，另加一层低八度，再低 6 dB
+  stage: upgrade
+  roles: [bass, bass_bus, synth]
+  adapter: none
+  tool: sp.py upgrade --enable bass-sub-octave
+  params: {}
+  when: request
+  verify: {metric: band_sub_db, op: ">=", value: 3, basis: delta}
+  fallback: revert
+  order: 21
+  conflicts: [UPG.bass.sub-follow]
+  source: r13 第 4.1 节
+  status: assumption
+
+- id: UPG.bass.di-double
+  name: 采样贝斯垫底
+  what: 用采样贝斯照着弹一遍，只留 80–800 Hz，低 8–12 dB
+  stage: upgrade
+  roles: [bass]
+  adapter: none
+  tool: sp.py render-midi（渲出来以后按第 6.5 节的频段和电平混回）
+  params: {}
+  when: {metric: band_mid_db, op: <, value: -30}
+  verify: {metric: band_mid_db, op: ">=", value: 1, basis: delta, also: [{metric: pair_env_corr, op: ">=", value: 0.4}]}
+  fallback: revert
+  order: 22
+  conflicts: []
+  ear: {question: 贝斯的音头, options: [清楚了, 没变化, 像两把贝斯]}
+  source: r13 第 6.5 节；触发线推定（本机贝斯轨 -45.9）
+  status: assumption
+
+- id: UPG.kick.click-top
+  name: 底鼓加点头层
+  what: 每一下底鼓上叠一层只有 1.5 kHz 以上的敲击，低 6–10 dB
+  stage: upgrade
+  roles: [drums]
+  adapter: none
+  tool: sp.py upgrade（层 drums-kick-click）
+  params: {}
+  when: {metric: transient_index_db, op: <, value: 6, also: [{metric: band_presence_db, op: <, value: -16}]}
+  verify: {metric: transient_index_db, op: ">=", value: 0.3, basis: delta}
+  fallback: revert
+  order: 30
+  conflicts: []
+  ear: {question: 底鼓的头, options: [清楚了, 没变化, 像敲桌子]}
+  source: r13 第 3.4 节；触发线推定
+  status: assumption
+
+- id: UPG.kick.body
+  name: 底鼓加身体层
+  what: 底鼓发虚时，叠一层 50–120 Hz 的短低音
+  stage: upgrade
+  roles: [drums]
+  adapter: none
+  tool: sp.py upgrade（层 drums-kick-body）
+  params: {}
+  when: {metric: band_sub_db, op: <, value: -12}
+  verify: {metric: band_sub_db, op: ">=", value: 1, basis: delta, also: [{metric: pair_low_sum_gain_db, op: ">=", value: 0}]}
+  fallback: revert
+  order: 31
+  conflicts: [UPG.kick.replace]
+  notes: 原轨低频够就不加，否则两个底鼓打架。
+  source: r13 第 3.4 节；触发线推定
+  status: assumption
+
+- id: UPG.kick.replace
+  name: 整条底鼓换掉
+  what: 原来的底鼓糊得没法修，按击打位置整条换成一个单发采样
+  stage: upgrade
+  roles: [drums]
+  adapter: none
+  tool: 没有命令：要先把鼓拆成单件；现在能做的是 sp.py upgrade 在旁边叠一层
+  params: {}
+  when: request
+  verify: {metric: transient_index_db, op: ">=", value: 0.5, basis: delta, also: [{metric: pair_lag_ms, op: abs<=, value: 2}]}
+  fallback: revert
+  order: 32
+  conflicts: []
+  ear: {question: 换过的底鼓, options: [好, 不如原来, 分不出]}
+  notes: 采样要有写明可商用的许可，来源记进 LICENSES。
+  source: r13 第 3.1、3.4 节；r08 第 3.5 节 DR-07
+  status: assumption
+
+- id: UPG.snare.crack
+  name: 军鼓加响弦层
+  what: 军鼓没有脆的那一下，叠一层 150 Hz 以上的响弦，低 8–12 dB
+  stage: upgrade
+  roles: [drums]
+  adapter: none
+  tool: sp.py upgrade --enable drums-snare-crack
+  params: {}
+  when: request
+  verify: {metric: band_presence_db, op: ">=", value: 0.5, basis: delta}
+  fallback: revert
+  order: 33
+  conflicts: []
+  ear: {question: 军鼓, options: [更脆, 没变化, 太尖]}
+  source: r13 第 3.4 节
+  status: assumption
+
+- id: UPG.drum.own-oneshots
+  name: 用这首歌自己的单发加强
+  what: 从鼓轨里挑几下干净的，叠回所有同类击打上，音色不会跑
+  stage: upgrade
+  roles: [drums]
+  adapter: none
+  tool: sp.py upgrade --enable drums-own-kick
+  params: {}
+  when: request
+  verify: {metric: transient_index_db, op: ">=", value: 0.2, basis: delta, also: [{metric: band_low_mid_db, op: abs<=, value: 2, basis: delta}]}
+  fallback: revert
+  order: 34
+  conflicts: []
+  source: r13 第 3.3 节
+  status: assumption
+
+- id: UPG.drum.rebuild
+  name: 重打一套鼓
+  what: 鼓轨水声太重，用 MIDI 和采样整套重打，镲留原轨的
+  stage: upgrade
+  roles: [drums]
+  adapter: none
+  tool: sp.py upgrade --enable drums-kit（采样鼓组照 MIDI 重打，垫在下面）
+  params: {}
+  when: request
+  verify: {metric: pair_env_corr, op: ">=", value: 0.5, also: [{metric: stem_rel_lu, op: inside, value: [-11, -4]}]}
+  fallback: revert
+  order: 35
+  conflicts: []
+  ear: {question: 重打的鼓, options: [更好, 少了原来的味道, 换回去]}
+  source: r13 第 3 节；r08 第 3.5 节 DR-07
+  status: assumption
+
+- id: UPG.keys.double
+  name: 采样钢琴垫底
+  what: 原来的钢琴发糊，用采样照着弹一遍，低 10–15 dB 垫着
+  stage: upgrade
+  roles: [keys]
+  adapter: none
+  tool: sp.py render-midi（渲出来以后混回）
+  params: {}
+  when: {metric: transient_index_db, op: <, value: 3, also: [{metric: stem_rel_lu, op: ">", value: -14}]}
+  verify: {metric: transient_index_db, op: ">=", value: 0.2, basis: delta, also: [{metric: pair_env_corr, op: ">=", value: 0.4}]}
+  fallback: revert
+  order: 40
+  conflicts: []
+  ear: {question: 钢琴, options: [清楚了, 没变化, 有错音]}
+  source: r13 第 6.5 节；触发线推定
+  status: assumption
+
+- id: UPG.pad.rebuild
+  name: 重做铺底
+  what: 和弦照旧，用干净的合成铺底换掉糊的那条，副歌可以整条顶替
+  stage: upgrade
+  roles: [synth, strings]
+  adapter: none
+  tool: sp.py upgrade --enable synth-pad
+  params: {}
+  needs: [key]
+  when: request
+  verify: {metric: stem_rel_lu, op: inside, value: [-24, -10], also: [{metric: hf_ring_count, op: <=, value: 0}]}
+  fallback: revert
+  order: 41
+  conflicts: []
+  ear: {question: 铺底, options: [更干净, 不如原来, 分不出]}
+  source: r13 第 6.5、6.6 节
+  status: assumption
+
+- id: UPG.lead.octave
+  name: 主奏加八度
+  what: 主奏旋律加一层高八度或低八度，低 12–18 dB，只在副歌
+  stage: upgrade
+  roles: [keys, guitar, strings, winds, synth]
+  adapter: none
+  tool: sp.py upgrade --enable woodwinds-octave
+  params: {}
+  when: request
+  verify: {metric: lufs_i, op: inside, value: [0, 1], basis: delta}
+  fallback: revert
+  order: 42
+  conflicts: []
+  ear: {question: 副歌的主奏, options: [更亮, 没变化, 太尖]}
+  source: r13 第 6.5 节
+  status: assumption
+
+- id: UPG.strings.section-layer
+  name: 弦乐叠一层真实采样
+  what: 合成感重的弦乐，用分部采样叠一层，低 9–12 dB
+  stage: upgrade
+  roles: [strings]
+  adapter: none
+  tool: sp.py upgrade --enable strings-section
+  params: {}
+  when: request
+  verify: {metric: pair_env_corr, op: ">=", value: 0.4, also: [{metric: lufs_i, op: <=, value: 1, basis: delta}]}
+  fallback: revert
+  order: 43
+  conflicts: []
+  ear: {question: 弦乐, options: [更真, 没变化, 对不齐]}
+  source: r13 第 2.3、6.5 节
+  status: assumption
+
+- id: UPG.guitar.double-track
+  name: 节奏吉他再弹一遍
+  what: 按同样的和弦和节奏另渲一把，左右各一，不是复制平移
+  stage: upgrade
+  roles: [guitar]
+  adapter: none
+  tool: sp.py upgrade --enable guitar-double
+  params: {}
+  when: request
+  verify: {metric: width_db, op: ">=", value: 2, basis: delta, also: [{metric: pair_corr, op: inside, value: [-0.5, 0.5]}]}
+  fallback: revert
+  order: 44
+  conflicts: []
+  ear: {question: 吉他, options: [更宽更厚, 没变化, 不齐]}
+  source: r13 第 6 节；r08 第 3.9 节 SW-05
+  status: assumption
+
+- id: UPG.perc.add-loop
+  name: 加一条细打击乐
+  what: 副歌缺推进时，加一条沙锤或铃鼓，低 15 dB 左右
+  stage: upgrade
+  roles: [percussion]
+  adapter: none
+  tool: sp.py midi（写节奏）加 sp.py render-midi
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: stem_rel_lu, op: inside, value: [-26, -14], also: [{metric: onset_density_hz, op: ">=", value: 0.5, basis: delta}]}
+  fallback: revert
+  order: 45
+  conflicts: []
+  ear: {question: 新加的打击乐, options: [更有劲, 听不出, 抢戏]}
+  source: r13 第 6.5 节；r15 第 6 节
+  status: assumption
+
+- id: UPG.fx.transition
+  name: 加过门音效
+  what: 进副歌前加一段渐起的噪声或倒镲，落点上加一声低击
+  stage: upgrade
+  roles: [fx]
+  adapter: none
+  tool: sp.py moves apply（sfx：riser、sub_drop、downlifter、impact）
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: onset_density_hz, op: abs<=, value: 1, basis: delta, also: [{metric: click_count, op: <=, value: 0, basis: delta}]}
+  fallback: revert
+  order: 46
+  conflicts: []
+  ear: {question: 进副歌那一下, options: [顺, 太俗, 不需要]}
+  source: r15 第 6 节；r18 第 14.2 节
+  status: assumption
+
+- id: UPG.align.layer
+  name: 新层对齐原轨
+  what: 叠上去的层比原轨早或晚，整体平移到差 1 毫秒以内
+  stage: upgrade
+  roles: [drums, percussion, bass, keys, guitar, strings, winds, synth, fx]
+  adapter: time_shift
+  params:
+    shift_ms: {value: 0, unit: ms, range: [-500, 500], from: {metric: pair_lag_ms, scale: -1}}
+    shift_samples: {value: 0, unit: 采样, range: [-4800, 4800]}
+  when: {metric: pair_lag_ms, op: "abs>", value: 1}
+  verify: {metric: pair_lag_ms, op: abs<=, value: 0.5}
+  fallback: revert
+  order: 60
+  conflicts: []
+  source: r13 第 6.1 节
+  status: assumption
+
+- id: UPG.align.per-hit
+  name: 逐下对齐
+  what: 整体对齐以后，每一下再各自微调到 2 毫秒以内
+  stage: upgrade
+  roles: [drums, percussion]
+  adapter: none
+  tool: sp.py upgrade（鼓和重演的层都会逐下对，误差写进报告）
+  params: {}
+  when: request
+  verify: {metric: pair_lag_ms, op: abs<=, value: 0.5, also: [{metric: pair_env_corr, op: ">=", value: 0.7}]}
+  fallback: revert
+  order: 61
+  conflicts: []
+  source: r13 第 3.4、6.1 节
+  status: assumption
+
+- id: UPG.align.polarity
+  name: 新层的极性
+  what: 叠上去以后低频反而变小，把新层反相
+  stage: upgrade
+  roles: [drums, bass, keys, guitar, synth]
+  adapter: polarity
+  params:
+    channel: {value: both, choices: [both, left, right]}
+  when: {metric: pair_low_sum_gain_db, op: <, value: -0.5}
+  verify: {metric: pair_low_sum_gain_db, op: ">=", value: 0}
+  fallback: revert
+  order: 62
+  conflicts: []
+  source: r13 第 6.3 节（正反相各试一次，取 40–200 Hz 能量大的）
+  status: assumption
+
+- id: UPG.align.phase-rotate
+  name: 转相位找最合的角度
+  what: 反相也不对时，在 0–180 度里找一个低频相加最多的角度
+  stage: upgrade
+  roles: [drums, bass]
+  adapter: none
+  tool: sp.py upgrade（采样贝斯那一层会转相位找最合的角度）
+  params: {}
+  when: request
+  verify: {metric: pair_low_sum_gain_db, op: ">=", value: 1}
+  fallback: revert
+  order: 63
+  conflicts: [UPG.align.polarity]
+  source: r13 第 6.3 节（步长 15 度）
+  status: assumption
+
+- id: UPG.align.tuning
+  name: 新层跟原轨的音准
+  what: 原曲整体偏了几音分，新层照着偏，不去改原曲
+  stage: upgrade
+  roles: [bass, keys, guitar, strings, winds, synth]
+  adapter: pitch_shift
+  params:
+    semitones: {value: 0, unit: 半音, range: [-0.5, 0.5]}
+    method: {value: vocoder, choices: [vocoder, psola]}
+    formant_semitones: {value: 0, unit: 半音, range: [0, 0]}
+  when: request
+  verify: {metric: tuning_offset_cents, op: abs<=, value: 5}
+  fallback: revert
+  order: 64
+  conflicts: []
+  notes: 偏多少由重演的脚本给；用合成器渲染时直接改它的标准音更好。
+  source: r13 第 6.2 节（超过 5 音分才跟）
+  status: assumption
+
+- id: UPG.dyn.envelope-follow
+  name: 新层跟着原轨起伏
+  what: 新层的音量跟着原轨走，原来轻的地方它也轻
+  stage: upgrade
+  roles: [drums, percussion, bass, keys, guitar, strings, winds, synth]
+  adapter: vocal_rider
+  params:
+    target: {value: follow, choices: [median, fixed, follow]}
+    over_music_db: {value: -10, unit: dB, range: [-12, -6]}
+    range_up_db: {value: 6, unit: dB, range: [2, 8]}
+    range_down_db: {value: 6, unit: dB, range: [2, 8]}
+    speed_db_s: {value: 40, unit: dB/s, range: [12, 60]}
+    window_ms: {value: 200, unit: ms, range: [100, 600]}
+    sensitivity_db: {value: -24, unit: dB, range: [-36, -12]}
+  amount: [range_up_db, range_down_db]
+  key_from: dry
+  when: request
+  verify: {metric: pair_env_corr, op: ">=", value: 0.6}
+  fallback: halve
+  order: 65
+  conflicts: []
+  notes: 键控给原轨；over_music_db 就是新层比原轨低多少。
+  source: r13 第 6.4 节（正负 6 dB 以内）
+  status: assumption
+
+- id: UPG.dyn.ghost-gate
+  name: 原轨没声的地方新层也没声
+  what: 用原轨开门，转写多出来的音符出不来
+  stage: upgrade
+  roles: [drums, percussion, bass, keys, guitar, strings, winds, synth]
+  adapter: gate_expander
+  params:
+    threshold_db: {value: -50, unit: dBFS, range: [-60, -40]}
+    ratio: {value: 6, unit: 无, range: [3, 20]}
+    range_db: {value: 40, unit: dB, range: [20, 60]}
+    knee_db: {value: 4, unit: dB, range: [0, 8]}
+    attack_ms: {value: 3, unit: ms, range: [0, 10]}
+    hold_ms: {value: 60, unit: ms, range: [20, 150]}
+    release_ms: {value: 120, unit: ms, range: [50, 300]}
+    lookahead_ms: {value: 5, unit: ms, range: [0, 10]}
+    key: {value: sidechain, choices: [self, sidechain]}
+  key_from: dry
+  when: request
+  verify: {metric: pair_env_corr, op: ">=", value: 0.5}
+  fallback: bypass
+  order: 66
+  conflicts: []
+  source: r13 第 6.4 节（-50 dBFS）
+  status: assumption
+
+- id: UPG.tone.layer-band
+  name: 新层只留自己那一段
+  what: 每一层限在分给它的频段里，不和原轨抢
+  stage: upgrade
+  roles: [drums, percussion, bass, keys, guitar, strings, synth]
+  adapter: eq
+  params:
+    bands: {value: [{type: hpf, freq: 200, slope: 24}, {type: lpf, freq: 6000, slope: 24}]}
+  presets:
+    keys: {bands: [{type: hpf, freq: 200, slope: 24}, {type: lpf, freq: 6000, slope: 24}]}
+    bass-di: {bands: [{type: hpf, freq: 80, slope: 24}, {type: lpf, freq: 800, slope: 24}]}
+    click: {bands: [{type: hpf, freq: 1500, slope: 24}]}
+    snare: {bands: [{type: hpf, freq: 150, slope: 24}]}
+    pad: {bands: [{type: hpf, freq: 300, slope: 24}]}
+  when: request
+  verify: {metric: band_sub_db, op: <=, value: -3, basis: delta}
+  fallback: revert
+  order: 67
+  conflicts: []
+  notes: 点头层和军鼓层的验收看它自己频段以外有没有东西。
+  source: r13 第 6.5 节的频段表
+  status: assumption
+
+- id: UPG.tone.layer-level
+  name: 新层推到该在的电平
+  what: 默认比原轨低 12 dB 起，合起来响度不涨超过 1 LU
+  stage: upgrade
+  roles: [drums, percussion, bass, keys, guitar, strings, winds, synth, fx]
+  adapter: gain
+  params:
+    gain_db: {value: -12, unit: dB, range: [-24, 0], from: {metric: pair_level_diff_lu, scale: -1, offset: -12}}
+  amount: [gain_db]
+  when: request
+  verify: {metric: pair_level_diff_lu, op: inside, value: [-20, -6]}
+  fallback: halve
+  order: 68
+  conflicts: []
+  ear: {question: 叠了新层, options: [更好, 听不出, 不如原来]}
+  source: r13 第 6.5 节（新加的东西低 8 LU 以上）
+  status: assumption
+
+- id: UPG.tempo.map-fix
+  name: 把漂的速度拉平
+  what: 重演和加长版要固定速度，先把速度图拉直
+  stage: upgrade
+  roles: [mixbus, drums]
+  adapter: none
+  tool: sp.py stretch
+  params: {}
+  needs: [bpm]
+  when: request
+  verify: {metric: click_count, op: <=, value: 0, basis: delta, also: [{metric: consonant_loss_db, op: <, value: 2}]}
+  fallback: revert
+  order: 5
+  conflicts: []
+  ear: {question: 拉平以后, options: [稳了, 没变化, 鼓点有杂声]}
+  source: r13 第 6.1 节；r18 第 5.9 节
+  status: assumption

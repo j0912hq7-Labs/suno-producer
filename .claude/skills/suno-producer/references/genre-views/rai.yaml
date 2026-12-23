@@ -1,0 +1,26 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: rai
+label: 拉伊（raï）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 先无伴奏地唱一段自由速度的慢引子，节奏再进来
+    any_of: [R.tempo.free-time-intro, V.timing.free-intro]
+  - need: 生糙动情、带 maqam 花腔、胸声和鼻腔共鸣的人声
+    any_of: [V.ornament.maqam-melisma, V.phonation.raw, V.timbre.nasal]
+  - need: gasba 芦笛或框鼓，配 80 年代的廉价电子琴
+    any_of: [T.inst.gasba, T.inst.bendir, T.gear.dx7, P.era.1980s-budget]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [gasba, darbuka, bendir, synth]
+tempo_band: [80, 140]
+meter_feel: 传统 rai 带三连音的摇摆，流行 rai 是直拍
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: shaabi, weight: 0.6}
+  - {from: arabic-classical, weight: 0.5, dims: [H, M, R, V]}
+  - {from: middle-eastern, weight: 0.6}
+  - {from: pop, weight: 0.4, dims: [F, E, H, V]}
+  - {from: flamenco, weight: 0.45, dims: [H, M, V]}
+evidence: []
+notes: 来源没写邻近滑坡。句间常喊一声 ya。现在的 rai 普遍用 Auto-Tune，加陷阱踩镲和 reggaeton 节奏。cultural_sensitivity 为 none。

@@ -1,0 +1,54 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: dongbei-shaman-orchestral-trap
+label: 东北神调 × 管弦 Trap 说唱
+kind: template
+sources: [genre-templates/dongbei-shaman-orchestral-trap.yaml, creative/genre-identity/dongbei-shaman-orchestral-trap.md]
+legacy_template: dongbei-shaman-orchestral-trap
+identity:
+  - {need: 半速 trap 的低频（808 加 hi-hat）托底, any_of: [R.kit.trap-half-time, R.meter.half-time-feel, T.inst.808-bass, R.kit.hihat-rolls]}
+  - {need: 神调式的唱念说唱（帮兵口吻、句尾拖腔）, any_of: [V.delivery.chanting, V.delivery.sprechgesang, V.ornament.tuoqiang, V.role.call-response, V.timing.chant-pulse]}
+  - {need: 一件北方民乐（唢呐或二胡）加框鼓, any_of: [T.inst.suona, T.inst.erhu, T.inst.frame-drum]}
+gravity:
+  - 管弦写多了会滑成预告片式 epic orchestral，trap 被盖住
+  - 民乐写成古筝、笛子会滑成通用中国风 trap，丢了北方的粗粝
+gravity_atoms: [T.ensemble.full-orchestra, T.sfx.sub-boom-impacts, T.inst.guzheng, T.inst.dizi, X.density.static-lineup, V.stack.chorus-goes-group, H.mod.half-step-up-final]
+taboo_in_exclude: ["808", frame drum, suona, erhu, chant, orchestra]
+tempo_band: [134, 146]
+meter_feel: half-time（140 BPM 上的半速点头律动）
+typical_extra: {}
+reconstruct:
+  - {phrase: "gritty and chesty mandarin male baritone rap vocal", atoms: [V.timbre.gritty, V.register.chest-dominant, V.part.baritone, V.flow.rap-vocal]}
+  - {phrase: "shaman chant delivery over low throat-sung drones", atoms: [V.delivery.chanting, V.ornament.tuoqiang, V.phonation.overtone-drone, X.relation.drone-bed]}
+  - {phrase: "chinese orchestral trap with northeast shaman ritual chant", atoms: [R.kit.trap-half-time, T.ensemble.full-orchestra, V.delivery.chanting, M.scale.no-leading-tone], note: 流派名拆成原子；“东北”落在唢呐、二胡、框鼓和拖腔上}
+  - {phrase: "a hypnotic half-time head-nodding bounce", atoms: [R.meter.half-time-feel, R.kit.trap-half-time, R.kit.locked-groove]}
+  - {phrase: "wailing erhu and shrill suona leads", atoms: [T.inst.erhu, T.artic.erhu-glissando, T.inst.suona]}
+  - {phrase: "pounding frame drum and temple bells", atoms: [T.inst.frame-drum, T.inst.temple-bells]}
+  - {phrase: "full symphony orchestra with soaring strings", atoms: [T.ensemble.full-orchestra, T.artic.string-swells, T.artic.high-violin-line]}
+  - {phrase: "brass and timpani", atoms: [T.inst.low-brass, T.inst.timpani]}
+  - {phrase: "deep 808 bass", atoms: [T.inst.808-bass]}
+  - {phrase: "mysterious and majestic", atoms: [P.space.near-far-split, P.space.concert-hall], note: 情绪词，按 lexicon-mood 的 mysterious、majestic 两条落到空间原子}
+  - {phrase: "eerie ritual verses building to a triumphant possessed chorus", atoms: [V.delivery.chanting, E.dynamics.crescendo, E.contrast.quiet-loud]}
+  - {phrase: "cinematic epic production in a vast temple hall", atoms: [P.space.cinematic-wide, P.space.temple-distant, P.space.long-tail]}
+  - {phrase: "rap upfront and dry", atoms: [V.fx.dry-exposed, P.space.vocal-forward]}
+  - {phrase: "wide orchestral stereo", atoms: [P.stereo.wide, P.space.cinematic-wide]}
+  - {phrase: "erhu", atoms: [T.inst.erhu]}
+  - {phrase: "suona", atoms: [T.inst.suona]}
+  - {phrase: "frame drum (文王鼓)", atoms: [T.inst.frame-drum]}
+  - {phrase: "temple bells", atoms: [T.inst.temple-bells]}
+  - {phrase: "symphony orchestra strings and brass", atoms: [T.ensemble.full-orchestra, T.inst.string-section, T.inst.low-brass]}
+  - {phrase: "timpani", atoms: [T.inst.timpani]}
+  - {phrase: "monk choir", atoms: [V.stack.male-chant-choir]}
+  - {phrase: "808 bass", atoms: [T.inst.808-bass]}
+  - {phrase: "trap hi-hats", atoms: [R.kit.hihat-rolls, R.kit.trap-half-time]}
+  - {phrase: "rap", atoms: [V.flow.rap-vocal]}
+  - {phrase: "sparse", atoms: [X.density.two-layer, R.perc.sparse-percussion]}
+  - {phrase: "throat-sung chant over 808", atoms: [V.phonation.overtone-drone, V.delivery.chanting, T.inst.808-bass]}
+  - {phrase: "strings enter", atoms: [X.entry.chorus-only-lift, T.inst.string-section]}
+  - {phrase: "drumless", atoms: [R.perc.drumless]}
+  - {phrase: "frame drum and voice", atoms: [X.density.two-layer, T.inst.frame-drum]}
+evidence: []
+notes: >-
+  音步错落：主歌说唱密、行长不等；副歌诵唱短而齐。
+  四角色惯用：铺底＝弦乐长音或低音持续音（H.pedal.tonic）；律动＝808 加 hi-hat 加框鼓；抬副歌＝铜管或僧侣式合唱，二选一；应答＝唢呐短句，只在句间。
+  模板乐器表本身就很满（A1 风险），按段安排进出；合唱与全奏不同时出现。AI 默认跑偏另有 P1：epic / majestic（不是原子）。
+  文王鼓、寺庙钟铃是仪式用器（T.inst.temple-bells 的 cultural_sensitivity），别和对应仪式的形象堆在一起当异域点缀。

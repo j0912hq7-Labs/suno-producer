@@ -1,0 +1,31 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: darkwave
+label: 暗潮（darkwave）
+kind: genre
+sources: ['awesome-suno-prompts viral-hits.md；r15 调研']
+identity:
+  - need: 合唱效果的贝斯或吉他
+    any_of: [T.proc.chorus-bass, T.proc.chorus-guitar]
+  - need: 鼓机直拍加十六分低音
+    any_of: [R.bass.motorik-sixteenths, R.kit.motorik, T.proc.gated-reverb-drums]
+  - need: 低而平的男中音或冷淡的念唱
+    any_of: [V.part.baritone, V.delivery.deadpan]
+gravity:
+  - 滑成明亮的 synthwave
+  - 滑成吉他主导的后朋克
+gravity_atoms: [T.synth.supersaw, P.era.1980s-glossy]
+taboo_in_exclude: [synths, reverb, drum machine]
+tempo_band: [105, 135]
+meter_feel: 鼓机直拍，十六分低音不停
+typical_extra: {H.mode.minor: 0.8}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: post-punk, weight: 0.85}
+  - {from: new-wave, weight: 0.7}
+  - {from: synthwave, weight: 0.6, dims: [H, M, R, T, F, V, P]}
+  - {from: dream-pop, weight: 0.5, dims: [H, M, X, V, P]}
+  - {from: alt-rock, weight: 0.5, dims: [H, M, X, E, V]}
+  - {from: rock, weight: 0.45, dims: [M, F, E]}
+  - {from: electronic, weight: 0.5, dims: [X, E]}
+  - {from: techno, weight: 0.45, dims: [R, E]}
+evidence: []
+notes: 冷和空来自编制少、混响长，不靠堆 dark、gloomy 这类词。

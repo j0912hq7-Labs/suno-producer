@@ -1,0 +1,25 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: k-pop
+label: K-pop 主打歌
+kind: genre
+sources: ['awesome-suno-prompts k-pop.md；r04、r15、r17 调研']
+identity:
+  - need: 段落多而且每段一个新花样
+    any_of: [F.whole.kpop-title-track, F.break.dance-break, F.unit.post-chorus]
+  - need: 副歌人多、层次厚
+    any_of: [V.stack.chorus-goes-group, V.stack.kpop-layer-cake, V.stack.layered-harmonies]
+  - need: 一个能跟着喊或跳的重复点
+    any_of: [V.role.chant-hook, M.hook.chop-melody, L.title.slogan-chorus]
+gravity:
+  - 滑成一个声音从头唱到尾的流行抒情
+  - 滑成通用 EDM pop
+gravity_atoms: [F.unit.drop-as-chorus]
+taboo_in_exclude: [group vocals, rap, synths]
+tempo_band: [90, 140]
+meter_feel: 随曲风；常见的是段落之间换律动
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: kpop-jpop, weight: 0.75}
+  - {from: pop, weight: 0.5, dims: [H, M, X, F, E]}
+evidence: []
+notes: 分谁唱要写进段落标签。韩语词用谚文写，罗马字只给用户看。韩日流行的词库视图是 kpop-jpop，这份只管主打歌的骨架。

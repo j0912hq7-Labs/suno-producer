@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: tango
+label: 探戈
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: habanera 的附点、syncopa 切分和很硬的 marcato 重拍
+    any_of: [R.accent.habanera, R.accent.tango-marcato]
+  - need: 以词为先、接近说话、带一下哽咽的人声
+    any_of: [V.phonation.speech-like, V.ornament.cry-breaks]
+  - need: bandoneon 的簧片填满中频
+    any_of: [T.inst.bandoneon, P.tone.mid-forward]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [bandoneon, violin, piano, double bass]
+tempo_band: [60, 140]
+meter_feel: 2/4 或 4/4，habanera 附点；在沉郁的慢和突然爆发的推进之间来回
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: tango-nuevo, weight: 0.75}
+  - {from: classical, weight: 0.45, dims: [H, M, X, E]}
+  - {from: romantic, weight: 0.5, dims: [H, M, X, E]}
+  - {from: chanson, weight: 0.5}
+  - {from: latin-afrobeats, weight: 0.4, dims: [F, V]}
+  - {from: pop, weight: 0.4, dims: [F, E, P]}
+evidence: []
+notes: 来源没写邻近滑坡。1940 到 1950 年代乐团录音：中频饱满，小提琴给亮度和起音，低音沉。nuevo tango、electrotango 更有电影感。cultural_sensitivity 为 none。

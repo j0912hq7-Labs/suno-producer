@@ -1,0 +1,48 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: dance-pop-house
+label: 舞曲流行 / 人声 House
+kind: template
+sources: [genre-templates/dance-pop-house.yaml, creative/genre-identity/dance-pop-house.md]
+legacy_template: dance-pop-house
+identity:
+- need: 120–128 BPM 的四拍底鼓，反拍开镲
+  any_of: [R.kit.four-on-the-floor, R.kit.disco-open-hat, R.kit.four-floor-syncopated-snare]
+- need: 贝斯和底鼓互答，低频不糊
+  any_of: [X.relation.bass-kick-answer, R.bass.offbeat-rolling, P.dyn.sidechain-pump, P.tone.tight-low-end]
+- need: 人声 hook 清楚可跟唱，可以叠人声切片
+  any_of: [M.hook.title-line, M.hook.repeated-note, T.proc.pitched-vocal-chops]
+gravity: [写多了 drop、festival 会滑成 big room EDM（drop 变纯器乐、supersaw 盖住人声）, 写多了 disco 词会滑成复古 disco-pop]
+gravity_atoms: [T.synth.big-room-lead, T.synth.supersaw, F.unit.drop-as-chorus, R.bass.octave-disco, T.proc.filtered-disco-strings, E.contour.ramp, X.entry.drop-repeat, R.accent.fill-every-four]
+taboo_in_exclude: [four-on-the-floor, kick, house, synth bass, vocal chops]
+tempo_band: [120, 128]
+meter_feel: straight（四拍底鼓，反拍开镲）
+typical_extra: {}
+reconstruct:
+- phrase: bright and airy english female soprano vocal
+  atoms: [V.timbre.bright, V.timbre.airy, V.part.soprano]
+  note: 英语由歌词语言承担
+- phrase: light verses and a full-voice chorus with chopped vocal phrases
+  atoms: [V.projection.soft-sung, V.delivery.belting, T.proc.pitched-vocal-chops]
+- phrase: vocal house and dance-pop at 124 bpm with a driving four-on-the-floor kick
+  atoms: [R.kit.four-on-the-floor, R.tempo.dance-118-132, R.kit.disco-open-hat, M.hook.title-line]
+- phrase: sidechained bass and lush synth pads
+  atoms: [P.dyn.sidechain-pump, T.synth.analog-synth-bass, T.synth.warm-analog-pad, T.proc.pumping-pads]
+- phrase: a plucked synth hook
+  atoms: [T.synth.pluck, M.hook.instrument-motif]
+- phrase: long builds with a snare roll into each drop
+  atoms: [R.accent.snare-roll-build, F.whole.build-drop-arc]
+- phrase: euphoric and warm with every drop wider than the last
+  atoms: [E.contour.ramp, P.stereo.mono-to-wide, P.tone.warm-round]
+  note: 情绪词按 lexicon-mood 落地；“每个 drop 都更宽”就是 ai-defaults A2，照记
+- phrase: polished club mix with wide stereo and a deep clean sub
+  atoms: [P.texture.radio-polish, P.stereo.wide, T.synth.sub-bass, P.tone.tight-low-end]
+- phrase: four-on-the-floor kick
+  atoms: [R.kit.four-on-the-floor]
+- phrase: sidechained bass
+  atoms: [P.dyn.sidechain-pump, T.synth.analog-synth-bass]
+- phrase: lush synth pads
+  atoms: [T.synth.warm-analog-pad]
+- phrase: vocal chops
+  atoms: [T.proc.pitched-vocal-chops]
+evidence: []
+notes: 音步对称、短句；副歌更短，靠重复。 四角色惯用：铺底＝合成器 pad 或钢琴和弦；律动＝底鼓加侧链贝斯（互答）；抬副歌＝人声切片或拨弦 lead，二选一；应答＝一下钢琴 stab 或切片，放在句间。 AI 默认跑偏另有 P5：写 sidechain 这类参数词（不是原子，写卡时查）。

@@ -1,0 +1,107 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: trot-edm-oneshot
+label: 트로트 EDM 一次生成（同速 half-time 切换）
+kind: template
+sources: [genre-templates/trot-edm-oneshot.yaml, creative/genre-identity/trot-edm-oneshot.md]
+legacy_template: trot-edm-oneshot
+identity:
+- need: 트로트男高音的明亮鼻音、宽颤音和꺾기
+  any_of: [V.ornament.kkeokgi, V.vibrato.wide-slow, V.timbre.nasal, V.part.tenor]
+- need: 143 BPM 同一个速度，靠 half-time 切换做段落，不变速
+  any_of: [R.tempo.half-double-switch, R.meter.half-time-feel]
+- need: 派对式可齐唱的副歌
+  any_of: [V.stack.gang-vocals, M.hook.repeated-note, M.hook.title-line, V.role.chant-hook]
+gravity: [滑成欧陆 EDM 或 hard dance，主唱变成通用流行嗓, 后半的失真吉他写多了会滑成金属核]
+gravity_atoms: [V.timbre.generic-pop, E.contour.ramp, X.entry.drop-repeat, R.accent.breakdown-chug, R.kit.double-kick, V.role.clean-harsh-split]
+taboo_in_exclude: [trot, vibrato, four-on-the-floor, half-time, Korean vocals]
+tempo_band: [140, 146]
+meter_feel: 四拍底鼓 straight，切到 half-time drop；143 BPM 同一个速度
+typical_extra: {}
+reconstruct:
+- phrase: bright nasal korean male trot tenor with wide vibrato
+  atoms: [V.timbre.bright, V.timbre.nasal, V.part.tenor, V.vibrato.wide-slow, V.ornament.kkeokgi]
+  note: 韩语由歌词语言承担
+- phrase: plus raspy screamed backing shouts
+  atoms: [V.phonation.screamed, V.timbre.raspy, V.stack.gang-vocals, L.device.response-brackets]
+- phrase: driving trot edm at 143 bpm in e minor
+  atoms: [R.tempo.drive-130-150, H.mode.minor, R.bass.two-beat, R.kit.four-on-the-floor]
+- phrase: a four-on-the-floor club beat that switches to half-time drops
+  atoms: [R.kit.four-on-the-floor, R.tempo.half-double-switch]
+- phrase: wide detuned supersaw chords and rubbery offbeat bass
+  atoms: [T.synth.supersaw, T.synth.fm-bass, R.bass.offbeat-rolling]
+- phrase: down-tuned distorted guitars and growling wobble bass taking over the second half
+  atoms: [T.inst.down-tuned-guitar, T.proc.high-gain-wall, T.synth.wobble-bass, X.entry.mid-song-entry]
+- phrase: euphoric and relentless
+  atoms: [P.dyn.sidechain-pump, P.stereo.doubled-wide-chorus, E.contour.constant]
+  note: 情绪词，按 lexicon-mood 的 euphoric、relentless 落地
+- phrase: a glossy club party that grows heavier and more aggressive toward a pounding final drop
+  atoms: [E.contour.ramp, F.whole.build-drop-arc, P.texture.radio-polish, T.proc.high-gain-wall]
+  note: “越来越重”就是 ai-defaults A2，照记
+- phrase: loud polished festival mix with a deep sub
+  atoms: [P.dyn.loud-dense, P.texture.radio-polish, T.synth.sub-bass]
+- phrase: hard sidechain pumping
+  atoms: [P.dyn.sidechain-pump, T.proc.pumping-pads]
+- phrase: the lead vocal forward and wide stereo
+  atoms: [P.space.vocal-forward, P.stereo.wide]
+- phrase: trot edm
+  atoms: [R.bass.two-beat, V.ornament.kkeokgi, R.kit.four-on-the-floor, T.synth.supersaw]
+  note: 流派名拆成身份原子
+- phrase: a driving four-on-the-floor club beat that switches to half-time drops
+  atoms: [R.kit.four-on-the-floor, R.tempo.half-double-switch]
+- phrase: wide detuned supersaw chords
+  atoms: [T.synth.supersaw]
+- phrase: rubbery offbeat bass
+  atoms: [T.synth.fm-bass, R.bass.offbeat-rolling]
+- phrase: bouncing jersey club kicks
+  atoms: [R.kit.jersey-bounce]
+- phrase: sliding 808
+  atoms: [T.inst.808-glide]
+- phrase: down-tuned distorted guitars
+  atoms: [T.inst.down-tuned-guitar, T.proc.high-gain-wall]
+- phrase: growling wobble bass
+  atoms: [T.synth.wobble-bass, T.synth.growl-bass]
+- phrase: distorted techno kick
+  atoms: [T.proc.distorted-kick]
+- phrase: big room lead
+  atoms: [T.synth.big-room-lead]
+- phrase: trance pads
+  atoms: [T.synth.evolving-pad, T.synth.supersaw]
+- phrase: filtered build
+  atoms: [P.edit.filter-sweep, R.accent.snare-roll-build]
+- phrase: house groove
+  atoms: [R.kit.four-on-the-floor, R.kit.disco-open-hat, R.bass.offbeat-rolling]
+- phrase: offbeat bass
+  atoms: [R.bass.offbeat-rolling]
+- phrase: trance riser
+  atoms: [T.sfx.white-noise-riser]
+- phrase: snare roll
+  atoms: [R.accent.snare-roll-build]
+- phrase: jersey club bounce
+  atoms: [R.kit.jersey-bounce]
+- phrase: full supersaws
+  atoms: [T.synth.supersaw, P.texture.wall-of-sound]
+- phrase: half-time trap
+  atoms: [R.kit.trap-half-time, R.meter.half-time-feel]
+- phrase: 808 slides
+  atoms: [T.inst.808-glide]
+- phrase: distorted guitars
+  atoms: [T.proc.high-gain-wall]
+- phrase: screamed shouts
+  atoms: [V.phonation.screamed, V.stack.gang-vocals]
+- phrase: siren riser
+  atoms: [T.sfx.siren-fx, T.sfx.white-noise-riser]
+- phrase: gang shouts
+  atoms: [V.stack.gang-vocals]
+- phrase: half-time wobble bass
+  atoms: [T.synth.wobble-bass, R.meter.half-time-feel]
+- phrase: hard techno kick
+  atoms: [T.proc.distorted-kick, T.proc.rumble-kick, R.kit.four-on-the-floor]
+- phrase: big room leads
+  atoms: [T.synth.big-room-lead]
+- phrase: techno
+  atoms: [R.kit.four-on-the-floor, T.proc.rumble-kick, R.kit.locked-groove]
+  note: 流派词拆成律动和底鼓音色
+- phrase: dead stop
+  atoms: [F.close.dead-stop]
+evidence: []
+notes: 音步对称、短句、重复多；副歌更短。 四角色惯用：铺底＝宽 supersaw 和弦；律动＝四拍底鼓加反拍贝斯，切换段换 half-time；抬副歌＝Jersey club bounce 或大合成器 lead，二选一；应答＝嘶吼应答，只放在括号里，不替换主唱（L.device.response-brackets）。 AI 默认跑偏另有 P1：euphoric / epic 堆（不是原子）。

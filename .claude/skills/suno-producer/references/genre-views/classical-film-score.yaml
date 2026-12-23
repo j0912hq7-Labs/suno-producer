@@ -1,0 +1,27 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: classical-film-score
+label: 古典与影视配乐（orchestral、trailer、hybrid、neoclassical、chamber、choral、game 与 anime OST）
+kind: genre
+sources: [style-vocab/classical-film-score.md]
+identity:
+  - need: 写明编制（全编制、弦乐组、室内乐）
+    any_of: [T.ensemble.full-orchestra, T.inst.string-section, T.ensemble.string-quartet, T.inst.low-strings]
+  - need: 一件动机乐器承担主题
+    any_of: [T.inst.french-horn, T.inst.cello, T.inst.felt-piano, T.artic.high-violin-line]
+  - need: 有起伏的三段式弧线，不是全程满强度
+    any_of: [F.whole.three-act-cue, E.dynamics.crescendo, P.dyn.wide-range]
+  - need: 器乐为主（不写 instrumental 会被加上歌手）；要人声就用无词合唱
+    any_of: [V.role.instrumental, V.stack.wordless-choir-pad, V.stack.massed-choir]
+gravity:
+  - 只堆 epic、powerful、cinematic、huge，没有具体信息
+  - 不写 instrumental 会被加上歌手（人声类词放进 Exclude）
+  - 全程满强度会毁掉高潮
+  - 主导动机很难跨全曲保持
+  - 混写几个年代；只写一个（baroque 或 romantic）
+gravity_atoms: [E.contour.constant]
+taboo_in_exclude: [orchestra, orchestral, strings, instrumental]
+tempo_band: [60, 160]
+meter_feel: straight 或 rubato；也用 6/8、7/8、5/4
+typical_extra: {}
+evidence: []
+notes: 想要无词合唱时排除 sung lyrics，不要排除 vocals。不写作曲家、指挥、乐团名。速度来自词库 BPM 笔记——情绪段 60–90，慢积累 90–110，动作 130–160，预告片 90–110，游戏循环 128–140，配乐式独奏钢琴 72。

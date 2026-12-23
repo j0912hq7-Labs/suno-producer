@@ -1,0 +1,29 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: afro-house
+label: 非洲浩室（afro house）
+kind: genre
+sources: ['awesome-suno-prompts afrobeats.md；r15 调研']
+identity:
+  - need: 四踩底鼓上叠手打击
+    any_of: [R.kit.afro-house, T.inst.congas]
+  - need: 十六分沙锤推着走
+    any_of: [R.perc.shaker-sixteenths]
+  - need: 人声当素材：切片、呼应或吟唱
+    any_of: [T.proc.pitched-vocal-chops, V.role.call-response, V.delivery.chanting]
+gravity:
+  - 滑成 big room 或通用 EDM
+  - 滑成 amapiano（log drum 抢走低音）
+gravity_atoms: [T.synth.big-room-lead, R.kit.logdrum]
+taboo_in_exclude: [congas, percussion, shakers]
+tempo_band: [118, 125]
+meter_feel: 四踩底鼓不断，手打击和沙锤在上面交错
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: house, weight: 0.7}
+  - {from: deep-house, weight: 0.7}
+  - {from: amapiano, weight: 0.5, dims: [H, T, X, V]}
+  - {from: west-african, weight: 0.5, dims: [M, R, T, X, V]}
+  - {from: electronic, weight: 0.55, dims: [X, F, E, P]}
+  - {from: pop, weight: 0.4, dims: [M]}
+evidence: []
+notes: 段落靠一层一层加减打击来推进，不靠大 drop。

@@ -1,0 +1,25 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: kpop-jpop
+label: K-pop 与 J-pop（含 anime opening、city pop）
+kind: genre
+sources: [style-vocab/kpop-jpop.md]
+identity:
+  - need: 演唱语言写进人声短语（韩语、日语，可夹英语），换语言就换段
+    any_of: [L.prosody.lang-switch-by-section, L.prosody.ko-open-syllable, L.prosody.ja-no-n-tsu-peak]
+  - need: 写团体类型和人声分工（girl group style 一类）
+    any_of: [V.stack.female-group, V.stack.layered-harmonies, V.role.chant-hook]
+  - need: 段与段之间换质感，不是一个质感到底
+    any_of: [E.contrast.sudden, F.unit.verse2-rap, F.unit.post-chorus]
+  - need: 高光泽、密的制作（city pop 也要写 modern、polished）
+    any_of: [P.texture.radio-polish, P.dyn.loud-dense, P.era.1980s-glossy]
+gravity:
+  - 只写 K-pop 得到通用明亮舞曲
+  - anime song 会漂，要写 anime opening 或 anime ending
+  - city pop 不加 modern、polished 会滑向老歌谣曲
+gravity_atoms: []
+taboo_in_exclude: [Korean vocals, Japanese vocals, synths, group vocals]
+tempo_band: [65, 190]
+meter_feel: straight
+typical_extra: {}
+evidence: []
+notes: 来源还要求写世代（3rd gen、4th gen）和概念；避开 lo-fi 或稀疏的混音、一个质感到底。日语歌词写假名汉字还是罗马音、韩语要不要用连字符罗马音，来源说法不一，需要自测。转调只是强提示。速度来自词库 BPM 笔记——K-pop 舞曲 95–135，K-ballad 65–85，anime opening 160–190，city pop 96–112。

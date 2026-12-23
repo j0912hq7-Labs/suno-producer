@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: kids-jingle-ad
+label: 儿歌、广告歌与商业配乐
+kind: genre
+sources: [style-vocab/kids-jingle-ad.md]
+identity:
+  - need: 一段很短、反复的副歌 hook（广告歌把品牌名放第一句或 hook，重复两次以上）
+    any_of: [F.whole.jingle, M.hook.title-line, M.hook.repeated-note]
+  - need: 明亮的大调与简单和弦
+    any_of: [H.mode.major, H.color.plain-triads, H.prog.three-chord]
+  - need: 明亮的小音色乐器
+    any_of: [T.inst.glockenspiel, T.inst.ukulele, T.inst.xylophone, T.inst.toy-piano, T.artic.pizzicato-strings]
+gravity:
+  - 风格行太长，开头几个词的权重被稀释
+  - 情绪词超过一两个，或互相不一致
+  - 童声放满整首（来源：童声最适合放在副歌或和声层）
+  - 后期要配旁白却没写 instrumental
+gravity_atoms: []
+taboo_in_exclude: [children's choir, ukulele, glockenspiel, bright]
+tempo_band: [60, 130]
+meter_feel: straight
+typical_extra: {}
+evidence: []
+notes: 商用需要付费档。速度来自词库 BPM 笔记——儿歌 90–130（拍手歌 110–120，数数歌 95–105），摇篮曲 65–80，广告歌 90–130（高端 90–100，年轻向 120 以上）。摇篮曲方向时第三条换成八音盒、竖琴一类的软音色。

@@ -1,0 +1,27 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: baltimore-club
+label: 巴尔的摩俱乐部（Baltimore club）
+kind: genre
+sources: ['awesome-suno-prompts jersey-club.md；r07 调研']
+identity:
+  - need: 老放克碎拍切片
+    any_of: [R.kit.club-break-chops]
+  - need: 喊声、口号当应答
+    any_of: [V.role.shout-chop-answers, V.role.chant-hook, V.role.crowd-hype]
+gravity:
+  - 滑成 Jersey club（底鼓变五下切分）
+  - 滑成普通 house
+gravity_atoms: [R.kit.jersey-bounce]
+taboo_in_exclude: [breakbeat, chants, chops]
+tempo_band: [125, 135]
+meter_feel: 碎拍采样加四踩，喊声切片一直应
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: jersey-club, weight: 0.65}
+  - {from: house, weight: 0.55, dims: [H, M, X, F, E, P]}
+  - {from: breakbeat, weight: 0.7}
+  - {from: electronic, weight: 0.55, dims: [X, F, E, P]}
+  - {from: hip-hop, weight: 0.5, dims: [V, L, F, M]}
+  - {from: pop, weight: 0.4, dims: [H]}
+evidence: []
+notes: 歌词极少，一句话循环就够。

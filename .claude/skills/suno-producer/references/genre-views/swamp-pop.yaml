@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: swamp-pop
+label: 沼泽流行（swamp pop）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 钢琴滚动三连音的慢舞律动
+    any_of: [T.artic.rolling-triplet-piano, R.meter.12-8-slow-blues, R.kit.shuffle]
+  - need: 带哭腔的真诚唱法（R&B 的大嗓，或卡津唱法的鼻音和哀切）
+    any_of: [V.ornament.cry-breaks, V.timbre.nasal]
+  - need: 靠前的次中音萨克斯，或风琴
+    any_of: [T.inst.tenor-sax, T.inst.hammond-organ]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [piano, saxophone, organ, electric guitar]
+tempo_band: [70, 130]
+meter_feel: 三连音（12/8）或 shuffle，也有直八分
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: soul, weight: 0.55}
+  - {from: doo-wop, weight: 0.65}
+  - {from: blues, weight: 0.5, dims: [H, M, R, X, F, E]}
+  - {from: country, weight: 0.5, dims: [H, M, F, E, V, L]}
+  - {from: rockabilly, weight: 0.5}
+  - {from: pop, weight: 0.4, dims: [E]}
+evidence: []
+notes: 来源没写邻近滑坡。男高音多（V.part.tenor），重真诚不重炫技。温暖的模拟录音，小录音棚里一起演奏的房间声；人声靠前、偏干或轻混响。cultural_sensitivity 为 none。

@@ -1,0 +1,56 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/trot-edm-oneshot.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：트로트 EDM 一次生成（全曲同速 143 + half-time 切换，段落标签换风格）—— 全部数值为「待确认假设」。
+# 适用：和 trot-dj-multigenre-remix 同类的曲子，但让 Suno 一次生成整首。分段拼接容易听出接缝，介意接缝时用这一份；143 BPM、E 小调是默认值。
+# 路线：suno-prompting.md 第 6 节做法 1（全曲同一速度，Trap 与 Dubstep 段用 half-time）+ 段落标签点名每段风格；Style 只写一个声音世界。
+# Suno 只收文字：新写的韩文歌词、Style、Exclude、歌名。原曲音频、原唱、原歌词都不进 Suno（G0）。
+id: trot-edm-oneshot
+label: 트로트 EDM 一次生成（同速 half-time 切换）
+status: assumption
+language: Korean
+bpm_default: 143
+bpm_range: [140, 146]
+time_signature: "4/4"
+target_duration_s: [180, 300]
+structure: "Intro trance – Verse 1 house – Pre-Chorus trance build – Chorus jersey club – Interlude half-time trap – Verse 2 house – Pre-Chorus – Chorus ‖ Verse 3 distorted guitars + screamed answers – Build – Drop half-time wobble – Chorus hard techno + big room – Outro"
+harmony_hint: "E 小调（按你的原曲改），只作提示词软约束"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/trot-edm-oneshot.md"
+instrumentation: [wide detuned supersaw chords, rubbery offbeat bass, bouncing jersey club kicks, sliding 808, down-tuned distorted guitars, growling wobble bass, distorted techno kick, big room lead]
+vocal: "韩语男声트로트主唱（明亮、带鼻音、宽颤音、转音）；后半段叠嘶吼应答，只放在括号里，不替换主唱"
+harmony_vocals: "Build 与 Outro 的齐喊；Verse 3 的嘶吼应答"
+prompt:
+  vocal: "Bright nasal Korean male trot tenor with wide vibrato, plus raspy screamed backing shouts"
+  genre: "trot EDM"
+  feel: "a driving four-on-the-floor club beat that switches to half-time drops"
+  instruments: "Wide detuned supersaw chords and rubbery offbeat bass, down-tuned distorted guitars and growling wobble bass taking over the second half"
+  mood: "Euphoric and relentless, a glossy club party that grows heavier and more aggressive toward a pounding final drop"
+  production: "Loud polished festival mix with a deep sub, hard sidechain pumping, the lead vocal forward and wide stereo"
+  use_case: ""
+  house_suffix: ""
+  section_cues: {Intro: "trance pads, filtered build", Verse: "house groove, offbeat bass", Pre-Chorus: "trance riser, snare roll", Chorus: "jersey club bounce, full supersaws", Interlude: "half-time trap, 808 slides", Verse 3: "distorted guitars, screamed shouts", Build: "siren riser, gang shouts", Drop: "half-time wobble bass", Final Chorus: "hard techno kick, big room leads", Outro: "techno, dead stop"}
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"              # 整首超过 2 分钟
+  weirdness: 50
+  style_influence: 65         # 换流派的切换曲首轮用 65（suno-prompting.md 第 5 节，待实测）
+  slider_range: {weirdness: [30, 55], style_influence: [55, 80]}
+  # 下面的 style_box：A 档基线，B 档不得直接使用（2026-11-17）
+  style_box: "Bright nasal Korean male trot tenor with wide vibrato, plus raspy screamed backing shouts. Driving trot EDM at 143 BPM in E minor, a four-on-the-floor club beat that switches to half-time drops. Wide detuned supersaw chords and rubbery offbeat bass, down-tuned distorted guitars and growling wobble bass taking over the second half. Euphoric and relentless, a glossy club party that grows heavier and more aggressive toward a pounding final drop. Loud polished festival mix with a deep sub, hard sidechain pumping, the lead vocal forward and wide stereo."
+  exclude: [rap verse, autotune, slow ballad]
+  exclude_candidates: [female vocals, gang vocals, acoustic guitar, orchestral strings, generic polished pop vocal]
+references: []                # 每首歌的参考曲目写在 brief 第 4 节
+evidence: []                  # 每次实测后追加 {date, clip, worked, failed}
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [4.0, 12.0]         # 前半舞曲、后半重型，落差大
+  duration_s: [180.0, 300.0]
+  bpm: [70, 146]              # 估计值可能落在 half-time 71.5 或 143
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 120.0

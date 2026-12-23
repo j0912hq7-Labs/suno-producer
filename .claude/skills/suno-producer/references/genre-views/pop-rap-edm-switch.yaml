@@ -1,0 +1,55 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: pop-rap-edm-switch
+label: 流行转说唱再转 EDM（风格串烧）
+kind: template
+sources: [genre-templates/pop-rap-edm-switch.yaml, creative/genre-identity/pop-rap-edm-switch.md]
+legacy_template: pop-rap-edm-switch
+identity:
+  - {need: 三段各有自己的身份（流行段可跟唱的副歌、说唱段密的主歌、EDM 段器乐 drop）, any_of: [F.whole.genre-medley, M.hook.title-line, V.flow.dense-syllables, F.unit.drop-as-chorus]}
+  - {need: 切换点听得出（一个明确的停顿或 beat switch）, any_of: [F.transition.beat-switch, F.break.measured-silence, F.transition.hard-cut, R.tempo.metric-switch-4-3]}
+  - {need: 男女对唱分工清楚, any_of: [V.role.duet-trading, V.role.call-response, V.stack.two-part]}
+gravity:
+  - 三套流派塞进一个 Style 会糊成一团（四不像）
+  - 只剩流行，说唱和 drop 都被磨平
+gravity_atoms: [E.contour.ramp, X.entry.drop-repeat, R.kit.same-kit-throughout, V.timbre.generic-pop]
+taboo_in_exclude: [rap, EDM drop, "808", piano, Jersey club]
+tempo_band: [100, 145]
+meter_feel: 前半 straight（约 105）；切换后 half-time trap 与 Jersey bounce（约 140，和前半成 4:3）
+typical_extra: {}
+reconstruct:
+  - {phrase: "bright and clear mandarin male tenor and female alto duet", atoms: [V.timbre.bright, V.delivery.clear-diction, V.part.tenor, V.part.alto, V.role.duet-trading]}
+  - {phrase: "dual vocalists trading lines with playful rival banter", atoms: [V.role.duet-trading, V.role.call-response, L.addressee.present]}
+  - {phrase: "bright mandopop at 105 bpm that breaks into a hard beat switch", atoms: [R.tempo.mid-100-118, H.mode.major, F.transition.beat-switch, F.transition.hard-cut]}
+  - {phrase: "a dark trap and jersey club rap section at 140 bpm", atoms: [R.kit.trap-half-time, R.kit.jersey-bounce, R.tempo.drive-130-150, R.tempo.metric-switch-4-3, H.mode.minor, V.flow.rap-vocal]}
+  - {phrase: "then a festival edm drop", atoms: [F.unit.drop-as-chorus, F.whole.build-drop-arc, T.synth.supersaw]}
+  - {phrase: "warm piano and finger snaps", atoms: [T.inst.grand-piano, R.perc.finger-snaps]}
+  - {phrase: "funky bass", atoms: [R.bass.funk-syncopated, T.inst.fingerstyle-electric-bass]}
+  - {phrase: "punchy drums", atoms: [P.dyn.punchy-compressed, T.inst.programmed-drums]}
+  - {phrase: "a big sing-along chorus", atoms: [M.hook.title-line, V.stack.two-part, M.phrase.chorus-shorter]}
+  - {phrase: "playful and confident with the energy stepping up at every switch", atoms: [E.contour.terraced, F.transition.beat-switch, P.dyn.crisp-transients], note: 情绪词按 lexicon-mood 的 playful 落到 crisp-transients；“每次切换上一级”是阶梯能量}
+  - {phrase: "punchy modern mix with the vocals forward and wide stereo drops", atoms: [P.dyn.punchy-compressed, P.space.vocal-forward, P.stereo.wide]}
+  - {phrase: "piano", atoms: [T.inst.grand-piano]}
+  - {phrase: "finger snaps", atoms: [R.perc.finger-snaps]}
+  - {phrase: "808 bass", atoms: [T.inst.808-bass]}
+  - {phrase: "rolling hi-hats", atoms: [R.kit.hihat-rolls]}
+  - {phrase: "chopped vocals", atoms: [T.proc.pitched-vocal-chops]}
+  - {phrase: "supersaw synth", atoms: [T.synth.supersaw]}
+  - {phrase: "warm piano", atoms: [T.inst.grand-piano, P.tone.warm-round]}
+  - {phrase: "bright pop", atoms: [H.mode.major, V.timbre.bright, P.tone.bright-top]}
+  - {phrase: "both", atoms: [V.stack.two-part, V.role.duet-trading], note: 段落提示“两人一起唱”}
+  - {phrase: "short repeating lines", atoms: [M.phrase.chorus-shorter, M.motif.repeat-immediate]}
+  - {phrase: "rising", atoms: [R.accent.snare-roll-build, E.dynamics.crescendo]}
+  - {phrase: "dark trap", atoms: [R.kit.trap-half-time, H.mode.minor, T.synth.dark-detuned-pad]}
+  - {phrase: "half-time 808s", atoms: [R.meter.half-time-feel, T.inst.808-bass]}
+  - {phrase: "female rap", atoms: [V.flow.rap-vocal, V.part.alto]}
+  - {phrase: "jersey club", atoms: [R.kit.jersey-bounce]}
+  - {phrase: "male rap", atoms: [V.flow.rap-vocal, V.part.tenor]}
+  - {phrase: "festival edm", atoms: [T.synth.supersaw, F.whole.build-drop-arc, P.dyn.loud-dense]}
+  - {phrase: "instrumental", atoms: [V.role.instrumental, F.unit.drop-as-chorus], note: drop 段不唱}
+  - {phrase: "supersaw", atoms: [T.synth.supersaw]}
+evidence: []
+notes: >-
+  换流派、换速度的做法按 suno-prompting.md 第 6 节的顺序选；前半约 105、后半约 140 是 4:3 关系（R.tempo.metric-switch-4-3），多套 BPM 不进同一个 Style。
+  音步：流行段对称；说唱段密、错落；drop 无词。
+  四角色惯用：铺底＝钢琴（流行段）；律动＝流行段 funky 贝斯加响指，切换后 808 或 Jersey club 五下底鼓；抬副歌＝两人和声；应答＝人声切片。
+  调性：前半大调，切换后关系小调（H.mod.relative-swap）。AI 默认跑偏另有 P2：同义词堆（不是原子）。

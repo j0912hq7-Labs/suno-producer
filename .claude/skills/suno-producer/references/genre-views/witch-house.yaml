@@ -1,0 +1,28 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: witch-house
+label: witch house（暗黑放慢电子）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: 放慢、拖沓的失真 808 半速拍
+    any_of: [T.proc.distorted-808, R.meter.half-time-feel]
+  - need: 降调、泡在混响和失真里、刻意听不清的人声
+    any_of: [V.fx.screwed, V.fx.reverb-drenched, T.proc.pitched-vocal-chops, P.space.vocal-buried]
+  - need: 浑浊劣化、高频卷掉的质感
+    any_of: [P.texture.murky, P.tone.rolled-off-highs, T.synth.dark-detuned-pad]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: ["808", synth pads, reverb, distortion]
+tempo_band: [60, 100]
+meter_feel: half-time，靠循环和叠加噪声推进，几乎不发展
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: darkwave, weight: 0.6}
+  - {from: trap, weight: 0.5, dims: [R, V, P]}
+  - {from: drone, weight: 0.55}
+  - {from: ambient, weight: 0.5, dims: [H, X, F, E, P]}
+  - {from: phonk, weight: 0.5, dims: [R, T, P]}
+  - {from: electronic, weight: 0.45, dims: [X, F, E]}
+  - {from: pop, weight: 0.4, dims: [M]}
+evidence: []
+notes: 来源没写邻近滑坡。cultural_sensitivity 为 none，reason 备注：神秘学意象只是视觉审美，不是宗教音乐。fits_mandarin、fits_korean 都是 partly：主歌要听清，只借合成器垫子，人声处理不借。

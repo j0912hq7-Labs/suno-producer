@@ -1,0 +1,27 @@
+# 冷门流派视图（原子化升级 P2，第 2 组，2026-11-21）。来源 creative/genre-pool.yaml；默认只当修饰用（一张卡取一个元素），用法见那份文件开头。典型度看原子的 seen_in。
+id: shaabi
+label: 埃及街头流行（shaabi）
+kind: pool
+sources: [creative/genre-pool.yaml]
+identity:
+  - need: masmudi（重-轻-重-重）骨架的 darbuka 律动
+    any_of: [R.perc.masmudi-darbuka, R.perc.baladi, R.perc.maqsum]
+  - need: 开头一段无节拍的 mawwal 花腔
+    any_of: [V.timing.free-intro, V.ornament.maqam-melisma]
+  - need: 胸腔发声、刻意粗糙、带鼻音的街头嗓
+    any_of: [V.phonation.raw, V.timbre.nasal, V.register.chest-dominant]
+gravity: []
+gravity_atoms: []
+taboo_in_exclude: [darbuka, accordion, riqq, keyboard]
+tempo_band: [80, 150]
+meter_feel: masmudi 骨架；传统 shaabi 摇摆，电子 shaabi（mahraganat）更直更冲
+typical_extra: {}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: middle-eastern, weight: 0.65}
+  - {from: rai, weight: 0.55}
+  - {from: arabic-classical, weight: 0.5, dims: [H, M, R, V]}
+  - {from: electronic, weight: 0.4, dims: [X, F, E, P]}
+  - {from: hip-hop, weight: 0.4, dims: [V, F]}
+  - {from: pop, weight: 0.4, dims: [H, E]}
+evidence: []
+notes: 来源没写邻近滑坡。传统 shaabi 是卡带时代的温暖低保真；mahraganat 是刺耳的极繁制作：削波的合成器、失真低音、叠层 Auto-Tune，故意很响。cultural_sensitivity 为 none。

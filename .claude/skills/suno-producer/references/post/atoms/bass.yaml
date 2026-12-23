@@ -1,0 +1,429 @@
+# 后期原子：贝斯和低频（stage: bass）。格式见 ../schema.yaml，核对用 sp.py post-atoms check。
+# 每个数都是待确认假设，没有盲听过。改数改这里，不改代码；阈值带 rule 的改 ../targets/。
+
+- id: BAS.hpf.clean
+  name: 贝斯高通
+  what: 30 Hz 以下喇叭放不出来，只占余量
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: hpf
+  params:
+    freq_hz: {value: 28, unit: Hz, range: [22, 38]}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  amount: [freq_hz]
+  when: {metric: subsonic_share_db, op: ">", value: -30}
+  verify: {metric: subsonic_share_db, op: <=, value: -1.5, basis: delta}
+  fallback: halve
+  order: 10
+  conflicts: [PRE.hpf.subsonic]
+  source: r08 第 3.2 节贝斯行（30–45 Hz）、第 3.6 节 LF-02；触发线推定
+  status: assumption
+
+- id: BAS.eq.sub-tame
+  name: 收过量的次低频
+  what: 20–60 Hz 占得太满，40 Hz 低架往下带一点
+  stage: bass
+  roles: [bass, bass_bus, synth]
+  adapter: low_shelf
+  params:
+    freq_hz: {value: 55, unit: Hz, range: [40, 70]}
+    gain_db: {value: -2, unit: dB, range: [-4, -1]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.9]}
+  amount: [gain_db]
+  when: {metric: band_sub_db, op: ">", value: -1.5, also: [{metric: stem_rel_lu, op: ">", value: -5}]}
+  verify: {metric: band_sub_db, op: <=, value: -0.1, basis: delta, also: [{metric: stem_rel_lu, op: <=, value: -0.2, basis: delta}]}
+  fallback: halve
+  order: 20
+  conflicts: []
+  notes: 只看频谱占比不够：贝斯轨本来就大半在 60 Hz 以下，要同时偏响才动。
+  source: r08 第 3.6 节 LF-01；触发线推定
+  status: assumption
+
+- id: BAS.eq.sub-lift
+  name: 补次低频
+  what: 贝斯太靠上、没有下潜，50 Hz 低架往上带一点
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: low_shelf
+  params:
+    freq_hz: {value: 60, unit: Hz, range: [45, 75]}
+    gain_db: {value: 2, unit: dB, range: [1, 3]}
+    q: {value: 0.7, unit: 无, range: [0.5, 0.9]}
+  amount: [gain_db]
+  when: {metric: band_sub_db, op: <, value: -7}
+  verify: {metric: band_sub_db, op: ">=", value: 0.3, basis: delta}
+  fallback: halve
+  order: 21
+  conflicts: [BAS.eq.sub-tame]
+  notes: 只有原来就有 60 Hz 以下内容才提得出来，没有时用 UPG.sub.follow。
+  source: r08 第 3.6 节；触发线推定
+  status: assumption
+
+- id: BAS.eq.kick-slot
+  name: 给底鼓让出一个缺口
+  what: 底鼓最低的那个峰上，贝斯窄一点减
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: peak
+  params:
+    freq_hz: {value: 60, unit: Hz, range: [45, 90]}
+    gain_db: {value: -2.5, unit: dB, range: [-4, -1.5]}
+    q: {value: 1.8, unit: 无, range: [1.4, 2.5]}
+  amount: [gain_db]
+  when: {metric: kick_masked_ratio, op: ">", value: 0.4}
+  verify: {metric: kick_masked_ratio, op: <=, value: -0.02, basis: delta}
+  fallback: halve
+  order: 22
+  conflicts: []
+  notes: freq_hz 对着底鼓的谱峰放；底鼓更低就在贝斯上减底鼓的峰，贝斯更低就反过来。
+  source: r08 第 3.6 节 LF-01（2–4 dB、Q 1.5–2）；触发线推定
+  status: assumption
+
+- id: BAS.eq.mud
+  name: 减贝斯的浑
+  what: 250–400 Hz 和吉他、键盘糊在一起，窄一点减
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: peak
+  params:
+    freq_hz: {value: 300, unit: Hz, range: [240, 400]}
+    gain_db: {value: -3, unit: dB, range: [-4, -1.5]}
+    q: {value: 2, unit: 无, range: [1.4, 3]}
+  amount: [gain_db]
+  when: {metric: band_low_mid_db, op: ">", value: -9}
+  verify: {metric: band_low_mid_db, op: <=, value: -0.4, basis: delta}
+  fallback: halve
+  order: 23
+  conflicts: []
+  source: r08 第 3.2 节贝斯行（250–360 Hz -3.6 dB、Q 2.7）；触发线推定（本机贝斯轨 -22.1）
+  status: assumption
+
+- id: BAS.eq.growl
+  name: 提贝斯的咬字
+  what: 听得到低频听不清音符，700 Hz–1 kHz 宽宽地加一点
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: peak
+  params:
+    freq_hz: {value: 850, unit: Hz, range: [600, 1200]}
+    gain_db: {value: 2.5, unit: dB, range: [1, 4]}
+    q: {value: 1, unit: 无, range: [0.7, 1.4]}
+  amount: [gain_db]
+  when: {metric: band_mid_db, op: <, value: -14}
+  skip_if:
+    - {metric: band_mid_db, op: <, value: -35}
+  verify: {metric: band_mid_db, op: ">=", value: 0.8, basis: delta}
+  fallback: halve
+  order: 24
+  conflicts: []
+  notes: 这一段本来就空（低于 -35）时提了也只有噪声，用 BAS.sat.small-speaker 生成。
+  source: r08 第 3.2 节贝斯行、第 3.6 节 LF-05；触发线推定
+  status: assumption
+
+- id: BAS.eq.top-lpf
+  name: 切掉贝斯上面的杂音
+  what: 5 kHz 以上没有贝斯的内容，低通切掉
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: lpf
+  params:
+    freq_hz: {value: 5000, unit: Hz, range: [2500, 8000]}
+    slope_db_oct: {value: 12, unit: dB/oct, range: [12, 48]}
+    phase: {value: minimum, choices: [minimum, zero]}
+  amount: [freq_hz]
+  when: {metric: band_high_db, op: ">", value: -40}
+  verify: {metric: band_high_db, op: <=, value: -2, basis: delta, also: [{metric: midband_loss_db, op: <, value: 1}]}
+  fallback: halve
+  order: 25
+  conflicts: []
+  notes: 有拨弦、击弦这类亮的演奏法时不要切。
+  source: r08 第 3.6 节 LF-08（5 kHz 附近）；触发线推定
+  status: assumption
+
+- id: BAS.sat.small-speaker
+  name: 小喇叭上听得见贝斯
+  what: 由低音生成 2–5 次谐波，手机和笔记本上也能听到低音线
+  stage: bass
+  roles: [bass, bass_bus, synth]
+  adapter: sub_harmonic
+  params:
+    freq_hz: {value: 110, unit: Hz, range: [80, 150]}
+    amount_db: {value: -12, unit: dB, range: [-20, -6]}
+    harmonics: {value: both, choices: [even, odd, both]}
+  presets:
+    warm: {harmonics: even, amount_db: -10}
+    edge: {harmonics: odd, amount_db: -12}
+  amount: [amount_db]
+  when: {metric: band_low_mid_db, op: <, value: -14}
+  verify: {metric: band_low_mid_db, op: ">=", value: 0.8, basis: delta}
+  fallback: halve
+  order: 40
+  conflicts: []
+  ear: {question: 用手机外放听低音线, options: [听得到了, 还是听不到, 嗡嗡响]}
+  source: r08 第 3.6 节 LF-05、第 3.7 节 ST-01；r13 第 4.1 节；触发线推定（本机贝斯轨 -22.1，需要）
+  status: assumption
+
+- id: BAS.sat.grit
+  name: 贝斯加颗粒
+  what: 软削一份混回去，中频多一点毛边，在满的编曲里站得住
+  stage: bass
+  roles: [bass, bass_bus]
+  family: [rock, rap, edm, pop]
+  adapter: saturate
+  params:
+    kind: {value: softclip, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 16, unit: dB, range: [8, 24]}
+    mix: {value: 0.25, unit: 无, range: [0.1, 0.4]}
+    knee: {value: 0.5, unit: 无, range: [0.3, 1]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  amount: [mix]
+  when: {metric: band_mid_db, op: <, value: -18, also: [{metric: band_mid_db, op: ">", value: -60}]}
+  recheck: [BAS.sat.small-speaker, BAS.eq.growl]
+  verify: {metric: band_mid_db, op: ">=", value: 0.5, basis: delta, also: [{metric: crest_db, op: ">", value: -2.5, basis: delta}]}
+  fallback: halve
+  order: 41
+  conflicts: []
+  ear: {question: 贝斯的毛边, options: [刚好, 听不出, 破了]}
+  source: r08 第 3.7 节 ST-01（软削，低 6–12 dB 混回）；触发线推定
+  status: assumption
+
+- id: BAS.fx.distort
+  name: 失真贝斯
+  what: 推进过载当音色用，808 变成铺满中频的低音
+  stage: bass
+  roles: [bass, bass_bus, synth]
+  adapter: saturate
+  params:
+    kind: {value: tube, choices: [tanh, tape, tube, softclip]}
+    drive_db: {value: 20, unit: dB, range: [12, 32]}
+    mix: {value: 0.6, unit: 无, range: [0.3, 1]}
+    bias: {value: 0.2, unit: 无, range: [0, 0.5]}
+    auto_gain: {value: true}
+    oversample: {value: 4, unit: 倍, range: [1, 8]}
+  presets:
+    kick: {kind: softclip, drive_db: 26, mix: 0.9}
+    fuzz: {kind: tanh, drive_db: 28, mix: 0.8}
+  amount: [mix]
+  when: request
+  verify: {metric: band_mid_db, op: ">=", value: 3, basis: delta, also: [{metric: band_sub_db, op: ">", value: -6, basis: delta}]}
+  fallback: halve
+  order: 42
+  conflicts: []
+  ear: {question: 失真低音, options: [正好, 不够, 音高听不清了]}
+  source: r15 第 6 节 L6；r08 第 3.7 节
+  status: assumption
+
+- id: BAS.comp.level
+  name: 贝斯音符压匀
+  what: 音符忽大忽小，压 3 dB 左右，低音线才连得起来
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: compressor
+  params:
+    threshold_db: {value: -20, unit: dBFS, range: [-28, -12]}
+    ratio: {value: 3.5, unit: 无, range: [3, 5]}
+    knee_db: {value: 6, unit: dB, range: [2, 10]}
+    attack_ms: {value: 12, unit: ms, range: [7, 25]}
+    release_ms: {value: 140, unit: ms, range: [100, 250]}
+    detector: {value: rms, choices: [peak, rms]}
+    rms_ms: {value: 20, unit: ms, range: [10, 40]}
+    range_db: {value: 5, unit: dB, range: [3, 8]}
+  presets:
+    slow: {attack_ms: 25, release_ms: 250, ratio: 3}
+    tight: {attack_ms: 7, release_ms: 100, ratio: 4}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 6, also: [{metric: lra_lu, op: ">", value: 3}]}
+  verify: {metric: lra_lu, op: <=, value: -0.2, basis: delta, also: [{metric: crest_db, op: ">", value: 5}]}
+  fallback: halve
+  order: 50
+  conflicts: []
+  source: "r08 第 3.6 节 LF-06（3–4:1、7–15、100–200、3–4 dB）；触发线推定（本机贝斯轨 11.3）"
+  status: assumption
+
+- id: BAS.dyneq.note-boom
+  name: 压某个音的嗡
+  what: 某几个低音特别响，只在那个频率冒头时压
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: dynamic_eq
+  params:
+    freq_hz: {value: 85, unit: Hz, range: [50, 200]}
+    q: {value: 3, unit: 无, range: [2, 6]}
+    shape: {value: bell, choices: [bell, low_shelf, high_shelf]}
+    mode: {value: cut_above, choices: [cut_above, boost_above, boost_below, cut_below]}
+    threshold_db: {value: -5, unit: dB, range: [-12, -1]}
+    threshold_mode: {value: relative, choices: [absolute, relative]}
+    ratio: {value: 4, unit: 无, range: [2, 8]}
+    range_db: {value: 4, unit: dB, range: [2, 6]}
+    attack_ms: {value: 10, unit: ms, range: [3, 30]}
+    release_ms: {value: 150, unit: ms, range: [80, 300]}
+    rms_ms: {value: 25, unit: ms, range: [10, 50]}
+  amount: [range_db]
+  when: {metric: momentary_spread_lu, op: ">", value: 8, also: [{metric: band_bass_db, op: ">", value: -8}]}
+  verify: {metric: band_bass_db, op: <=, value: -0.2, basis: delta}
+  fallback: halve
+  order: 51
+  conflicts: []
+  source: r08 第 3.2 节 EQ-09；触发线推定
+  status: assumption
+
+- id: BAS.duck.kick
+  name: 贝斯给底鼓让位
+  what: 底鼓那一下，贝斯往下带 2–3 dB，马上回来；听不出来才对
+  stage: bass
+  roles: [bass, bass_bus, synth]
+  adapter: ducker
+  params:
+    threshold_db: {value: -30, unit: dBFS, range: [-40, -20]}
+    ratio: {value: 4, unit: 无, range: [2, 10]}
+    range_db: {value: 3, unit: dB, range: [2, 6]}
+    knee_db: {value: 6, unit: dB, range: [3, 12]}
+    attack_ms: {value: 3, unit: ms, range: [1, 8]}
+    hold_ms: {value: 20, unit: ms, range: [0, 60]}
+    release_ms: {value: 110, unit: ms, range: [60, 180]}
+    key_hi_hz: {value: 120, unit: Hz, range: [90, 160]}
+    freq_hi_hz: {value: 0, unit: Hz, range: [0, 200]}
+  presets:
+    low-band: {freq_hi_hz: 120, range_db: 4}
+    deep: {range_db: 6, release_ms: 160}
+  amount: [range_db]
+  key_from: drums
+  when: {metric: kick_masked_ratio, op: ">", value: 0.5, rule: kick_bass}
+  skip_if:
+    - {metric: kick_bass_env_corr, op: ">", value: 0.6, rule: kick_in_bass}
+  verify: {metric: bass_duck_db, op: <=, value: -1}
+  fallback: halve
+  order: 60
+  conflicts: []
+  ear: {question: 底鼓和贝斯, options: [分得清了, 还糊, 贝斯在喘]}
+  source: r08 第 3.6 节 LF-03（2–4 dB、1–5、60–150）
+  status: assumption
+
+- id: BAS.duck.kick-modern
+  name: 说唱和电子的底鼓让位
+  what: 808 或持续低音没有给底鼓让位，按这个族的线补上
+  stage: bass
+  roles: [bass, bass_bus, synth]
+  family: [rap, edm]
+  adapter: ducker
+  params:
+    threshold_db: {value: -30, unit: dBFS, range: [-40, -20]}
+    ratio: {value: 6, unit: 无, range: [3, 20]}
+    range_db: {value: 4, unit: dB, range: [3, 8]}
+    knee_db: {value: 4, unit: dB, range: [2, 8]}
+    attack_ms: {value: 2, unit: ms, range: [0.5, 5]}
+    hold_ms: {value: 30, unit: ms, range: [0, 80]}
+    release_ms: {value: 140, unit: ms, range: [80, 250]}
+    key_hi_hz: {value: 120, unit: Hz, range: [90, 160]}
+  amount: [range_db]
+  key_from: drums
+  when: {metric: bass_duck_db, op: ">", value: -1, rule: duck, also: [{metric: kick_masked_ratio, op: ">", value: 0.3}]}
+  skip_if:
+    - {metric: kick_bass_env_corr, op: ">", value: 0.6, rule: kick_in_bass}
+  verify: {metric: bass_duck_db, op: <=, value: -1, rule: duck}
+  fallback: halve
+  order: 61
+  conflicts: [BAS.duck.kick]
+  source: r08 第 3.6 节 LF-03；阈值见 targets 里 rap、edm 的 duck
+  status: assumption
+
+- id: BAS.env.kick-suppress
+  name: 压掉贝斯轨里的底鼓
+  what: 贝斯轨里漏着底鼓，两条轨一起响就双打；压低贝斯轨的起音头
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: -9, unit: dB, range: [-12, -3]}
+    sustain_db: {value: 0, unit: dB, range: [0, 2]}
+    attack_ms: {value: 45, unit: ms, range: [20, 60]}
+    sustain_ms: {value: 250, unit: ms, range: [150, 500]}
+  amount: [attack_db]
+  when: {metric: kick_bass_env_corr, op: ">", value: 0.6, rule: kick_in_bass}
+  verify: {metric: kick_masked_ratio, op: <=, value: -0.05, basis: delta}
+  fallback: halve
+  order: 45
+  conflicts: []
+  notes: 漏得重时重新分离比这个干净（REP.bleed.reseparate）。
+  source: r08 第 5.5 节；r13 第 6.5 节；触发线见 targets 的 kick_in_bass
+  status: assumption
+
+- id: BAS.env.sustain
+  name: 拉长贝斯的尾音
+  what: 音符掉得太快、低频断断续续，把衰减抬一点
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: transient_shaper
+  params:
+    attack_db: {value: 0, unit: dB, range: [-2, 0]}
+    sustain_db: {value: 4, unit: dB, range: [2, 7]}
+    attack_ms: {value: 20, unit: ms, range: [10, 40]}
+    sustain_ms: {value: 400, unit: ms, range: [200, 800]}
+  amount: [sustain_db]
+  when: request
+  verify: {metric: crest_db, op: <=, value: -0.1, basis: delta, also: [{metric: tail_silence_s, op: abs<=, value: 0.5, basis: delta}]}
+  fallback: halve
+  order: 46
+  conflicts: []
+  source: r13 第 4.3 节
+  status: assumption
+
+- id: BAS.low.mono
+  name: 低频收到中间
+  what: 120 Hz 以下的侧声道拿掉，折成单声道低频不塌
+  stage: bass
+  roles: [bass, bass_bus, drums, drum_bus, synth, mixbus, master]
+  adapter: mono_below
+  params:
+    freq_hz: {value: 130, unit: Hz, range: [80, 160]}
+    slope: {value: "24", choices: ["24", "48"]}
+  when: {metric: low_corr, op: <, value: 0.9, rule: low_mono}
+  verify: {metric: low_corr, op: ">=", value: 0.9}
+  fallback: bypass
+  order: 70
+  conflicts: []
+  source: r08 第 3.6 节 LF-04（100–125 Hz）；r09 第 4.6 节
+  status: assumption
+
+- id: BAS.level.bass
+  name: 贝斯的推子
+  what: 贝斯对整曲的响度差越出区间，推回区间内侧
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: gain
+  params:
+    gain_db: {value: 0, unit: dB, range: [-3, 3], from: {metric: stem_rel_lu, scale: -1, offset: edge}}
+  amount: [gain_db]
+  when: {metric: stem_rel_lu, op: outside, value: [-12, -5], rule: bass_level}
+  verify: {metric: stem_rel_lu, value: -8.5, by: 0.3, basis: toward, rule: bass_level}
+  fallback: halve
+  order: 80
+  conflicts: []
+  source: r08 第 3.6 节 LF-07；阈值见 targets 的 bass_level
+  status: assumption
+
+- id: BAS.fx.chorus-top
+  name: 贝斯上半截加合唱
+  what: 只让 250 Hz 以上摆动变宽，低频还在中间
+  stage: bass
+  roles: [bass, bass_bus]
+  adapter: chorus
+  params:
+    rate_hz: {value: 0.7, unit: Hz, range: [0.3, 1.5]}
+    depth_ms: {value: 2, unit: ms, range: [1, 4]}
+    delay_ms: {value: 12, unit: ms, range: [8, 20]}
+    voices: {value: 2, unit: 无, range: [2, 3]}
+    width: {value: 0.8, unit: 无, range: [0.4, 1]}
+    lf_cut_hz: {value: 300, unit: Hz, range: [200, 500]}
+    mix: {value: 0.3, unit: 无, range: [0.15, 0.45]}
+  amount: [mix]
+  when: request
+  verify: {metric: width_db, op: ">=", value: 0.3, basis: delta, also: [{metric: low_corr, op: ">=", value: 0.9}]}
+  fallback: halve
+  order: 71
+  conflicts: []
+  ear: {question: 贝斯的摆动, options: [好听, 听不出, 跑调感太重]}
+  source: r15 第 6 节；r08 第 3.9 节 SW-02
+  status: assumption

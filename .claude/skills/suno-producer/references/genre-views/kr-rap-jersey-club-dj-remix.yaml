@@ -1,0 +1,54 @@
+# 流派视图（P2，第 1 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪。典型度看原子的 seen_in。
+id: kr-rap-jersey-club-dj-remix
+label: 韩语说唱 DJ Remix（同速换鼓型）
+kind: template
+sources: [genre-templates/kr-rap-jersey-club-dj-remix.yaml, creative/genre-identity/kr-rap-jersey-club-dj-remix.md]
+legacy_template: kr-rap-jersey-club-dj-remix
+identity:
+  - {need: 韩语说唱主唱从头到尾在最前，英文 hook 半唱、短而重复, any_of: [V.flow.rap-vocal, P.space.vocal-forward, V.flow.half-sung, M.phrase.chorus-shorter, L.prosody.lang-switch-by-section]}
+  - {need: 至少三种鼓型在段落交界切换（半速 trap、Jersey 五下底鼓、四拍底鼓），速度不变, any_of: [F.transition.beat-switch, R.tempo.half-double-switch, R.kit.trap-half-time, R.kit.jersey-bounce, R.kit.four-on-the-floor]}
+  - {need: 一段 snare roll 往上推、接一个没有人声的低音 drop, any_of: [R.accent.snare-roll-build, T.synth.wobble-bass, F.unit.drop-as-chorus, F.whole.build-drop-arc]}
+gravity:
+  - 滑成通用 EDM trap（每段同一套鼓，drop 变成 supersaw 大房）
+  - 滑成普通 K-pop 舞曲（说唱被唱成旋律、Jersey 段消失）
+  - funk 元素只剩一句形容词，听不到具体乐器
+gravity_atoms: [R.kit.same-kit-throughout, T.synth.big-room-lead, X.entry.drop-repeat, X.density.static-lineup, V.stack.chorus-goes-group, V.timbre.generic-pop]
+taboo_in_exclude: ["808", Jersey club, four-on-the-floor, house, wobble bass, rap, clavinet, slap bass]
+tempo_band: [136, 146]
+meter_feel: half-time（主歌、drop）/ Jersey club bounce / four-on-the-floor（副歌），同一个 140 BPM
+typical_extra: {}
+reconstruct:
+  - {phrase: "bright and confident korean male tenor rap vocal", atoms: [V.timbre.bright, V.part.tenor, V.flow.rap-vocal, V.flow.on-top], note: 韩语由歌词语言承担}
+  - {phrase: "rapid-fire flow with english hook lines", atoms: [V.flow.double-time, V.flow.dense-syllables, L.prosody.lang-switch-by-section]}
+  - {phrase: "korean trap and jersey club at 140 bpm in f minor with a half-time bounce and four-on-the-floor house sections", atoms: [R.kit.trap-half-time, R.kit.jersey-bounce, R.tempo.drive-130-150, H.mode.minor, R.meter.half-time-feel, R.kit.four-on-the-floor, R.tempo.half-double-switch]}
+  - {phrase: "sliding 808 bass and rolling trap hi-hats", atoms: [T.inst.808-glide, R.kit.hihat-rolls]}
+  - {phrase: "chopped vocal stabs", atoms: [T.proc.pitched-vocal-chops]}
+  - {phrase: "bright brass stabs and a supersaw lead on the drop", atoms: [T.artic.brass-stabs, T.synth.supersaw]}
+  - {phrase: "playful and hype with a snare-roll build into a heavy wobble-bass drop and a funky slap-bass breakdown", atoms: [R.accent.snare-roll-build, F.whole.build-drop-arc, T.synth.wobble-bass, T.artic.slap-bass, R.bass.funk-syncopated], note: playful、hype 是情绪词，由后面几个具体事件承担}
+  - {phrase: "loud modern club production with the rap upfront", atoms: [P.dyn.loud-dense, P.space.vocal-forward]}
+  - {phrase: "deep sub and wide stereo synths", atoms: [T.synth.sub-bass, P.tone.sub-heavy, P.stereo.wide]}
+  - {phrase: "korean trap and jersey club", atoms: [R.kit.trap-half-time, R.kit.jersey-bounce, V.flow.rap-vocal]}
+  - {phrase: "a half-time bounce and four-on-the-floor house sections", atoms: [R.meter.half-time-feel, R.kit.four-on-the-floor, R.tempo.half-double-switch]}
+  - {phrase: "sliding 808 bass", atoms: [T.inst.808-glide]}
+  - {phrase: "trap hi-hat rolls", atoms: [R.kit.hihat-rolls]}
+  - {phrase: "jersey club five-kick bounce", atoms: [R.kit.jersey-bounce]}
+  - {phrase: "four-on-the-floor house kick", atoms: [R.kit.four-on-the-floor]}
+  - {phrase: "house organ stabs", atoms: [T.synth.house-organ-stabs, X.answer.stab-punctuation]}
+  - {phrase: "snare-roll build", atoms: [R.accent.snare-roll-build]}
+  - {phrase: "white noise riser", atoms: [T.sfx.white-noise-riser]}
+  - {phrase: "growling wobble bass", atoms: [T.synth.wobble-bass, T.synth.growl-bass]}
+  - {phrase: "wah-wah clavinet", atoms: [T.inst.clavinet]}
+  - {phrase: "slap bass", atoms: [T.artic.slap-bass]}
+  - {phrase: "half-time trap", atoms: [R.kit.trap-half-time, R.meter.half-time-feel]}
+  - {phrase: "jersey club bounce", atoms: [R.kit.jersey-bounce]}
+  - {phrase: "four-on-the-floor", atoms: [R.kit.four-on-the-floor]}
+  - {phrase: "snare roll", atoms: [R.accent.snare-roll-build]}
+  - {phrase: "riser", atoms: [T.sfx.white-noise-riser]}
+  - {phrase: "wobble bass", atoms: [T.synth.wobble-bass]}
+  - {phrase: "funk", atoms: [R.bass.funk-syncopated, T.inst.clavinet, T.artic.slap-bass], note: 流派词拆成具体乐器（身份里“funk 只剩一句形容词”就是这个滑坡）}
+  - {phrase: "drums thin", atoms: [X.entry.subtractive, R.perc.sparse-percussion]}
+evidence: []
+notes: >-
+  音步错落、说唱为主：韩语主歌 10–16 字块；英文 hook 9–10 个音节、比主歌短；桥段行长砍半、不押（L.meter.bridge-halved）。
+  四角色惯用：铺底＝Rhodes 或暗色 pad 长和弦；律动＝808 加各段自己的底鼓型（主歌咬紧，四拍段贝斯与底鼓互答）；抬副歌＝house organ stabs，只在副歌；应答＝一件 funk 乐器在句间应答（clavinet、talk box 或铜管，三选一）。
+  这首是给一首已有歌做的 DJ Remix（F.whole.reworked-cover 也常见于这里）。AI 默认跑偏另有 P2：hype / energetic 同义词堆（不是原子）。

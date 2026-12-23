@@ -1,0 +1,29 @@
+# 流派视图（2026-12-22 新增）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。身份由来源整理，没有在 Suno 上听过成品。
+id: memphis-rap
+label: 孟菲斯说唱（Memphis，慢速 phonk 的源头）
+kind: genre
+sources: ['awesome-suno-prompts phonk.md；r07 调研']
+identity:
+  - need: 正拍牛铃或阴暗的单音旋律
+    any_of: [R.perc.downbeat-cowbell, T.inst.cowbell]
+  - need: 磁带质感和降速切碎
+    any_of: [P.edit.chopped-screwed, V.fx.screwed, P.texture.tape-saturation]
+  - need: 粗糙的 808 鼓组
+    any_of: [T.gear.tr-808, R.kit.boom-bap, R.kit.trap-half-time]
+gravity:
+  - 滑成现代干净的 trap
+  - 滑成 lofi 学习歌单
+gravity_atoms: [P.dyn.loud-dense]
+taboo_in_exclude: [cowbell, tape, '808', lo-fi]
+tempo_band: [60, 80]
+meter_feel: 慢而拖，鼓粗糙，十六分踩镲直走
+typical_extra: {H.mode.minor: 0.7}
+inherits:   # 自己的典型原子太少，从相近语境借（借来的要乘 weight）
+  - {from: phonk, weight: 0.6, dims: [H, M, R, T, X, P]}
+  - {from: hip-hop, weight: 0.65}
+  - {from: boom-bap, weight: 0.5, dims: [V, F, P, M]}
+  - {from: trap, weight: 0.55}
+  - {from: lofi, weight: 0.45, dims: [H, P]}
+  - {from: pop, weight: 0.4, dims: [X, E]}
+evidence: []
+notes: 说唱多用重复短句和三连音。歌词题材不照搬原风格的暴力内容。

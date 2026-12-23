@@ -1,0 +1,24 @@
+# 流派视图（原子化升级 P2，第 2 组，2026-11-21）。视图不是配方：只记中心在哪、身份底线、容易滑到哪；典型度看原子的 seen_in。
+id: hip-hop
+label: 嘻哈（boom bap、trap、drill、melodic rap、Memphis、Jersey club、phonk）
+kind: genre
+sources: [style-vocab/hip-hop.md]
+identity:
+  - need: 说唱人声为主，有一种说得清的 flow
+    any_of: [V.flow.rap-vocal, V.flow.triplet, V.flow.talk-rap, V.flow.laid-back, V.flow.storytelling]
+  - need: 一种明确的子流派鼓型，并对准它的速度（来源“必写三样”的子流派、BPM）
+    any_of: [R.kit.trap-half-time, R.kit.boom-bap, R.kit.drill-bounce, R.kit.jersey-bounce]
+  - need: 低频交给 808 或采样贝斯（来源“必写三样”的 808 bass）
+    any_of: [T.inst.808-bass, T.inst.808-glide, T.proc.distorted-808, T.proc.sampled-bass]
+gravity:
+  - trap 与 boom bap 混写会变成没有特征的 beat
+  - phonk 不写 cowbell 或打击乐特征会塌成通用 trap；低于 120 BPM 没有漂移感
+  - 不写演唱语言会默认英语人声
+  - 制作人名和艺人名会被改写并弹提示，用声音描述代替
+gravity_atoms: []
+taboo_in_exclude: [rap, hip hop, drums, bass]
+tempo_band: [60, 160]
+meter_feel: half-time（trap、drill、phonk）；boom bap 是摇摆十六分的点头律动；Jersey club 是五下一组的弹跳
+typical_extra: {}
+evidence: []
+notes: 速度来自词库 BPM 笔记——boom bap 85–95，trap 130–150（按半速感觉），drill 135–145（Chicago 实际 60–70），Jersey club 132–138，Memphis 70 半速，speed phonk 150–160。phonk 不用旋律人声词。boom bap 的 Exclude 来源会写 808 slides、trap hi-hats，所以禁区不放 808。
