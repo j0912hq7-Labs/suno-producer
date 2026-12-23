@@ -1,0 +1,148 @@
+# Exclude 裸词表（原子化升级 P4，2026-11-21）。sp.py compile（scripts/compile_card.py）起草 Exclude 时读它：
+# 按配方视图的 gravity_atoms 顺序，取配方没选的滑坡原子的词，再去掉 Style 里写了的、视图 taboo_in_exclude 里的、
+# 本首用到的原子 suno.text 里的词，最多 4 个。方案：设计稿 4.7（Exclude 从 gravity 推，身份原子的词不进 Exclude）。
+#
+# 覆盖范围：所有视图（references/genre-views/*.yaml）gravity_atoms 里的原子，加上 ai_default: true 的原子。
+# 写法：裸词或短名词词组，每个原子 1–3 项、每项不超过 3 个英文词，和 Suno 的 Exclude 框一样；不写 no / without，不写艺人名。
+# 空列表 [] = Exclude 管不住这个原子（和声进行、旋律走向、歌词写法、段落编排这类），理由写在下面的 why_none，
+#   它要在 brief 设计区换原子、写进段落标签的进出提示、走 MIDI，或写歌词时避开。
+#
+# 来源：references/exclude-catalog.md（按失控类型、按流派、按问题的配方）和每个原子自己的 what、suno.text、suno.exclude_hint。
+# 全部是【设计】假设：没有一条在本账号上做过“排除前 / 排除后”的对照生成。Exclude 只降低概率，压不过 Style 的暗示。
+# 改词直接改这份文件，不用动脚本；新加的 id 要在原子库里存在（sp.py selftest-atoms 可以核对）。
+
+version: 2026-11-21
+
+words:
+  # ---------------------------------------------------------------- 视图 gravity_atoms
+  E.dynamics.crescendo: [crescendo, big build]
+  F.whole.three-act-cue: [cinematic trailer, epic score]
+  E.contour.constant: [bombastic, constant intensity]
+  P.texture.radio-polish: [polished pop production, polished pop]
+  T.synth.big-room-lead: [big room, festival EDM]
+  T.synth.supersaw: [supersaw, festival EDM]
+  F.unit.drop-as-chorus: [EDM drop, instrumental drop]
+  R.bass.octave-disco: [disco bass, retro disco]
+  T.proc.filtered-disco-strings: [disco strings, French house]
+  E.contour.ramp: [build-up, big build]
+  X.entry.drop-repeat: [repetitive drops]
+  R.accent.fill-every-four: [drum fills]
+  V.stack.chorus-goes-group: [gang vocals, choir, group vocals]
+  T.ensemble.full-orchestra: [full orchestra, epic orchestral]
+  T.sfx.sub-boom-impacts: [trailer impacts, sub booms]
+  T.inst.guzheng: [guzheng]
+  T.inst.dizi: [dizi, bamboo flute]
+  X.density.static-lineup: []
+  H.mod.half-step-up-final: [key change]
+  R.perc.stomp-and-clap: [stomp and clap, hand claps]
+  V.stack.gang-vocals: [gang vocals, crowd vocals]
+  E.contrast.louder-only: [power ballad]
+  T.inst.string-section: [lush strings, string section]
+  T.proc.arena-reverb-drums: [arena-rock drums, stadium drums]
+  L.image.abstract-nouns: []
+  T.inst.alto-sax: [alto saxophone, smooth jazz]
+  V.flow.half-sung: [melodic rap, sing-rap]
+  V.fx.autotune-hard: [autotune]
+  R.micro.quantized-grid: [quantized drums]
+  L.meter.uniform-lines: []
+  X.entry.identical-choruses: []
+  R.meter.straight-44: [straight eighths, straight beat]
+  R.kit.same-kit-throughout: []
+  V.timbre.generic-pop: [polished pop vocals, generic pop vocals]
+  V.ornament.even-sprinkle: [melisma]
+  V.phonation.dead-center-pitch: [pitch correction]
+  V.stack.female-group: [female group vocals, girl group]
+  P.dyn.punchy-compressed: [punchy compressed drums, hard-hitting drums]
+  R.kit.hihat-rolls: [trap hi-hats, hi-hat rolls]
+  V.delivery.uniform-intensity: []
+  T.inst.flute: [concert flute, western flute]
+  V.delivery.shouted: [shouted vocals]
+  V.ornament.runs: [melisma, vocal runs]
+  H.prog.axis-loop: []
+  V.timbre.youthful: [youthful vocals, teen voice]
+  V.timbre.bright: [bright vocals]
+  T.inst.programmed-drums: [programmed drums, drum machine]
+  R.kit.double-kick: [double-kick drums, blast beats]
+  R.accent.breakdown-chug: [metalcore breakdown, chugging riffs]
+  V.phonation.screamed: [screamed vocals, growled vocals]
+  F.unit.instrumental-solo: [guitar solo, extended solo]
+  P.dyn.sidechain-pump: [sidechain pumping]
+  T.synth.sub-drone: [sub drone, low drone]
+  T.proc.pitched-vocal-chops: [vocal chops]
+  V.role.clean-harsh-split: [harsh vocals, metalcore]
+
+  # ---------------------------------------------------------------- 其余 ai_default 原子（不在任何视图的 gravity_atoms 里）
+  H.color.no-outside-chord: []
+  H.prog.doo-wop: [doo-wop]
+  H.prog.royal-road: []
+  H.prog.one-loop-throughout: []
+  H.rhythm.one-per-bar: []
+  M.contour.peak-misplaced: []
+  M.hook.vocal-only: []
+  M.motif.follows-chords: []
+  M.motif.triple-repeat: []
+  M.onset.downbeat: []
+  F.close.untreated: [fade-out, extended outro]
+  F.unit.eight-bar-everything: []
+  E.dynamics.squashed: []
+  V.breath.unplaced: []
+  L.density.emotion-pileup: []
+  L.device.tidy-arc: []
+  L.device.explained-metaphor: []
+  L.device.en-triplet-parallel: []
+  L.function.chorus-uncolored: []
+  L.function.same-mold: []
+  L.image.motivational-cliche: []
+  L.meter.narrow-range: []
+  L.meter.zh-same-caesura: []
+  L.meter.ja-seven-five: []
+  L.meter.ko-mirror-verse: []
+  L.pov.unset: []
+  L.prosody.ignore-diction: []
+  L.prosody.translationese: []
+  L.rhyme.zh-wide-zhe-only: []
+  L.rhyme.first-thought: []
+  L.rhyme.alternate-end-only: []
+  L.title.slogan-chorus: []
+  L.title.question-title: []
+
+# 空列表的理由（编译报告里会引用）。
+why_none:
+  X.density.static-lineup: 编制不变是段落编排问题，Exclude 管不住；在矩阵里让乐器分段进出，段落标签写 enters / out
+  X.entry.identical-choruses: 三遍副歌一样是段落编排问题；矩阵里每遍副歌换一项，标签写出差别
+  R.kit.same-kit-throughout: 每段同一套鼓是段落编排问题；矩阵里分段换鼓型，标签写进出
+  E.dynamics.squashed: 响度、明暗一成不变是动态设计问题，Exclude 管不住；矩阵 energy 拉开，必要时本地后期
+  V.delivery.uniform-intensity: 全程同一强度是唱法设计问题；段落标签写唱法变化（whispered、belted 等）
+  V.breath.unplaced: 换气点由歌词断句决定；写歌词时按意群断行（flow-design.md）
+  H.prog.axis-loop: 和声进行 Exclude 管不住；在 brief 设计区换和声原子，要做实走 MIDI（Q4）
+  H.color.no-outside-chord: 和声色彩 Exclude 管不住；brief 设计区写借用和弦，要做实走 MIDI
+  H.prog.royal-road: 和声进行 Exclude 管不住；换和声原子或走 MIDI
+  H.prog.one-loop-throughout: 和声循环 Exclude 管不住；矩阵里分段写 chords，走 MIDI
+  H.rhythm.one-per-bar: 和声节奏 Exclude 管不住；矩阵分段写 chords 的疏密，走 MIDI
+  M.contour.peak-misplaced: 旋律高点 Exclude 管不住；靠歌词把长音、开口元音放在高潮句，或走 MIDI
+  M.hook.vocal-only: 要让乐器、节奏或音色承担 hook，是加原子不是排除
+  M.motif.follows-chords: 动机写法 Exclude 管不住；走 MIDI 或在 brief 写动机变化
+  M.motif.triple-repeat: 动机重复次数 Exclude 管不住；矩阵里让动机换乐器或八度
+  M.onset.downbeat: 起唱位置由歌词断句决定；写歌词时让部分句子弱起
+  F.unit.eight-bar-everything: 段落长度 Exclude 管不住；矩阵 bars 写不对称的段长，歌词行数跟着变
+  L.image.abstract-nouns: 歌词写法问题，Exclude 管不住；写歌词时换成能拍照的物件（lint-lyrics 会查）
+  L.meter.uniform-lines: 歌词句长问题；写歌词时按音步设计（flow-design.md）
+  L.density.emotion-pileup: 歌词写法问题；写歌词时避开
+  L.device.tidy-arc: 歌词结构问题；写歌词时避开
+  L.device.explained-metaphor: 歌词写法问题；写歌词时避开
+  L.device.en-triplet-parallel: 歌词写法问题；写歌词时避开
+  L.function.chorus-uncolored: 歌词结构问题；写歌词时让主歌给副歌变色
+  L.function.same-mold: 歌词结构问题；两段主歌换句型
+  L.image.motivational-cliche: 歌词写法问题；写歌词时避开
+  L.meter.narrow-range: 歌词句长问题；写歌词时拉开句长
+  L.meter.zh-same-caesura: 歌词断顿问题；写歌词时换断顿位置
+  L.meter.ja-seven-five: 歌词音拍问题；写歌词时避开
+  L.meter.ko-mirror-verse: 歌词句式问题；写歌词时避开
+  L.pov.unset: 歌词视角问题；写歌词时定下谁对谁、在哪一刻说
+  L.prosody.ignore-diction: 咬字问题；写歌词时查开口闭口和多音字（pronunciation-zh.md）
+  L.prosody.translationese: 歌词语气问题；写歌词时用口语
+  L.rhyme.zh-wide-zhe-only: 押韵问题；写歌词时至少一段换窄辙（rhyme-zh.md）
+  L.rhyme.first-thought: 押韵问题；写歌词时换第二、第三个想到的韵
+  L.rhyme.alternate-end-only: 韵式问题；写歌词时换韵式
+  L.title.slogan-chorus: 副歌写法问题；写歌词时落到具体动作或物件
+  L.title.question-title: 标题写法问题；写歌词时避开

@@ -1,0 +1,67 @@
+# 反陈词词簇·英语（发散层 C6 / C14）
+# 什么时候用：Claude 在发散层总开关 divergence 和 lyric_craft 都 on 时读；check-input 的 freshness 组在 divergence、freshness_warnings 都 on、卡不是 Tier: A 时读。
+# 用途：写英语歌词时避开最现成的说法；freshness 组按它数命中（设计稿 C14 第 5 条），末尾一节另数 Suno 偏爱词。只报警告，从不拦截。
+#
+# 格式：同 cliche-zh.txt：每行一簇：簇名、一个 TAB、再是用 | 隔开的词。# 开头是注释，空行忽略。
+# 匹配：只查歌词正文；不分大小写，按单词边界匹配；词条里的空格匹配任意空白，’ 和 ' 算同一个字符。
+#       重复的行只算一次；一簇只算一次。单个词的词条可能碰上字面用法（真在写一场火），命中只是提醒。阈值同 cliche-zh.txt 的建议，待校准。
+# 只记录、不改词的情况：用户指定的歌名、hook、原句；调用方锁定的歌词；有意拆用陈词的地方（在卡里写一句理由）。
+# 来源：
+#   bitwize claude-ai-music-skills 0.103.0（CC0-1.0）：voice-checker 第 5 类的励志套话，lyric-writer craft-reference.md 的陈词短语，reference/suno/best-practices.md 的 Token Biases（末尾一节）。
+#   社区观察（dev.to 文章、suno-field-guide、suno-super-prompt、suno-song-creator）：模型偏爱的词，以及被禁以后换上的近义词。
+#   jwynia lyric-diagnostic 的陈词分组只借思路（仓库没有许可证文件），没有搬它的词表；Pattison 书里的陈词清单不在 MIT 范围内，没有照抄。
+#   其余按英语流行歌的常见说法自拟；第一组对应本机用多了的意象（家、名字、夜、骨、火、光，设计稿 D9）。设计稿 S8：连近义词一起列。
+#   不收有辨识度的真实歌名和歌词原句；两三个词的日常说法碰巧也是某首歌的歌名的，照常收。
+# status: assumption（2026-11-14，批次 2 草稿；没在本账号的 Suno 上验证）
+
+# ===== 本机用多了的意象在英语里的现成说法：home、name、night、bone、fire、light =====
+回家	way back home|road back home|take me home|coming home|long way home|home is where the heart is
+呼名	call my name|calling my name|calling out your name|scream your name|cry your name|carve your name|your name on my lips
+孤夜	lonely nights|lonely night|all alone|on my own|in the dead of night|cold and lonely|lonely road
+入骨	in my bones|to the bone|chilled to the bone|skin and bones|bone-deep
+心火	fire inside|burning inside|set my soul on fire|flames of desire|ignite|burning bright|burn so bright
+浴火重生	through the fire|walk through fire|from the ashes|rise from the ashes|like a phoenix|phoenix
+暗中之光	light in the dark|light in the darkness|through the darkness|out of the darkness|guiding light|shine a light
+
+# ===== 通用陈词 =====
+励志套话	rise above|rise up|stand tall|never give up|never back down|keep on fighting|against all odds|beat the odds
+挣脱枷锁	break free|breaking free|break the chains|break these chains|set me free|set you free|free at last
+心碎	broken heart|heartbreak|shattered heart|my heart breaks|pieces of my heart|torn apart|falling apart|fall apart
+灵魂深处	deep inside|deep within|deep down inside|touch my soul|in my soul|bare my soul|heart and soul
+心的比喻	heart of gold|heart on my sleeve|heart skips a beat|my heart beats for you
+雨即泪	tears like rain|rain on my face|tears fall|tears falling|wash away the pain|drowning in tears
+痛苦	can't stand the pain|ease the pain|feel the pain|the pain inside|scars that never heal|open wounds
+风暴	storm inside|weather the storm|calm before the storm|eye of the storm|hurricane|thunder and lightning
+星空	reach for the stars|touch the sky|the sky's the limit|shooting star|under the stars
+飞翔	spread my wings|wings to fly|fly away|take flight|soar so high|touch the clouds
+追梦	chase my dreams|chasing dreams|follow your dreams|dreams come true|dream big|living the dream
+永远	forever and ever|together forever|until the end of time|till the end of time|for all eternity|always and forever|forevermore
+时间	time stands still|turn back time|turn back the clock|hands of time|sands of time|running out of time|time flies
+眼睛	look into my eyes|look into your eyes|lost in your eyes|in your eyes|eyes like the ocean|through your eyes
+牵手	hold me tight|hold me close|take my hand|hand in hand|side by side|by my side|never let me go|never let go
+溺水	drowning in your love|drowning in you|waves crash|lost at sea|sinking ship|keep my head above water
+心魔	my demons|fight my demons|demons inside|haunt me|haunted by|skeletons in my closet
+边缘	on the edge|over the edge|edge of the world|point of no return|end of the line
+世界	whole wide world|on top of the world|end of the world|against the world|weight of the world|world on my shoulders
+空心	empty inside|hollow inside|numb inside|cold inside|feel nothing|so numb
+冰冷	cold as ice|frozen heart|heart of stone|ice cold|frozen in time
+天堂	up in heaven|heaven above|angels above|in a better place|see you on the other side|rest in peace
+母亲的手	mama's hands|mother's hands|her tired hands|her weary hands|wrinkled hands|mama always said|mama said
+新的一天	brand new day|new day dawning|dawn breaks|the sun will rise|tomorrow is another day|new beginning|fresh start
+
+# ===== Suno 偏爱词（设计稿 S32）=====
+# 簇名以 suno- 开头的行属于这一节：只计数，不算进上面的词簇密度。
+# 只数歌词正文（不含标签行），不数 Style：whispered、velvety、crystal-clear、neon synth、ghost notes 在 Style 里是正常的音色和演奏词（vocal-tags.md、style-vocab）。
+# 按簇算：同一簇的几个词形、出现几次都只算一个。一首歌词里命中的 suno- 簇超过 2 个（3 个起）才提醒。
+# 前八簇来自 bitwize reference/suno/best-practices.md 的 Token Biases（CC0-1.0），上游没给出处；后三簇是社区观察到的近亲词（E 笔记），同样只计数。
+suno-neon	neon|neon-lit
+suno-echo	echo|echoes|echoed|echoing
+suno-ghost	ghost|ghosts|ghostly
+suno-silver	silver|silvery|silvered
+suno-shadow	shadow|shadows|shadowed|shadowy
+suno-whisper	whisper|whispers|whispered|whispering
+suno-crystal	crystal|crystals|crystalline
+suno-velvet	velvet|velvety
+suno-ember	ember|embers
+suno-silhouette	silhouette|silhouettes
+suno-void	void|the void

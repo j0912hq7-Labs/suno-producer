@@ -1,0 +1,54 @@
+# 2026-11-21 原子化升级 P2：新流派不再从这里复制配方。音乐信息写成原子（references/atoms/）和流派视图（references/genre-views/）；这个骨架只在要给 qc、master 建技术档案时参考。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 新流派模板 —— 复制本文件改名为 <id>.yaml。所有数值默认都是「待确认假设」，确认后把 status 改成 confirmed。
+id: my-genre
+label: 流派名称
+status: assumption            # assumption | confirmed
+language: null                # 例如 Mandarin / English
+bpm_default: 100
+bpm_range: [90, 110]
+time_signature: "4/4"
+target_duration_s: [180, 270]
+structure: "Intro – Verse – Pre-Chorus – Chorus – Verse – Pre-Chorus – Chorus – Bridge – Chorus – Outro"
+harmony_hint: ""              # brief 参考（级数、调）；不进 suno-input 的粘贴正文（2026-11-17）
+harmony_density: ""           # 一句和声疏密，例如“主歌一小节一和弦，副歌两拍一和弦”；只有它是 B 档新鲜点时才写进情绪句
+meter_feel: ""                # 拍感惯用词：straight / swing / shuffle / waltz / swaying 6/8 feel / half-time；拍号数字单独写没用
+identity_ref: ""              # creative/genre-identity/<id>.md，一次只读这一份
+roles: {bed: "", groove: "", lift: "", answer: ""}   # 四角色惯用乐器（creative/arrangement-roles.md）
+flow_profile: ""              # 对称音步 / 错落音步；主歌、副歌大约字数（flow/flow-design.md）
+instrumentation: []
+vocal: ""                     # 中文一句话，给人看
+harmony_vocals: ""
+prompt:                       # Style 各句的材料（英文）。词从 references/style-vocab/<流派>.md 取，不自造
+  vocal: ""                   # 音色×2 + 语言 + 性别 + 音域 + vocal, 唱法和位置。例: Warm and slightly breathy Mandarin female mezzo vocal, restrained and close-mic in the verses
+  genre: ""                   # 主流派 + 子流派或年代，流派词不超过 3 个
+  feel: ""                    # 节拍型和能量词（BPM 用上面的 bpm_default）。例: a steady laid-back groove
+  instruments: ""             # 带形容词的乐器 2–4 件 + 密度或进入顺序
+  mood: ""                    # 情绪词×2 + 一句动态走向
+  production: ""              # 年代或器材, 空间, 人声位置, 宽度
+  use_case: ""                # 可选
+  house_suffix: ""            # 可选：专辑后缀，10–15 词，整张专辑一致
+  section_cues: {}            # 可选：{Verse: "quiet, close", Chorus: "open, lifted", Bridge: "stripped, exposed"}
+suno:                         # 以 Suno 界面为准
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"
+  weirdness: 50               # 首轮默认
+  style_influence: 50         # 首轮默认
+  slider_range: {weirdness: [10, 30], style_influence: [60, 80]}   # 第二轮起的区间。社区起点值，见 style-vocab/_common.md
+  style_box: ""               # A 档基线，B 档不得直接使用（2026-11-17）。由 prompt 各字段拼成的成品：五句必写加两句可选、8–12 个短语；人声在最前；不含艺人名/歌名；≤1000 字符
+  exclude: []                 # 本模板默认排除，2–4 项裸词
+  exclude_candidates: []      # 这个流派常见的失控元素，逐首挑选；来源见 exclude-catalog.md
+references:                   # 仅记歌名 + 你合法持有的音频路径；只用于分析/对标，不进 Suno 提示词
+  - {title: "", path: null}
+evidence: []                  # 每次实测后追加 {date, clip, worked, failed}；有两条以上一致记录再把 status 改成 confirmed
+qc:                           # 覆盖 common.DEFAULT_QC 的同名字段
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [3.0, 10.0]
+  duration_s: [180.0, 270.0]
+  bpm: [90, 110]
+master:
+  hpf_hz: 20.0
+  eq: []                      # [{freq: 3500, gain_db: -1.0, q: 1.0}]
+  limiter_release_ms: 150.0

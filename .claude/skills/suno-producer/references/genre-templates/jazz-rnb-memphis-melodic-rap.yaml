@@ -1,0 +1,40 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/jazz-rnb-memphis-melodic-rap.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：爵士 R&B → Beat Switch → emo 孟菲斯旋律说唱 —— 全部数值为「待确认假设」。
+# BPM、调来自 2026-11-06 对 28 个参考音频的实测（高精度自相关），不是 Suno 实测。
+id: jazz-rnb-memphis-melodic-rap
+label: 爵士 R&B 转 emo 孟菲斯旋律说唱
+status: assumption
+language: Mandarin
+bpm_default: 72                      # 半拍 72 = 倍速 144，两段共用一个速度，切换不变速
+bpm_range: [66, 78]                  # 目标 72±6。参考半拍 60–78（孟菲斯类 6 条），28 首中位数 67.5；取偏快一侧，因 v6 易偏慢
+time_signature: "4/4"
+target_duration_s: [200, 260]        # 3:20–4:20
+structure: "emo 段（Intro – Verse – Pre-Chorus – Chorus） – 韩语女声采样，停 – 说唱段（Verse – Chorus） – 无鼓桥段 – 孟菲斯段（Verse – Final Chorus） – Outro 韩语女声采样"
+harmony_hint: "C 小调；前半爵士扩展和弦 i9 – iv9 – bVImaj7 – V7(#9)，后半同调小调循环；只作提示词软约束，Suno 没有和弦输入"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/jazz-rnb-memphis-melodic-rap.md"
+instrumentation: [warm electric piano, upright bass, brushed drums, muted trumpet, sad jazz piano loop, distorted 808 bass, Memphis cowbell, triplet hi-hats, pitched soul vocal chops]
+vocal: "普通话男声；前半爵士 R&B（克制、后拍），后半 emo 旋律说唱（痛感、轻度修音）；韩语只作采样式念白"
+harmony_vocals: "第二遍副歌起群唱号子式应答（以 Backing Vocals 分轨验收）"
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"
+  weirdness: 50
+  style_influence: 65                # 风格切换依赖提示词权重；沿用切换曲的取值，待实测
+  style_box: ""                      # 以项目的 03_suno_inputs/suno-input.md 为准
+  exclude: []
+references: []                       # 每首歌的参考曲目写在 brief 第 4 节
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [5.0, 12.0]                # 前半轻、后半重，LRA 放宽
+  duration_s: [190.0, 280.0]
+  bpm: [60, 160]                     # V2 三段分别约 134 / 100 / 150，估计值可能落在任一段
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 150.0

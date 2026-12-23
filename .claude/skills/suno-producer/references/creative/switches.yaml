@@ -1,0 +1,37 @@
+# 发散层开关（创意升级设计稿 C2，2026-11-14）
+# 总开关 divergence 是 off 时，发散层的规则全部不适用，skill 的行为和 V6.1 一样。
+# 某一项只有在“总开关 on”且“它自己 on”时才生效。单首歌要覆盖，在那首的 project.json 里写：
+#   "creative": {"divergence": "on", "tiers": "off"}
+# 还没实装的项保持 off，哪一批装好了才改成 on（见 README.md）。
+# 账本命令 sp.py ledger、抽卡 sp.py draw 随时可以手动跑；开关管的是写卡流程里用不用它们。
+
+divergence: on              # 总开关，默认打开（2026-11-14 起）；要回到没有发散层的行为改回 off
+
+# 资料（批次 2 已实装）
+form_catalog: on            # C3 曲式与段落手法目录
+fusion_signature: on        # C4 融合、签名声音、乐器角色
+genre_pool: on              # C5 冷门流派池
+lyric_craft: on             # C6 歌词技艺与反陈词
+vocal_archetypes: on        # C7 人声坐标与原型
+descriptors_extra: on       # C8 扩展描述词与 Exclude 补充
+
+# 机制
+ledger_compare: on          # C9 定方案前跑 sp.py ledger compare（批次 1）
+tiers: on                   # C10 分档候选（批次 2）
+baselines: on               # C11 模板变化槽（批次 2）
+strategy_cards: on          # C18 斜向策略卡（批次 2）
+series_mode: off            # C13 系列模式（批次 3）
+freshness_warnings: on      # C14 check-input 的新鲜度警告组（2026-11-17 打开：lyric_lint 已接入并通过自测）
+ledger_writeback: on        # C17 复盘时写回账本（2026-11-17 打开：finish 到 TECH_PASS 后自动 ledger add，带设计区与 audit）
+distinctness_tiebreak: off  # C15 质量打平时看辨识度：没有选歌脚本读它，保持 off（2026-11-17 审查 R1）。评分卡里有辨识度听题，那是人听的题，不受这个开关控制
+exploration_round: off      # C16 探索轮（先只在评测里用）
+
+# 2026-11-17 升级（打开顺序见升级设计稿 6.9；单首可在 project.json 的 creative 里覆盖）
+flow_layer: on              # 歌词 flow 层：check-input 读它，off 时不调用 lyric_lint
+post_audit: on              # 生成后审计：finish 读它，off 时母带前不跑 sp.py audit（手动 sp.py audit 照常可用）
+
+# 2026-11-21 原子化升级。2026-11-23 起默认 on：三轮盲听过线后的本项目约定。
+# 标准：suno-producer 写新歌一律 sp.py new … --atoms（project.json 写 creative.atoms: on）；用户说这首用旧流程、用 Voice 或翻唱的歌、
+# 别的 skill 调 sp.py new 不带 --atoms 时不开。老项目（project.json 没写 creative.atoms、02_brief 里也没有
+# atoms-matrix.yaml）照旧按 off；单首可在 project.json 的 creative 里写 on 或 off；总开关 divergence 也要开着才生效
+atoms: on                   # 原子库 + 重组引擎接管 B 档流程。off 时 references/atoms/ 只能手动查（sp.py atoms），写卡流程照旧

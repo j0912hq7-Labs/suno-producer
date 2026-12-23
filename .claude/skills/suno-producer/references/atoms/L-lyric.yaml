@@ -1,0 +1,3331 @@
+# L 歌词与韵律原子（P1a 迁移，第 3 组，2026-11-21）。只迁 skill 里已有的内容，source 写 references/ 下的路径。
+# L 原子体现在歌词本身：suno.text 多半是空列表、control: none，怎么写进歌词放在 suno.lyric。
+# 语言物理规则（虚词不押、上声不落长音、받침、ん っ……）是约束，写在相关原子的 notes 里，不单独成原子。
+# 歌词尺度的默认：普遍需求和原型、第一人称的痛，不写家长里短（creative/lyric-craft.md 第 0 节）。
+# ---------- type 歌曲类型 ----------
+- id: L.addressee.absent
+  name: 唱给不在场的人
+  what: 对象不在场，可以说当面说不出的话
+  seen_in: {mandopop-ballad: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 1.2、3
+  status: assumption
+  notes: 最自由，最合第一人称的痛
+- id: L.addressee.present
+  name: 唱给在场的人
+  what: 对象就在眼前，听得见
+  seen_in: {pop-rap-edm-switch: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.addressee.object
+  name: 唱给一个物
+  what: 对象是一件东西，歌词对着它说
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: creative/lyric-craft.md 1.2、3
+  status: assumption
+- id: L.addressee.group
+  name: 唱给一群特定的人
+  what: 对象是一群想得出脸的人（同一年离开村子的那十几个人），不是“年轻人”“听众”
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 1.2、3
+  status: assumption
+- id: L.addressee.past-self
+  name: 唱给某一年的自己
+  what: 对象是过去某一年的自己
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 1.2、3
+  status: assumption
+- id: L.addressee.ancestors
+  name: 唱给祖先或后代
+  what: 对象是踩出凹痕的那几代人，或还没出生的人
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: creative/lyric-craft.md 1.4、3
+  status: assumption
+- id: L.addressee.the-dead
+  name: 唱给死者
+  what: 对象已经不在世，听不见
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 1.4、3
+  status: assumption
+- id: L.density.emotion-pileup
+  name: 万能情感词扎堆
+  what: 爱、梦、心、泪每首超过两个；孤独、温柔、心痛这类情绪形容词每百字超过两个
+  seen_in: {mandopop-ballad: 0.9, pop: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L17
+  source: ai-defaults.md L17；flow/rhyme-zh.md 4；creative/lyric-craft.md 8 第 10 类
+  status: assumption
+  notes: 划掉它句子还站得住就划掉，换成动作或物件；每百字“的”不超过 8 也是这一侧的约束
+- id: L.density.lean
+  name: 每个字都干活
+  what: 删垫话、同义重复和空形容词，把弱动词换成具体动作
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 7.1（三遍精修第一、二遍）
+  status: assumption
+  notes: 换人测试：这句放进另一首同原型的歌也成立，就还太泛
+- id: L.density.vocable-filler
+  name: 拟声词填拍
+  what: 用啦啦、哦哦、na na、la la 凑字填拍
+  seen_in: {pop: 0.7, kids-jingle-ad: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  default_off: PROMPT-SOP 铁律四：不用拟声词凑字（只有曲风固有特征如爵士 scat、民歌衬词，或用户明确要求时才用）
+  source: creative/lyric-craft.md 3.6、10（N4）；flow/flow-design.md 6
+  status: assumption
+- id: L.density.slow-verse-short
+  name: 慢歌主歌短
+  what: 80 BPM 以下，流行主歌不超过 4 行、说唱主歌不超过 8 行
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: flow/flow-design.md 3、6
+  status: assumption
+  notes: 长了容易抢拍、压缩或丢行
+- id: L.device.unsaid
+  name: 不说出来的事
+  what: 定一句全曲不说出口的话，只写它的征兆：物件、动作、身体反应；关键词不进歌词
+  seen_in: {}
+  pairs_well: [L.device.unresolved]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 1.3
+  status: assumption
+  notes: 不说“她走了”，词里就不出现走了、去世、离开这类说法
+- id: L.device.unresolved
+  name: 留一条没解决的线
+  what: 情绪停在没解决的地方，或者解决要付代价；这条管歌词的情绪线，音乐上结尾不落回主和弦见 F.close.unresolved
+  seen_in: {}
+  see_also: [F.close.unresolved]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 1.3、8 第 3 类；ai-defaults.md L9 拉开手段
+  status: assumption
+- id: L.device.tidy-arc
+  name: 情绪弧太整齐
+  what: 主歌一绝望、主歌二挣扎、桥段最黑、末段胜利，一段升一级，什么都解决了
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L9
+  source: ai-defaults.md L9；creative/lyric-craft.md 8 第 3 类、9 第 3 条
+  status: assumption
+- id: L.device.extended-metaphor
+  name: 比喻接着写
+  what: 打完比方不解释，下一句接着写那个喻体
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 「我像一口干了的井／桶放下只碰到石头」}
+  tension: 1
+  source: creative/lyric-craft.md 8 第 2 类；J lw-imagery（转述）
+  status: assumption
+  notes: 生成法：先列喻体的几个动作和零件，再逐个找它在这件事里对应什么，对不上的不用
+- id: L.device.explained-metaphor
+  name: 比喻刚说完就解释
+  what: 上一行打比方，下一行用大白话再说一遍
+  seen_in: {pop: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L14
+  source: ai-defaults.md L14；creative/lyric-craft.md 8 第 2 类
+  status: assumption
+- id: L.device.litany
+  name: 排比祷文
+  what: 每行同一个开头词，内容逐行推进
+  seen_in: {gospel-worship: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 L 示例
+  status: assumption
+  notes: 英文三连排比是 AI 腔（L19），做 litany 时内容必须逐行推进、不是同义复述
+- id: L.device.couplet-parallel
+  name: 对仗
+  what: 上下两句字数相同、结构对称、意思相对
+  seen_in: {mandopop-guofeng: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 4.5（桥段一三句对仗）、8 第 7 类（对仗句照样用）
+  status: assumption
+- id: L.device.en-triplet-parallel
+  name: 英文三连排比与否定式平行
+  what: we rise, we fight, we shine 一类三连排比；not X, not Y, but Z 一类否定式平行
+  seen_in: {pop: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L19
+  source: ai-defaults.md L19；flow/rhyme-en.md 5；creative/lyric-craft.md 8 第 11 类
+  status: assumption
+  notes: 只留一处，或改成叙述
+- id: L.device.response-brackets
+  name: 括号应答层
+  what: 括号里的字会被唱成应答层，用它放和声或伴唱的回应
+  seen_in: {gospel-worship: 0.7, hip-hop: 0.7, rnb-soul: 0.4, trot-edm-oneshot: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: 括号里只放应答（重复关键词、回声）；舞台指示永远不写进括号}
+  tension: 0
+  source: PROMPT-SOP 铁律四；flow/flow-design.md 4；vocal-tags.md 说唱演绎词
+  status: assumption
+- id: L.device.instructions-in-lyrics
+  name: 在歌词框里写指令
+  what: 在歌词正文里写“不要改字、照原样唱”这类给模型的话
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  default_off: 歌词框里的字会被唱出来（creative/lyric-craft.md 第 10 节；PROMPT-SOP 铁律四）
+  source: creative/lyric-craft.md 10
+  status: assumption
+- id: L.function.verse1-sets-scene
+  name: 主歌一立场景
+  what: 主歌一立场景和时刻，核心意象第一次出现，是全词最规整的一段
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一行就给东西}
+  tension: 0
+  source: creative/lyric-craft.md 4.1
+  status: assumption
+- id: L.function.verse2-advances
+  name: 主歌二推进
+  what: 主歌二推进时间、视角或赌注至少一项，和主歌一不同形
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 写之前把主歌一的韵脚字、名词、句式列出来，换辙、换名词、换句型，只留核心意象}
+  tension: 0
+  source: creative/lyric-craft.md 4.1、4.3；PROMPT-SOP 铁律四（两段主歌不同形）
+  status: assumption
+  notes: 社区观察：模型写到第二段最容易滑回第一段的套路
+- id: L.function.prechorus-open
+  name: 预副歌收在开口处
+  what: 预副歌往副歌推，整段用近韵或只押元音，不把门关死
+  seen_in: {kpop-jpop: 0.7, pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 4.1、6.1
+  status: assumption
+  notes: 不是默认配置（上游语料约四分之一的歌有）
+- id: L.function.chorus-recolored
+  name: 副歌被主歌变色
+  what: 副歌逐字不改，每段主歌从不同角度走到同一个标题，让它每遍意思不同
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 动笔前写三句“第一遍、第二遍、末遍副歌时标题意味着什么”}
+  tension: 1
+  source: creative/lyric-craft.md 4.2、4.5
+  status: assumption
+- id: L.function.chorus-uncolored
+  name: 副歌没被主歌变色
+  what: 三遍副歌意思一样，主歌没起作用
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L13
+  source: ai-defaults.md L13；creative/lyric-craft.md 9 第 8 条
+  status: assumption
+- id: L.function.bridge-new-truth
+  name: 桥段换视角或换真相
+  what: 桥段从第一句起就和主歌不同：换视角（三选一：换人称、换时间、换焦点，概括与画面互换），或者说出一个新的真相；约主歌一半长，用没用过的韵
+  sounds_like: 换了一个人在说同一件事
+  seen_in: {singer-songwriter: 0.7, pop: 0.4, folk-acoustic: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听, tag: '[Bridge]', lyric: 桥段的行数、句长、韵都和主歌不同, tag_control: request}
+  tension: 1
+  legacy: F16
+  source: creative/lyric-craft.md 4.1；creative/form-catalog.md F16；style-vocab/folk-acoustic.md STRUCTURE（singer-songwriter：bridge carries the emotional turn）；creative/strategy-deck.md K46
+  status: assumption
+  notes: 只是换个说法把副歌再说一遍，就删掉桥段，直接进末遍副歌。音乐上靠音区或律动拉开，不默认做减法；[Bridge] 常被当主歌处理。P2 合并了 F.unit.bridge-pov-shift（曲式维那条，同一个决定）
+- id: L.function.outro-tail
+  name: 末遍尾巴放进 Outro
+  what: 末遍想要个尾巴，写进 [Outro - …]，不动副歌；这条管歌词和标签往哪放（副歌逐字不动，改动放进 Outro）；尾奏听起来怎样见 F.close 各条，如 F.close.reharmonized-outro、F.close.strip-per-pass；默认关掉的另一条路是 L.function.final-chorus-line-change
+  seen_in: {}
+  see_also: [F.close.reharmonized-outro, F.close.strip-per-pass, L.function.final-chorus-line-change]
+  suno: {text: [], tag: '[Outro - lone acoustic guitar]', control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 4.2
+  status: assumption
+  notes: 结尾写 [Outro - ...] 加 [End]（PROMPT-SOP 铁律四）
+- id: L.function.repeat-budget
+  name: 先定重复预算
+  what: 先定副歌几行、唱几遍，再算主歌还剩几行
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 4.2；J lw-song-intent
+  status: assumption
+  notes: 全曲句句是新词，多半是主歌在讲新事件，预算没花在副歌上；四种类型的副歌都逐字重复，类型只决定主歌拿什么推进
+- id: L.function.same-mold
+  name: 各段一个模子
+  what: 两段主歌句数、开头和收尾的句型都一样，每段同一种密度
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L3
+  source: ai-defaults.md L3；creative/lyric-craft.md 8 第 7 类、9 第 2 条
+  status: assumption
+  notes: 只比段与段；同一段里规整是铁律四的要求
+- id: L.function.final-chorus-line-change
+  name: 末遍副歌改一行
+  what: 最后一遍副歌改一两个词或一整行，让结尾“变色”；默认关掉，想要尾巴改走 L.function.outro-tail
+  sounds_like: 熟悉的句子最后拐了个弯
+  seen_in: {pop: 0.4}
+  see_also: [L.function.outro-tail]
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 1
+  default_off: 和 PROMPT-SOP 铁律四“副歌每遍逐字相同”冲突，改词会被当成新旋律（本项目约定，2026-11-14）
+  source: creative/lyric-craft.md 10（N5）；creative/form-catalog.md 没收的（lw-structure 语料改字 25%、Davis）；creative/strategy-deck.md 没收的；J lw-structure、lw-musical-theatre
+  status: assumption
+  notes: 想要尾巴写进 [Outro - …]（L.function.outro-tail）或单独的后副歌（F07、F12）。P2 合并了 F.unit.final-chorus-rewrite（曲式维那条，同一个决定）；别人统计的语料：末遍改字 25%、加尾 21%、不变 43%。要改就改意思会翻面的那个字，落在段首或段尾
+- id: L.image.core-object
+  name: 贯穿物件
+  what: 一个能拍照的物件贯穿全曲，出现三次以上，每次周围的事实都变
+  seen_in: {folk-acoustic: 0.7}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 卡里写一行 <!-- 核心意象 --> 注释；物件说得出颜色、大小、新旧}
+  tension: 0
+  source: creative/lyric-craft.md 1.2、2.1、2.2；J lw-imagery
+  status: assumption
+  notes: 变的是谁拿着、在哪、还能不能用、谁已经不在，只换形容词不算；和账本最近 8 首不同；家、名字、夜、骨、火、光本机已用多；物件不变，变的是它周围的事实；最后一次出现时听的人知道得更多
+- id: L.image.one-object-per-verse
+  name: 每段一个物件
+  what: 每段只围绕一个能拍照的物件
+  seen_in: {folk-acoustic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 L 示例
+  status: assumption
+- id: L.image.multi-sense
+  name: 三种以上感官
+  what: 视、听、嗅、味、触、体内感觉、动觉七种里至少用三种
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 换的是事件，不是加形容词：“我很紧张”换成“指甲掐进掌心”}
+  tension: 0
+  source: creative/lyric-craft.md 2.1
+  status: assumption
+- id: L.image.body-sense
+  name: 体内感觉或动觉
+  what: 写心跳、呼吸、胃、肌肉发紧，或下坠、被挤、站不稳这类身体和空间的关系
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 2.1
+  status: assumption
+- id: L.image.one-scene
+  name: 意象同一个场景
+  what: 全词的具体名词都能同时出现在一个地方，比喻也只用一套喻体
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 2.1；lw-chinese-style（经 lyric-craft 来源表 S12）
+  status: assumption
+  notes: 室内的场景里不写浪花；出现两个不相干的物质世界，删弱的那套
+- id: L.image.thing-first
+  name: 段首先给东西
+  what: 每段第一行先给具体的东西，后面才下判断
+  seen_in: {folk-acoustic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 2.1、4.1；J lw-imagery
+  status: assumption
+  notes: 理由：颜色只往下滴，先落的那样东西给后面的行定调。自检：把段首第一行单独拿出来看
+- id: L.image.sense-hop
+  name: 从感官跳到感官
+  what: 找不到意象时，围着那个时刻从一个感官跳到下一个，不从概念跳
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 2.1、10（object writing 只借这一条）
+  status: assumption
+  notes: 从门槛跳到门轴的吱呀声可以，跳到“人生的门槛”不行
+- id: L.image.literal-cliche
+  name: 陈词放回字面
+  what: 有意拆用一个陈词，让它回到字面意思（真在写一盏留给夜归人的灯）
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 卡里用 HTML 注释写一句理由}
+  tension: 2
+  source: creative/lyric-craft.md 2.3
+  status: assumption
+- id: L.image.source-nouns
+  name: 用上素材里的名词
+  what: 素材里有具体名词（一样工具、一个地方、一件东西）时挑一两个用上
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 2.3
+  status: assumption
+  notes: 素材本身是概括性的原型时不强求；事实拿来概括，情节不复述
+- id: L.image.abstract-nouns
+  name: 抽象名词扎堆
+  what: 名词全是抽象的（梦想、希望、黑暗、命运），没有一样能拍照的东西
+  seen_in: {pop: 0.9, mandopop-ballad: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L5
+  source: ai-defaults.md L5；creative/lyric-craft.md 8 第 1、4 类
+  status: assumption
+  notes: 拉开手段是核心意象加每段两三个具体名词，每段至少一个意外意象；改坏测试：把具体名词换成上位词读着差不多，说明不够具体
+- id: L.image.motivational-cliche
+  name: 励志套话
+  what: 逆风飞翔、永不放弃、破茧成蝶、rise above 这类套话和泛化的励志结尾
+  seen_in: {pop: 0.7, mandopop-ballad: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L15
+  source: ai-defaults.md L15；creative/lyric-craft.md 8 第 5 类；creative/cliche-zh.txt、cliche-en.txt
+  status: assumption
+  notes: 问这个人此刻真会说什么；套话是那句真话的占位符
+- id: L.image.proper-nouns
+  name: 加人名地名品牌日期
+  what: 用人名、地名、品牌、日期把歌词坐实
+  seen_in: {country: 0.4, hip-hop: 0.4, folk-acoustic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  default_off: 用户的原型尺度偏好（creative/lyric-craft.md 第 10 节）；改成具体的感官意象
+  source: creative/lyric-craft.md 8 第 4 类、10
+  status: assumption
+- id: L.image.domestic-anecdote
+  name: 家常物件小故事
+  what: 卫衣、多煮的半碗饭、“吃了没”这类家常物件和家长里短的小故事
+  seen_in: {mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  default_off: 用户否掉过的“过家家”，歌词尺度是普遍需求和原型（creative/lyric-craft.md 第 0、10 节）
+  source: creative/lyric-craft.md 1.4、10
+  status: assumption
+- id: L.meter.three-feet
+  name: 三个音步
+  what: 主歌一个音步、副歌一个音步、桥段打破一次；段内稳定、段间必换；这条管全曲三个音步的规划（写在 brief 设计区），副歌那一步靠更短的行（M.phrase.chorus-shorter）还是更密的重音（M.phrase.chorus-denser）落地见那两条
+  seen_in: {}
+  see_also: [M.phrase.chorus-shorter, M.phrase.chorus-denser]
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: brief 设计区写三行（主歌音步、副歌音步、桥段打破），每格写几字加重音位置}
+  tension: 0
+  source: flow/flow-design.md 1；creative/lyric-craft.md 3.5；PROMPT-SOP 铁律四
+  status: assumption
+  notes: 三个一样就不生成；Suno 照着行长、行尾和标点切乐句【社区】
+- id: L.meter.bridge-swing
+  name: 桥段长短摆荡
+  what: 桥段整段长句短句交替，打破主歌副歌的音步
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/flow-design.md 1（桥段打破三选一）
+  status: assumption
+- id: L.meter.bridge-halved
+  name: 桥段行长砍半
+  what: 桥段每行只有主歌的一半长
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/flow-design.md 1；creative/lyric-craft.md 9 flow 侧示例
+  status: assumption
+- id: L.meter.uniform-lines
+  name: 行长乱跳或死板等长
+  what: 一段里每行随机长短，或者流行四句死板等长；主副歌一个长度
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L2
+  source: ai-defaults.md L2；flow/flow-design.md 0
+  status: assumption
+  notes: 流行、民谣相邻行差不超过 2 字；主歌约 8–11 字、副歌约 4–8 字（中文流行，社区值）
+- id: L.meter.narrow-range
+  name: 句长太匀
+  what: 国语全曲句段最长减最短小于 8，短句长句没有同在一首里
+  seen_in: {mandopop-ballad: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L18
+  source: ai-defaults.md L18；flow/flow-design.md 3；flow/rhyme-zh.md 4
+  status: assumption
+  notes: 功能决定长度：画面给长句，承认的时刻给短句收
+- id: L.meter.staggered-lines
+  name: 错落行长
+  what: 一段里行长有意参差，跟着律动和语气走
+  seen_in: {jazz: 0.7, hip-hop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 1
+  source: flow/flow-design.md 3；flow/rap-flow.md 8
+  status: assumption
+  notes: 爵士和说唱的错落是设计，写成四句等长就成了流行模具；lyric_lint 不查说唱段的相邻行差
+- id: L.meter.zh-caesura-223
+  name: 七字 2+2+3
+  what: 七字句按 2+2+3 分顿，最标准的七字节奏
+  seen_in: {mandopop-ballad: 0.9, chinese-traditional: 0.9}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-zh.md 1
+  status: assumption
+  notes: 每句都切在同一处是 L8 默认
+- id: L.meter.zh-caesura-322
+  name: 七字 3+2+2 或 2+3+2
+  what: 七字句改切 3+2+2 或 2+3+2，字数不变、节奏全变
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rhyme-zh.md 1
+  status: assumption
+- id: L.meter.zh-caesura-33
+  name: 六字 3+3
+  what: 六字句切成两个三字顿，比 2+2+2 更跳
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rhyme-zh.md 1；flow/flow-design.md 2 示例（副歌 3+3）
+  status: assumption
+- id: L.meter.zh-caesura-2222
+  name: 八字 2+2+2+2
+  what: 八字句四个二字顿，平稳、像步子
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-zh.md 1
+  status: assumption
+  notes: 八字另一种常见切法 3+2+3，常是七字句多一个字
+- id: L.meter.zh-same-caesura
+  name: 每句同一处断
+  what: 中文全曲每句都在同一处断顿（七字句全是 2+2+3）
+  seen_in: {mandopop-ballad: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L8
+  source: ai-defaults.md L8；flow/rhyme-zh.md 1；creative/lyric-craft.md 8 第 8 类
+  status: assumption
+  notes: 拉开手段：顿的切分逐段换（2+2+3 与 3+4）
+- id: L.meter.zh-duoju
+  name: 垛句
+  what: 在整齐的句式里插一串二字、三字短语或短分句，打破对称
+  seen_in: {chinese-traditional: 0.7}
+  suno: {text: [], control: none, evidence: 未验证, lyric: flow 表“顿”栏写“垛句”；lint 报的相邻行差 WARN 在卡里写保留理由}
+  tension: 2
+  source: flow/rhyme-zh.md 1
+  status: assumption
+  notes: 急促、紧张、轻快的段落合适；一行突然变长比突然变短更少见也更有效
+- id: L.meter.ja-jiamari-head
+  name: 字余り放在乐句开头
+  what: 日语词比旋律装得下的多，挤在乐句开头，有拼命向前的冲劲
+  seen_in: {kpop-jpop: 0.4, j-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: flow/rhyme-ja.md 3；J lw-japanese
+  status: assumption
+  notes: 挤在乐句末尾像匆忙收尾，通常是缺点；情绪对照：疾走感用字余り，酸楚用字足らず
+- id: L.meter.ja-jitarazu
+  name: 字足らず
+  what: 日语词比旋律少，空出来的拍子带酸楚和阴翳
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: flow/rhyme-ja.md 3
+  status: assumption
+- id: L.meter.ja-seven-five
+  name: 无意的七五调
+  what: 日语音拍数无意中排成 7-5-7-5 或 5-7-5，写出“无意间很日本”的节奏
+  seen_in: {j-pop: 0.9, enka: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L7
+  source: ai-defaults.md L7；flow/rhyme-ja.md 4
+  status: assumption
+  notes: 数每行音拍（っ ん ー 各一拍），有意的写进 flow 表，不是有意的改一行拍数
+- id: L.meter.en-stress-aligned
+  name: 英文重音对齐
+  what: 分节歌每段相应的行，重音数相同；数重音不数总音节
+  seen_in: {pop: 0.7, folk-acoustic: 0.7}
+  suno: {text: [], control: none, evidence: 未验证, lyric: brief 音步写“几个重音 + 落在哪”，例如 4 重音、弱起、行尾落名词}
+  tension: 0
+  source: flow/rhyme-en.md 1
+  status: assumption
+  notes: 重读音节落强拍；行尾落在名词和动词上，不落在 the、of、and 上
+- id: L.meter.en-throttle
+  name: 句长当油门刹车
+  what: 短句加密韵会加速，长句加疏韵会刹车
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-en.md 2
+  status: assumption
+- id: L.meter.en-enjambment
+  name: 有意跨行
+  what: 一句话跨到下一行，推着往前走
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: flow/rhyme-en.md 2
+  status: assumption
+  notes: 有意的推进手段，不是默认；Suno 在行尾切乐句，流行副歌先保第一遍能听懂（flow-design 3 不跨行断句）
+- id: L.meter.ko-contraction
+  name: 用缩略调行长
+  what: 韩语用缩略（보아 → 봐）和脱落把两个字块并成一个，或还原，调一行的长度
+  seen_in: {kpop-jpop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-ko.md 3
+  status: assumption
+  notes: 缩略形口语、还原形偏书面，换的还有语体；全曲语体等级要统一
+- id: L.meter.ko-mirror-verse
+  name: 韩文反射式四行主歌
+  what: 四行都是“名词 + 动词 + 同一个语尾”的同一种句子
+  seen_in: {kpop-jpop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L20
+  source: ai-defaults.md L20；flow/rhyme-ko.md 6
+  status: assumption
+- id: L.meter.hook-cell-contrast
+  name: hook 节奏形和主歌不同
+  what: 先定 hook 的字数和停顿，让它的节奏形和主歌的句子不一样，耳朵才找得到它
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 中文看顿（如 2+2+3），英文看重音型，韩文看字块数和长音落在哪}
+  tension: 0
+  source: creative/lyric-craft.md 5
+  status: assumption
+- id: L.meter.short-line-in-section
+  name: 段内故意短一句
+  what: 一段里故意让一句明显短于其他句
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 10
+  status: assumption
+- id: L.pov.first-thinking
+  name: 第一人称·在想
+  what: 自言自语的“我”，对面没有人
+  seen_in: {mandopop-ballad: 0.9, pop: 0.7}
+  gravity: 最常见（上游语料约 71% 是第一人称）
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌手要能成为这个“我”；“在想”的歌也要有个钟点}
+  tension: 0
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.pov.first-speaking
+  name: 第一人称·在说
+  what: “我”对在场的人说话，对方就在面前
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每行都要口语；先想好两个人在哪}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.pov.you-subject
+  name: “你”是主语
+  what: 整首写“你”做了什么，“你”可以是过去的自己或不在场的人
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一首歌只有一个“你”}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.pov.third-person
+  name: 第三人称
+  what: 写“他”“他们”，距离最远，适合几代人的编年
+  seen_in: {folk-acoustic: 0.4, country: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 默认写第一人称，多放在桥段做对照，换在段首}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.pov.we
+  name: “我们”
+  what: 用“我们”写两个人或一群人，写出彼此的不同
+  seen_in: {gospel-worship: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不替对方断言“我们都记得”}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.pov.address-place
+  name: 对一个地方说话
+  what: 第二人称“你”指一座城、一条河，不指人
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 L 示例
+  status: assumption
+- id: L.pov.unset
+  name: 没有视角和时间
+  what: 不知道谁在说、对谁说、在哪一刻说，词成了综述
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: L10
+  source: ai-defaults.md L10；creative/lyric-craft.md 9 第 4 条
+  status: assumption
+  notes: 拉开手段：填 lyric-craft 第 3 节四栏（视角、时态、时间锚、唱给谁），和账本里同原型的歌至少一栏不同
+- id: L.prosody.zh-tone-match
+  name: 声调同向
+  what: hook、句尾长音、最高音用平声配开口元音（a、ai、ao、an、ang 一类）
+  seen_in: {mandopop-guofeng: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: 设计稿 3.4 L 示例；creative/lyric-craft.md 3.6、6.2；flow/rhyme-zh.md 3
+  status: assumption
+  notes: 约束：上声不落句尾长音位；行尾两个上声相连会变调；多音字先改词绕开；只查这几个位置，别全曲都挑开口音
+- id: L.prosody.zh-oblique-level
+  name: 上句收仄、下句收平
+  what: 成双的两句里，仄声字放上句尾（悬着），平声字放下句尾（落定）
+  seen_in: {chinese-traditional: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-zh.md 3
+  status: assumption
+  notes: 有意“停在难受里”的段落，上句的仄声尾就是对的
+- id: L.prosody.zh-rap-tone-string
+  name: 说唱韵脚声调串
+  what: 把一段的韵脚声调写成数字串（1,2,4,1,3），全同就换一两个，毫无重复就让 hook 前两个同调
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 7
+  status: assumption
+  notes: 说唱段倒字不适用，但重音要和拍对齐（语义重音、双音节词首字）
+- id: L.prosody.ko-open-syllable
+  name: 长音落开音节
+  what: 韩语的长音、句尾拖长、段落最高音用开音节，非用不可时用 ㄴ ㅁ ㅇ ㄹ 收尾
+  seen_in: {kpop-jpop: 0.7, k-ballad: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-ko.md 5；creative/lyric-craft.md 6.3
+  status: assumption
+  notes: 约束：避开 ㄱ ㄷ ㅂ 塞音收尾和겹받침；快段避开겹받침；연음处不换气
+- id: L.prosody.ko-stop-cutoff
+  name: 塞音收尾当急停
+  what: 故意让乐句最后一个字带 ㄱ ㄷ ㅂ，那口气被切断，戛然而止
+  seen_in: {hip-hop: 0.1}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: flow/rhyme-ko.md 5
+  status: assumption
+  notes: 说唱可以利用连续塞音받침的顿挫，抒情长句避开
+- id: L.prosody.ko-speech-level
+  name: 韩语语体等级
+  what: “唱给谁”写在句尾的语体等级上（반말、해요体、합쇼体），全曲统一
+  seen_in: {kpop-jpop: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 3 韩语；flow/rhyme-ko.md 3
+  status: assumption
+  notes: 中途换等级是一件事，要有理由，换在段落边界
+- id: L.prosody.ja-no-n-tsu-peak
+  name: 日语峰值不落 ん っ
+  what: 最高音、句尾长音不落在 ん、っ 和清化的元音上
+  seen_in: {j-pop: 0.7, kpop-jpop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-ja.md 2
+  status: assumption
+  notes: 日语是音高重音，故意偏离词的音高会被听成方言或别的词
+- id: L.prosody.en-long-vowel
+  name: 长音配长元音
+  what: 英语拖长的字用经得起拉的长元音（go、away、night），短闭元音加塞音结尾拖不住
+  seen_in: {pop: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-en.md 2
+  status: assumption
+- id: L.prosody.lang-switch-by-section
+  name: 换语言就换段
+  what: 多语言只在用户要求或曲风惯例时用，一段只用一种语言，换语言放在段落边界
+  seen_in: {kpop-jpop: 0.7, latin-afrobeats: 0.4, kr-rap-jersey-club-dj-remix: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: 语言也写进人声短语，例如 female vocals in Korean + English}
+  tension: 1
+  source: PROMPT-SOP 铁律三；vocal-tags.md 原则；style-vocab/kpop-jpop.md、latin-afrobeats.md（code-switching）VOCALS
+  status: assumption
+  notes: 英文词混进日语歌时按日语音拍重新数（rhyme-ja 5）
+- id: L.prosody.zh-fullwidth-space
+  name: 全角空格分顿
+  what: 行内要停一下时，按词组用全角空格分顿（回家的路　只剩一半）
+  seen_in: {mandopop-guofeng: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: flow/flow-design.md 3；pronunciation-zh.md 规则 3（经 flow-design 引用）
+  status: assumption
+  notes: 不要逐字加空格，会唱成一字一顿
+- id: L.prosody.hyphen-stretch
+  name: 连字符拉长
+  what: 用连字符把一个字拉长（lo-ove、等-待）
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 1
+  source: flow/flow-design.md 4
+  status: assumption
+  notes: 有时拉长，每次结果不同；每首最多 1–3 处
+- id: L.prosody.all-caps-line
+  name: 全大写一行
+  what: 一行全大写，让那一句偏向喊
+  seen_in: {rock: 0.4, hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 1
+  source: flow/flow-design.md 4；vocal-tags.md 说唱演绎词
+  status: assumption
+  notes: 只用一行（lint 超过一行报 WARN）
+- id: L.prosody.inline-pinyin
+  name: 行内注拼音
+  what: 在多音字后面用括号注拼音（重(chong)逢）
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  default_off: 和“括号里的字会被唱出来”冲突，待测（实验 E8），不直接采用
+  source: flow/flow-design.md 4
+  status: assumption
+- id: L.prosody.ignore-diction
+  name: 咬字不管
+  what: 句尾长音和标题字不看开口闭口，多音字、倒字不查
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L11
+  source: ai-defaults.md L11；creative/lyric-craft.md 9 第 5 条
+  status: assumption
+  notes: 倒字要有旋律才查得了，生成后转成用户的是非题
+- id: L.prosody.translationese
+  name: 书面腔、翻译腔
+  what: 口语的歌里出现然而、因此、我是如此地……；英文口语段一个缩写都没有
+  seen_in: {pop: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L16
+  source: ai-defaults.md L16；creative/lyric-craft.md 8 第 6 类
+  status: assumption
+  notes: 改成母语者会说的完整句子
+- id: L.prosody.fragment-lines
+  name: 残句口语碎片
+  what: 用不完整的残句、口语碎片显得像人说话
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  default_off: PROMPT-SOP 铁律四要求每句完整通顺；只收“去书面腔、去翻译腔”（creative/lyric-craft.md 第 10 节）
+  source: creative/lyric-craft.md 8 第 6 类、10
+  status: assumption
+- id: L.rhyme.perfect
+  name: 完全韵
+  what: 同韵母（中文）、同元音同받침（韩语）、重读元音和后面辅音都相同（英语）；听感是门关上
+  seen_in: {pop: 0.7}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 放在副歌的落点、承诺、结论}
+  tension: 0
+  source: creative/lyric-craft.md 6.1
+  status: assumption
+- id: L.rhyme.near
+  name: 近韵
+  what: 同辙不同韵母或通韵；韩语同元音、받침同是鼻音；英语元音相同、尾辅音相近；门虚掩
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 想收住又留一条缝的地方}
+  tension: 1
+  source: creative/lyric-craft.md 6.1
+  status: assumption
+- id: L.rhyme.vowel-only
+  name: 只押元音
+  what: 元音相同，尾音不管；悬着，没说完
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 主歌、预副歌、没解决的情绪}
+  tension: 1
+  source: creative/lyric-craft.md 6.1
+  status: assumption
+- id: L.rhyme.unrhymed-section
+  name: 整段不押
+  what: 一整段故意不押韵，最不稳、往回看
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: creative/lyric-craft.md 6.1；flow/flow-design.md 1（桥段打破三选一）
+  status: assumption
+  notes: 按整段来，不在一段里抽掉一句；理由写进 ①
+- id: L.rhyme.sparse-verse-dense-chorus
+  name: 主歌疏、副歌密
+  what: 主歌押得疏，副歌押得密
+  seen_in: {pop: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 6.1
+  status: assumption
+- id: L.rhyme.swap-type-keep-scheme
+  name: 换韵型不换韵式
+  what: 两段主歌押在同样的位置，一段落完全韵、一段落近韵，用韵型换情绪
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 6.1
+  status: assumption
+- id: L.rhyme.internal
+  name: 句中韵
+  what: 韵脚放在句中，不只在句尾
+  seen_in: {hip-hop: 0.9}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 L 示例；flow/flow-design.md 1（主歌二可以有一处句中韵）；ai-defaults.md L1 拉开手段
+  status: assumption
+  notes: 流行里点一下就好，说唱里才加密
+- id: L.rhyme.zh-mid-line-double
+  name: 双押挪进句中
+  what: 中文双押放在句中，行尾单押，避开人人都押的那几组
+  seen_in: {hip-hop: 0.4, mandopop-guofeng: 0.1}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rhyme-zh.md 2；flow/rap-flow.md 3
+  status: assumption
+  notes: 行尾双押的第一个字只能从很小的候选集里挑
+- id: L.rhyme.monorhyme
+  name: 一韵到底
+  what: 全曲一个韵（中文一个辙），有咏叹、民歌、念诵感
+  seen_in: {chinese-traditional: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 辙注释末尾加“一韵到底=有意”，理由写在 ①；选窄辙最有力}
+  tension: 2
+  source: 设计稿 3.4 L 示例；creative/lyric-craft.md 6.2、6.5
+  status: assumption
+- id: L.rhyme.zh-narrow-zhe
+  name: 较窄的辙
+  what: 至少一段落在四个最宽的辙之外：遥条、怀来、梭波、一七、由求、姑苏、灰堆、乜斜、发花
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 逐段写 <!-- 辙 --> 注释}
+  tension: 1
+  source: creative/lyric-craft.md 6.2、6.5
+  status: assumption
+  notes: 宽窄按“这首的题材里这个辙有多少能用的实词”判断；怀来、遥条、发花开口又不在四个最宽的辙里
+- id: L.rhyme.zh-wide-zhe-only
+  name: 只押最宽的辙
+  what: 全曲只押江阳、中东、言前、人辰，韵脚全是光、亮、长、想、望
+  seen_in: {mandopop-ballad: 0.9}
+  gravity: 模型的机器指纹
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L4
+  source: ai-defaults.md L4；creative/lyric-craft.md 6.2
+  status: assumption
+- id: L.rhyme.zh-zhe-from-title
+  name: 按标题末字定辙
+  what: 按标题最后一个字，或副歌里非出现不可的那个词定辙
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 6.2
+  status: assumption
+- id: L.rhyme.zh-zhe-switch
+  name: 换段换辙
+  what: 换辙放在段落之间，新段第一句的句尾就亮出新辙
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 6.2
+  status: assumption
+  notes: 不亮出来听着像没押上
+- id: L.rhyme.zh-turn-line-free
+  name: 转句不押
+  what: 四行段按起承转合，第三句（转句）不押，合句押回来
+  seen_in: {mandopop-ballad: 0.4, chinese-traditional: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-zh.md 2
+  status: assumption
+  notes: 各段都押在一、二、四句，押韵位置一致，不算“段内抽掉一句”
+- id: L.rhyme.ko-stem
+  name: 押在词干上
+  what: 韩语的韵落在名词、动词、形容词词干的元音和받침上，按连音、音变后的实际读音算
+  seen_in: {kpop-jpop: 0.4, k-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 卡里写“韵”注释，值是 韵核/落点}
+  tension: 1
+  source: creative/lyric-craft.md 6.3、6.5；flow/rhyme-ko.md 4
+  status: assumption
+  notes: 检验：删掉行末的助词和语尾，剩下的还押不押；押韵把语气弄坏了就放弃这个韵
+- id: L.rhyme.ko-ending-only
+  name: 只押语尾的廉价韵
+  what: 韩语只押 -요、-다、-어、-지 这类语尾或 -을、-이、-에 这类助词
+  seen_in: {kpop-jpop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/lyric-craft.md 6.3；flow/rhyme-ko.md 4、6；J lw-korean
+  status: assumption
+  notes: 一段过半的行收在同一语尾就改（“过半”是建议值）；trot、口号、喜剧里重复本身就是 hook 时可以留，写理由；头音法则会拆开看着能对上的头韵
+- id: L.rhyme.en-fresh
+  name: 绕开现成韵对
+  what: 英语先写出这个位置最容易想到的五个韵、划掉，再从近韵和元音韵里找
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 6.4；flow/rhyme-en.md 3
+  status: assumption
+  notes: fire / desire、heart / apart、eyes / realize、forever / together 是最集中的现成韵对
+- id: L.rhyme.ja-optional
+  name: 日语不靠押韵
+  what: 日语元音只有五个，韵多而弱，行尾押韵不是必须，靠节奏和音拍整齐
+  seen_in: {kpop-jpop: 0.7, j-pop: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rhyme-ja.md 5
+  status: assumption
+- id: L.rhyme.first-thought
+  name: 第一个想到的韵
+  what: 每个韵位都押最先想到的那个字
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L12
+  source: ai-defaults.md L12；creative/lyric-craft.md 9 第 7 条
+  status: assumption
+  notes: 拉开手段：每个韵位先写出最先想到的三五个字、划掉，记一个“意外又对”的韵脚
+- id: L.rhyme.alternate-end-only
+  name: 只有隔句尾韵
+  what: 全曲只有隔句的尾韵，一种韵式到底
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L1
+  source: ai-defaults.md L1；flow/flow-design.md 0
+  status: assumption
+- id: L.rhyme.key-line-unrhymed
+  name: 最重要的那句不押
+  what: 全曲最重要的那句如果是为押韵改过的，就改回来，让它不押
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 6
+  status: assumption
+  notes: 中文听众对押没押上更二元，不押要整句不押而且是有意的
+- id: L.rhyme.couplet
+  name: 对句韵式
+  what: 两行一个韵
+  seen_in: {hip-hop: 0.9}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rap-flow.md 4
+  status: assumption
+  notes: 最常用；一首歌常从一组对句起头
+- id: L.rhyme.single-line
+  name: 单行自押
+  what: 这一行不和别的行押，行内自己互押
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 4
+  status: assumption
+- id: L.rhyme.multi-line
+  name: 多行同韵
+  what: 三行以上同一个韵
+  seen_in: {hip-hop: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 4
+  status: assumption
+  notes: beat 是 3 小节循环时用 3 行多行韵，或一组对句加一个单行
+- id: L.rhyme.whole-section
+  name: 整段同韵
+  what: 一整段同一个韵，要在同韵里把意思说清楚
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 4
+  status: assumption
+- id: L.rhyme.extra-layer
+  name: 额外韵
+  what: 主韵式之外再加一组互押、不和主韵押的词，加密度而不动骨架
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 4
+  status: assumption
+- id: L.rhyme.drop-one-in-section
+  name: 段内抽掉一句不押
+  what: 一段里其他句都押，故意抽掉一句不押
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 10
+  status: assumption
+- id: L.time.present
+  name: 现在时
+  what: 写正在发生的一刻，戏剧感、冲击最大
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 中文靠时间词和“了、过、着”}
+  tension: 0
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.time.past
+  name: 回望
+  what: 写过去的事，有距离
+  seen_in: {mandopop-ballad: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 3
+  status: assumption
+  notes: 一半回忆一半现在、又不交代，是最常见的时间病
+- id: L.time.future
+  name: 将来或假设
+  what: 誓言、交代后事，距离最远、冲击最小
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.time.moving
+  name: 跨年龄移动
+  what: 主歌一写十六岁，主歌二写四十岁，时间按段跳
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每次跳都在段首明写}
+  tension: 1
+  source: creative/lyric-craft.md 3、4.5
+  status: assumption
+- id: L.time.reverse
+  name: 倒叙
+  what: 第一段是现在，越往后越早
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 L 示例
+  status: assumption
+- id: L.time.anchor-before
+  name: 锚在事前一刻
+  what: 站在“还没出事”的那一刻，只能写征兆，不能写结局
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 1.2、3
+  status: assumption
+- id: L.time.anchor-instant
+  name: 锚在那一下
+  what: 精确到那一分钟的一个时间点（剪断腕带的那一下），不是一段时间
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/lyric-craft.md 1.2、3
+  status: assumption
+  notes: 没有时刻的词是综述，天然抽象
+- id: L.time.anchor-after
+  name: 锚在事后第一刻
+  what: 事情刚刚发生完的那一刻
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.time.anchor-years-later
+  name: 多年后在同一个地方
+  what: 很多年以后回到同一个地方
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.time.anchor-imagined
+  name: 想象中的某一刻
+  what: 一个还没发生或不会发生的时刻
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: creative/lyric-craft.md 3
+  status: assumption
+- id: L.time.ko-retrospect
+  name: 韩语回望语尾
+  what: 用 -었었-（曾经如此，后来不是了）、-더-（我亲眼见过的回望）一个字块交代时间
+  seen_in: {kpop-jpop: 0.4, k-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 3 韩语
+  status: assumption
+  notes: 各占一个字块，能省掉一整句交代
+- id: L.title.chorus-twice
+  name: 标题在副歌里出现两次
+  what: 词里的 hook 就是标题，放在副歌第一行或最后一行，出现两次；这条管歌词里标题放哪、出现几次、几个字（hook 交给乐器、节奏或音色时也照做），hook 交给人声标题句、旋律怎么落见 M.hook.title-line
+  seen_in: {pop: 0.9, mandopop-ballad: 0.9, kpop-jpop: 0.7}
+  see_also: [M.hook.title-line]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 中文三到七字、英文两到六个词（本机建议值，假设）}
+  tension: 0
+  source: PROMPT-SOP 铁律四；creative/lyric-craft.md 5
+  status: assumption
+  notes: 用户指定的歌名和 hook 逐字使用（铁律三）
+- id: L.title.object-not-emotion
+  name: 标题落在物件上
+  what: 标题不直说情绪，落在一个动作或物件上（“我好痛”不是标题，“一层白”是）
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 5；ai-defaults.md L21 拉开手段
+  status: assumption
+- id: L.title.small-object-big-meaning
+  name: 小物件扛大意思
+  what: 一个小而具体的东西扛一个大的意思（扣子扛体面，腕带扛从生到死的身份）
+  seen_in: {}
+  pairs_well: [L.title.object-not-emotion, L.image.core-object]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: creative/lyric-craft.md 5
+  status: assumption
+  notes: 反差越大越不像口号
+- id: L.title.slogan-chorus
+  name: 副歌口号化
+  what: 副歌是一句谁都能说的口号，不落在具体动作或物件上
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L6
+  source: ai-defaults.md L6；J lw-structure
+  status: assumption
+  notes: 标题在副歌里重复五到七遍
+- id: L.title.question-title
+  name: 问句当标题
+  what: 标题和副歌第一句都是问句
+  seen_in: {kpop-jpop: 0.7, pop: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: L21
+  source: ai-defaults.md L21；flow/rhyme-ko.md 6；creative/lyric-craft.md 8 第 12 类
+  status: assumption
+  notes: 问句留给主歌
+- id: L.title.delayed
+  name: 标题延迟出现
+  what: 标题只在最后一遍副歌出现一次
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 L 示例
+  status: assumption
+- id: L.type.attitude
+  name: 态度型
+  what: 对一个人或一件事表态，没有时间线；主歌二同一件事换个角度、加分量
+  seen_in: {mandopop-ballad: 0.9, pop: 0.7}
+  gravity: 普通话非说唱歌的主流（上游统计约 64%）
+  suno: {text: [], control: none, evidence: 未验证, lyric: 核心意象可以换成一句锚句：副歌里直接对“你”说的那句话}
+  tension: 0
+  source: creative/lyric-craft.md 1.1
+  status: assumption
+- id: L.type.situation
+  name: 情境型
+  what: 在一个具体场景里做反应；主歌二是“再看一眼”，同一个场景里看见新东西
+  seen_in: {mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 先定说话人是“在说”还是“在想”（第 3 节）}
+  tension: 0
+  source: creative/lyric-craft.md 1.1
+  status: assumption
+  notes: 上游统计约 24%
+- id: L.type.narrative
+  name: 叙事型
+  what: 有头有尾的一件事，有时间线；主歌二靠新事件推进；这条管歌词类型，人声按讲故事的方式唱见 V.projection.storytelling
+  seen_in: {country: 0.7, folk-acoustic: 0.7, hip-hop: 0.4, mandopop-ballad: 0.1}
+  see_also: [V.projection.storytelling]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 写成编年，不写成小故事；只在原型本身是一条时间线（几代人、一辈子）时用}
+  tension: 1
+  source: creative/lyric-craft.md 1.1
+  status: assumption
+  notes: 默认不是叙事（上游统计约 5%）；用户不要复述情节
+- id: L.type.argument
+  name: 说理型
+  what: 一个道理反复说，主歌二换一个例子、不换理
+  seen_in: {gospel-worship: 0.4, mandopop-ballad: 0.1}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 理要落到物件上，不然像宣讲}
+  tension: 1
+  source: creative/lyric-craft.md 1.1
+  status: assumption
+  notes: 上游统计约 8%
+# upgrade begin 2026-12-22 r17
+- id: L.rhyme.multi-chain
+  name: 多音节韵连成串
+  what: 两到四个音节一起押，同一组韵连押四行以上
+  seen_in: {hip-hop: 0.7, boom-bap: 0.6, trap: 0.5}
+  see_also: [L.rhyme.multi-line]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 先定一个两三个音节的韵核，每行行尾都落在它上面；中文就是双押、三押连用四行以上}
+  tension: 1
+  source: MUL、RAP 读了原文；MUL = https://en.wikipedia.org/wiki/Multisyllabic_rhymes；RAP = https://en.wikipedia.org/wiki/Rapping
+  status: assumption
+  notes: 相近的条目：L.rhyme.multi-line（不分音节数）；L.rhyme.zh-multi-syllable、L.rhyme.mosaic
+- id: L.rhyme.chain-link
+  name: 链式韵
+  what: 上一段里没押上的那一行，它的韵成为下一段的主韵（aba bcb cdc，或 aaba bbcb）
+  seen_in: {folk-acoustic: 0.2, hip-hop: 0.2, musical-theatre: 0.2}
+  see_also: [L.rhyme.zh-zhe-switch]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段留一行“悬着”的韵，下一段从它起韵}
+  tension: 2
+  source: CHN 读了原文；CHN = https://en.wikipedia.org/wiki/Chain_rhyme
+  status: assumption
+  notes: 相近的条目：L.rhyme.zh-zhe-switch（换段换辙，但不相扣）
+- id: L.rhyme.assonance-thread
+  name: 行内元音串
+  what: 同一个元音在一行里出现三四次，把整行串起来，不只在行尾
+  seen_in: {hip-hop: 0.5, rnb-soul: 0.4, pop: 0.3}
+  see_also: [L.rhyme.vowel-only, L.rhyme.internal]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 选一个元音，放在这一行的几个重音位上}
+  tension: 1
+  source: RHY（assonance）读了原文；RHY = https://en.wikipedia.org/wiki/Rhyme
+  status: assumption
+  notes: 相近的条目：L.rhyme.vowel-only（只管行尾）、L.rhyme.internal
+- id: L.rhyme.alliteration
+  name: 头韵、双声
+  what: 相邻的重读词用同一个首辅音或声母
+  seen_in: {hip-hop: 0.4, kids-jingle-ad: 0.4, pop: 0.3, folk-acoustic: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一行里两三个重读词同声母；中文用双声词}
+  tension: 1
+  source: RHY、FIG、PAT 读了原文；RHY = https://en.wikipedia.org/wiki/Rhyme；FIG = https://en.wikipedia.org/wiki/Figure_of_speech；PAT = https://en.wikipedia.org/wiki/Patter_song
+  status: assumption
+  notes: 相近的条目：L.rhyme.consonance（尾辅音）
+- id: L.rhyme.echo
+  name: 回声韵
+  what: 行尾的词后面紧跟一个只取它后半截的短回声
+  seen_in: {pop: 0.2, folk-acoustic: 0.2, musical-theatre: 0.2}
+  see_also: [L.device.response-brackets, V.role.echo-answers]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 回声放进括号当应答层，或另起一行只放那一两个字}
+  tension: 2
+  source: RHY（echo rhyme）读了原文；RHY = https://en.wikipedia.org/wiki/Rhyme
+  status: assumption
+  notes: 相近的条目：L.device.response-brackets；本记录的 V.role.echo-answers
+- id: L.rhyme.aabccb
+  name: 韵式 aabccb
+  what: 六行一段：两行一对，第三行悬着；再两行一对，第六行回来押第三行
+  seen_in: {folk-acoustic: 0.3, country: 0.3, hymn: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第 3、6 行同韵，并且比别的行短}
+  tension: 1
+  source: 常识，未核实（tail rhyme；RHY 页面没单列）；RHY = https://en.wikipedia.org/wiki/Rhyme
+  status: assumption
+  notes: 相近的条目：abab、abba、aaax 三条
+- id: L.rhyme.en-unstressed
+  name: 英文轻音节韵
+  what: 韵落在非重读的词尾上（-ing、-er、-ly 相押），松、口语
+  seen_in: {indie-folk: 0.4, singer-songwriter: 0.4, pop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 行尾放非重读结尾相同的词；只用于英文，中文用轻声字押韵是本机“押韵四忌”之一}
+  tension: 1
+  source: RHY（weak、unaccented rhyme）读了原文；RHY = https://en.wikipedia.org/wiki/Rhyme
+  status: assumption
+  notes: 相近的条目：L.rhyme.feminine（重读加非重读都押）
+- id: L.rhyme.bent-pronunciation
+  name: 唱歪了押
+  what: 两个本来不押的词，靠把其中一个的元音唱歪押上
+  seen_in: {hip-hop: 0.5, trap: 0.4, dancehall: 0.3}
+  see_also: [L.rhyme.near]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歪的读法用行内拼写提示；Style 侧配口音或懒咬字}
+  tension: 2
+  source: RHY（forced、oblique rhyme）读了原文；说唱里的用法是常识，未核实；RHY = https://en.wikipedia.org/wiki/Rhyme
+  status: assumption
+  notes: 相近的条目：L.rhyme.near；L.prosody.inline-respelling
+- id: L.rhyme.ja-vowel-run
+  name: 日语母音串
+  what: 日语不押一个音节，而是让行尾三到五个音拍的母音顺序相同
+  seen_in: {hip-hop: 0.4, j-pop: 0.3, anime: 0.2}
+  see_also: [L.rhyme.ja-optional]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 先写出行尾几拍的母音顺序，下一行找同顺序的词}
+  tension: 1
+  source: 常识，未核实（母音踏み；本机 rhyme-ja.md 只写了“日语不靠押韵”）
+  status: assumption
+  notes: 相近的条目：L.rhyme.ja-optional
+- id: L.rhyme.zh-erhua
+  name: 儿化韵
+  what: 行尾用儿化音相押，带北方口语味
+  seen_in: {chinese-traditional: 0.4, c-pop: 0.2, hip-hop: 0.2}
+  see_also: [L.rhyme.zh-narrow-zhe, V.delivery.dialect-zh]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 行尾把“儿”字写出来；只在北方口语或京味题材用}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.rhyme.zh-narrow-zhe；配本记录的 V.delivery.dialect-zh
+- id: L.rhyme.radif
+  name: 同一个尾词、尾词前押韵
+  what: 每两行都以同一个词或短语收尾，押韵落在它前面那个字上
+  seen_in: {middle-eastern: 0.5, qawwali: 0.6, bollywood: 0.4, pop: 0.1}
+  see_also: [L.device.epistrophe]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 定一个两三个字的尾词，每联都用它收；它前面的字换着押}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实（ghazal 的 radif 与 qafia）
+  status: assumption
+  notes: 相近的条目：L.rhyme.identity（同字韵）；本表的 L.device.epistrophe（只重复，不要求前面押）
+- id: L.device.epistrophe
+  name: 句尾反复
+  what: 连着几行用同一个词或短语收尾
+  seen_in: {pop: 0.4, gospel: 0.4, hip-hop: 0.3}
+  see_also: [L.device.litany]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 三四行同一个尾词，最后一行把它换掉}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.device.litany（句首反复；anaphora 与它同义）
+- id: L.device.symploce
+  name: 首尾都反复
+  what: 几行的开头相同、结尾也相同，只换中间
+  seen_in: {gospel: 0.3, pop: 0.3, folk-acoustic: 0.3}
+  see_also: [L.device.litany]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 定一个框，每行只换中间那几个字}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.device.litany
+- id: L.device.epanalepsis
+  name: 一行的头尾同词
+  what: 一行用同一个词开头和结尾
+  seen_in: {pop: 0.2, rock: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一首只用一两处，放在副歌末行}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+- id: L.device.epizeuxis
+  name: 紧挨着重复
+  what: 同一个实词紧接着说两三遍，中间不加别的字
+  seen_in: {pop: 0.5, rock: 0.3, electronic: 0.3}
+  see_also: [L.density.vocable-filler]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 只放一处，落在副歌的重拍上；它是强调，不能拿来填拍（铁律四）}
+  tension: 0
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.density.vocable-filler（滑坡的那一面）
+- id: L.device.diacope
+  name: 隔几个字再说一遍
+  what: 同一个词隔一两个词再出现
+  seen_in: {pop: 0.3, soul: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 中间夹的那个词是这一行的转折}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+- id: L.device.chiasmus
+  name: 回环
+  what: 后半句把前半句的两个要素倒过来（甲乙，乙甲）
+  seen_in: {country: 0.3, mandopop-ballad: 0.3, pop: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 放在副歌末行或标题句}
+  tension: 1
+  source: FIG（chiasmus、antimetabole）读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+- id: L.device.antithesis
+  name: 正反对举
+  what: 一行里或上下两行放一对相反的东西
+  seen_in: {country: 0.4, pop: 0.4, mandopop-ballad: 0.4}
+  see_also: [L.device.couplet-parallel]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 两边字数相同，相反的词放在同一个位置}
+  tension: 0
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.device.couplet-parallel（对仗，不要求相反）
+- id: L.device.asyndeton
+  name: 省掉连词
+  what: 一串词或短句并排，不用“和”“然后”，急
+  seen_in: {punk: 0.4, hip-hop: 0.4, rock: 0.3}
+  see_also: [L.prosody.fragment-lines]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 三到五项，只用逗号或换行隔开}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.prosody.fragment-lines
+- id: L.device.polysyndeton
+  name: 连词连用
+  what: 每一项前面都加“和”“还有”，慢、像数不完
+  seen_in: {folk-acoustic: 0.3, singer-songwriter: 0.3, gospel: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每项前面都写出连词}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+- id: L.device.zeugma
+  name: 一个动词管两样东西
+  what: 一个动词同时带一个具体的东西和一个抽象的东西
+  seen_in: {country: 0.3, musical-theatre: 0.3, pop: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 具体的在前、抽象的在后（例：带走了行李和那个夏天）}
+  tension: 2
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.device.one-word-many-senses
+- id: L.device.hyperbole
+  name: 夸张
+  what: 明显说过头的数量、距离、时间
+  seen_in: {pop: 0.5, hip-hop: 0.5, country: 0.4}
+  see_also: [L.image.motivational-cliche]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 数字写成文字；一首一两处，说得越具体越好}
+  tension: 0
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.image.motivational-cliche（滑坡）
+- id: L.device.understatement
+  name: 往小里说
+  what: 大事用很小的词说，或用否定说肯定
+  seen_in: {folk-acoustic: 0.4, indie-folk: 0.4, country: 0.3}
+  see_also: [L.device.unsaid]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 最重的那一句用最平的话}
+  tension: 1
+  source: FIG（litotes、meiosis）读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.device.unsaid
+- id: L.device.part-for-whole
+  name: 以部分代整体
+  what: 不写这个人，只写他的一样东西或身体的一个部分
+  seen_in: {folk-acoustic: 0.4, mandopop-ballad: 0.4, country: 0.4}
+  see_also: [L.image.core-object]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 整首不出现这个人的全貌}
+  tension: 1
+  source: FIG（synecdoche、metonymy）读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.image.core-object
+- id: L.device.oxymoron
+  name: 矛盾修饰
+  what: 两个相反的词并在一起
+  seen_in: {pop: 0.3, alt-rock: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一首一处，放在标题或副歌}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+- id: L.device.hypophora
+  name: 自问自答
+  what: 抛一个问题，下一行自己答
+  seen_in: {hip-hop: 0.4, gospel: 0.3, pop: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 问句和答句同长，答句落在强拍}
+  tension: 1
+  source: FIG 读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.device.question-for-statement（只问不答）
+- id: L.device.inversion
+  name: 倒装
+  what: 把要强调的词提到句首，或把谓语放到最后
+  seen_in: {guofeng: 0.4, mandopop-ballad: 0.3, folk-acoustic: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 只为强调用；为了押韵颠倒词序是本机“押韵四忌”的第一条，不算这一条}
+  tension: 1
+  source: FIG（hyperbaton）读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+- id: L.device.proverb-twist
+  name: 改一句俗语
+  what: 拿一句人人知道的俗语或成语，换掉一个字，或接一个相反的下半句
+  seen_in: {country: 0.5, pop: 0.3, c-pop: 0.3}
+  see_also: [L.image.literal-cliche]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 原句要够熟，改动只在一个字上}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.literal-cliche（陈词放回字面）；L.device.zh-allusion-rework（化用古诗文）
+- id: L.device.synesthesia
+  name: 通感
+  what: 用一种感官的词写另一种感官
+  seen_in: {mandopop-ballad: 0.4, guofeng: 0.4, dream-pop: 0.3}
+  see_also: [L.image.sense-hop]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一首一两处（例：他的声音是凉的）}
+  tension: 1
+  source: 常识，未核实（FIG 读到的部分里没有这一项）；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.image.sense-hop（换感官，不混用）
+- id: L.device.weather-mirrors-mood
+  name: 天气跟着心情（滑坡）
+  what: 外面的天气和心里一样：难过就下雨
+  seen_in: {pop: 0.5, mandopop-ballad: 0.5, k-ballad: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不写；这是最常见的默认写法之一}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：建议标 ai_default，和下一条成对
+- id: L.device.weather-indifferent
+  name: 天气不配合
+  what: 最难过的那天天气很好，外面的世界照常
+  seen_in: {folk-acoustic: 0.3, indie-folk: 0.3, mandopop-ballad: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 天气只写一行，不解释}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.mood-against-groove（那条是词和律动相反）
+- id: L.device.onomatopoeia-word
+  name: 拟声词当内容
+  what: 用拟声词写一个具体的声音（钟、雨、引擎），它是内容，不是填拍
+  seen_in: {kids-jingle-ad: 0.4, j-pop: 0.3, pop: 0.2}
+  see_also: [L.density.vocable-filler]
+  suno: {text: [], control: none, evidence: 未验证, lyric: '只在它指一个说得出来的声音时用；卡里写 <!-- keep: --> 说明不是凑字'}
+  tension: 1
+  source: FIG（onomatopoeia）读了原文；FIG = https://en.wikipedia.org/wiki/Figure_of_speech
+  status: assumption
+  notes: 相近的条目：L.density.vocable-filler（滑坡）
+- id: L.device.incremental-repetition
+  name: 递进式重复
+  what: 同一行每次回来只换一个词，换的那个词把事情往前推
+  seen_in: {folk-acoustic: 0.5, blues: 0.4, celtic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 用在主歌的重复句上；副歌逐字相同照旧（铁律四）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.verse-refrain-line
+- id: L.device.count-structure
+  name: 数数结构
+  what: 各行或各段按数字排，数字本身是骨架
+  seen_in: {children: 0.5, kids-jingle-ad: 0.4, pop: 0.2, hip-hop: 0.2}
+  see_also: [L.time.countdown]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 数字写成文字，放在行首}
+  tension: 1
+  source: CUM（有的累积歌同时是数数歌）读了原文；CUM = https://en.wikipedia.org/wiki/Cumulative_song
+  status: assumption
+  notes: 相近的条目：本表的 L.time.countdown
+- id: L.device.quoted-speech
+  name: 引一句原话
+  what: 歌词里原样放一句某个人说过的话
+  seen_in: {country: 0.5, folk-acoustic: 0.4, hip-hop: 0.3}
+  see_also: [L.pov.first-speaking]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一首只引一两句；引的话不放括号（括号会被唱成应答）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.pov.first-speaking
+- id: L.device.ja-taigendome
+  name: 体言止め
+  what: 日语行尾停在名词上，不带谓语
+  seen_in: {j-pop: 0.5, anime: 0.4, enka: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 段末一两行用；整段都用会碎}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+- id: L.device.ja-mimetic
+  name: 日语拟态词
+  what: 用叠音的拟态词写状态，叠音自带节奏
+  seen_in: {j-pop: 0.6, anime: 0.6}
+  see_also: [L.density.vocable-filler]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 它是实词，不算填拍；一段一处}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.density.vocable-filler（lint 可能误报，要写保留理由）
+- id: L.device.ko-mimetic
+  name: 韩语拟态拟声词
+  what: 用 의태어、의성어 的叠音当 hook 的节奏
+  seen_in: {k-pop: 0.6, k-trot: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 它是实词，不算填拍；放在副歌第一行}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.prosody.ko-vowel-harmony-pair
+- id: L.device.zh-diezi
+  name: 叠字
+  what: 连用叠字写状态和节奏
+  seen_in: {guofeng: 0.5, chinese-traditional: 0.5, mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 同一段不超过两处}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+- id: L.device.zh-qixing
+  name: 起兴
+  what: 先说一个和正事不相干的自然物或眼前物，再转到要说的事
+  seen_in: {chinese-traditional: 0.6, guofeng: 0.5, folk-acoustic: 0.3}
+  see_also: [L.image.thing-first]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 段首一两行只写物，第三行才进人}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.thing-first（先给东西再下判断；起兴的东西和正事不相干）
+- id: L.type.list-song
+  name: 清单歌
+  what: 整首建在一张清单上，没有情节；清单最后归到一个意思上
+  seen_in: {country: 0.4, musical-theatre: 0.4, pop: 0.3, hip-hop: 0.3}
+  see_also: [L.device.litany]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每行一项，各项同一种句式；越往后越具体；副歌或标题说出这些东西加起来是什么}
+  tension: 1
+  source: LS 读了原文；LS = https://en.wikipedia.org/wiki/List_song
+  status: assumption
+  notes: 相近的条目：L.device.litany（行一级）
+- id: L.type.cumulative
+  name: 累积歌
+  what: 每段加一项，并把前面的各项倒着再数一遍
+  seen_in: {children: 0.5, folk-acoustic: 0.3, sea-shanties: 0.3}
+  see_also: [L.function.repeat-budget]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 建议 default_off：铁律四只在用户当前消息里要了“每遍多一句的累积式曲式”时放行}
+  tension: 2
+  default_off: true
+  source: CUM 读了原文；CUM = https://en.wikipedia.org/wiki/Cumulative_song
+  status: assumption
+  notes: 相近的条目：L.function.repeat-budget
+- id: L.type.answer-song
+  name: 答歌
+  what: 整首是对另一首歌或另一句话的回答，站在对方的位置说
+  seen_in: {hip-hop: 0.4, country: 0.3, rnb-soul: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不引原曲的词、不写原曲歌名和艺人名；被回答的那句话用自己的话写成第一行}
+  tension: 2
+  source: ANS 读了原文；ANS = https://en.wikipedia.org/wiki/Answer_song
+  status: assumption
+  notes: 相近的条目：L.type.brag-battle
+- id: L.type.letter
+  name: 书信体
+  what: 整首是一封信：有称呼、有落款
+  seen_in: {folk-acoustic: 0.4, mandopop-ballad: 0.4, hip-hop: 0.3, country: 0.3}
+  see_also: [L.addressee.absent]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一行是称呼，Outro 是落款；中间不跳出信的口吻}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.absent
+- id: L.type.cautionary-tale
+  name: 警世歌
+  what: 讲一个人怎么一步步走到坏结果，最后一句转向听的人
+  seen_in: {country: 0.4, folk-acoustic: 0.4, blues: 0.3}
+  see_also: [L.type.narrative]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 建议 default_off：要复述情节，容易写得太直白}
+  tension: 2
+  default_off: true
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.type.narrative
+- id: L.type.i-want
+  name: “我要”歌
+  what: 开头就把想要的东西和对现状的不满说出来，全曲围着这一个愿望
+  seen_in: {musical-theatre: 0.7, anime: 0.4, pop: 0.3}
+  see_also: [L.type.attitude]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 主歌写现状缺什么，副歌第一句就是那个愿望}
+  tension: 1
+  source: IW 读了原文；IW = https://en.wikipedia.org/wiki/"I_Want"_song
+  status: assumption
+  notes: 相近的条目：L.type.attitude
+- id: L.type.i-am
+  name: “我是”歌
+  what: 自我介绍：我是谁、从哪来、怎么做事
+  seen_in: {hip-hop: 0.6, musical-theatre: 0.5, k-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段一个侧面，副歌是一句自我定义}
+  tension: 0
+  source: IW 读了原文；IW = https://en.wikipedia.org/wiki/"I_Want"_song
+  status: assumption
+  notes: 相近的条目：L.type.brag-battle（那条要有对手）
+- id: L.type.lullaby
+  name: 摇篮曲词
+  what: 对一个要睡的人说话：句子短、重复多、许诺明天
+  seen_in: {lullaby: 0.9, children: 0.5, folk-acoustic: 0.3}
+  see_also: [V.projection.lullaby]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每行四到六个字，末字用开口音；不写冲突}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：本记录的 V.projection.lullaby
+- id: L.type.work-song
+  name: 号子词
+  what: 领一句、众人应一句固定的短句，句子跟着动作的节拍
+  seen_in: {sea-shanties: 0.7, blues: 0.3, chinese-traditional: 0.3}
+  see_also: [V.role.work-grunt]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 应句放进括号，全曲不变}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：本记录的 V.role.work-grunt
+- id: L.type.drinking-toast
+  name: 祝酒歌
+  what: 每段敬一个对象，副歌是大家一起喊的那一句
+  seen_in: {celtic: 0.5, country: 0.4, sea-shanties: 0.4, k-trot: 0.3}
+  see_also: [V.stack.gang-vocals]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段第一行说敬谁}
+  tension: 1
+  source: CUM（祝酒歌是累积歌的常见场合）读了原文；其余常识；CUM = https://en.wikipedia.org/wiki/Cumulative_song
+  status: assumption
+  notes: 相近的条目：V.stack.gang-vocals
+- id: L.type.topical
+  name: 时事歌
+  what: 写一件正在发生的具体的事，点出时间和地点，副歌是一句能齐声说的话
+  seen_in: {folk-acoustic: 0.5, punk: 0.5, hip-hop: 0.4, reggae: 0.4}
+  see_also: [L.title.slogan-chorus]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 素材里的事实当事实概括，核心信息不丢（SOP 第 3 节）}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.slogan-chorus（滑坡）；要写 cultural_sensitivity
+- id: L.type.aubade
+  name: 晨别歌
+  what: 天亮了、得走了：两个人在清晨分开的那一刻
+  seen_in: {rnb-soul: 0.3, folk-acoustic: 0.2, mandopop-ballad: 0.2}
+  see_also: [L.time.anchor-before]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 时间锚在天亮前后，不往后写}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.anchor-before
+- id: L.type.road-itinerary
+  name: 路线歌
+  what: 按一条路上的地名一站一站往下写
+  seen_in: {country: 0.5, americana: 0.5, folk-acoustic: 0.4}
+  see_also: [L.image.proper-nouns]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段一个地名，段首报站}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.proper-nouns
+- id: L.type.portrait
+  name: 人物素描
+  what: 整首只写一个人的样子、习惯、一句口头禅，不讲他的故事
+  seen_in: {folk-acoustic: 0.5, singer-songwriter: 0.5, country: 0.4}
+  see_also: [L.pov.third-person]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 默认写第一人称：写成“我看着他”}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.pov.third-person
+- id: L.type.dance-instruction
+  name: 教跳舞的歌
+  what: 歌词直接下动作口令
+  seen_in: {children: 0.5, country: 0.3, disco: 0.3, pop: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 祈使短句，一拍一个动作；建议 default_off，用户要才用}
+  tension: 1
+  default_off: true
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.imperative-hook
+- id: L.type.novelty-comic
+  name: 滑稽歌
+  what: 靠一个荒唐的设定或文字游戏逗笑
+  seen_in: {kids-jingle-ad: 0.4, country: 0.3, musical-theatre: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 建议 default_off}
+  tension: 3
+  default_off: true
+  source: PAT、LS（滑稽清单）读了原文；PAT = https://en.wikipedia.org/wiki/Patter_song；LS = https://en.wikipedia.org/wiki/List_song
+  status: assumption
+- id: L.type.prayer
+  name: 祷词体
+  what: 整首是对神、对天、对命运说的请求
+  seen_in: {worship: 0.8, gospel: 0.7, country: 0.3, folk-acoustic: 0.3}
+  see_also: [L.device.litany]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 称呼加祈使句；不点名具体的宗教，除非用户要}
+  tension: 1
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.litany；要写 cultural_sensitivity
+- id: L.type.advice
+  name: 叮嘱歌
+  what: 年长的人对年轻的人交代几件事
+  seen_in: {country: 0.5, folk-acoustic: 0.4, hip-hop: 0.3, mandopop-ballad: 0.3}
+  see_also: [L.addressee.ancestors]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段一条叮嘱，带一个具体的场景}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.ancestors（对后代）
+- id: L.type.riddle
+  name: 谜语歌
+  what: 全曲描述一样东西却不说它的名字，最后一行才揭开
+  seen_in: {children: 0.4, folk-acoustic: 0.3}
+  see_also: [L.title.delayed, L.title.unnamed-it]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 建议 default_off}
+  tension: 2
+  default_off: true
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.delayed；本表的 L.title.unnamed-it
+- id: L.type.occasion
+  name: 场合歌
+  what: 为一个具体的场合写（生日、婚礼、毕业、送行），词里有这个场合的专名和日期
+  seen_in: {kids-jingle-ad: 0.4, advertising: 0.4, pop: 0.3}
+  see_also: [L.image.proper-nouns]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 建议 default_off，用户要才用}
+  tension: 0
+  default_off: true
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.proper-nouns
+- id: L.time.in-medias-res
+  name: 从事情中间开始
+  what: 第一行就在事情最紧的那一下，之前的事后面才补
+  seen_in: {pop: 0.3, country: 0.3, hip-hop: 0.3}
+  see_also: [L.time.anchor-instant, L.time.reverse]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一行是一个动作或一句话，不交代背景}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.anchor-instant、L.time.reverse
+- id: L.time.frame-bookend
+  name: 首尾同一个画面
+  what: 开头和结尾是同一个场景，中间是别的时间
+  seen_in: {folk-acoustic: 0.3, country: 0.3, mandopop-ballad: 0.3}
+  see_also: [L.time.anchor-years-later]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一段和 Outro 用同一个地点和物件，Outro 只改一个细节}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.anchor-years-later
+- id: L.function.first-line-returns-last
+  name: 第一句回来当最后一句
+  what: 全曲第一句在最后原样回来，意思已经变了
+  seen_in: {pop: 0.3, folk-acoustic: 0.3, musical-theatre: 0.3}
+  see_also: [L.function.chorus-recolored, L.function.outro-tail]
+  suno: {text: [], control: none, evidence: 未验证, lyric: Outro 只放这一句}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.function.chorus-recolored、L.function.outro-tail
+- id: L.function.last-verse-reveal
+  name: 末段翻底牌
+  what: 最后一段才说出一个事实，把前面所有的话换了意思
+  seen_in: {country: 0.5, folk-acoustic: 0.4, hip-hop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 前面的段落要经得起第二遍听}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.function.final-verse-idea-last（最重要的想法放末段，不要求反转）
+- id: L.pov.persona
+  name: 角色的“我”
+  what: 第一人称，但“我”明摆着是一个角色（一个行当、一个年代的人），不是歌手本人
+  seen_in: {musical-theatre: 0.6, folk-acoustic: 0.4, country: 0.4, hip-hop: 0.3}
+  see_also: [L.pov.first-speaking]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一段用两个细节把角色坐实}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.pov.first-speaking；L.pov.speaker-diction
+- id: L.pov.object-narrator
+  name: 物件当“我”
+  what: 由一样东西（一把琴、一栋房子、一条河）用第一人称说话
+  seen_in: {folk-acoustic: 0.3, country: 0.3, children: 0.3}
+  see_also: [L.addressee.object]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 它只说它看得见、摸得着的事}
+  tension: 3
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.object（方向相反）
+- id: L.pov.posthumous
+  name: 已经不在的“我”
+  what: 说话的人已经死了或已经走了，在对留下的人说
+  seen_in: {folk-acoustic: 0.3, country: 0.3, mandopop-ballad: 0.2}
+  see_also: [L.addressee.the-dead]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不解释怎么回事，只写他还惦记的事}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.the-dead（方向相反）；要写 cultural_sensitivity
+- id: L.function.three-vignettes
+  name: 三段三个人
+  what: 三段主歌写三个不同的人或场景，副歌一字不改，每次落在不同的人身上
+  seen_in: {country: 0.5, folk-acoustic: 0.4, pop: 0.2}
+  see_also: [L.function.chorus-recolored, L.image.one-object-per-verse]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 默认写第一人称：三段可以是“我”遇见的三个人}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.function.chorus-recolored、L.image.one-object-per-verse
+- id: L.time.countdown
+  name: 倒数
+  what: 各段按剩下的时间排：还有三天、还有一夜、还有一分钟
+  seen_in: {pop: 0.3, country: 0.3, k-pop: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 段首写出剩下的时间，数字写成文字}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.verse-head-timestamp
+- id: L.time.seasons-cycle
+  name: 四季一圈
+  what: 各段一个季节，最后回到第一个季节
+  seen_in: {folk-acoustic: 0.4, guofeng: 0.4, enka: 0.4, mandopop-ballad: 0.3}
+  see_also: [L.time.moving]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段只用一个季节词，不写“春夏秋冬”四个字}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.moving
+- id: L.function.chorus-asks-verse-answers
+  name: 副歌提问、主歌作答
+  what: 副歌是一个问句，每段主歌给一个不同的回答，或答不上来
+  seen_in: {pop: 0.3, folk-acoustic: 0.3, gospel: 0.3}
+  see_also: [L.title.question-title]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 问句每遍逐字相同}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.question-title
+- id: L.function.prechorus-fixed
+  name: 预副歌每遍相同
+  what: 预副歌和副歌一样每遍逐字相同，只有主歌在变
+  seen_in: {pop: 0.6, k-pop: 0.5, dance-pop-house: 0.5}
+  see_also: [L.function.repeat-budget]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 预副歌两到四行，算进重复预算}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.function.repeat-budget；L.function.prechorus-short-unbalanced
+- id: L.image.field-water
+  name: 水的意象场
+  what: 意象都从水里来：雨、河、水龙头、潮、杯子
+  seen_in: {mandopop-ballad: 0.4, guofeng: 0.4, pop: 0.3, folk-acoustic: 0.3}
+  see_also: [L.image.one-scene]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段换一种水，同一个词不用两次}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.one-scene
+- id: L.image.field-road
+  name: 路与车的意象场
+  what: 路、站台、里程、后视镜、行李
+  seen_in: {country: 0.6, americana: 0.6, rock: 0.4, c-pop: 0.3}
+  see_also: [L.type.road-itinerary]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段一个路上的物件}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：本记录的 L.type.road-itinerary
+- id: L.image.field-light
+  name: 光与暗的意象场
+  what: 灯、影子、开关、窗、天亮
+  seen_in: {pop: 0.4, gospel: 0.4, mandopop-ballad: 0.4}
+  see_also: [L.image.motivational-cliche]
+  suno: {text: [], control: none, evidence: 未验证, lyric: '光和暗是最常见的默认意象，先查本机的 cliche-<语言>.txt'}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.motivational-cliche（滑坡）
+- id: L.image.field-machine
+  name: 机器与设备的意象场
+  what: 信号、电量、齿轮、屏幕、待机
+  seen_in: {electronic: 0.4, synthwave: 0.4, hyperpop: 0.4, k-pop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 用设备的状态词写人的状态}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+- id: L.image.field-money
+  name: 钱与账的意象场
+  what: 欠条、找零、利息、标价：用账目的词写感情
+  seen_in: {hip-hop: 0.5, blues: 0.4, country: 0.3}
+  see_also: [L.device.extended-metaphor]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一套比喻用到底，不混别的喻体}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.extended-metaphor
+- id: L.image.field-plant
+  name: 植物与园子的意象场
+  what: 种子、根、修剪、土、季节
+  seen_in: {folk-acoustic: 0.4, indie-folk: 0.4, guofeng: 0.3}
+  see_also: [L.device.extended-metaphor]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一套比喻用到底}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.extended-metaphor
+- id: L.image.field-body-parts
+  name: 身体部位的意象场
+  what: 手、膝盖、牙、肩膀：只写身体的各个部位在做什么
+  seen_in: {rnb-soul: 0.4, alt-rock: 0.3, indie-folk: 0.3}
+  see_also: [L.image.body-sense]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不写心、眼泪这两个默认部位}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.body-sense（体内感觉）
+- id: L.image.field-astronomy
+  name: 天体的意象场
+  what: 轨道、引力、潮汐、光年
+  seen_in: {dream-pop: 0.4, pop: 0.3, k-pop: 0.3, synthwave: 0.3}
+  see_also: [L.image.motivational-cliche]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 星星、月亮是默认意象，用物理的词（轨道、引力）代替}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.motivational-cliche（滑坡）
+- id: L.image.one-color
+  name: 只用一种颜色
+  what: 全词只出现一种颜色，落在三四样不同的东西上
+  seen_in: {pop: 0.3, indie-folk: 0.3, mandopop-ballad: 0.3}
+  see_also: [L.image.core-object]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 别的颜色词一个不写}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.core-object
+- id: L.image.scale-contrast
+  name: 大小对切
+  what: 一行很大的东西（一座城、十年），下一行很小的东西（一把钥匙、一粒扣子）
+  seen_in: {mandopop-ballad: 0.4, folk-acoustic: 0.3}
+  see_also: [L.title.small-object-big-meaning]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 大的在前、小的在后，小的那行更短}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.small-object-big-meaning
+- id: L.image.absence-trace
+  name: 写留下的痕迹
+  what: 不写不在的人，只写他留下的痕迹
+  seen_in: {mandopop-ballad: 0.5, country: 0.4, folk-acoustic: 0.4, k-ballad: 0.4}
+  see_also: [L.device.unsaid, L.device.part-for-whole]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段一个痕迹（例：杯沿的印、没关的灯）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.unsaid；本记录的 L.device.part-for-whole
+- id: L.image.hands-doing
+  name: 写手上在做的事
+  what: 说话的人手上一直在做一件小事，情绪从动作里露出来
+  seen_in: {singer-songwriter: 0.5, folk-acoustic: 0.4, country: 0.4}
+  see_also: [L.image.domestic-anecdote]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 只写动作，不讲家里的小故事（例：攥着车票、数硬币）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.domestic-anecdote（那条是用户不要的家长里短，注意别滑过去）
+- id: L.image.era-marker
+  name: 年代物件
+  what: 用一两样只属于某个年代的东西把时间坐实
+  seen_in: {city-pop: 0.4, country: 0.3, mandopop-ballad: 0.3, synthwave: 0.3}
+  see_also: [L.image.proper-nouns]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一首最多两样（例：磁带、绿皮车）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.proper-nouns
+- id: L.title.one-word
+  name: 一个词的标题
+  what: 标题只有一个词，副歌把它单独放一行
+  seen_in: {pop: 0.5, k-pop: 0.5, electronic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 这个词要能拖长，末音开口}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.six-to-ten-syllables（方向相反）
+- id: L.title.name-or-place
+  name: 人名或地名当标题
+  what: 标题是一个名字或一个地方
+  seen_in: {country: 0.4, folk-acoustic: 0.4, pop: 0.3, c-pop: 0.3}
+  see_also: [L.image.proper-nouns]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不用真实名人的名字；名字在副歌第一行}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.image.proper-nouns
+- id: L.title.number-date
+  name: 数字或日期当标题
+  what: 标题是一个时刻、一个门牌、一个日期
+  seen_in: {pop: 0.3, rnb-soul: 0.3, hip-hop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词里数字写成文字（铁律四）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.verse-head-timestamp
+- id: L.title.unsung-title
+  name: 标题不在歌词里
+  what: 标题一次也不唱出来，它是给这首歌的一个注解
+  seen_in: {post-rock: 0.5, art-pop: 0.4, indie-folk: 0.3, alt-rock: 0.3}
+  see_also: [L.title.delayed]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 和 L.title.chorus-twice 互斥；用户指定了歌名和 hook 时不用}
+  tension: 2
+  default_off: true
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.title.delayed
+- id: L.title.conditional-if
+  name: 半句假设当标题
+  what: 标题是半句“如果”，副歌每遍把后半句补上
+  seen_in: {country: 0.4, mandopop-ballad: 0.4, pop: 0.3}
+  see_also: [L.time.future]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 后半句每遍相同（铁律四）}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.time.future
+- id: L.title.spelled-out
+  name: 把标题拼出来
+  what: 副歌里把标题一个字母一个字母地拼出来
+  seen_in: {k-pop: 0.4, kids-jingle-ad: 0.4, pop: 0.3, soul: 0.3}
+  see_also: [V.stack.gang-vocals]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 字母之间用连字符；会不会被念成一个词没人试过}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.stack.gang-vocals
+- id: L.title.unnamed-it
+  name: 标题是“它”
+  what: 标题和全曲只用一个代词指那件事，从头到尾不说它是什么
+  seen_in: {indie-folk: 0.3, alt-rock: 0.3, pop: 0.2}
+  see_also: [L.device.unsaid]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 代词在副歌每行都出现}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.device.unsaid
+- id: L.meter.one-word-line
+  name: 一字行
+  what: 一行只有一个词，占满一小节
+  seen_in: {pop: 0.4, k-pop: 0.4, electronic: 0.4}
+  see_also: [L.meter.short-line-in-section]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一段最多一处，放在副歌第一行或最后一行}
+  tension: 1
+  source: 常识；SW 说副歌每行 4–6 个音节（方向一致，社区说法）；SW = 第三方提示词站 W（未列网址）
+  status: assumption
+  notes: 相近的条目：L.meter.short-line-in-section
+- id: L.meter.zh-five-23
+  name: 五字 2+3
+  what: 五字句按 2+3 断
+  seen_in: {chinese-traditional: 0.6, guofeng: 0.5, mandopop-ballad: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 整段同一处断}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：库里有六、七、八字的顿法，没有五字
+- id: L.meter.ko-seven-five
+  name: 韩语 7·5 调
+  what: 一行按七个音节加五个音节断
+  seen_in: {k-trot: 0.5, k-ballad: 0.2, korean-traditional: 0.2}
+  see_also: [L.meter.ja-seven-five]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 断点落在词的边界上}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.meter.ja-seven-five（日语那条是滑坡）
+- id: L.meter.en-trochaic-chant
+  name: 强弱格的口号句
+  what: 每个音步都是重、轻，从重音起句，像口号和童谣
+  seen_in: {kids-jingle-ad: 0.5, punk: 0.4, pop: 0.3, k-pop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 行首不放虚词}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.meter.en-anapest-light、L.meter.en-spondee-weight
+- id: L.density.v6-line-budget
+  name: v6 的行长预算
+  what: 主歌每行 6–8 个音节、副歌每行 4–6 个；念不唱时先把这一行砍掉三分之一再出
+  seen_in: {pop: 0.5, k-ballad: 0.5, rnb-soul: 0.4}
+  see_also: [L.density.slow-verse-short, L.function.repeat-budget]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 'evidence: 社区无试听。数值没有对照实验；中文按字数怎么折算不知道'}
+  tension: 0
+  source: SW、UD 社区说法（2026-09，v6）；FG 给的是每行 6–10 个音节（v5 时期）；SW = 第三方提示词站 W（未列网址）；UD = 第三方提示词站 U（未列网址）；FG = https://github.com/mttkllr/suno-field-guide
+  status: assumption
+  notes: 相近的条目：L.density.slow-verse-short、L.function.repeat-budget
+- id: L.prosody.vowel-spelled-hold
+  name: 把要拖的元音拼长
+  what: 把要拖长的元音字母重复写出来，告诉模型这里拖
+  seen_in: {pop: 0.4, rock: 0.3}
+  see_also: [L.prosody.hyphen-stretch]
+  suno: {text: [], control: none, evidence: 未验证, lyric: '一段一两处（例：staaay）；evidence: 社区无试听；中、韩、日文怎么写没人试过'}
+  tension: 1
+  source: SW、UD、FG、BW 社区说法；SW = 第三方提示词站 W（未列网址）；UD = 第三方提示词站 U（未列网址）；FG = https://github.com/mttkllr/suno-field-guide；BW = 本地克隆 claude-ai-music-skills/reference/suno/voice-tags.md
+  status: assumption
+  notes: 相近的条目：L.prosody.hyphen-stretch（连字符）
+- id: L.prosody.sibilant-sparse-chorus
+  name: 副歌少放齿音
+  what: 要叠很多轨的副歌里少用 s、sh、c、x 起头的字，叠起来不嘶
+  seen_in: {pop: 0.3, k-pop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 副歌每行最多一个齿音字头}
+  tension: 1
+  source: SPL（叠轨里的齿音要压）读了原文；写词时避开是我的推论；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+- id: L.prosody.plosive-on-beat
+  name: 爆破音踩拍
+  what: 强拍上的字用 b、p、d、t、g、k 起头，让字头当打击
+  seen_in: {hip-hop: 0.5, trap: 0.4, k-pop: 0.4, funk: 0.3}
+  see_also: [V.flow.percussive]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 用在说唱段和要打击感的 hook}
+  tension: 1
+  source: ADM（辅音咬字是 flow 的一部分）、BB 读了原文；写词时这样选字是我的推论；ADM = https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.php；BB = https://en.wikipedia.org/wiki/Beatboxing
+  status: assumption
+  notes: 相近的条目：本记录的 V.flow.percussive
+- id: L.addressee.stranger
+  name: 唱给一个陌生人
+  what: 对象是一个只见过一面、不会再见的人
+  seen_in: {folk-acoustic: 0.3, indie-folk: 0.3, city-pop: 0.3}
+  see_also: [L.addressee.present]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 说得出他当时在做什么（例：车上的邻座）}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.present
+- id: L.addressee.successor
+  name: 唱给接替我的人
+  what: 对象是后来的那个人：下一个住这间屋的、下一个接手的
+  seen_in: {country: 0.3, folk-acoustic: 0.3, rnb-soul: 0.3}
+  see_also: [L.addressee.ancestors]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 交代他一两件只有“我”知道的事}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.ancestors（后代）
+- id: L.addressee.future-self
+  name: 唱给多年后的自己
+  what: 对象是很多年以后的自己
+  seen_in: {folk-acoustic: 0.3, pop: 0.3, k-pop: 0.3}
+  see_also: [L.addressee.past-self]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 写明是哪一年、那时在哪}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：L.addressee.past-self
+# upgrade end 2026-12-22 r17
+# upgrade begin 2026-12-22 r02
+- id: L.prosody.bilingual-alternating-hook
+  name: 双语交替 hook
+  what: hook 里短的中文情绪句和一两个音节的英文应答交替。和“一段一种语言”有出入（4.1 第 16 条），只在用户要求时用
+  seen_in: {mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道；英文应答可放进括号当应答层}
+  tension: 1
+  source: r02 调研，社区说法：CB docs/chinese-lyrics.md、agents/…/references/chinese-lyrics.md、library/examples/20（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.prosody.zh-en-word-on-long-note
+  name: 英文词放长音
+  what: 中文歌里的英文词放长音，不放快速经过音
+  seen_in: {mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：CB library/examples/23、docs/chinese-lyrics.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.prosody.switch-at-phrase-start
+  name: 换语言只在句首
+  what: 换语言只在乐句开头，句间多留气口
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：CB library/examples/23-mumbled-vocal-repair.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.prosody.keyword-at-line-end
+  name: 关键词放句尾
+  what: 情绪关键词放句尾或重复音上
+  seen_in: {k-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：CB agents/…/references/chinese-lyrics.md、library/genres/mandopop-ballad.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.prosody.punctuation-breath
+  name: 标点当换气提示
+  what: 标点当换气提示：逗号是短提气，句号是收句
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道；未核实}
+  tension: 1
+  source: r02 调研，社区说法：CB agents/…/references/chinese-lyrics.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.prosody.yue-final-particles
+  name: 粤语语气词落稳定音
+  what: 粤语按音写，句末语气词和韵脚放稳定的旋律位置，不套普通话句法
+  seen_in: {c-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：CB agents/…/references/chinese-lyrics.md、library/genres/cantopop-electropop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.device.imperative-hook
+  name: 祈使短句当 hook
+  what: 英文祈使短句当 hook
+  seen_in: {k-pop: 0.4, pop: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.device.adlib-code-switch
+  name: ad-lib 换语言
+  what: ad-lib 用另一种语言（Spanglish、Pidgin）
+  seen_in: {corridos-tumbados: 0.5}
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: 歌词通道，括号里写 ad-lib；Style 可写 Spanglish ad-libs}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/regional-mexican.md、prompts/afrobeats.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.density.hook-english-ratio
+  name: hook 里英文的占比
+  what: hook 里英文占多少。来源的数字（女团 30–50%，男团 20–40%）没有出处
+  seen_in: {k-pop: 0.4, pop: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: 写进 brief，不进 Style}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.title.six-to-ten-syllables
+  name: 标题句六到十个音节
+  what: 标题句 6–10 个音节，副歌里唱两遍
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：CB library/failure-notes/weak-chorus-hook.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: L.prosody.clusters-on-slow-notes
+  name: 辅音簇放慢音符
+  what: 辅音簇和长英文词放慢音符，周围多留旋律空间
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词通道}
+  tension: 1
+  source: r02 调研，社区说法：CB docs/lyric-and-section-tags.md、library/workflows/11-chinese-singability.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02
+# upgrade begin 2026-12-22 r04
+- id: L.function.push-stop-plan
+  name: 段尾推停计划
+  what: 每段末标推或停：主歌末、预副歌末推（奇数行、末行变长或变短、不落完全韵），副歌末停（偶数行、等长、完全韵）
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段末标推或停：主歌末、预副歌末推（奇数行、末行变长或变短、不落完全韵），副歌末停（偶数行、等长、完全韵）}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：prechorus-open 只管预副歌
+- id: L.function.verse2-extra-line
+  name: 第二主歌多一行
+  what: 第一段主歌偶数行；第二段末尾加一行或抽一行，把人推进副歌
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一段主歌偶数行；第二段末尾加一行或抽一行，把人推进副歌}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：short-line-in-section 是短一句，这里是行数变且指定位置
+- id: L.function.verse1-regular
+  name: 第一主歌最规整
+  what: 不对称只放第二主歌末、末遍副歌、桥段；第一主歌不动
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不对称只放第二主歌末、末遍副歌、桥段；第一主歌不动}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.function.prechorus-short-unbalanced
+  name: 预副歌最短最不稳
+  what: 两到三行，句长不等，换一个远韵
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 两到三行，句长不等，换一个远韵}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：prechorus-open，补了行数和句长
+- id: L.function.chorus-stress-balanced
+  name: 副歌按重音配平再加速
+  what: 前两行重音数对称（3 + 3），后面改成更短更密（2 + 2 + 2）
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 前两行重音数对称（3 + 3），后面改成更短更密（2 + 2 + 2）}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：hook-cell-contrast
+- id: L.function.chorus-summary-only
+  name: 副歌只说概括句
+  what: 新信息只进主歌；第二主歌唱完副歌仍成立
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 新信息只进主歌；第二主歌唱完副歌仍成立}
+  tension: 1
+  source: r04 调研：J lw-structure、lw-imagery（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：chorus-recolored
+- id: L.function.verse-last-line-sets-title
+  name: 主歌末句递给标题
+  what: 每段主歌最后一句后面能接「所以我说：（标题）」
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段主歌最后一句后面能接「所以我说：（标题）」}
+  tension: 1
+  source: r04 调研：J lw-structure/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.function.final-verse-idea-last
+  name: 末段主歌中心句放最后
+  what: 最后一段主歌把最重的那句挪到末行
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 最后一段主歌把最重的那句挪到末行}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：verse2-advances
+- id: L.function.rule-of-three-line
+  name: 三句式
+  what: 三行：说、重说、第三行改长度或改词把意思翻面或落标题
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 三行：说、重说、第三行改长度或改词把意思翻面或落标题}
+  tension: 1
+  source: r04 调研：R rule-of-3（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：en-triplet-parallel 是三连排比，这里第三句必须变
+- id: L.function.line-after-closure
+  name: 收完再多一句
+  what: 段落已经押上、配平之后再重复或多出一句
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 段落已经押上、配平之后再重复或多出一句}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：outro-tail 只在结尾
+- id: L.device.toggling
+  name: 外内交替
+  what: 主歌里外部细节行和内心行交替，段末行落在内心
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 主歌里外部细节行和内心行交替，段末行落在内心}
+  tension: 1
+  source: r04 调研：J lw-structure（Stolpe）（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.pyramiding
+  name: 镜头由近到远
+  what: 主歌特写，预副歌拉开，副歌最广，标题行最广
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 主歌特写，预副歌拉开，副歌最广，标题行最广}
+  tension: 1
+  source: r04 调研：J lw-structure（Stolpe）（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.surface-vs-subtext
+  name: 表面说 A 实际演 B
+  what: 表面是清单、玩笑或逞强，没说出口的是另一件事
+  seen_in: {musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 表面是清单、玩笑或逞强，没说出口的是另一件事}
+  tension: 1
+  source: r04 调研：J lw-musical-theatre（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：unsaid 是不说，这里是说了别的
+- id: L.device.anaphora
+  name: 行首重复
+  what: 隔行用或四行后打断，放副歌最合适
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 隔行用或四行后打断，放副歌最合适}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：litany 是整段排比
+- id: L.device.unfinished-line-to-instrument
+  name: 话说一半交给乐器
+  what: 句子不说完，最后一拍留给乐器；下一行标签点名那件乐器
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 句子不说完，最后一拍留给乐器；下一行标签点名那件乐器}
+  tension: 1
+  source: r04 调研：R creative-constraints（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：unsaid
+- id: L.device.one-word-many-senses
+  name: 一词多义连用
+  what: 一个词在一段里换几个意思用
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一个词在一段里换几个意思用}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.punchline-setup
+  name: punchline 铺垫
+  what: 前一行铺垫，落点放小节末，落点前留一拍
+  seen_in: {hip-hop: 0.4, electronic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 前一行铺垫，落点放小节末，落点前留一拍}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：V.flow.rest-* 管留拍，没有铺垫关系
+- id: L.device.zh-zhuanpin
+  name: 转品
+  what: 形容词或名词当动词用
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 形容词或名词当动词用}
+  tension: 1
+  source: r04 调研：J lw-chinese-style（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.zh-zhuanhua
+  name: 转化
+  what: 抽象的东西配上量词或动词变成摸得到的
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 抽象的东西配上量词或动词变成摸得到的}
+  tension: 1
+  source: r04 调研：J lw-chinese-style（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.zh-xizi
+  name: 析字
+  what: 拆字形、字音或字义成句
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 拆字形、字音或字义成句}
+  tension: 1
+  source: r04 调研：J lw-chinese-style（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.zh-dingzhen
+  name: 顶真
+  what: 上句尾词作下句首词
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 上句尾词作下句首词}
+  tension: 1
+  source: r04 调研：J lw-chinese-style、lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.zh-allusion-rework
+  name: 化用四档
+  what: 取名目、拆用、改一个字造新词、反用；或把现成名目对调
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 取名目、拆用、改一个字造新词、反用；或把现成名目对调}
+  tension: 1
+  source: r04 调研：J lw-chinese-style（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.device.question-for-statement
+  name: 设问
+  what: 用问句代替陈述，不回答
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 用问句代替陈述，不回答}
+  tension: 1
+  source: r04 调研：J lw-chinese-style（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：title.question-title 只管标题
+- id: L.device.mood-against-groove
+  name: 词曲反向
+  what: 伴奏保持明亮或庆祝，词在失去信心
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 伴奏保持明亮或庆祝，词在失去信心}
+  tension: 1
+  source: r04 调研：R creative-constraints、songwriting-craft（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：需查 E 维有没有
+- id: L.device.word-cut-before-stress
+  name: 词在重读元音前切断
+  what: 一个词唱到重读元音前被切，配硬切
+  seen_in: {}
+  see_also: [F.transition.hard-cut]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一个词唱到重读元音前被切，配硬切}
+  tension: 1
+  default_off: true
+  source: r04 调研：R experimental-composition（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：F.transition.hard-cut；实验性，默认不用
+- id: L.title.chorus-first-line
+  name: 标题在副歌首句
+  what: 语料 62%
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 语料 62%}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：chorus-twice
+- id: L.title.chorus-last-line
+  name: 标题在副歌末句
+  what: 语料 22%；前面的行一路推到它才配平
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 语料 22%；前面的行一路推到它才配平}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：chorus-twice
+- id: L.title.save-title-words
+  name: 标题的词别处不用
+  what: 标题里的实词在主歌和桥段不出现
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 标题里的实词在主歌和桥段不出现}
+  tension: 1
+  source: r04 调研：J lw-structure/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.title.vowel-pretune
+  name: 标题韵母预先铺
+  what: 标题前一两行里先出现标题关键字的韵母
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 标题前一两行里先出现标题关键字的韵母}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.title.hook-rhythm-motif
+  name: hook 节奏先定再复用
+  what: 动笔前定标题那几个字的字数和停顿，主歌或桥段某处复用这个节奏形
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 动笔前定标题那几个字的字数和停顿，主歌或桥段某处复用这个节奏形}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：hook-cell-contrast 要的是不同，这里是复用
+- id: L.title.call-answer-hook
+  name: 一问一答式 hook
+  what: 领唱问，众人答同一句；答句放括号
+  seen_in: {}
+  see_also: [V.role.call-response]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 领唱问，众人答同一句；答句放括号}
+  tension: 1
+  source: r04 调研：R songwriting-craft（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：V.role.call-response、device.response-brackets
+- id: L.title.command-title
+  name: 命令句当标题
+  what: 标题是一句祈使句
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 标题是一句祈使句}
+  tension: 1
+  source: r04 调研：R songwriting-craft（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：question-title
+- id: L.title.admission-title
+  name: 认账句当标题
+  what: 标题是一句承认
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 标题是一句承认}
+  tension: 1
+  source: r04 调研：R songwriting-craft（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.title.double-meaning-title
+  name: 双关标题
+  what: 标题两种读法，后面的段落把第二种点亮
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 标题两种读法，后面的段落把第二种点亮}
+  tension: 1
+  source: r04 调研：R songwriting-craft；J（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：small-object-big-meaning
+- id: L.title.anchor-phrase
+  name: 一句话当锚
+  what: 态度型没有物件时，用一句请求、决定、质问或宣言当锚
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 态度型没有物件时，用一句请求、决定、质问或宣言当锚}
+  tension: 1
+  source: r04 调研：J LYR-SPEC（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：object-not-emotion 的另一条路
+- id: L.rhyme.family
+  name: 家族韵
+  what: 元音相同，收尾辅音同族
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 元音相同，收尾辅音同族}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：near 没细分
+- id: L.rhyme.additive-subtractive
+  name: 加减韵
+  what: 一边比另一边多或少一个收尾辅音
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一边比另一边多或少一个收尾辅音}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：near
+- id: L.rhyme.consonance
+  name: 辅音韵
+  what: 元音不同、收尾辅音相同，最「没关上」
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 元音不同、收尾辅音相同，最「没关上」}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：vowel-only 的反面
+- id: L.rhyme.feminine
+  name: 阴性韵
+  what: 重读音节后带一个弱音节一起押，收得软
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 重读音节后带一个弱音节一起押，收得软}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.rhyme.mosaic
+  name: 拼合韵
+  what: 几个词对一个词，两边要有意思上的连接
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 几个词对一个词，两边要有意思上的连接}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：multi-line
+- id: L.rhyme.identity
+  name: 同字相押
+  what: 同一个字当韵，听感是重复；默认关，算 AI 默认
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 同一个字当韵，听感是重复；默认关，算 AI 默认}
+  tension: 1
+  default_off: true
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：first-thought
+- id: L.rhyme.push-far-resolve-perfect
+  name: 推用远韵收用完全韵
+  what: 段中、段末推的位置用辅音韵或元音韵，收口行用完全韵
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 段中、段末推的位置用辅音韵或元音韵，收口行用完全韵}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：swap-type-keep-scheme
+- id: L.rhyme.interlocking-abab
+  name: ABAB 交错
+  what: 一口气写到底的四行
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一口气写到底的四行}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：couplet
+- id: L.rhyme.envelope-abba
+  name: ABBA 环抱
+  what: 给副歌用
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 给副歌用}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.rhyme.aaax-title-at-x
+  name: AAAX 标题落 X
+  what: 三行同韵，第四行不押，放标题
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 三行同韵，第四行不押，放标题}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：key-line-unrhymed
+- id: L.rhyme.densify-later
+  name: 越写越密
+  what: 后面的段落比前面押得密，或段尾连押加速
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 后面的段落比前面押得密，或段尾连押加速}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：sparse-verse-dense-chorus 按段型，这里按时间
+- id: L.rhyme.prechorus-tightens-second-pass
+  name: 预副歌第二遍收紧
+  what: 第一遍远韵，第二遍换成完全韵
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第一遍远韵，第二遍换成完全韵}
+  tension: 1
+  source: r04 调研：J lw-rhyme（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.rhyme.deceptive-closure
+  name: 欺骗闭合
+  what: 该收的位置用一个前面已经出现过的音
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 该收的位置用一个前面已经出现过的音}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.rhyme.bridge-new-vowel
+  name: 桥段换没用过的韵母
+  what: 桥段韵脚用全曲还没出现的元音
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 桥段韵脚用全曲还没出现的元音}
+  tension: 1
+  source: r04 调研：J lw-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：zh-zhe-switch
+- id: L.rhyme.cross-bar
+  name: 跨小节韵
+  what: 韵落在下一小节的头上
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 韵落在下一小节的头上}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：internal
+- id: L.rhyme.zh-multi-syllable
+  name: 双押三押
+  what: 两三个字的韵母串对齐
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 两三个字的韵母串对齐}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：zh-mid-line-double 只管位置
+- id: L.rhyme.yue-entering-tone
+  name: 粤语入声韵
+  what: -p -t -k 收尾，短促；激越、急迫；不放长尾音
+  seen_in: {c-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: -p -t -k 收尾，短促；激越、急迫；不放长尾音}
+  tension: 1
+  source: r04 调研：J lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.rhyme.yue-closed-final
+  name: 粤语闭口韵
+  what: -m、-p 收尾，色彩暗
+  seen_in: {c-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: -m、-p 收尾，色彩暗}
+  tension: 1
+  source: r04 调研：J lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.rhyme.ko-liaison
+  name: 韩文连音后押韵
+  what: 押在助词连音后和实词拼出来的音节上
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 押在助词连音后和实词拼出来的音节上}
+  tension: 1
+  source: r04 调研：J lw-korean（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-stem
+- id: L.meter.en-common-meter
+  name: 4-3-4-3 重音
+  what: 民谣四行体
+  seen_in: {folk-acoustic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 民谣四行体}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：en-stress-aligned
+- id: L.meter.en-pickup-contrast
+  name: 弱起对正拍起
+  what: 主歌行首带弱起词，副歌行首直接落重音
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 主歌行首带弱起词，副歌行首直接落重音}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.meter.en-spondee-weight
+  name: 扬扬格加重
+  what: 连着两个重读的单音节词，放慢
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 连着两个重读的单音节词，放慢}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：en-throttle
+- id: L.meter.en-anapest-light
+  name: 弱弱强轻快
+  what: 轻快；严肃题材不用
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 轻快；严肃题材不用}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.meter.long-short-pair
+  name: 长句接短句
+  what: 两行一组，前长后短，往前倾
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 两行一组，前长后短，往前倾}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：staggered-lines
+- id: L.meter.ja-bunsetsu-line
+  name: 按分節断行
+  what: 一行是完整的分節组合，断在助词后
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一行是完整的分節组合，断在助词后}
+  tension: 1
+  source: r04 调研：J lw-japanese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.meter.ja-even-eighths
+  name: 均等八分铺词
+  what: 整首每个音拍一个八分，乐句切分压过分節
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 整首每个音拍一个八分，乐句切分压过分節}
+  tension: 1
+  source: r04 调研：J lw-japanese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.meter.ja-katakana-valve
+  name: 片假名长度阀
+  what: 要多几个音写片假名词，要少写英文原词
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 要多几个音写片假名词，要少写英文原词}
+  tension: 1
+  source: r04 调研：J lw-japanese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-contraction 的日文对应
+- id: L.meter.ko-loanword-valve
+  name: 韩文外来语长度阀
+  what: 英文词写成外来语多出一到两个字块
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 英文词写成外来语多出一到两个字块}
+  tension: 1
+  source: r04 调研：J lw-korean/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-contraction
+- id: L.meter.ko-negation-valve
+  name: 否定短形长形
+  what: 短形和长形差一个字块；四种情况只能长形
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 短形和长形差一个字块；四种情况只能长形}
+  tension: 1
+  source: r04 调研：J lw-korean/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-contraction
+- id: L.meter.yue-low-jump
+  name: 粤语少跳进
+  what: 每句相邻字声调类别大跳不超过三处
+  seen_in: {c-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每句相邻字声调类别大跳不超过三处}
+  tension: 1
+  source: r04 调研：J lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.meter.yue-tone-pattern-repeat
+  name: 粤语声调型重出
+  what: 对应句用同一串声调类别
+  seen_in: {c-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 对应句用同一串声调类别}
+  tension: 1
+  source: r04 调研：J lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：zh-tone-match
+- id: L.prosody.en-function-off-beat
+  name: 虚词不落强拍
+  what: 强拍上的词单独念应该全是实词
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 强拍上的词单独念应该全是实词}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：en-stress-aligned
+- id: L.prosody.en-emphasis-word
+  name: 强调词落重音
+  what: 先决定这句强调哪个词，再让它落重音
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 先决定这句强调哪个词，再让它落重音}
+  tension: 1
+  source: r04 调研：J lw-english；R（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.prosody.en-contraction-register
+  name: 缩约换语域
+  what: 缩约是口语，不缩约是郑重，段与段之间可以换
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 缩约是口语，不缩约是郑重，段与段之间可以换}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-speech-level
+- id: L.prosody.en-three-long-notes
+  name: 三个长音三个词
+  what: 结尾三个长音放三个单音节词
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 结尾三个长音放三个单音节词}
+  tension: 1
+  source: r04 调研：J lw-english（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：en-long-vowel
+- id: L.prosody.question-ending-open
+  name: 段尾问句不落
+  what: 段末用是非问句，句尾上扬，等于没关门
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 段末用是非问句，句尾上扬，等于没关门}
+  tension: 1
+  source: r04 调研：J lw-english、lw-korean、lw-japanese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：device.unresolved
+- id: L.prosody.zh-open-final-peak
+  name: 中文高点开口音
+  what: 每段最高音和拖长的尾字用 a、ang、ai、ao；气声收尾处用闭口
+  seen_in: {mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段最高音和拖长的尾字用 a、ang、ai、ao；气声收尾处用闭口}
+  tension: 1
+  source: r04 调研：J lw-mandarin（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：本机只有英、韩、日的同类原子
+- id: L.prosody.en-apex-vowel-passaggio
+  name: 换声点用顶点元音
+  what: 极高极低或跨换声点的字选靠元音三角顶点的元音
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 极高极低或跨换声点的字选靠元音三角顶点的元音}
+  tension: 1
+  source: r04 调研：J lw-rhyme/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：en-long-vowel
+- id: L.prosody.juncture-legato-staccato
+  name: 词间连与断
+  what: 元音或流音相接是连，塞音相接是断；要卡住的地方故意断
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 元音或流音相接是连，塞音相接是断；要卡住的地方故意断}
+  tension: 1
+  source: r04 调研：J lw-rhyme/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-stop-cutoff
+- id: L.prosody.ja-particle-high
+  name: 助词顶高音
+  what: 把助词放在乐句高点，情绪上一级
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 把助词放在乐句高点，情绪上一级}
+  tension: 1
+  source: r04 调研：J lw-japanese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.prosody.ja-preplaced-sokuon
+  name: キメ预留促音词
+  what: 副歌关键位置用含促音、长音、拨音的词
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 副歌关键位置用含促音、长音、拨音的词}
+  tension: 1
+  source: r04 调研：J lw-japanese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ja-no-n-tsu-peak（管峰值不落这些音，两条要一起看）
+- id: L.prosody.ko-vowel-harmony-pair
+  name: 元音调和换支
+  what: 拟声拟态词要亮取阳性支，要暗取阴性支
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 拟声拟态词要亮取阳性支，要暗取阴性支}
+  tension: 1
+  source: r04 调研：J lw-korean（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.prosody.yue-high-class-at-peak
+  name: 粤语高类字放高点
+  what: 尾音高的调类放在想要的高点和句尾；句头宽句尾严
+  seen_in: {c-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 尾音高的调类放在想要的高点和句尾；句头宽句尾严}
+  tension: 1
+  source: r04 调研：J lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：zh-tone-match
+- id: L.prosody.yue-register-mix
+  name: 三及第配比
+  what: 书面语、文言、口语三层的比例跟着编曲走
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 书面语、文言、口语三层的比例跟着编曲走}
+  tension: 1
+  source: r04 调研：J lw-cantonese（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-speech-level
+- id: L.prosody.inline-respelling
+  name: 行内改拼写
+  what: 只对确实唱错的外文词，按读音改写并标重音
+  seen_in: {mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 只对确实唱错的外文词，按读音改写并标重音}
+  tension: 1
+  source: r04 调研：R multilingual（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：inline-pinyin（中文版，未测）
+- id: L.pov.camera-eye
+  name: 摄像机视角
+  what: 第三人称现在时，只写看得见的
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 第三人称现在时，只写看得见的}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：third-person
+- id: L.pov.verse-third-chorus-first
+  name: 主歌他、副歌我
+  what: 规则交替
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 规则交替}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.pov.bridge-pronoun-switch
+  name: 桥段换人称
+  what: 桥段首句换人称，换本身就是领悟
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 桥段首句换人称，换本身就是领悟}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：bridge-new-truth
+- id: L.pov.second-thought-only
+  name: 你在场但只在心里说
+  what: 对方就在面前，话没出口
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 对方就在面前，话没出口}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：first-thinking
+- id: L.pov.gender-neutral
+  name: 不出现性别词
+  what: 谁唱都成立
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 谁唱都成立}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.pov.duet-dialogue
+  name: 对唱是对话
+  what: 两人各持一词、互相回答
+  seen_in: {}
+  see_also: [V.role.duet-trading]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 两人各持一词、互相回答}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：V.role.duet-trading
+- id: L.pov.speaker-diction
+  name: 说话人口吻一致
+  what: 词汇、句法、年代都是这个人的；不倒装、不为韵绕
+  seen_in: {musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 词汇、句法、年代都是这个人的；不倒装、不为韵绕}
+  tension: 1
+  source: r04 调研：J lw-musical-theatre；R（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：prosody.translationese
+- id: L.addressee.single-singee-overheard
+  name: 对一个人说让听众旁听
+  what: 不对大家说教
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 不对大家说教}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：present
+- id: L.time.habitual-present
+  name: 习惯性现在
+  what: 每次、总是
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每次、总是}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：present
+- id: L.time.specific-present-moving
+  name: 此刻进行中
+  what: 人在车上、路上，事情正在发生
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 人在车上、路上，事情正在发生}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：anchor-instant
+- id: L.time.historical-present
+  name: 用现在时讲过去
+  what: 过去的事全用现在时
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 过去的事全用现在时}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：past
+- id: L.time.verse-head-timestamp
+  name: 主歌首句报时间
+  what: 每段主歌第一句交代过了多久
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每段主歌第一句交代过了多久}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：moving
+- id: L.time.split-screen
+  name: 分屏句式
+  what: 同一句式里切两个时间或两个地方
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 同一句式里切两个时间或两个地方}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.time.bridge-flashback
+  name: 桥段闪回或闪前
+  what: 时间跳跃只放桥段
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 时间跳跃只放桥段}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：reverse
+- id: L.time.ko-eosseot
+  name: 었었 曾经不再
+  what: 多一个字块表示已经完结、后来变了
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 多一个字块表示已经完结、后来变了}
+  tension: 1
+  source: r04 调研：J lw-korean/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ko-retrospect
+- id: L.type.brag-battle
+  name: 吹嘘与 battle
+  what: 说唱内容型：自夸、对一个对手说；密度可以高
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 说唱内容型：自夸、对一个对手说；密度可以高}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：attitude
+- id: L.type.concept-constraint
+  name: 概念型
+  what: 一条规则贯穿整段
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一条规则贯穿整段}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: L.image.zh-coined-photographable
+  name: 自造词用两个实物拼
+  what: 自造的古风词两半都是能拍照的实物
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 自造的古风词两半都是能拍照的实物}
+  tension: 1
+  source: r04 调研：J lw-chinese-style（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：abstract-nouns
+# upgrade end 2026-12-22 r04
+# upgrade begin 2026-12-22 r05
+- id: L.prosody.ellipsis-pause
+  name: 省略号做停顿
+  what: 词与词之间写省略号，让模型在那里停一下
+  seen_in: {}
+  see_also: [L.prosody.zh-fullwidth-space]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 「我……不……走」；英文 I... need... you。一首最多用在一两行}
+  tension: 1
+  source: r05 调研，社区说法：NousResearch/hermes-agent 的 songwriting-and-ai-music（MIT）
+  status: assumption
+  notes: 相近的条目：`L.prosody.zh-fullwidth-space`
+- id: L.prosody.acronym-spaced
+  name: 缩写拆成字母
+  what: 缩写按字母念时，字母之间空格或连字符隔开，免得被当成一个词读
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: AI 写成 A I 或 A-I}
+  tension: 1
+  source: r05 调研，社区说法：NousResearch/hermes-agent 的 songwriting-and-ai-music（MIT）
+  status: assumption
+  notes: ''
+- id: L.device.held-vowel-match
+  name: 改编时长音保持原来的元音
+  what: 改词时，原来拖长的那个字换成元音相近的字，嗓子和旋律都顺
+  seen_in: {}
+  see_also: [L.prosody.en-long-vowel]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 原词长音是 oo，就换成带 oo 的字，不换成 i 或 ai；只用于自己的词改版、翻唱另写词}
+  tension: 1
+  source: r05 调研，社区说法：NousResearch/hermes-agent 的 songwriting-and-ai-music（MIT）
+  status: assumption
+  notes: 相近的条目：`L.prosody.en-long-vowel`
+- id: L.device.mono-swap
+  name: 题眼处用等长的字换
+  what: 改词时，题眼那个字只换成音节数相同、开口度相近的字，旋律不用动
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一个音节换一个音节，重音位置不动；只用于改版}
+  tension: 1
+  source: r05 调研，社区说法：NousResearch/hermes-agent 的 songwriting-and-ai-music（MIT）
+  status: assumption
+  notes: 相近的条目：无（只用于改编、翻唱）
+# upgrade end 2026-12-22 r05
+# upgrade begin 2026-12-22 r18
+- id: L.type.clean-wording
+  name: 干净用词
+  what: 干净用词；clean 版的首选做法是写干净
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 歌词维的写作约束：不用脏词，电台可播}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r18
+# upgrade begin 2026-12-22 r03
+- id: L.rhyme.zh-callback-word
+  name: 回头韵
+  what: 第一段押过的那个字，隔很久在桥段或结尾再押一次，听众会想起第一次
+  seen_in: {mandopop-ballad: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: ''
+- id: L.image.callback
+  name: 旧物新境
+  what: 第一段出现的一个具体物件，后面在完全不同的处境里再出现一次，不解释
+  seen_in: {singer-songwriter: 0.5, country: 0.5, mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: ''
+- id: L.time.character-thread
+  name: 人物线跨曲
+  what: 同一个人物在几首歌里接着活下去，每首只给一段
+  seen_in: {hip-hop: 0.2, country: 0.2, musical-theatre: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: 做系列歌或专辑时用
+- id: L.type.sequel-answer
+  name: 后曲回答前曲
+  what: 这一首专门回答上一首没说完的问题，用同一句开头或同一个物件相认
+  seen_in: {country: 0.2, rnb-soul: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: 相近的条目：L.type.answer-song（回答别人的歌）
+- id: L.device.scene-cut
+  name: 硬切场景
+  what: 两行之间直接换地点和时间，不写“后来”，靠一个物件接住
+  seen_in: {singer-songwriter: 0.4, hip-hop: 0.3, art-pop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: ''
+- id: L.device.dialogue-only-verse
+  name: 整段只有对话
+  what: 一段主歌全部是两个人说的话，不写谁说、不写表情
+  seen_in: {country: 0.3, chanson: 0.2, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: ''
+- id: L.device.receipt-detail
+  name: 小票式细节
+  what: 写出价钱、门牌、时间、牌子这类能核对的数字，让故事像真的
+  seen_in: {country: 0.4, hip-hop: 0.4, singer-songwriter: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: claude-ai-music-skills skills/lyric-writer（CC0）的 callback、character thread、resolution 一组，加歌词写作常识
+  license: CC0
+  status: assumption
+  notes: 数字要写成文字；牌子名先想清楚要不要用真的
+# upgrade end 2026-12-22 r03

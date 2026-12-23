@@ -1,0 +1,1758 @@
+# P 制作原子（P1a 迁移，第 3 组，2026-11-21）。只迁 skill 里已有的内容，source 写 references/ 下的路径。
+# 制作句写空间和质感，不写参数（ai-defaults P5、suno-prompting CB-24）；参数留给本地后期，写在 suno.local_post。
+# ---------- space 空间 ----------
+- id: P.dyn.sidechain-pump
+  name: 侧链抽吸
+  what: 底鼓一响，其他声音就被压下去再弹回来，产生呼吸感
+  seen_in: {electronic: 0.9, house: 0.9, pop: 0.4, lofi: 0.1, latin-afrobeats: 0.4, schlager: 0.4, thai-pop: 0.4, dance-pop-house: 0.9, trot-edm-oneshot: 0.7, phonk: 0.6, amapiano: 0.3, afro-house: 0.5, jersey-club: 0.5, darkwave: 0.3}
+  suno: {text: [pumping sidechain, sidechain pumping, sidechained club mix with a heavy sub, a pumping bass that ducks under every kick, aggressive sidechain pumping], control: request, evidence: 社区无试听, local_post: 能（REAPER 里用底鼓分轨做侧链）}
+  tension: 0
+  source: 设计稿 3.4 P 示例；_common.md 能量/律动 sidechain club beat；style-vocab/electronic.md、pop.md、lofi.md、latin-afrobeats.md PRODUCTION；creative/descriptors-extra.md 1（燃路线二）；creative/genre-pool.yaml schlager、thai-pop；AW phonk.md（社区说法）
+  status: assumption
+  notes: 写成听感（pumping），不写参数（-12 dB duck 之类，ai-defaults P5）；社区多方一致：Style 里的混音参数没用。P7（2026-11-22）加了物理描述的写法 a pumping bass that ducks under every kick（试点审核改写，未验证）：前三种带 sidechain，check-input 当混音参数报 CB-24d，sp.py compile 优先用这一句；这首没有贝斯、底鼓时才退回前三种
+- id: P.dyn.punchy-compressed
+  name: 冲击压缩鼓
+  what: 鼓压得紧、起音冲，前面一下很硬
+  seen_in: {pop: 0.7, rock: 0.7, hip-hop: 0.7, metal: 0.4, pop-mandopop: 0.4, pop-rap-edm-switch: 0.7}
+  suno: {text: [punchy compressed drums, punchy modern, dry punchy drum kit], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 punchy modern；style-vocab/pop.md、rock.md、hip-hop.md、metal.md PRODUCTION
+  status: assumption
+- id: P.dyn.loud-dense
+  name: 压满的响
+  what: 整首压得很满很响，几乎没有动态，为大音响和俱乐部做
+  seen_in: {electronic: 0.7, kpop-jpop: 0.7, latin-afrobeats: 0.4, soca: 0.9, phonk: 0.7, kr-rap-jersey-club-dj-remix: 0.4, pop-rap-edm-switch: 0.4, trot-edm-oneshot: 0.4}
+  suno: {text: [club-ready loud compressed production, loud dense glossy mix, brick-wall limiting], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 club ready；style-vocab/electronic.md、kpop-jpop.md、latin-afrobeats.md（heavy compression）、hip-hop.md（brickwall limited phonk）PRODUCTION；creative/genre-pool.yaml soca
+  status: assumption
+  notes: 交付母带仍按 −14 LUFS、真峰值 ≤ −1 dBTP（SOP 第 3 节），这里只是 Suno 生成时的质感
+- id: P.dyn.light-compression
+  name: 轻压缩留动态
+  what: 只轻轻压一点，强弱起伏留着
+  seen_in: {folk-acoustic: 0.7, rnb-soul: 0.4, lofi: 0.4, sevdah: 0.7, ambient-newage: 0.4}
+  conflicts: [P.dyn.loud-dense]
+  suno: {text: [gentle compression, minimal compression, soft dynamics], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/folk-acoustic.md、rnb-soul.md（neo-soul = light compression）、lofi.md、ambient-newage.md PRODUCTION；creative/genre-pool.yaml sevdah
+  status: assumption
+- id: P.dyn.glue
+  name: 总线粘合压缩
+  what: 总线上轻压一层，让乐队粘成一个整体
+  seen_in: {rock: 0.4, mandopop-guofeng: 0.4}
+  suno: {text: [analog glue compression, warm analog glue], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/rock.md、mandopop-guofeng.md PRODUCTION
+  status: assumption
+- id: P.dyn.wide-range
+  name: 大动态范围
+  what: 安静段和爆发段反差很大，混音不把它压平
+  seen_in: {visual-kei: 0.9, classical-film-score: 0.7, post-rock: 0.7}
+  suno: {text: [wide dynamic range from whisper-quiet to full], control: weak, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml visual-kei production；style-vocab/classical-film-score.md PRODUCTION（dynamic build-up）
+  status: assumption
+  notes: 段落层面的强弱起伏归 E 维；这里只管混音不把它压死
+- id: P.dyn.soft-transients
+  name: 柔和起音
+  what: 所有声音的起音都被磨圆，没有锐利的头
+  seen_in: {ambient-newage: 0.7, dream-pop: 0.7, pop: 0.4}
+  conflicts: [P.dyn.crisp-transients]
+  suno: {text: [soft rounded transients, soft attacks only, soft transients], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md、pop.md（dream pop）PRODUCTION；creative/descriptors-extra.md 1（平静路线一）
+  status: assumption
+- id: P.dyn.crisp-transients
+  name: 清脆起音
+  what: 起音清脆、短促，每一下都很利
+  seen_in: {electronic: 0.7, latin-afrobeats: 0.4, mandarin-deadpan-minimal-trap: 0.4, pop-rap-edm-switch: 0.4}
+  claims: {brightness: bright}
+  suno: {text: [crisp transients, crisp dry mix full of short plucked accents], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/electronic.md、latin-afrobeats.md（bright punchy highs）PRODUCTION；creative/descriptors-extra.md 1（俏皮路线一）
+  status: assumption
+- id: P.dyn.compressed-close
+  name: 贴近的重压缩
+  what: 干、近、压得很重，听着憋着一股劲
+  seen_in: {garage-rock: 0.7, punk: 0.4, post-punk: 0.4, hip-hop: 0.4, drill: 0.4, industrial: 0.4}
+  suno: {text: [dry close heavily compressed mix, dry compressed drums], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 1（愤怒路线一、压抑路线二）
+  status: assumption
+- id: P.edit.tape-stop
+  name: 磁带停转
+  what: 音高和速度一起往下掉到停，像磁带急停
+  seen_in: {electronic: 0.4, hip-hop: 0.4}
+  suno: {text: [a tape-stop before the final chorus], tag: '[Break - tape stop]', control: request, evidence: 未验证, local_post: 能}
+  tension: 1
+  source: 设计稿 3.4 P 示例；creative/descriptors-extra.md 2 tape stop
+  status: assumption
+- id: P.edit.filter-sweep
+  name: 滤波扫频
+  what: 整段被滤波器慢慢扫开或扫闭
+  params: {highpass: 44 → 1320 赫兹再回来；总线 30 → 175 赫兹、军鼓滚奏 30 → 300 赫兹, caution: 滤得太狠能量会掉，张力反而变小}
+  seen_in: {electronic: 0.9, ambient-newage: 0.4, house: 0.9, dance-pop-house: 0.7, trot-edm-oneshot: 0.4}
+  suno: {text: [filter sweeps, a filtered texture opening into the chorus, filter sweep], control: request, evidence: 社区无试听, local_post: 能}
+  tension: 0
+  source: style-vocab/ambient-newage.md PRODUCTION；creative/descriptors-extra.md 2 filtered texture；style-vocab/electronic.md L32；creative/descriptors-extra.md 第 2 节 filtered texture；creative/baselines.yaml dance-pop-house；r15 调研 S02、S08、S46
+  status: assumption
+  notes: P1a 查重：合并了 T.proc.filter-sweep（同一个决定，另一维也写过）
+- id: P.edit.chopped-screwed
+  name: 降速切碎
+  what: 整轨放慢、降调，再切碎重复
+  seen_in: {memphis-rap: 0.7, phonk: 0.7, witch-house: 0.9}
+  suno: {text: [chopped and screwed production], control: request, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/hip-hop.md VOCALS（chopped & screwed）；creative/genre-pool.yaml witch-house
+  status: assumption
+- id: P.edit.tape-collage
+  name: 磁带拼贴
+  what: 磁带剪接、倒放、现场声和流行编曲并置，干净段和低保真段故意对撞
+  seen_in: {tropicalia: 0.9, musique-concrete: 0.7}
+  suno: {text: [tape-spliced collage with reversed fragments], control: weak, evidence: 未验证, local_post: 能（cut、stretch 后在 REAPER 拼）}
+  tension: 3
+  source: creative/genre-pool.yaml tropicalia production
+  status: assumption
+- id: P.edit.one-take
+  name: 一遍过
+  what: 不逐轨叠录、不拼接，整首一遍录完
+  seen_in: {folk-acoustic: 0.7, country: 0.7, sea-shanties: 0.9}
+  suno: {text: [one-take performance, minimal overdubs, live takes], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/folk-acoustic.md、country.md PRODUCTION；creative/genre-pool.yaml sea-shanties
+  status: assumption
+- id: P.edit.loopable
+  name: 可循环
+  what: 结构和能量平稳，首尾能接成循环
+  seen_in: {lofi: 0.9, classical-film-score: 0.4, hip-hop: 0.4, latin-afrobeats: 0.4}
+  suno: {text: [loop-friendly structure, slow evolving loop, 'a seamless loop, the ending matches the first bar'], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/lofi.md、classical-film-score.md（loopable）、hip-hop.md（30-second loopable）、latin-afrobeats.md（loop-based）PRODUCTION；AW jersey-club.md（社区说法）
+  status: assumption
+- id: P.edit.dj-edges
+  name: 给 DJ 留的首尾
+  what: 前奏和尾奏拉长、只有鼓和低音，方便混接；这条管整首做成方便混接的版本（首尾都留），前奏这一段怎么写见 F.open.dj-intro
+  seen_in: {electronic: 0.7, latin-afrobeats: 0.4, house: 0.9}
+  see_also: [F.open.dj-intro]
+  suno: {text: [dj-friendly extended intro and outro, a DJ-friendly sixteen-bar intro and outro], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/electronic.md、latin-afrobeats.md PRODUCTION；AW packs/gym-workout.json（社区说法）
+  status: assumption
+  notes: 曲式层面的前奏、尾奏归 F 维
+- id: P.era.mpc-grit
+  name: 采样机颗粒
+  what: 低位深采样机的颗粒感，高频脏、鼓发硬
+  seen_in: {hip-hop: 0.7, lofi: 0.7, boom-bap: 0.9}
+  suno: {text: [gritty 12-bit sampler texture, bit-crushed], control: request, evidence: 社区无试听, local_post: 能（降位深插件）}
+  tension: 1
+  source: 设计稿 3.4 P 示例；style-vocab/hip-hop.md（bitcrusher、sp-1200 aesthetic 带品牌名）、lofi.md（bit-crushed）PRODUCTION
+  status: assumption
+  notes: 型号名（SP-1200、MPC）属于品牌名，不进 Style，写成 12-bit sampler
+- id: P.era.1950s-mono
+  name: 50 年代单声道
+  what: 早期摇滚和乡村的录音：单声道、短回声、暖
+  seen_in: {country: 0.4, rock: 0.1}
+  suno: {text: [1950s mono recording warmth with slapback], control: request, evidence: 社区无试听}
+  tension: 1
+  source: _common.md 年代锚点（原文是一个唱片公司名 + warmth，改写成年代）；creative/descriptors-extra.md 2 slapback echo
+  status: assumption
+- id: P.era.1960s-analog
+  name: 60 年代模拟录音
+  what: 60 年代的模拟录音：现场同录、回声明显、几乎不加效果
+  seen_in: {latin-afrobeats: 0.4, rocksteady: 0.9, ska: 0.9, soul: 0.7}
+  suno: {text: [1960s analog recording feel], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/latin-afrobeats.md PRODUCTION；creative/genre-pool.yaml rocksteady、ska
+  status: assumption
+- id: P.era.1970s-tape
+  name: 70 年代磁带
+  what: 70 年代磁带录音：厚、暖、鼓干、低频圆
+  seen_in: {rock: 0.7, gospel-worship: 0.4, soul: 0.7}
+  suno: {text: [70s analog tape warmth, late-70s AOR], control: request, evidence: 社区无试听}
+  tension: 1
+  source: _common.md 年代锚点 late-70s AOR；style-vocab/rock.md PRODUCTION；gospel-worship.md MOOD（analog warmth 1970s gospel）；creative/vocal-archetypes.md 1.9
+  status: assumption
+- id: P.era.late70s-space-studio
+  name: 70 年代末太空录音室
+  what: 模拟合成器、弦乐机、相位和镶边，宇宙感的长混响和延迟，鼓机和真鼓混用
+  seen_in: {space-disco: 0.9}
+  suno: {text: [late-1970s European studio sound with phasers and long delays], control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml space-disco production
+  status: assumption
+- id: P.era.1980s-drum-machine
+  name: 80 年代鼓机门限
+  what: 80 年代鼓机、模拟合成器加门限混响
+  seen_in: {synthwave: 0.9, pop: 0.4, electronic: 0.4, city-pop: 0.4}
+  suno: {text: [1980s drum machine and analog synths with gated reverb, 1984 drum machine and gated reverb, mid-1980s production with gated reverb], control: request, evidence: 社区无试听}
+  tension: 1
+  source: _common.md 年代锚点（原文带鼓机型号，型号不进卡）；creative/descriptors-extra.md 1（怀旧路线二）；style-vocab/electronic.md（retro production synthwave）
+  status: assumption
+- id: P.era.1980s-glossy
+  name: 80 年代光亮
+  what: 80 年代的亮、宽、带合唱效果的光滑混音；这条管整体混音，人声本身的 80 年代处理见 V.era.80s-pop-vocal
+  seen_in: {kpop-jpop: 0.7, city-pop: 0.9, electronic: 0.4, pop: 0.7}
+  claims: {brightness: bright}
+  see_also: [V.era.80s-pop-vocal]
+  suno: {text: [glossy 80s-inspired mix, clean 80s-inspired mix, retro-futurist polish], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/kpop-jpop.md（city pop）、electronic.md PRODUCTION
+  status: assumption
+  notes: kpop-jpop：city pop 写 polished 或 clean mix，免得漂向歌谣曲
+- id: P.era.mid80s-studio
+  name: 80 年代中期录音棚
+  what: 真乐器为主、宽而干净、细节多的混音，模拟录音配早期数字混响
+  seen_in: {sophisti-pop: 0.9}
+  suno: {text: [mid-1980s studio sound with early digital reverb], control: weak, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml sophisti-pop production
+  status: assumption
+- id: P.era.1980s-budget
+  name: 80 年代廉价电子琴鼓机
+  what: 便宜的电子琴和鼓机录出来的薄、脆、略廉价的声音
+  seen_in: {rai: 0.9}
+  suno: {text: [cheap 1980s keyboards and drum machine, cheap 1980s home-studio production], control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml rai production
+  status: assumption
+- id: P.era.1990s-boom-bap
+  name: 90 年代采样鼓
+  what: 90 年代中期的采样鼓：脏、硬、往后坐
+  seen_in: {hip-hop: 0.7, boom-bap: 0.9}
+  suno: {text: [1994 boom bap, golden-era sampled drums], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 年代锚点 1994 boom bap；style-vocab/hip-hop.md MOOD（golden era vibe）
+  status: assumption
+- id: P.era.late2000s-lofi
+  name: 2000 年代末低保真
+  what: 2000 年代末卧室低保真的暖
+  seen_in: {folk-acoustic: 0.7}
+  suno: {text: [2008 lo-fi warmth], control: request, evidence: 社区无试听}
+  tension: 1
+  source: _common.md 年代锚点；style-vocab/folk-acoustic.md PRODUCTION
+  status: assumption
+- id: P.era.2010s-indie
+  name: 2010 年代独立制作
+  what: 2010 年代独立音乐的干净但不过分精修
+  seen_in: {folk-acoustic: 0.7, pop: 0.4}
+  suno: {text: [2010s indie polish], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/folk-acoustic.md PRODUCTION
+  status: assumption
+- id: P.era.prewar-acoustic
+  name: 战前原声录音
+  what: 1900 到 1950 年代的原声录音：立式钢琴、自然房间声、窄、几乎不处理
+  seen_in: {ragtime: 0.9, rebetiko: 0.9, tango: 0.7, jazz: 0.4}
+  suno: {text: [1920s acoustic recording feel, 1940s vintage warmth], control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml ragtime、rebetiko、tango production；style-vocab/jazz.md MOOD（1940s vintage warmth）
+  status: assumption
+- id: P.space.dry-small
+  name: 干声小房间
+  what: 几乎没有混响，像在死声的小房间或录音隔间里，声音贴在耳边
+  seen_in: {folk-acoustic: 0.7, rnb-soul: 0.4, jazz: 0.4, classical-film-score: 0.1, mandarin-deadpan-minimal-trap: 0.7}
+  claims: {brightness: neutral}
+  suno: {text: [in a small dry room, dry and intimate, dead vocal booth], control: request, evidence: 社区无试听, local_post: 能（干声本来就在分轨上）}
+  tension: 0
+  source: 设计稿 3.4 P 示例；_common.md 制作质感与空间；style-vocab/folk-acoustic.md、rnb-soul.md、jazz.md、classical-film-score.md PRODUCTION；creative/descriptors-extra.md 1（忧伤路线一、暧昧路线一）
+  status: assumption
+- id: P.space.minimal-reverb
+  name: 少混响
+  what: 整体混响很少，只够把声音粘在一起
+  seen_in: {gospel-worship: 0.4, hip-hop: 0.7, rebetiko: 0.7, rocksteady: 0.7}
+  suno: {text: [minimal reverb, sparse reverb], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/gospel-worship.md、hip-hop.md、ambient-newage.md PRODUCTION；creative/genre-pool.yaml rebetiko、rocksteady
+  status: assumption
+- id: P.space.live-room
+  name: 现场房间
+  what: 一群人在有声音的房间里一起录，房间声留着
+  seen_in: {folk-acoustic: 0.7, rock: 0.7, jazz: 0.7, gospel-worship: 0.7, country: 0.7, swamp-pop: 0.7, zydeco: 0.7, qawwali: 0.7, taarab: 0.7}
+  suno: {text: [live room natural production, natural room sound, room ambience], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 空间 live room；style-vocab/folk-acoustic.md、rock.md、jazz.md、gospel-worship.md、country.md PRODUCTION；creative/descriptors-extra.md 1（燃路线一、俏皮路线二）；creative/genre-pool.yaml swamp-pop、zydeco、qawwali、taarab
+  status: assumption
+- id: P.space.live-bleed
+  name: 同屋串音
+  what: 乐手同屋同时录，麦克风互相串音，一遍过、不逐轨叠录
+  seen_in: {country: 0.7, jazz: 0.7, soul: 0.7, sea-shanties: 0.9, rebetiko: 0.7, son-cubano: 0.4}
+  pairs_well: [P.edit.one-take]
+  suno: {text: [live off-the-floor, live-room bleed between the drums and piano, live ensemble recording], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/descriptors-extra.md 2 live-room bleed；style-vocab/country.md、jazz.md PRODUCTION；creative/genre-pool.yaml sea-shanties、rebetiko、shaabi
+  status: assumption
+- id: P.space.wooden-room
+  name: 木头房间
+  what: 小木屋或木头教堂的暖、短混响，木头味的反射
+  seen_in: {country: 0.7, folk-acoustic: 0.7}
+  suno: {text: [acoustic take in a small wooden room, wooden church, wooden-room acoustic recording], control: request, evidence: 社区无试听}
+  tension: 1
+  source: _common.md 空间 wooden church；style-vocab/country.md、folk-acoustic.md PRODUCTION（wooden warmth）；creative/descriptors-extra.md 1（温暖路线一）
+  status: assumption
+- id: P.space.bedroom
+  name: 卧室录音
+  what: 在卧室里录的近、小、有点不专业的声音
+  seen_in: {pop: 0.7, folk-acoustic: 0.7, lofi: 0.4, twee-pop: 0.9}
+  suno: {text: [bedroom-recording feel, bedroom recording], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 空间 bedroom；style-vocab/pop.md、folk-acoustic.md PRODUCTION；creative/genre-pool.yaml twee-pop
+  status: assumption
+- id: P.space.stairwell
+  name: 楼梯间混响
+  what: 楼梯间那种硬而长的混响
+  seen_in: {indie-folk: 0.1}
+  suno: {text: [stairwell reverb on the claps, stairwell reverb], control: request, evidence: 未验证}
+  tension: 2
+  source: creative/descriptors-extra.md 2 stairwell reverb
+  status: assumption
+- id: P.space.concert-hall
+  name: 音乐厅
+  what: 大厅的宽混响，乐器之间有距离
+  seen_in: {classical-film-score: 0.9, gospel-worship: 0.4, dongbei-shaman-orchestral-trap: 0.4}
+  suno: {text: [concert hall acoustics, hall reverb, wide hall reverb with low brass and deep drums spaced far apart], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 hall reverb；style-vocab/classical-film-score.md、gospel-worship.md PRODUCTION；creative/descriptors-extra.md 1（庄严路线一）
+  status: assumption
+- id: P.space.cathedral
+  name: 教堂石厅
+  what: 石头大厅的高顶长混响，尾巴很长
+  seen_in: {ambient-newage: 0.7, gospel-worship: 0.7, classical-film-score: 0.4, trap-classical-jersey-club-rap: 0.4}
+  suno: {text: [cathedral reverb, high ceiling reverb, stone-church acoustics], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/ambient-newage.md、gospel-worship.md PRODUCTION；creative/descriptors-extra.md 1（庄严路线二）
+  status: assumption
+- id: P.space.long-tail
+  name: 极长混响尾巴
+  what: 混响尾巴拖得很长，声音消散在里面
+  seen_in: {ambient-newage: 0.9, classical-film-score: 0.4, mandopop-guofeng: 0.4, dongbei-shaman-orchestral-trap: 0.4}
+  suno: {text: [very long reverb tails, long reverb tail, cavernous hall reverb], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md、classical-film-score.md、mandopop-guofeng.md PRODUCTION；creative/descriptors-extra.md 1（孤独路线一）
+  status: assumption
+- id: P.space.stadium
+  name: 体育场回声
+  what: 体育场尺度的大空间回声；这条管混音空间，人声唱成体育场尺度见 V.projection.stadium
+  seen_in: {rock: 0.7, electronic: 0.4}
+  see_also: [V.projection.stadium]
+  suno: {text: [stadium echo, stadium reverb], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 空间 stadium echo；style-vocab/rock.md PRODUCTION
+  status: assumption
+- id: P.space.plate
+  name: 板式混响
+  what: 板式混响：亮、密、没有房间形状，粘人声和军鼓
+  seen_in: {mandopop-guofeng: 0.4, gospel-worship: 0.4}
+  suno: {text: [plate reverb, light plate reverb], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/mandopop-guofeng.md、gospel-worship.md PRODUCTION；creative/descriptors-extra.md 1（释然路线二）
+  status: assumption
+- id: P.space.spring
+  name: 弹簧混响
+  what: 弹簧混响：带金属颤动的“嘣”声尾巴
+  seen_in: {rock: 0.4}
+  suno: {text: [heavy spring reverb], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/rock.md PRODUCTION
+  status: assumption
+- id: P.space.shimmer
+  name: 闪光混响
+  what: 混响尾巴里带升八度的闪光
+  seen_in: {ambient-newage: 0.7, post-rock: 0.4, dream-pop: 0.6}
+  suno: {text: [shimmer reverb], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/ambient-newage.md PRODUCTION；AW indie.md（社区说法）
+  status: assumption
+- id: P.space.reverb-drenched
+  name: 整体泡在混响里
+  what: 全曲都浸在很湿的混响里，边界模糊；这条管全曲的空间，只给人声加长混响见 V.fx.reverb-drenched
+  seen_in: {ambient-newage: 0.7, rock: 0.4, dream-pop: 0.9, shoegaze: 0.9, pop: 0.4}
+  claims: {brightness: dark}
+  conflicts: [P.space.dry-small]
+  see_also: [V.fx.reverb-drenched]
+  suno: {text: [reverb-drenched, wide reverb-heavy soundscape, 'reverb-heavy, wide stereo field'], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md、rock.md、pop.md（dream pop）PRODUCTION
+  status: assumption
+- id: P.space.gentle-room
+  name: 柔和房间声
+  what: 一点柔和的房间混响，自然、不显眼
+  seen_in: {ambient-newage: 0.4, folk-acoustic: 0.7, gospel-worship: 0.4, classical-film-score: 0.4, taarab: 0.4}
+  suno: {text: [gentle room reverb, warm room reverb, open-room acoustic recording with soft natural ambience], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md、folk-acoustic.md、gospel-worship.md、classical-film-score.md PRODUCTION；creative/descriptors-extra.md 1（温暖路线二、平静路线二）
+  status: assumption
+- id: P.space.room-tone
+  name: 听得见房间底噪
+  what: 停顿处留着房间的底噪和空气声
+  seen_in: {ambient-newage: 0.7}
+  suno: {text: [room tone, room tone audible in the gaps], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/ambient-newage.md PRODUCTION；creative/descriptors-extra.md 1（孤独路线二）
+  status: assumption
+- id: P.space.temple-distant
+  name: 远处寺庙混响
+  what: 像在山间寺庙里，声音远、空、带一点回声
+  seen_in: {mandopop-guofeng: 0.7, ambient-newage: 0.4, dongbei-shaman-orchestral-trap: 0.7}
+  suno: {text: [distant mountain temple reverb, temple atmosphere], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/mandopop-guofeng.md PRODUCTION（远山寺庙混响）、ambient-newage.md PRODUCTION
+  status: assumption
+  notes: mandopop-guofeng：乐器写英文、意境写中文；这条中文意境词进卡时要换成英文物理词
+- id: P.space.distant-source
+  name: 小声源大空间
+  what: 一个很小的声音放在很大的空间里，离听者很远
+  seen_in: {ambient-newage: 0.4, film-score: 0.4}
+  suno: {text: [a distant single instrument in a cavernous hall reverb, one small sound in a vast space], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 1（孤独路线一）
+  status: assumption
+- id: P.space.near-far-split
+  name: 近干远湿
+  what: 主角干而近，群体或打击乐远而湿，同一首里拉出纵深
+  seen_in: {gospel-worship: 0.1, classical-film-score: 0.1, dongbei-shaman-orchestral-trap: 0.4}
+  suno: {text: [stone-church acoustics with the lead dry and the group distant, dry close percussion against a wide dark reverb], control: request, evidence: 未验证}
+  tension: 2
+  source: creative/descriptors-extra.md 1（庄严路线二、神秘路线二）
+  status: assumption
+- id: P.space.vocal-forward
+  name: 人声在前
+  what: 人声推到乐队前面，字最清楚
+  seen_in: {folk-acoustic: 0.7, kpop-jpop: 0.7, rnb-soul: 0.7, mandopop-guofeng: 0.7, schlager: 0.9, sevdah: 0.7, swamp-pop: 0.7, dongbei-shaman-orchestral-trap: 0.4, kr-rap-jersey-club-dj-remix: 0.9, mandarin-deadpan-minimal-trap: 0.7, pop-mandopop: 0.7, pop-rap-edm-switch: 0.4, trot-dj-multigenre-remix: 0.7, trot-edm-oneshot: 0.4}
+  suno: {text: [vocal-forward mix, 'lead vocal in front of the band, close-miked and dry', lead vocal forward], control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词与修法阶梯“人声被埋”；style-vocab/folk-acoustic.md、kpop-jpop.md、rnb-soul.md、mandopop-guofeng.md PRODUCTION；creative/genre-pool.yaml schlager、sevdah、swamp-pop
+  status: assumption
+  notes: 人声被埋时还可以把主歌配器写 sparse，Exclude 加 pads, backing vocals
+- id: P.space.vocal-buried
+  name: 人声埋进乐队
+  what: 人声压在乐队或质感后面，像隔着一层
+  seen_in: {shoegaze: 0.9, ambient-newage: 0.7, twee-pop: 0.7, witch-house: 0.7}
+  conflicts: [P.space.vocal-forward]
+  suno: {text: [buried vocals, a distant vocal set behind filtered textures, sitting well under the pads, vocals buried in reverb], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/rock.md（shoegaze）、ambient-newage.md VOCALS；creative/descriptors-extra.md 1（神秘路线一）；creative/genre-pool.yaml twee-pop、witch-house；AW indie.md（社区说法）
+  status: assumption
+- id: P.space.spacious
+  name: 空旷留白
+  what: 混音里留很多空，乐器之间有呼吸
+  seen_in: {gospel-worship: 0.4, rnb-soul: 0.7, latin-afrobeats: 0.4, ambient-newage: 0.4}
+  suno: {text: [wide and spacious, spacious production, breathing room], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 wide and spacious；style-vocab/gospel-worship.md、rnb-soul.md、latin-afrobeats.md、ambient-newage.md PRODUCTION
+  status: assumption
+- id: P.space.cinematic-wide
+  name: 电影配乐式宽混音
+  what: 宽、深、低频足，动态大，像电影配乐的混音
+  seen_in: {classical-film-score: 0.9, metal: 0.4, mandopop-guofeng: 0.4, dongbei-shaman-orchestral-trap: 0.7}
+  suno: {text: [wide film-score mix, wide dramatic mix, cinematic production], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感（cinematic epic 的 epic 是禁词，改写）；style-vocab/classical-film-score.md、metal.md、mandopop-guofeng.md PRODUCTION
+  status: assumption
+- id: P.space.slapback
+  name: 单次短回声
+  what: 只有一下、很短的回声，早期摇滚和复古乡村的人声味道
+  seen_in: {country: 0.4}
+  suno: {text: [slapback echo on the vocal], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 2 slapback echo
+  status: assumption
+- id: P.space.dub-delay
+  name: dub 回声
+  what: 回声按拍子反复、越来越远，把一下军鼓或人声扔出去
+  seen_in: {dub: 0.9, reggae: 0.7, electronic: 0.4}
+  suno: {text: [dub delay throws on the snare, dub delay throws], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 2 dub delay
+  status: assumption
+- id: P.space.delay-trails
+  name: 延迟拖尾
+  what: 句尾留下渐远的延迟回声
+  seen_in: {ambient-newage: 0.7, space-disco: 0.7}
+  suno: {text: [delay trails], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md PRODUCTION；creative/genre-pool.yaml space-disco
+  status: assumption
+- id: P.space.close-miked
+  name: 乐器近距离拾音
+  what: 话筒贴着乐器，听得见琴槌、琴弦和泛音的细节，房间声很少
+  seen_in: {mandopop-guofeng: 0.4, classical-film-score: 0.4, latin-afrobeats: 0.4, throat-singing: 0.7, qawwali: 0.7, pop-mandopop: 0.7}
+  suno: {text: [close-miked piano, close room mic, intimate studio room], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/mandopop-guofeng.md、classical-film-score.md、latin-afrobeats.md PRODUCTION；creative/genre-pool.yaml throat-singing、qawwali production
+  status: assumption
+- id: P.space.small-band-close
+  name: 小乐队贴近录
+  what: 三五个人的小乐队离得很近地录，像在小咖啡馆里
+  seen_in: {jazz: 0.7, latin-afrobeats: 0.4}
+  suno: {text: [warm close small-band recording, intimate cafe mix], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/descriptors-extra.md 1（俏皮路线二）；style-vocab/jazz.md、latin-afrobeats.md（intimate mix）PRODUCTION
+  status: assumption
+- id: P.stereo.wide
+  name: 宽立体声
+  what: 声像拉得很宽，乐器分在左右
+  seen_in: {pop: 0.7, electronic: 0.7, classical-film-score: 0.7, mandopop-guofeng: 0.4, rock: 0.4, metal: 0.4, gospel-worship: 0.4, dance-pop-house: 0.4, dongbei-shaman-orchestral-trap: 0.4, kr-rap-jersey-club-dj-remix: 0.4, pop-rap-edm-switch: 0.4, trot-edm-oneshot: 0.4}
+  suno: {text: [wide stereo, wide stereo field, wide stereo mix], control: request, evidence: 社区无试听, local_post: 能}
+  tension: 0
+  source: style-vocab/pop.md、electronic.md、classical-film-score.md、mandopop-guofeng.md、rock.md、metal.md、gospel-worship.md PRODUCTION
+  status: assumption
+- id: P.stereo.mono-to-wide
+  name: 由窄到宽
+  what: 前半偏单声道，到某一处突然或慢慢打开到全宽
+  seen_in: {pop: 0.4, gospel-worship: 0.4, dance-pop-house: 0.4}
+  see_also: [P.stereo.pre-drop-narrowing]
+  suno: {text: ['starting narrow and mono, opening wide at the last chorus', warm tape production that slowly widens to full stereo, airy mix that widens over the course of the song, width opening only at the final chorus], control: request, evidence: 未验证, local_post: 能（REAPER 自动化声像宽度）}
+  tension: 1
+  source: 设计稿 3.4 P 示例；creative/descriptors-extra.md 1（释然路线一、希望路线一）；style-vocab/pop.md（wide stereo chorus）、gospel-worship.md（intimate verse opening wide by the end）PRODUCTION；CB genres/mandopop-ballad.md（社区说法）
+  status: assumption
+- id: P.stereo.mono-leaning
+  name: 偏单声道
+  what: 声场很窄，几乎从中间出来
+  seen_in: {folk-acoustic: 0.4, rocksteady: 0.7, rebetiko: 0.7}
+  conflicts: [P.stereo.wide]
+  suno: {text: [a mono-leaning mix, narrow stereo image], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 2 mono-leaning mix 与 1（压抑路线二）；style-vocab/folk-acoustic.md PRODUCTION；creative/genre-pool.yaml rocksteady、rebetiko
+  status: assumption
+- id: P.stereo.panned-percussion
+  name: 打击乐左右铺开
+  what: 拍手、铃鼓之类分散在左右各处
+  seen_in: {gospel-worship: 0.7}
+  suno: {text: [claps and tambourine across the stereo field], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/gospel-worship.md PRODUCTION；r15 调研 S48
+  status: assumption
+  notes: melodic house 的写法：三条沙锤左、中、右分开
+- id: P.stereo.doubled-wide-chorus
+  name: 副歌双轨拉宽
+  what: 副歌里所有东西双轨叠录、左右拉开
+  seen_in: {rock: 0.4, mandarin-deadpan-minimal-trap: 0.4, pop-mandopop: 0.7, trot-edm-oneshot: 0.4}
+  suno: {text: [everything doubled and wide in the chorus], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/descriptors-extra.md 1（燃路线一）；style-vocab/rock.md PRODUCTION（multiple guitar tracks）
+  status: assumption
+- id: P.texture.tape-saturation
+  name: 磁带饱和
+  what: 过磁带带来的暖、圆和轻微压缩；这条管整体混音，只让人声过磁带见 V.era.tape-saturated-vocal
+  seen_in: {pop: 0.4, electronic: 0.4, folk-acoustic: 0.7, lofi: 0.9, rnb-soul: 0.7, country: 0.4, jazz: 0.4, phonk: 0.6, memphis-rap: 0.7}
+  claims: {brightness: neutral}
+  see_also: [V.era.tape-saturated-vocal]
+  suno: {text: [tape saturation, warm analog tape, analog tape saturation, lo-fi cassette saturation, magnetic tape sheen], control: request, evidence: 社区无试听, local_post: 能（分轨上加磁带模拟）}
+  tension: 0
+  source: style-vocab/pop.md（tested, reliable）、electronic.md、folk-acoustic.md、lofi.md、rnb-soul.md、country.md、jazz.md PRODUCTION；AW phonk.md；CB genres/synthwave.md（社区说法）
+  status: assumption
+- id: P.texture.tape-wobble
+  name: 磁带抖动
+  what: 磁带转速不稳，音高轻轻晃
+  seen_in: {lofi: 0.7, ambient-newage: 0.4, dream-pop: 0.4}
+  suno: {text: [a slight tape wobble on the keys, wow and flutter, slightly warped like an old tape], control: request, evidence: 未验证, local_post: 能}
+  tension: 1
+  source: creative/descriptors-extra.md 2 tape wobble 与 1（怀旧路线一）；style-vocab/ambient-newage.md PRODUCTION
+  status: assumption
+- id: P.texture.tape-wow-rising
+  name: 越来越抖的磁带
+  what: 抖动和走音随歌曲推进逐渐加重
+  seen_in: {lofi: 0.4, ambient-newage: 0.4, drone: 0.4, lofi-hip-hop: 0.4, witch-house: 0.1}
+  suno: {text: [slightly warped tape that wears down over the song], control: request, evidence: 未验证, local_post: 能（REAPER 分轨上自动化）}
+  tension: 2
+  source: 设计稿 3.4 P 示例
+  status: assumption
+- id: P.texture.tape-hiss
+  name: 磁带底噪
+  what: 安静处听得见磁带的嘶嘶底噪
+  seen_in: {ambient-newage: 0.4, lofi: 0.7, twee-pop: 0.7}
+  suno: {text: [tape hiss, analog hiss, analog tape grain], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md、lofi.md PRODUCTION；creative/vocal-archetypes.md 1.9；creative/genre-pool.yaml twee-pop
+  status: assumption
+- id: P.texture.vinyl-crackle
+  name: 黑胶噼啪
+  what: 黑胶的噼啪声和表面噪声
+  seen_in: {lofi: 0.9, jazz: 0.4, kpop-jpop: 0.1, hip-hop: 0.4}
+  suno: {text: [vinyl crackle, dusty vinyl texture, soft vinyl crackle], control: strong, evidence: 社区无试听, exclude_hint: vinyl crackle}
+  tension: 0
+  source: style-vocab/jazz.md、kpop-jpop.md、hip-hop.md PRODUCTION；lofi.md 使用要点（不写 vinyl crackle 等质感词会得到干净的数字声）
+  status: assumption
+- id: P.texture.dusty-samples
+  name: 积灰采样
+  what: 听起来像从旧唱片采来的采样，带灰、带底噪
+  seen_in: {lofi: 0.9, hip-hop: 0.7, jazz: 0.4}
+  suno: {text: [dusty samples, dusty vinyl sample texture, lo-fi dusty production], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/lofi.md、hip-hop.md、jazz.md PRODUCTION
+  status: assumption
+- id: P.texture.cassette-4track
+  name: 卡带四轨
+  what: 卡带或四轨机录音：窄、软、带饱和和底噪
+  seen_in: {rock: 0.4, hip-hop: 0.4, twee-pop: 0.9, shaabi: 0.7}
+  suno: {text: [raw 4-track production, lo-fi cassette saturation], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/rock.md、hip-hop.md PRODUCTION；creative/genre-pool.yaml twee-pop、shaabi
+  status: assumption
+- id: P.texture.lofi-warm
+  name: 低保真暖
+  what: 高频收窄、带一点脏的暖，像旧设备播放
+  seen_in: {lofi: 0.9, pop: 0.4, folk-acoustic: 0.4, rock: 0.4}
+  claims: {brightness: dark}
+  conflicts: [P.texture.radio-polish]
+  suno: {text: [lo-fi warm, lo-fi warmth, lo-fi aesthetic], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 lo-fi warm；style-vocab/pop.md、folk-acoustic.md、rock.md PRODUCTION
+  status: assumption
+  notes: lofi.md：upbeat、energetic、driving 和 lo-fi 冲突
+- id: P.texture.analog-warm
+  name: 模拟暖
+  what: 模拟设备的暖、圆、粘，整体不尖
+  seen_in: {electronic: 0.4, folk-acoustic: 0.4, lofi: 0.4, country: 0.4, jazz: 0.7, rnb-soul: 0.7, mandopop-guofeng: 0.4, latin-afrobeats: 0.4, kpop-jpop: 0.4, rocksteady: 0.7, swamp-pop: 0.7}
+  suno: {text: [analog warmth, vintage analog warmth, warm analog mix], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 vintage analog；style-vocab/electronic.md、folk-acoustic.md、lofi.md、country.md、jazz.md、rnb-soul.md、mandopop-guofeng.md、latin-afrobeats.md、kpop-jpop.md PRODUCTION；creative/genre-pool.yaml rocksteady、swamp-pop
+  status: assumption
+  notes: gospel-worship：用 analog warmth，避开 pristine（会推向无菌感）
+- id: P.texture.saturated-edge
+  name: 轻过载毛边
+  what: 轻微过载带来的毛边，鼓和贝斯更有咬劲
+  seen_in: {rock: 0.4, lofi: 0.1, soul: 0.4, dark-edm-cover-remix: 0.4}
+  suno: {text: [a saturated edge on the drums and bass, tube distortion], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 2 saturated edge；style-vocab/rock.md PRODUCTION
+  status: assumption
+- id: P.texture.crushed
+  name: 压碎失真
+  what: 整体过载、压碎，像一堵失真墙
+  seen_in: {shaabi: 0.7, noise: 0.7}
+  claims: {brightness: bright}
+  suno: {text: [saturated crushed mix, a dense distorted wall held to the end], control: request, evidence: 未验证}
+  tension: 2
+  source: creative/descriptors-extra.md 1（绝望路线二）；creative/genre-pool.yaml shaabi（mahraganat 削波）
+  status: assumption
+- id: P.texture.soft-clip
+  name: 软削波
+  what: 峰值被软削波压平，响而毛
+  seen_in: {lofi: 0.4, shaabi: 0.4}
+  suno: {text: [soft clipping], control: weak, evidence: 社区无试听, local_post: 能}
+  tension: 1
+  source: style-vocab/lofi.md PRODUCTION；creative/genre-pool.yaml shaabi
+  status: assumption
+- id: P.texture.radio-polish
+  name: 现代电台光泽
+  what: 干净、亮、精修、每件东西都清楚的现代流行混音
+  seen_in: {pop: 0.9, kpop-jpop: 0.9, mandopop-guofeng: 0.7, country: 0.7, rnb-soul: 0.7, rock: 0.4, thai-pop: 0.7, dance-pop-house: 0.4, pop-mandopop: 0.7, trot-edm-oneshot: 0.7}
+  claims: {brightness: bright}
+  gravity: 流行平均值
+  suno: {text: [polished production, crystal clear modern production, modern radio polish], control: strong, evidence: 社区无试听}
+  tension: 0
+  ai_default: P1
+  source: _common.md 制作质感与年代锚点；style-vocab/pop.md（tested, reliable）、kpop-jpop.md、mandopop-guofeng.md、country.md、rnb-soul.md、rock.md PRODUCTION；creative/genre-pool.yaml thai-pop；ai-defaults.md P1
+  status: assumption
+  notes: v6 默认偏精致（vocal-tags）；radio-perfect、professional 这类评价词（P1）把卡拉回这里，只写物理词；极端流派里会显得太干净（metal.md）
+- id: P.texture.raw-unpolished
+  name: 粗糙不打磨
+  what: 不修、不精、留着毛边的制作
+  seen_in: {rock: 0.7, metal: 0.4, latin-afrobeats: 0.4, country: 0.4, sea-shanties: 0.9, rnb-soul: 0.4, twee-pop: 0.7}
+  conflicts: [P.texture.radio-polish]
+  suno: {text: [stripped raw, raw garage production, stripped-down and raw], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 stripped raw；style-vocab/rock.md、metal.md、latin-afrobeats.md、country.md、rnb-soul.md（classic soul = raw）PRODUCTION；creative/genre-pool.yaml sea-shanties
+  status: assumption
+- id: P.texture.glitch
+  name: 故障质感
+  what: 切碎、卡顿、数字错误当成质感；这条管整体制作质感，只把人声做成故障见 V.fx.glitch
+  seen_in: {electronic: 0.7, hyperpop: 0.8}
+  see_also: [V.fx.glitch]
+  suno: {text: [glitchy textural production], control: request, evidence: 社区无试听}
+  tension: 1
+  source: _common.md 制作质感 glitchy textural
+  status: assumption
+- id: P.texture.granular-smear
+  name: 颗粒涂抹
+  what: 声音被颗粒合成拉长、涂开，变成一片
+  seen_in: {ambient-newage: 0.7}
+  suno: {text: [granular smearing], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/ambient-newage.md PRODUCTION
+  status: assumption
+- id: P.texture.sample-based
+  name: 采样拼贴
+  what: 由采样循环搭起来，而不是现场演奏
+  seen_in: {hip-hop: 0.9, lofi: 0.7, jazz: 0.4}
+  suno: {text: [sample-based production, looped samples], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 制作质感 sample-based；style-vocab/jazz.md PRODUCTION（jazz-hop looped samples）
+  status: assumption
+- id: P.texture.organic
+  name: 原声自然
+  what: 以原声乐器和自然声为主，几乎不加电子处理
+  seen_in: {folk-acoustic: 0.9, rnb-soul: 0.4, metal: 0.1, kids-jingle-ad: 0.1}
+  suno: {text: [organic production, acoustic-forward, natural sound], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/folk-acoustic.md、rnb-soul.md（organic warmth）、metal.md（organic drums）PRODUCTION
+  status: assumption
+- id: P.texture.wall-of-sound
+  name: 音墙
+  what: 很多层叠成一堵密实的墙，缝隙很少
+  seen_in: {rock: 0.7, metal: 0.7, classical-film-score: 0.4, shoegaze: 0.9, trot-edm-oneshot: 0.4}
+  suno: {text: [wall of sound, wall of sound in the chorus], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/rock.md、metal.md、classical-film-score.md PRODUCTION
+  status: assumption
+- id: P.texture.modulation-fx
+  name: 相位与镶边
+  what: 相位器、镶边器让声音周期性地旋转、扫动
+  seen_in: {space-disco: 0.9, electronic: 0.4}
+  suno: {text: [phaser and flanger effects, lfo modulation], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml space-disco；style-vocab/electronic.md PRODUCTION（lfo modulation）
+  status: assumption
+- id: P.texture.murky
+  name: 浑浊劣化
+  what: 磁带劣化、浑浊、高频被卷掉，母带也不追求清晰
+  seen_in: {witch-house: 0.9}
+  claims: {brightness: dark}
+  suno: {text: [degraded murky tape texture], control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml witch-house production
+  status: assumption
+- id: P.texture.performance-noise
+  name: 演奏杂音留着
+  what: 拨片声、换把声、呼吸声这类演奏杂音都留在录音里；这条管混音时整体不清理演奏杂音；单件乐器的擦弦声见 T.artic.finger-noise，人声换气见 V.breath.audible
+  seen_in: {folk-acoustic: 0.7}
+  see_also: [T.artic.finger-noise, V.breath.audible]
+  suno: {text: [pick noise], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/folk-acoustic.md PRODUCTION；creative/descriptors-extra.md 2 finger noise
+  status: assumption
+- id: P.tone.bright-top
+  name: 亮的高频
+  what: 高频多、空气感足，整体亮
+  seen_in: {pop: 0.7, gospel-worship: 0.4, kids-jingle-ad: 0.7, latin-afrobeats: 0.4, pop-rap-edm-switch: 0.4}
+  claims: {brightness: bright}
+  suno: {text: [bright top end, bright mix, clean bright production], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/pop.md、gospel-worship.md、kids-jingle-ad.md、latin-afrobeats.md PRODUCTION；creative/descriptors-extra.md 1（希望路线二）
+  status: assumption
+- id: P.tone.rolled-off-highs
+  name: 卷掉高频
+  what: 高频被低通滤掉，像隔着一堵墙或从隔壁传来
+  seen_in: {lofi: 0.9, ambient-newage: 0.4, witch-house: 0.9}
+  claims: {brightness: dark}
+  conflicts: [P.tone.bright-top]
+  suno: {text: [rolled-off highs, low-pass filtered, muffled highs], control: request, evidence: 社区无试听, local_post: 能}
+  tension: 0
+  source: style-vocab/lofi.md（muffled、like it's playing in the next room）、ambient-newage.md PRODUCTION；creative/descriptors-extra.md 1（压抑路线一、平静路线一、怀旧路线一）
+  status: assumption
+- id: P.tone.mid-forward
+  name: 中频突出
+  what: 中频饱满、靠前，在小喇叭和手机上也清楚
+  seen_in: {kids-jingle-ad: 0.4, rock: 0.4, tango: 0.7, hip-hop: 0.4}
+  suno: {text: [mid-forward broadcast mix, 90s mid-heavy grunge mix, small-speaker mix], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/kids-jingle-ad.md、rock.md、hip-hop.md、kpop-jpop.md PRODUCTION；creative/genre-pool.yaml tango
+  status: assumption
+- id: P.tone.sub-heavy
+  name: 超低频突出
+  what: 超低频很重，低音占住底部
+  seen_in: {electronic: 0.7, hip-hop: 0.7, rnb-soul: 0.4, latin-afrobeats: 0.4, pop: 0.4, rocksteady: 0.7, kr-rap-jersey-club-dj-remix: 0.4}
+  suno: {text: [sub-bass prominence, deep sub, bass-heavy], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/electronic.md、rnb-soul.md、latin-afrobeats.md、pop.md、ambient-newage.md（deep low end）PRODUCTION；creative/genre-pool.yaml rocksteady（贝斯混得很大）
+  status: assumption
+- id: P.tone.tight-low-end
+  name: 干净紧的低频
+  what: 底鼓和贝斯咬紧，低频干净不糊
+  seen_in: {hip-hop: 0.7, pop: 0.4, metal: 0.4, kpop-jpop: 0.4, dance-pop-house: 0.7}
+  suno: {text: [clean low end, tight low-end, kick-808 lock], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/hip-hop.md、pop.md、metal.md、kpop-jpop.md PRODUCTION
+  status: assumption
+- id: P.tone.warm-round
+  name: 暖而圆的中低频
+  what: 中低频厚、圆，高频收着，夜里听也不刺
+  seen_in: {gospel-worship: 0.4, kids-jingle-ad: 0.4, folk-acoustic: 0.4, latin-afrobeats: 0.4, dance-pop-house: 0.4, pop-mandopop: 0.4, pop-rap-edm-switch: 0.4}
+  claims: {brightness: dark}
+  suno: {text: [warm mix, round analog mix, late-night tape warmth with a round low end], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/gospel-worship.md、kids-jingle-ad.md、folk-acoustic.md、latin-afrobeats.md PRODUCTION；creative/descriptors-extra.md 1（暧昧路线二、温暖路线二）
+  status: assumption
+- id: P.tone.separation
+  name: 分离清楚
+  what: 每件乐器都分得开，互相不挡
+  seen_in: {metal: 0.4, latin-afrobeats: 0.4, mandopop-guofeng: 0.4, sophisti-pop: 0.7}
+  suno: {text: [clarity and separation, clean mix with room left for percussion], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/metal.md、latin-afrobeats.md、mandopop-guofeng.md PRODUCTION
+  status: assumption
+- id: P.use.underscore-bed
+  name: 垫底配乐用途
+  what: 给旁白、视频垫底：能量平、不抢话、没有突变
+  seen_in: {kids-jingle-ad: 0.7, lofi: 0.7, classical-film-score: 0.4}
+  suno: {text: [TV underscore, YouTube background, study BGM, documentary, a clean mix that leaves room for a voice-over], control: request, evidence: 社区无试听, exclude_hint: 'vocals, loud drops, sudden changes'}
+  tension: 0
+  source: _common.md 用途；exclude-catalog.md lo-fi background；style-vocab/lofi.md（voiceover-friendly、low-distraction）、kids-jingle-ad.md；CB library/examples/22（社区说法）
+  status: assumption
+  notes: 用途是 Style 的可选句；schema 没有“用途”子维度，暂放 P.edit
+- id: P.use.short-cue
+  name: 短提示音用途
+  what: 几秒到三十秒的短片头、转场、包袱音，hook 开门就到
+  seen_in: {kids-jingle-ad: 0.9}
+  suno: {text: [podcast bumper, news intro, comedy sting, social media hook], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 用途；style-vocab/kids-jingle-ad.md PRODUCTION（short）、lofi.md（hook starts immediately）
+  status: assumption
+- id: P.use.scene-cue
+  name: 影视场景用途
+  what: 按画面写：情感场景、慢镜头、蒙太奇、片尾字幕、主标题
+  seen_in: {classical-film-score: 0.9}
+  suno: {text: [emotional scene, slow motion, montage, end credits], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 用途
+  status: assumption
+- id: P.use.action-cue
+  name: 动作场景用途
+  what: 追逐、体育集锦、反派登场、英雄时刻这类高能画面
+  seen_in: {classical-film-score: 0.7}
+  suno: {text: [action sequence, chase, sports highlight, villain intro], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 用途；style-vocab/classical-film-score.md PRODUCTION（trailer hits、sound design hits）
+  status: assumption
+- id: P.use.ceremony-cue
+  name: 仪式用途
+  what: 婚礼、追思这类仪式现场用的歌
+  seen_in: {hymn: 0.7, choral: 0.4, gospel-worship: 0.4, classical: 0.4, pop: 0.4}
+  suno: {text: [wedding, memorial], control: request, evidence: 社区无试听}
+  tension: 0
+  source: _common.md 用途
+  status: assumption
+# upgrade begin 2026-12-22 r15
+- id: P.depth.front-back-planes
+  name: 三层景深
+  what: 把声部明确放在三个距离上：主唱贴脸，鼓和节奏在中间，铺底和和声在远处。忌全部挤在同一个距离。
+  seen_in: {dream-pop: 0.4, film-score: 0.6, pop: 0.6}
+  see_also: [P.space.near-far-split, P.space.vocal-forward]
+  suno: {text: ['the lead vocal close and dry up front, drums in the middle distance, pads far behind', 'the lead vocal close and dry up front, everything else far behind'], control: weak, evidence: 未验证, local_post: 推远一件（配方 L12）}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix；S16 sonible https://www.sonible.com/blog/rules-of-depth/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.near-far-split（主唱干、合唱远，两层）；P.space.vocal-forward
+- id: P.depth.dull-distant
+  name: 远的声音又暗又薄
+  what: 想把一件推远：切掉高频，也切掉 150–200 Hz 以下，再多给混响。
+  seen_in: {ambient: 0.4, dream-pop: 0.5, film-score: 0.4}
+  see_also: [P.tone.rolled-off-highs, P.space.distant-source]
+  suno: {text: [background parts dulled and thinned so they sit far back], control: weak, evidence: 未验证, local_post: '该分轨 highpass=f=180,lowpass=f=5000 并加大混响发送'}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：P.tone.rolled-off-highs（整体卷高频）；P.space.distant-source
+- id: P.depth.long-predelay-vocal
+  name: 人声混响加长预延迟
+  what: 人声混响前留 90–110 毫秒预延迟，尾巴晚到，人声本身留在前面。
+  seen_in: {k-ballad: 0.6, pop: 0.6, worship: 0.5}
+  see_also: [P.space.plate, P.space.vocal-forward]
+  suno: {text: [an upfront vocal with its reverb tail arriving late behind it], control: weak, evidence: 未验证, local_post: 混响发送轨最前面加 adelay=100|100；REAPER 里在发送轨的混响前面挂一只全湿、无反馈、100 ms 的 ReaDelay}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix；S16 sonible https://www.sonible.com/blog/rules-of-depth/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.plate；P.space.vocal-forward
+- id: P.depth.early-reflection-ambience
+  name: 只有早期反射的小空间
+  what: 不要尾巴，只要早期反射：听得出有墙，但不湿。
+  seen_in: {funk: 0.4, jazz: 0.4, rock: 0.4}
+  see_also: [P.space.dry-small, P.space.gentle-room]
+  suno: {text: [short early-reflection ambience with close walls and almost zero tail], control: weak, evidence: 未验证, local_post: 卷积（配方 L13） 用很短的房间 IR（0.2–0.4 秒）}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix；S16 sonible https://www.sonible.com/blog/rules-of-depth/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.dry-small；P.space.gentle-room
+- id: P.depth.two-reverb
+  name: 两只混响分工
+  what: 一只短的房间声给乐队，一只板式尾巴只给人声。
+  seen_in: {pop: 0.6, rock: 0.5}
+  see_also: [P.space.plate, P.space.gentle-room]
+  suno: {text: [a short room ambience on the band and a plate tail on the vocal alone], control: weak, evidence: 未验证, local_post: REAPER 建两条发送轨，各挂一只混响}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.plate；P.space.gentle-room（各说一只）
+- id: P.depth.delay-instead-of-reverb
+  name: 用回声代替混响
+  what: 人声不挂混响，只挂延迟，空间感有了，字还是清楚的。
+  seen_in: {indie-folk: 0.4, k-pop: 0.5, pop: 0.6, rock: 0.5}
+  see_also: [P.space.slapback, P.space.delay-trails]
+  suno: {text: [echoes in place of reverb on the lead vocal], control: weak, evidence: 未验证, local_post: '人声分轨 aecho=0.8:0.5:375:0.3（延迟时间取 60000/bpm 的整分数）'}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.slapback（单次短回声）；P.space.delay-trails
+- id: P.depth.filtered-delay-repeats
+  name: 回声越来越暗越来越薄
+  what: 延迟的回声切掉 4 kHz 以上和 200 Hz 以下，每一次重复都更远。
+  seen_in: {dub: 0.9, reggae: 0.6, trip-hop: 0.5}
+  see_also: [P.space.dub-delay]
+  suno: {text: [each echo repeat darker and thinner than the last], control: weak, evidence: 未验证, local_post: '延迟返回轨 highpass=f=200,lowpass=f=4000'}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.dub-delay
+- id: P.depth.detuned-back-pads
+  name: 后排铺底加轻微失谐
+  what: 后排的铺底加一点合唱或 ±7 音分的失谐，会显得更远更散。
+  seen_in: {dream-pop: 0.5, synthwave: 0.6}
+  see_also: [T.synth.dark-detuned-pad]
+  suno: {text: [softly detuned chorused pads set far back], control: weak, evidence: 未验证, local_post: 铺底分轨 拓宽（配方 L20） 的 chorus}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：T.synth.dark-detuned-pad（音色）；本条是把它放远的用法
+- id: P.depth.graded-reverb-cut
+  name: 混响高切按距离分级
+  what: 近的声音混响高切 10 kHz，中距 5 kHz，远的 3 kHz。
+  seen_in: {film-score: 0.4, pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, local_post: 三条混响返回轨各自 lowpass=f=10000 / 5000 / 3000}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.* 都没有分级的写法
+- id: P.depth.close-wide-far-narrow
+  name: 近的宽、远的窄
+  what: 贴近的声音左右铺开，远的声音收在中间；和直觉相反，但空间更真。
+  seen_in: {electronic: 0.3, pop: 0.3}
+  see_also: [P.stereo.wide, P.space.spacious]
+  suno: {text: ['close sounds spread wide, distant sounds held narrow in the center'], control: weak, evidence: 未验证, local_post: 宽度按时间变（配方 L7） 对远的分轨 slev=0.3}
+  tension: 1
+  source: r15 调研：S16 sonible https://www.sonible.com/blog/rules-of-depth/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.stereo.wide；P.space.spacious
+- id: P.depth.top-cut-under-vocal
+  name: 人声一进伴奏就暗一点
+  what: 人声唱的时候吉他和铺底的高频自动收一点，人声停了再打开。
+  seen_in: {k-pop: 0.4, pop: 0.5}
+  see_also: [X.register.mid-yield]
+  suno: {text: [guitars and pads dulling slightly whenever the voice sings], control: weak, evidence: 未验证, local_post: 以人声为键控对伴奏高频段做动态压缩（REAPER ReaXcomp 外部侧链）；ffmpeg 版用 侧链闪避（配方 L11） 只处理 4 kHz 以上的分频}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.mid-yield（编曲上让中频）
+- id: P.depth.wet-swells-in-gaps
+  name: 空拍里的全湿涌动
+  what: 整小节静音的地方放一个百分之百湿的混响涌动，空而不死。
+  seen_in: {alt-rnb: 0.5, plugg: 0.4}
+  see_also: [P.space.long-tail]
+  suno: {text: [reverb swells blooming inside the empty bars], control: weak, evidence: 未验证, local_post: 倒放涌入（配方 L3） 的湿声不倒放，直接贴进空拍}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法）
+  status: assumption
+  notes: 相近的条目：P.space.long-tail
+- id: P.space.black-background
+  name: 全黑的背景
+  what: 背景里没有底噪也没有房间声，短促的声音周围是真正的静默。
+  seen_in: {alt-rnb: 0.4, hyperpop: 0.3, minimal-techno: 0.5}
+  see_also: [X.density.pointillist, P.space.dry-small]
+  suno: {text: ['short dry sounds over total silence, each hit surrounded by empty space'], control: weak, evidence: 未验证, local_post: 分轨间隙用 agate 关掉残余噪声}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.density.pointillist（稀疏的音符）；P.space.dry-small
+- id: P.space.highpassed-reverb-return
+  name: 混响只留上半截
+  what: 混响返回切掉低频，尾巴又薄又亮，低音区保持干和紧。
+  seen_in: {electronic: 0.6, pop: 0.6}
+  see_also: [P.tone.tight-low-end]
+  suno: {text: [thin bright reverb tails above a dry tight low end], control: weak, evidence: 未验证, local_post: 混响返回轨 highpass=f=300}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法）
+  status: assumption
+  notes: 相近的条目：P.tone.tight-low-end
+- id: P.medium.vhs-tape
+  name: 录像带音轨
+  what: 窄频带、慢的音高漂移、一点嘶声，像翻录多次的录像带。
+  seen_in: {lofi-hip-hop: 0.5, synthwave: 0.6}
+  see_also: [P.texture.tape-wobble, P.texture.murky]
+  suno: {text: [a worn VHS tape soundtrack with slow pitch drift and soft hiss], control: request, evidence: 未验证, local_post: 走带抖动（配方 L15） + lowpass=f=7000 + 叠一层 anoisesrc 粉噪（很小）}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.texture.tape-wobble（只在键盘上）；P.texture.murky
+- id: P.medium.small-radio-speaker
+  name: 小收音机喇叭
+  what: 整个混音像从一只小收音机里放出来：只有中频，有点破。
+  seen_in: {advertising: 0.2, hip-hop: 0.3, trip-hop: 0.4}
+  see_also: [T.proc.radio-band-piano, P.tone.mid-forward]
+  suno: {text: [the whole mix heard through a small transistor radio speaker], control: request, evidence: 未验证, local_post: 时间窗滤波（配方 L2）（400–3500 Hz）+ 削波饱和（配方 L8）（type=tanh，轻）}
+  tension: 1
+  source: r15 调研：S17 MusicRadar https://www.musicradar.com/how-to/12-sure-fire-ways-to-achieve-a-vintage-sound（读了原文）
+  status: assumption
+  notes: 相近的条目：T.proc.radio-band-piano（只处理钢琴）；P.tone.mid-forward
+- id: P.medium.phone-speaker-section
+  name: 一段从手机喇叭里放
+  what: 第一段主歌像从手机喇叭里放，到副歌才换成完整的混音。
+  seen_in: {hip-hop: 0.4, k-pop: 0.3, pop: 0.3}
+  see_also: [V.fx.telephone, E.contrast.timbre-only]
+  suno: {text: [the first verse playing through a tiny phone speaker before the full mix opens], control: weak, evidence: 未验证, tag: '[Verse 1 - phone speaker]', tag_control: weak, local_post: '时间窗滤波（配方 L2） 在第一主歌时间窗 highpass=f=500,lowpass=f=3500，并 宽度按时间变（配方 L7） 收成单声道'}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：V.fx.telephone（只处理人声）；E.contrast.timbre-only
+- id: P.medium.low-sample-rate
+  name: 低采样率的数字雾
+  what: 整体降到 12 kHz 左右的采样率和 8 位深，高频有混叠的金属雾。
+  seen_in: {game-music: 0.4, hyperpop: 0.5, memphis-rap: 0.4}
+  see_also: [P.era.mpc-grit, P.texture.crushed]
+  suno: {text: [a low sample-rate aliased digital haze over the whole mix], control: weak, evidence: 未验证, local_post: 降位深降采样（配方 L9）}
+  tension: 1
+  source: r15 调研：S17 MusicRadar https://www.musicradar.com/how-to/12-sure-fire-ways-to-achieve-a-vintage-sound；S32 Native Instruments https://www.native-instruments.com/blogs/blog/hyperpop（读了原文）
+  status: assumption
+  notes: 相近的条目：P.era.mpc-grit（12-bit 采样机）；P.texture.crushed
+- id: P.medium.lossy-mp3-artifacts
+  name: 低码率 MP3 的水声
+  what: 低码率压缩留下的水声和高频闪烁，当成质感用。
+  seen_in: {hyperpop: 0.4, noise: 0.3}
+  see_also: [P.texture.glitch]
+  suno: {text: [watery low-bitrate compression artifacts swirling in the high end], control: weak, evidence: 未验证, local_post: 有损压缩伪影（配方 L16）}
+  tension: 1
+  default_off: true
+  source: r15 调研：S18 Dazed https://www.dazeddigital.com/music/article/71515/1/the-music-trends-that-defined-2026-pop-rap-electronic（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.glitch
+- id: P.medium.bass-boosted-blowout
+  name: 低音推爆的“油炸”混音
+  what: 2026 年地下说唱和 hyperpop 的“deep-fried”：做完以后再整体推低音、过多段上行压缩和削波。
+  seen_in: {hyperpop: 0.4, phonk: 0.5}
+  see_also: [P.texture.crushed, P.dyn.loud-dense]
+  suno: {text: ['a deep-fried mix with boosted bass and clipped, crackling peaks'], control: weak, evidence: 未验证, local_post: asubboost（或 anequalizer 低架提升）→ 削波饱和（配方 L8）（type=hard）；只做成一个另存版本，不替代主版本}
+  tension: 1
+  default_off: true
+  source: r15 调研：S18 Dazed https://www.dazeddigital.com/music/article/71515/1/the-music-trends-that-defined-2026-pop-rap-electronic（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.crushed；P.dyn.loud-dense
+- id: P.medium.blown-speaker
+  name: 喇叭被推爆的低频
+  what: 巴西 funk 和 automotivo 的低频：像把车载喇叭推过头，底鼓带着纸盆破音。
+  seen_in: {baile-funk: 0.7, phonk: 0.6}
+  see_also: [T.proc.distorted-808, T.proc.distorted-kick]
+  suno: {text: [blown-out kick and bass like an overdriven car speaker, a blown-out sound like an overdriven car speaker], control: request, evidence: 未验证, local_post: 鼓和低音分轨 削波饱和（配方 L8）（type=hard，threshold 0.4–0.6）}
+  tension: 1
+  source: r15 调研：S27 Splice https://splice.com/blog/brazilian-funk-vs-phonk/（读了原文）
+  status: assumption
+  notes: 相近的条目：T.proc.distorted-808；T.proc.distorted-kick（单件）；本条是整个低频的介质感
+- id: P.medium.worn-vinyl-warp
+  name: 翘曲的旧唱片
+  what: 不只是噼啪声：唱片翘曲带来的慢速音高起伏、电机低频隆隆和磨损。
+  seen_in: {lofi-hip-hop: 0.6, trip-hop: 0.5}
+  see_also: [P.texture.vinyl-crackle, P.texture.tape-wobble]
+  suno: {text: [a warped worn record with slow pitch drift and low rumble], control: request, evidence: 未验证, local_post: 走带抖动（配方 L15）（只用慢 wow）+ 叠一层很小的棕噪低通 60 Hz}
+  tension: 1
+  source: r15 调研：S17 MusicRadar https://www.musicradar.com/how-to/12-sure-fire-ways-to-achieve-a-vintage-sound（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.vinyl-crackle（只有噼啪）；P.texture.tape-wobble
+- id: P.medium.reamped-through-room
+  name: 在房间里重放再录
+  what: 把做好的声音从一只旧音箱里放出来，在房间里重新录，带上音箱和房间的颜色。
+  seen_in: {alt-rock: 0.4, garage-rock: 0.4, trip-hop: 0.4}
+  see_also: [P.space.live-room, P.space.wooden-room]
+  suno: {text: [drums re-recorded through an old speaker in a small room, the beat re-recorded through an old speaker in a small room], control: weak, evidence: 未验证, local_post: 卷积（配方 L13）（音箱或房间 IR）}
+  tension: 1
+  source: r15 调研：S17 MusicRadar https://www.musicradar.com/how-to/12-sure-fire-ways-to-achieve-a-vintage-sound（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.live-room；P.space.wooden-room
+- id: P.medium.convolved-device
+  name: 卷积出来的老设备
+  what: 用老话筒、老音箱、老空间的脉冲响应给整轨上色。
+  seen_in: {lofi-hip-hop: 0.3, trip-hop: 0.3}
+  see_also: [P.space.plate, P.space.spring]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 卷积（配方 L13）；IR 文件本次没有下载，来源和许可要逐个核对}
+  tension: 1
+  source: r15 调研：S17 MusicRadar https://www.musicradar.com/how-to/12-sure-fire-ways-to-achieve-a-vintage-sound（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.plate、P.space.spring（文字写法的混响类型）
+- id: P.medium.voice-memo-demo
+  name: 手机语音备忘录的 demo 质感
+  what: 故意做成手机录的 demo：窄、近、有自动增益的抽吸。2026 年地下说唱在往低保真走。
+  seen_in: {indie-folk: 0.5, singer-songwriter: 0.5}
+  see_also: [P.space.bedroom, P.texture.raw-unpolished]
+  suno: {text: ['recorded like a phone voice memo, narrow and close with pumping auto-gain'], control: weak, evidence: 未验证, local_post: 时间窗滤波（配方 L2） + acompressor（ratio 8、release 400）}
+  tension: 1
+  source: r15 调研：S18 Dazed https://www.dazeddigital.com/music/article/71515/1/the-music-trends-that-defined-2026-pop-rap-electronic（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.bedroom；P.texture.raw-unpolished
+- id: P.medium.next-room-muffled
+  name: 隔壁房间传来的音乐
+  what: 像隔着一堵墙听派对：只剩低频和闷闷的中频，带一点房间混响。
+  seen_in: {house: 0.3, lofi-hip-hop: 0.4}
+  see_also: [P.space.distant-source, X.register.filtered-band]
+  suno: {text: [muffled like a party heard through a wall], control: request, evidence: 未验证, tag: '[Intro - muffled, next room]', tag_control: weak, local_post: lowpass=f=400 + 卷积（配方 L13） 小房间 IR}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.distant-source；X.register.filtered-band
+- id: P.edit.vocal-delay-throw
+  name: 句尾甩延迟
+  what: 只把一句的最后一个词送进长延迟，其余的字保持干。
+  seen_in: {dub: 0.6, k-pop: 0.6, pop: 0.7, rnb-soul: 0.6}
+  see_also: [P.space.dub-delay, P.space.delay-trails]
+  suno: {text: [the last word of each chorus line thrown into a long echo], control: request, evidence: 未验证, local_post: 单词甩延迟或混响（配方 L5）}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks；S43 只读到搜索结果摘要的一组（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.dub-delay（军鼓上的甩尾）；P.space.delay-trails（常开的拖尾）
+- id: P.edit.reverb-throw
+  name: 单词甩混响
+  what: 一个词忽然掉进大混响，下一个词又回到干声。
+  seen_in: {dub: 0.5, k-pop: 0.5, pop: 0.6}
+  see_also: [V.fx.plate-held-notes]
+  suno: {text: [single words suddenly drenched in a huge reverb while the rest stays dry], control: weak, evidence: 未验证, local_post: 单词甩延迟或混响（配方 L5） 把 ReaDelay 换成 ReaVerbate}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：V.fx.plate-held-notes（长音上的板式混响）
+- id: P.edit.stutter-repeat
+  name: 口吃重复
+  what: 把一个音节切出来连打几下，再接回原句。
+  seen_in: {dance-pop-house: 0.5, hyperpop: 0.6, jersey-club: 0.6}
+  see_also: [V.fx.glitch, T.proc.pitched-vocal-chops]
+  suno: {text: [a stuttered repeat of the first syllable before the chorus line], control: weak, evidence: 未验证, local_post: 口吃重复（配方 L6）}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks；S32 Native Instruments https://www.native-instruments.com/blogs/blog/hyperpop（读了原文）
+  status: assumption
+  notes: 相近的条目：V.fx.glitch（人声故障）；T.proc.pitched-vocal-chops
+- id: P.edit.master-stutter
+  name: 整个混音口吃
+  what: 落点前最后一拍，整个混音被切成十六分重复。
+  seen_in: {electronic: 0.5, hyperpop: 0.5}
+  see_also: [P.texture.glitch]
+  suno: {text: [the whole mix stuttering in sixteenths on the last beat before the drop], control: weak, evidence: 未验证, local_post: 口吃重复（配方 L6） 对总线做，片段长度 = 15/bpm 秒}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks；S32 Native Instruments https://www.native-instruments.com/blogs/blog/hyperpop（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.glitch
+- id: P.edit.spot-octave-down
+  name: 个别词叠低八度
+  what: 在几个关键词下面叠一层降了八度的同一句。
+  seen_in: {alt-rnb: 0.4, hip-hop: 0.6, trap: 0.5}
+  see_also: [V.fx.pitch-shifted]
+  suno: {text: [a pitched-down octave double under selected words], control: weak, evidence: 未验证, local_post: 切出该词 → rubberband=pitch=0.5 → 以 −6 dB 左右叠回}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：V.fx.pitch-shifted（整段变调）
+- id: P.edit.formant-step
+  name: 长音上的共振峰阶梯
+  what: 一个长音上共振峰按节奏一级一级跳，像换了几个人唱同一个音。
+  seen_in: {future-bass: 0.4, hyperpop: 0.5}
+  see_also: [V.fx.formant-shift]
+  suno: {text: [a held vocal note stepping through formant shifts in rhythm], control: weak, evidence: 未验证, local_post: 长音切成几段，各自 rubberband=formant=preserved 并改 pitch 再变速拉回（未试，REAPER ReaPitch 更直接）}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：V.fx.formant-shift（整体偏移）
+- id: P.edit.whisper-vocoder-double
+  name: 噪声声码器的耳语叠层
+  what: 用噪声做载波的声码器给人声叠一层“耳语”，只挂在选中的词上。
+  seen_in: {alt-rnb: 0.3, electronic: 0.3}
+  see_also: [V.fx.vocoder]
+  suno: {text: [a whispered noise-vocoder double under selected words], control: weak, evidence: 未验证, local_post: 本机没有现成的声码器命令；先当文字写法试}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：V.fx.vocoder（常规声码器）
+- id: P.edit.band-only-effect
+  name: 效果只打伴奏，人声干着穿过去
+  what: 整个伴奏扫滤波或口吃，人声不受影响地唱过去。
+  seen_in: {house: 0.4, pop: 0.4}
+  see_also: [P.edit.filter-sweep]
+  suno: {text: [the band swept through a filter while the vocal stays clear on top], control: weak, evidence: 未验证, local_post: 只对 instrumental 分轨做 时间窗滤波（配方 L2） 的扫频或 口吃重复（配方 L6），再和人声合回}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：P.edit.filter-sweep
+- id: P.edit.bv-only-treatment
+  name: 只处理和声
+  what: 和声过环形调制或声码器，主唱保持干净。
+  seen_in: {electronic: 0.4, neo-soul: 0.3, pop: 0.3}
+  see_also: [V.fx.vocoder]
+  suno: {text: [the backing vocals run through a vocoder while the lead stays natural], control: request, evidence: 未验证, local_post: 和声分轨单独处理（Suno 12 轨下载里 Backing Vocals 是独立一轨）}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：V.fx.vocoder；V.stack.*
+- id: P.edit.pitch-rise-master
+  name: 整个混音音高上滑
+  what: 落点前最后一小节整个混音的音高往上滑。
+  seen_in: {electronic: 0.4, hyperpop: 0.4}
+  see_also: [P.edit.tape-stop]
+  suno: {text: [the whole mix bending upward in pitch through the last bar before the drop], control: weak, evidence: 未验证, local_post: 最后一小节切 4–8 小段，asetrate 逐段升 1.00→1.12（阶梯近似），接缝交叉淡化}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：P.edit.tape-stop（往下、减速）
+- id: P.edit.dj-filter-flange
+  name: DJ 式总线滤波加镶边
+  what: 像 DJ 在调音台上做的：高通扫上去，同时开镶边或相位。
+  seen_in: {disco: 0.4, electronic: 0.4, house: 0.5}
+  see_also: [P.edit.filter-sweep, P.texture.modulation-fx]
+  suno: {text: [a DJ-style high-pass and flanger sweep across the whole mix into the drop], control: weak, evidence: 未验证, local_post: 截铺垫段 → flanger → 高通扫频（numpy）→ 拼回}
+  tension: 1
+  source: r15 调研：S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：P.edit.filter-sweep；P.texture.modulation-fx
+- id: P.edit.one-beat-mute
+  name: 一拍静音托一个词
+  what: 整个伴奏在一个关键词下面静一拍，词单独亮出来。
+  seen_in: {hip-hop: 0.6, pop: 0.5, trap: 0.6}
+  see_also: [F.break.measured-silence, X.relation.stop-time]
+  suno: {text: [the whole track muting for one beat under a single word], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 只静音 instrumental 分轨，时长 = 60/bpm 秒}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence；X.relation.stop-time
+- id: P.edit.reversed-word
+  name: 单词倒放
+  what: 一个词倒着放一次，前后都是正的。
+  seen_in: {hip-hop: 0.4, psych-rock: 0.4}
+  see_also: [P.edit.tape-collage]
+  suno: {text: [one word played backwards in the second verse], control: weak, evidence: 未验证, local_post: 切出该词 → areverse → 放回}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.edit.tape-collage（整段拼贴）
+- id: P.edit.half-speed-bar
+  name: 一小节半速
+  what: 某一小节忽然以半速播放（音高降八度），下一小节恢复。
+  seen_in: {hyperpop: 0.4, memphis-rap: 0.4, trap: 0.4}
+  see_also: [P.edit.chopped-screwed, P.edit.tape-stop]
+  suno: {text: ['one bar suddenly dropping to half speed and an octave lower, then snapping back'], control: weak, evidence: 未验证, local_post: '切出半小节 → asetrate=<sr>/2,aresample=<sr> → 占满一小节'}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.edit.chopped-screwed（整体降速）；P.edit.tape-stop
+- id: P.edit.feedback-swell
+  name: 延迟反馈拧到自激再切
+  what: 把延迟的反馈拧上去，回声越叠越响，到落点一刀切掉。
+  seen_in: {dub: 0.6, shoegaze: 0.4, techno: 0.4}
+  see_also: [P.space.dub-delay]
+  suno: {text: [a delay feeding back louder and louder until it cuts at the drop], control: weak, evidence: 未验证, local_post: REAPER ReaDelay 的 feedback 画包络到约 110% 再回 0；后面放限幅器}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.dub-delay
+- id: P.edit.slowed-reverb
+  name: 降速加混响版
+  what: 整首降速到约 85%（音高同降）再加长混响，做成另一个版本。
+  seen_in: {alt-rnb: 0.4, lofi-hip-hop: 0.4, phonk: 0.4}
+  see_also: [P.edit.chopped-screwed]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 变速变调（配方 L10） 的 asetrate 版 + 卷积（配方 L13）；另存为版本，不替代主版本}
+  tension: 1
+  default_off: true
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-；K0 通用的编曲、配器、制作常识（社区说法、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.edit.chopped-screwed（文字写法，还带切碎）
+- id: P.edit.sped-up-pitched
+  name: 加速升调版
+  what: 整首加速 20–30% 并升调，做成另一个版本。
+  seen_in: {dance-pop-house: 0.4, hyperpop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, local_post: 变速变调（配方 L10） 的 rubberband 版或 asetrate=<sr>*1.25}
+  tension: 1
+  default_off: true
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：R.tempo.* 都是原速写法
+- id: P.edit.gated-vocal-note
+  name: 节奏门切碎的人声长音
+  what: 一个人声长音被十六分的门切成一串等长的小段。
+  seen_in: {hyperpop: 0.4, trance: 0.5}
+  see_also: [T.synth.gated-pad, V.fx.glitch]
+  suno: {text: [a held vocal note chopped into even sixteenths by a rhythmic gate], control: weak, evidence: 未验证, local_post: 切出长音 → 节奏门（配方 L17）}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats；S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：T.synth.gated-pad（本批候选，对象是铺底）；V.fx.glitch
+- id: P.stereo.pre-drop-narrowing
+  name: 落点前收成单声道
+  what: 铺垫最后几小节把声像收到中间，落点一下子打开。
+  seen_in: {electronic: 0.6, house: 0.4, k-pop: 0.4}
+  see_also: [P.stereo.mono-to-wide]
+  suno: {text: [the mix collapsing to mono before the drop and springing wide on the downbeat], control: weak, evidence: 未验证, local_post: 宽度按时间变（配方 L7）}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S06 iZotope https://www.izotope.com/en/learn/9-tips-to-produce-an-edm-drop-that-hits-harder；S07 Splice https://splice.com/blog/6-tips-for-effective-build-ups/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.stereo.mono-to-wide（全曲只变一次）；本条每次落点都做
+- id: P.stereo.mono-bass-wide-top
+  name: 低频单声道、高频又宽又湿
+  what: 80 Hz 以下干、紧、居中；上面的东西又宽又湿。
+  seen_in: {electronic: 0.7, hip-hop: 0.5, plugg: 0.5, pop: 0.6}
+  see_also: [P.tone.tight-low-end, P.stereo.wide]
+  suno: {text: ['a dry centered low end under a wide, wet top layer'], control: weak, evidence: 未验证, local_post: 分频后低频段 extrastereo=m=0，高频段 拓宽（配方 L20）}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法）
+  status: assumption
+  notes: 相近的条目：P.tone.tight-low-end；P.stereo.wide
+- id: P.stereo.ping-pong-delay
+  name: 左右乒乓延迟
+  what: 回声一左一右交替弹。
+  seen_in: {dub: 0.5, electronic: 0.5, pop: 0.4}
+  see_also: [P.space.delay-trails]
+  suno: {text: [echoes bouncing left and right after each phrase], control: request, evidence: 未验证, local_post: REAPER ReaDelay 两个 tap 各摆一边；ffmpeg 版把左右声道分别 adelay 不同时间}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S10 Audient https://audient.com/tutorial/ear-candy-production-tips/（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.delay-trails
+- id: P.stereo.auto-pan-spot
+  name: 点缀音左右移动
+  what: 小的点缀音在左右之间移动，主体不动。
+  seen_in: {ambient: 0.4, electronic: 0.5, psych-rock: 0.5}
+  see_also: [P.stereo.panned-percussion]
+  suno: {text: [small spot sounds drifting from side to side while the core stays centered], control: weak, evidence: 未验证, local_post: 自动左右移动（配方 L19）}
+  tension: 1
+  source: r15 调研：S10 Audient https://audient.com/tutorial/ear-candy-production-tips/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.stereo.panned-percussion（固定摆位）
+- id: P.stereo.split-lead-layers
+  name: 两层主奏一左一右
+  what: 同一条主奏用两种音色各放一边。
+  seen_in: {electronic: 0.4, rock: 0.5, synthwave: 0.4}
+  see_also: [P.stereo.doubled-wide-chorus, T.proc.double-tracked-guitars]
+  suno: {text: ['the same lead line on two different synths, one on each side'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S06 iZotope https://www.izotope.com/en/learn/9-tips-to-produce-an-edm-drop-that-hits-harder（读了原文）
+  status: assumption
+  notes: 相近的条目：P.stereo.doubled-wide-chorus；T.proc.double-tracked-guitars
+- id: P.stereo.haas-widening
+  name: Haas 延迟拓宽
+  what: 一侧延迟十几毫秒把单声道声源撑宽；单声道折叠会变薄，做完要查。
+  seen_in: {electronic: 0.4, pop: 0.4}
+  see_also: [P.stereo.wide]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 拓宽（配方 L20） 的 haas；之后跑 sp.py qc 看单声道折叠}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.stereo.wide（文字写法）；做完看 sp.py qc 的单声道折叠
+- id: P.stereo.chorus-diffusion
+  name: 合唱式扩散拓宽
+  what: 用很轻的立体声合唱把铺底扩散开，老式 dimension 效果的做法。
+  seen_in: {city-pop: 0.6, dream-pop: 0.6, synthwave: 0.7}
+  see_also: [T.proc.chorus-guitar, P.texture.modulation-fx]
+  suno: {text: [pads spread wide by a gentle stereo chorus], control: weak, evidence: 未验证, local_post: 拓宽（配方 L20） 的 chorus}
+  tension: 1
+  source: r15 调研：S15 Sound On Sound https://www.soundonsound.com/techniques/creating-sense-depth-your-mix（读了原文）
+  status: assumption
+  notes: 相近的条目：T.proc.chorus-guitar（吉他上的合唱）；P.texture.modulation-fx
+- id: P.stereo.lcr-hard-panning
+  name: 左中右硬摆位
+  what: 六十年代式摆法：鼓全在一边，吉他在另一边，人声在中间。
+  seen_in: {garage-rock: 0.4, jazz: 0.3, psych-rock: 0.6}
+  see_also: [P.era.1960s-analog, P.stereo.panned-percussion]
+  suno: {text: ['a hard-panned mix with drums on one side, guitar on the other and the voice in the center', a hard-panned mix with the voice in the center], control: weak, evidence: 未验证, local_post: 分轨后在 REAPER 里直接摆}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.era.1960s-analog；P.stereo.panned-percussion
+- id: P.dyn.hard-clipped-master
+  name: 总线硬削波
+  what: 母带总线硬削 1–2 dB，波形顶部是平的；rage 的响度来自这里。会碰到本工作区的真峰值线，只做另存版本。
+  seen_in: {hardstyle: 0.5, phonk: 0.6, trap: 0.4}
+  see_also: [P.texture.soft-clip, P.dyn.loud-dense]
+  suno: {text: ['a hard-clipped, flat-topped loud master'], control: weak, evidence: 未验证, local_post: 削波饱和（配方 L8）}
+  tension: 1
+  default_off: true
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法）
+  status: assumption
+  notes: 相近的条目：P.texture.soft-clip（软削波）；P.dyn.loud-dense
+- id: P.dyn.ott-multiband
+  name: 多段上行压缩
+  what: 三段压缩同时往上提小声、往下压大声，所有细节都被推到前面，高频嘶嘶地亮。
+  seen_in: {dubstep: 0.6, future-bass: 0.7, hyperpop: 0.6}
+  see_also: [P.dyn.loud-dense, P.dyn.compressed-close]
+  suno: {text: [hyper-compressed sound with every small detail pushed up loud and bright], control: weak, evidence: 未验证, local_post: 'REAPER ReaXcomp 三段，各段比率约 3:1 并补偿增益；ffmpeg 版：acrossover 分三段，每段 acompressor=mode=upward 后再 amix（未试听）'}
+  tension: 1
+  default_off: true
+  source: r15 调研：S18 Dazed https://www.dazeddigital.com/music/article/71515/1/the-music-trends-that-defined-2026-pop-rap-electronic（读了原文）
+  status: assumption
+  notes: 相近的条目：P.dyn.loud-dense；P.dyn.compressed-close
+- id: P.dyn.ducked-reverb
+  name: 被干声压下去的混响
+  what: 混响被干声侧链压低，句子唱的时候听不见，句子一停才涌上来。
+  seen_in: {k-pop: 0.5, pop: 0.6}
+  see_also: [P.dyn.sidechain-pump]
+  suno: {text: [reverb that stays out of the way while the voice sings and blooms in the gaps], control: weak, evidence: 未验证, local_post: 侧链闪避（配方 L11） 以人声干声为键控压混响返回轨}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.soft-reverb 类；P.dyn.sidechain-pump（底鼓触发）
+- id: P.dyn.vocal-keyed-ducking
+  name: 人声一唱伴奏让两分贝
+  what: 伴奏在人声出现时自动让约 2 dB。
+  seen_in: {hip-hop: 0.5, pop: 0.6}
+  see_also: [P.space.vocal-forward]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 侧链闪避（配方 L11）}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.space.vocal-forward（文字写法）
+- id: P.dyn.staged-drive
+  name: 三段式推失真
+  what: 808 或总线的失真分三步推：先饱和，再失真，最后削波，每步都少推一点。
+  seen_in: {electronic: 0.4, plugg: 0.4, trap: 0.4}
+  see_also: [T.proc.distorted-808]
+  suno: {text: [], control: none, evidence: 未验证, local_post: asoftclip=type=tanh → asoftclip=type=cubic → asoftclip=type=hard，每级 threshold 逐级降低}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法）
+  status: assumption
+  notes: 相近的条目：T.proc.distorted-808（文字写法）
+- id: P.tone.range-allocation
+  name: 每个主要声部占一个频段
+  what: 给人声、底鼓、贝斯、吉他各分一个频点，自己提 1–2 dB，别人在同一点减：例子是人声 6 kHz、底鼓 60 Hz、贝斯 120 Hz、吉他 1.5 kHz。别按基频分，基频都挤在 100–300 Hz。
+  seen_in: {electronic: 0.5, pop: 0.5}
+  see_also: [P.tone.separation]
+  suno: {text: [each part in its own frequency lane], control: weak, evidence: 未验证, local_post: 各分轨 anequalizer 在自己的频点 +1.5 dB，其余分轨同频点 −1 dB}
+  tension: 1
+  source: r15 调研：S38 Mastering.com（Rob Mayzes） https://mastering.com/?p=9218（读了原文）
+  status: assumption
+  notes: 相近的条目：P.tone.separation（“clarity and separation”，没有做法）
+- id: P.era.1960s-distant-drums
+  name: 六十年代：鼓在远处 / 1960s distant drums
+  what: 六十年代的录音里鼓摆得很靠后，没有门限混响，每一轨都过磁带。
+  seen_in: {garage-rock: 0.6, psych-rock: 0.5, soul: 0.5}
+  see_also: [P.era.1960s-analog]
+  suno: {text: [1960s recording with the drums set far back in the room], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：P.era.1960s-analog（没说鼓的位置）
+- id: P.era.1970s-dead-drums
+  name: 七十年代：又干又闷的鼓 / 1970s dead drums
+  what: 七十年代的鼓：近、干、压得很重，鼓皮贴了阻尼。
+  seen_in: {disco: 0.5, folk-rock: 0.4, funk: 0.6, soul: 0.5}
+  see_also: [P.era.1970s-tape]
+  suno: {text: ['dry, close, heavily compressed 1970s drums with damped heads'], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：P.era.1970s-tape（磁带暖）
+- id: P.era.1990s-digital-studio
+  name: 九十年代数字录音棚 / 1990s digital studio
+  what: 九十年代的数字录音：干净、亮，混响是数字的。本次没查到可引的来源，写法出自常识。
+  seen_in: {c-pop: 0.4, j-pop: 0.4, k-ballad: 0.4, new-jack-swing: 0.6}
+  see_also: [P.era.1990s-boom-bap, P.era.mid80s-studio]
+  suno: {text: [clean bright 1990s digital studio sound with glassy digital reverb], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.era.1990s-boom-bap（只有采样鼓一路）；P.era.mid80s-studio
+- id: P.era.2000s-brickwall-pop
+  name: 两千年代压满的流行摇滚 / 2000s brick-walled pop
+  what: 两千年代中期：响度压到顶，音高修得很齐。本次没查到可引的来源，写法出自常识。
+  seen_in: {alt-rock: 0.5, pop: 0.4, pop-punk: 0.7}
+  see_also: [P.dyn.loud-dense, P.era.late2000s-lofi]
+  suno: {text: ['mid-2000s pop-rock sound, loud and dense with tightly tuned vocals'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.dyn.loud-dense；P.era.late2000s-lofi
+- id: P.era.mid2010s-pop-drop
+  name: 2016 前后的 pop-drop
+  what: 2016 年被称为“pop-drop 之年”：副歌后接一段变调人声切片带的器乐段。
+  seen_in: {dance-pop-house: 0.7, future-bass: 0.5, pop: 0.5}
+  see_also: [P.era.2010s-indie, F.unit.post-chorus]
+  suno: {text: [2016-style pop production with a pitched vocal-chop drop after each chorus], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)（读了原文）
+  status: assumption
+  notes: 相近的条目：P.era.2010s-indie；F.unit.post-chorus
+- id: P.era.late90s-eurodance
+  name: 九十年代末 Eurodance
+  what: 2026 年搜索量涨 80% 的一路：亮钢琴短和弦、反拍低音、四拍底鼓。音色描述出自常识。
+  seen_in: {dance-pop-house: 0.5, electronic: 0.4, trance: 0.4}
+  see_also: [R.bass.offbeat-rolling, T.artic.piano-stabs]
+  suno: {text: [late-1990s Eurodance production with bright piano stabs and an offbeat bass, late-1990s Eurodance production], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S19 Splice https://splice.com/blog/edm-trends-music-producers-should-watch-in-2027/；K0 通用的编曲、配器、制作常识（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：R.bass.offbeat-rolling；T.artic.piano-stabs
+- id: P.era.french-touch-filter
+  name: 九十年代末滤波 house
+  what: French house：一段迪斯科循环在滤波里开合，侧链抽得很重。2026 年搜索量继续涨。
+  seen_in: {disco: 0.5, house: 0.7}
+  see_also: [T.proc.filtered-disco-strings, P.dyn.sidechain-pump]
+  suno: {text: ['late-1990s filter house, a disco loop opening and closing under heavy sidechain pumping'], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S19 Splice https://splice.com/blog/edm-trends-music-producers-should-watch-in-2027/；S20 MIDiA Research https://www.midiaresearch.com/blog/sounds-of-2026-midia-and-splice-name-afro-house-as-the-sound-of-the-year（读了原文）
+  status: assumption
+  notes: 相近的条目：T.proc.filtered-disco-strings；P.dyn.sidechain-pump
+- id: P.era.mid2020s-acoustic-drum-pop
+  name: 2025 前后的原声鼓流行
+  what: 2025 年 Hot 100 前十里 42% 用原声质感的鼓，连续第三年上升。写法是由这个统计推出来的。
+  seen_in: {pop: 0.6, singer-songwriter: 0.4}
+  see_also: [T.inst.live-drums, P.texture.organic]
+  suno: {text: [mid-2020s pop with a dry acoustic drum kit up front and few synths, 'dry, uncluttered mid-2020s pop production'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S21 Hit Songs Deconstructed https://www.hitsongsdeconstructed.com/hsd_wire/the-state-of-the-hot-100-top-10-2025-year-in-review/（读了原文）
+  status: assumption
+  notes: 相近的条目：T.inst.live-drums；P.texture.organic
+- id: P.era.mid2020s-idol-house
+  name: 2026 前后的偶像 house
+  what: 2026 年 K-pop 女团主打从“大 drop 的 EDM”换成 house：四拍底鼓、循环低音线、deep house 钢琴和弦，律动不断。
+  seen_in: {house: 0.4, k-pop: 0.7}
+  see_also: [R.kit.four-on-the-floor, F.whole.loop-ab, T.artic.piano-stabs]
+  suno: {text: [mid-2020s idol pop over a steady house beat with a looping bassline and deep-house piano chords, sleek mid-2020s idol house production], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S33 The Korea Times https://www.koreatimes.co.kr/entertainment/k-pop/20260209/how-house-music-is-reclaiming-its-place-in-k-pop；S36 The Korea Herald https://www.koreaherald.com/article/10725763（读了原文）
+  status: assumption
+  notes: 相近的条目：R.kit.four-on-the-floor；F.whole.loop-ab；T.artic.piano-stabs
+- id: P.texture.hyper-clean-plastic
+  name: 塑料感的超干净数字制作
+  what: PC Music 一路：一切都过分干净、过分亮，像塑料玩具。
+  seen_in: {hyperpop: 0.8, k-pop: 0.4}
+  see_also: [P.texture.radio-polish, P.era.1980s-glossy]
+  suno: {text: [glossy hyper-clean digital production with a plastic toy-like sheen], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：P.texture.radio-polish；P.era.1980s-glossy
+- id: P.edit.shrinking-reverb-rise
+  name: 混响房间缩小带出的上滑
+  what: 总线上挂一只混响，铺垫里把房间尺寸一路调小，尾巴的音高会跟着往上滑；像 riser，但没有加新声音。
+  seen_in: {electronic: 0.3, techno: 0.3}
+  see_also: [T.sfx.white-noise-riser, F.build.reverb-wash-to-dry]
+  suno: {text: [], control: none, evidence: 未验证, local_post: REAPER：总线发送到混响，给房间尺寸画由大到小的包络（铺垫 4–8 小节）。自带的 ReaVerbate 调小房间时尾巴会不会升调没试过；ffmpeg 没有对应的滤镜}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/（读了原文）
+  status: assumption
+  notes: 相近的条目：T.sfx.white-noise-riser；F.build.reverb-wash-to-dry（第一轮候选，混响越开越大）
+- id: P.edit.crash-delay-throw
+  name: 吊镲甩两拍延迟
+  what: 段落第一拍的吊镲送进延迟，回声持续两拍散掉，把落点拖长一点。
+  seen_in: {drum-and-bass: 0.4, dub: 0.4}
+  see_also: [T.artic.crash-downbeat, P.edit.vocal-delay-throw, P.space.dub-delay]
+  suno: {text: [the crash on each section downbeat echoing away for two beats], control: weak, evidence: 未验证, local_post: 单词甩延迟或混响（配方 L5）：只把那一击送进 aecho，延迟取 30000/bpm 毫秒（八分音符）。鼓只有一轨时同一拍的底鼓也会被带进去}
+  tension: 1
+  source: r15 调研：S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：T.artic.crash-downbeat、P.edit.vocal-delay-throw（第一轮候选）；P.space.dub-delay（军鼓上的）
+- id: P.dyn.ghost-sidechain-trigger
+  name: 听不见的侧链触发轨
+  what: 侧链的键控不用正在响的底鼓，而用一条剪短的底鼓 click（不送总线，只送侧链）：抽吸又紧又准，底鼓停了抽吸还能继续。
+  seen_in: {electronic: 0.6, house: 0.7, techno: 0.5}
+  see_also: [P.dyn.sidechain-pump, P.dyn.vocal-keyed-ducking]
+  suno: {text: [], control: none, evidence: 未验证, local_post: REAPER：复制 Kick 分轨，item 剪到 30–50 ms，关掉主发送，只发到低音轨 ReaComp 的辅助输入；ffmpeg 版用 侧链闪避（配方 L11），第二路换成这条 click}
+  tension: 1
+  source: r15 调研：S48 EDMProd https://www.edmprod.com/how-to-make-melodic-house/（读了原文）
+  status: assumption
+  notes: 相近的条目：P.dyn.sidechain-pump（文字写法）；P.dyn.vocal-keyed-ducking（第一轮候选）
+# upgrade end 2026-12-22 r15
+# upgrade begin 2026-12-22 r02
+- id: P.use.phone-speaker-mix
+  name: 给手机扬声器听的混音
+  what: 给手机扬声器听的混音
+  seen_in: {advertising: 0.4, k-pop: 0.4, pop: 0.4}
+  suno: {text: [a clean mix that translates on phone speakers], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/jersey-club.md、packs/viral-tiktok-reels.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: P.era.y2k-rnb
+  name: 2000 年前后的 R&B 制作
+  what: 2000 年前后的 R&B 制作
+  seen_in: {alt-rnb: 0.4, k-pop: 0.6, rnb-soul: 0.6}
+  suno: {text: [Y2K R&B production], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: P.era.1990s-rnb
+  name: 90 年代 R&B 的制作质感
+  what: 90 年代 R&B 的制作质感；库里 90 年代只有 boom bap
+  seen_in: {neo-soul: 0.4, new-jack-swing: 0.7, rnb-soul: 0.6}
+  suno: {text: [1990s R&B production], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW packs/heartbreak-emotional.json（rnb-slow-jam-01）；prompts/rnb-soul.md 另有 “90s Neo-Soul” 一节（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: P.space.nordic-jazz-space
+  name: 冷静、留白多、自然长混响的爵士录音
+  what: 冷静、留白多、自然长混响的爵士录音。来源写的是厂牌名，这里改成描述词
+  seen_in: {cool-jazz: 0.4, jazz: 0.4, nordic-folk: 0.4}
+  suno: {text: [a spacious Nordic jazz recording with long natural reverb], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/jazz-blues.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02
+# upgrade begin 2026-12-22 r12
+- id: P.space.dark-reverb-return
+  name: 暗的混响回送
+  what: 暗的混响回送
+  seen_in: {alt-rnb: 0.6, dream-pop: 0.4, trip-hop: 0.5}
+  suno: {text: ['dark, filtered vocal reverb'], control: weak, evidence: 未验证, local_post: 回送 600 Hz–6 kHz}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: P.space.instrumental-ducks-vocal
+  name: 伴奏给人声让位
+  what: 伴奏给人声让位
+  seen_in: {k-pop: 0.4, pop: 0.5}
+  suno: {text: [the band tucking under the vocal], control: weak, evidence: 未验证, local_post: 侧链或频谱让位：人声出来时伴奏在 2–5 kHz 让一让}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r12
+# upgrade begin 2026-12-22 r13
+- id: P.space.dry-close-drums
+  name: 干的近距离鼓
+  what: 干的近距离鼓；干鼓好检测击打、好叠采样，空间留给后期自己建
+  seen_in: {hip-hop: 0.5, funk: 0.5, pop: 0.4}
+  see_also: [P.space.close-miked, P.space.minimal-reverb]
+  suno: {text: ['dry close-miked drums, tight and right up front'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.space.close-miked（例子是钢琴）、P.space.minimal-reverb（全曲少混响，不专指鼓）
+- id: P.dyn.natural-drum-dynamics
+  name: 鼓不压
+  what: 鼓不压；瞬态留着，后期再塑形
+  seen_in: {indie-folk: 0.5, jazz: 0.8, soul: 0.4}
+  see_also: [P.dyn.light-compression]
+  suno: {text: [uncompressed natural drum dynamics], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.dyn.light-compression
+- id: P.dyn.parallel-drums
+  name: 并联压缩鼓
+  what: 并联压缩鼓；常见的鼓总线做法
+  seen_in: {k-pop: 0.4, pop: 0.6, rock: 0.6}
+  see_also: [P.dyn.punchy-compressed]
+  suno: {text: ['parallel-compressed drums, punchy but open'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.dyn.punchy-compressed
+- id: P.space.snare-plate-only
+  name: 只给军鼓的短板混响
+  what: 只给军鼓的短板混响；空间只放在一件乐器上，别的保持干
+  seen_in: {k-ballad: 0.4, pop: 0.4, soul: 0.5}
+  see_also: [T.proc.gated-reverb-drums, P.space.dub-delay]
+  suno: {text: [a short plate reverb on the snare only], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：T.proc.gated-reverb-drums、P.space.dub-delay（军鼓上的延时，不是混响）
+- id: P.texture.sample-reinforced-drums
+  name: 采样加固的真鼓
+  what: 采样加固的真鼓；现代摇滚、流行的标准做法
+  seen_in: {alt-rock: 0.6, metalcore: 0.8, pop: 0.5}
+  see_also: [T.proc.triggered-kick]
+  suno: {text: [live drums reinforced with samples], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：T.proc.triggered-kick
+- id: P.dyn.gated-tails
+  name: 门限收尾
+  what: 门限收尾；尾巴短，低频干净
+  seen_in: {metal: 0.6, metalcore: 0.6, rock: 0.4}
+  see_also: [T.proc.gated-reverb-drums]
+  suno: {text: [tight gated kick and tom tails], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：T.proc.gated-reverb-drums（不同）
+- id: P.stereo.centered-lead-wide-bed
+  name: 主奏居中、铺底拉宽
+  what: 主奏居中、铺底拉宽；声像分工明确
+  seen_in: {k-ballad: 0.5, pop: 0.7, synthwave: 0.5}
+  see_also: [P.stereo.wide]
+  suno: {text: [a centered lead over a wide stereo bed], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.stereo.wide
+- id: P.space.short-room-tail
+  name: 短房间尾巴
+  what: 短房间尾巴；介于干和湿之间
+  seen_in: {funk: 0.5, indie-folk: 0.5, rnb-soul: 0.4}
+  see_also: [P.space.dry-small, P.space.gentle-room]
+  suno: {text: [a short tight room tail], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.space.dry-small、P.space.gentle-room
+- id: P.tone.uncluttered-low-mids
+  name: 中低频不糊
+  what: 中低频不糊；Suno 常见问题是 200–400 Hz 堆积
+  seen_in: {k-pop: 0.5, pop: 0.5, rnb-soul: 0.4}
+  see_also: [P.tone.tight-low-end]
+  suno: {text: [uncluttered low mids], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.tone.tight-low-end
+# upgrade end 2026-12-22 r13
+# upgrade begin 2026-12-22 r18
+- id: P.edit.sped-up-nightcore
+  name: 加速版质感
+  what: 加速版质感；生成侧直接要；本机做法见 5.7
+  seen_in: {dance-pop-house: 0.4, hyperpop: 0.5}
+  see_also: [V.fx.pitch-shifted]
+  suno: {text: [a sped-up nightcore edit with pitched-up vocals], control: weak, evidence: 未验证}
+  tension: 1
+  default_off: true
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: 相近的条目：`V.fx.pitch-shifted`
+- id: P.stereo.binaural-headphone
+  name: 耳机双耳空间
+  what: 耳机双耳空间；本机做法见 4.1
+  seen_in: {ambient: 0.4, film-score: 0.3}
+  suno: {text: [binaural headphone mix with sounds placed around the head], control: weak, evidence: 未验证}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: ''
+- id: P.stereo.8d-rotation
+  name: 绕头旋转
+  what: 绕头旋转；同上；单声道兼容差，要标注
+  seen_in: {electronic: 0.2, lofi-hip-hop: 0.2}
+  suno: {text: ['8D audio, the lead slowly circling the head'], control: weak, evidence: 未验证}
+  tension: 1
+  default_off: true
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r18
+# upgrade begin 2026-12-22 r03
+- id: P.texture.digital-artifacts
+  name: 数字瑕疵质感
+  what: 位深降低、缓冲卡顿、编码糊的声音当装饰，不是坏文件
+  seen_in: {hyperpop: 0.5, witch-house: 0.3, art-pop: 0.2}
+  claims: {brightness: neutral}
+  suno: {text: [crunchy digital artifacts on the edges of the vocal], control: request, evidence: 社区无试听}
+  tension: 3
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 本地可做：crusher 类效果器和 sp.py moves 的 stutter
+- id: P.space.tape-delay
+  name: 磁带延时
+  what: 每次重复都更暗、音高微微飘，尾巴像在融化
+  seen_in: {dub: 0.7, psych-rock: 0.5, rockabilly: 0.3, trip-hop: 0.4}
+  claims: {brightness: dark, mid_vocal: gaps-only}
+  suno: {text: [warm tape delay repeats that darken as they fade], control: request, evidence: 社区无试听}
+  tension: 0
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 本地可做：fx_space 的延时，反馈里加低通和轻微抖动；相近的条目：P.space.dub-delay（反馈推到自激的打法）
+- id: P.space.front-row-club
+  name: 小俱乐部第一排
+  what: 早反射近而硬，人声前面能听见台下的空间，几乎没有长尾
+  seen_in: {jazz: 0.3, blues: 0.3, punk: 0.2}
+  claims: {brightness: neutral}
+  suno: {text: [the sound of a small club from the front row], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r03

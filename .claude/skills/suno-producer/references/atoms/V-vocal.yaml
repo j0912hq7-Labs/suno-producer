@@ -1,0 +1,3696 @@
+# V 人声原子（P1a 迁移，第 3 组，2026-11-21）。只迁 skill 里已有的内容，source 写 references/ 下的路径。
+# 坐标来自 creative/vocal-archetypes.md 的 8 维；18 个原型不是原子，原型名写在各坐标的 notes 里。
+# suno.text 只放能直接进 Style 的物理词；段落标签写在 suno.tag；要排除的写 exclude_hint。
+# ---------- timbre 音色 ----------
+- id: V.breath.long-arcs
+  name: 长气长线
+  what: 一口气唱很长的句子，线条连贯
+  seen_in: {folk-acoustic: 0.1, film-score: 0.1}
+  conflicts: [V.breath.short-bursts]
+  suno: {text: [long breath arcs, lines on long breath arcs], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.6
+  status: assumption
+  notes: 原型 A1、A2、G1；歌词侧要配长行
+- id: V.breath.short-bursts
+  name: 短句一口口送
+  what: 短句一口一口往外送，急
+  seen_in: {sea-shanties: 0.4}
+  suno: {text: [short phrase bursts, syncopated short phrases], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.6
+  status: assumption
+  notes: 原型 E1、E2、G2；歌词侧要配短行
+- id: V.breath.audible
+  name: 听得见换气
+  what: 换气声留在录音里，近、真实；这条管人声的换气，乐器的演奏杂音整体留不留见 P.texture.performance-noise
+  seen_in: {folk-acoustic: 0.4, lofi: 0.4}
+  see_also: [P.texture.performance-noise]
+  suno: {text: [audible breaths, close-mic breath on every line, breath detail], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.6；creative/descriptors-extra.md 2 close-mic breath；style-vocab/folk-acoustic.md PRODUCTION（breath detail）、lofi.md VOCALS（breathy exhale）
+  status: assumption
+  notes: 原型 I 族的默认听感
+- id: V.breath.hidden
+  name: 换气藏起来
+  what: 换气藏起来，线条无缝，像精修过
+  seen_in: {pop: 0.7}
+  suno: {text: [hidden breaths], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.6
+  status: assumption
+  notes: 原型 B、H 族的默认听感
+- id: V.breath.sustained
+  name: 长音撑满
+  what: 句尾长音撑满，开口元音拉长
+  seen_in: {mandopop-guofeng: 0.7, rnb-soul: 0.4, ambient-newage: 0.4, zouk: 0.4}
+  suno: {text: [sustained notes, long sustained vowels, sustained open vowels, holds the last word of each chorus line for a full bar], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.6；style-vocab/mandopop-guofeng.md、rnb-soul.md、ambient-newage.md VOCALS；creative/genre-pool.yaml zouk；r17 调研，社区说法（v6）
+  status: assumption
+  notes: 长音位落开口元音（PROMPT-SOP 铁律四可唱性）
+- id: V.breath.clipped-endings
+  name: 句尾利落收
+  what: 句尾收得短、利落
+  seen_in: {hip-hop: 0.4, mandarin-deadpan-minimal-trap: 0.7}
+  suno: {text: [clipped endings, clipped phrasing], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.6；style-vocab/hip-hop.md VOCALS
+  status: assumption
+  notes: 原型 D、F 族
+- id: V.breath.swells
+  name: 长音渐强渐弱
+  what: 同一个长音先弱、再强、再收（messa di voce）
+  seen_in: {classical-film-score: 0.4}
+  suno: {text: [swells on held notes], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.6
+  status: assumption
+- id: V.breath.gasping
+  name: 喘急
+  what: 喘一样的急促，恐惧或渴望；容易过火
+  seen_in: {}
+  suno: {text: [gasping urgency], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.6；乐理与声乐通识：急促、听得见的换气是表情化的发声手法，跟着恐惧、渴望这类情绪走，不专属哪个流派（seen_in 有意留空）
+  status: assumption
+- id: V.breath.long-gaps
+  name: 句间长停顿
+  what: 句与句之间留很长的空，人声少，留白多
+  seen_in: {ambient-newage: 0.7, pop-mandopop: 0.4}
+  suno: {text: [long pauses between lines, long silences between phrases], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/ambient-newage.md VOCALS；creative/descriptors-extra.md 1（忧伤路线一、孤独路线二）
+  status: assumption
+- id: V.breath.unplaced
+  name: 换气点不自然
+  what: 换气点落在意群中间，或者完全听不到换气
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听, lyric: 一行一口气，行尾就是换气点；flow 表“换气”栏写清在哪口气}
+  tension: 0
+  ai_default: V4
+  source: ai-defaults.md V4；flow/flow-design.md 3
+  status: assumption
+- id: V.delivery.belting
+  name: 大唱
+  what: 胸声推上去的大音量唱，副歌靠它撑开
+  seen_in: {pop: 0.7, rnb-soul: 0.7, rock: 0.7, kpop-jpop: 0.7, gospel-worship: 0.7, mandopop-guofeng: 0.4, dance-pop-house: 0.4, mandarin-deadpan-minimal-trap: 0.7}
+  see_also: [V.phonation.belt-shouty, V.phonation.belt-edge]
+  suno: {text: [belted chorus, powerful belting, high belted female vocals], tag: '[Chorus - belted]', control: strong, evidence: 官方}
+  tension: 0
+  source: vocal-tags.md 五层词与官方词汇表 belt；_common.md 人声；style-vocab/pop.md、rnb-soul.md、rock.md、kpop-jpop.md、mandopop-guofeng.md VOCALS；r17 调研
+  status: assumption
+  notes: 互相矛盾的人声词（whispered 加 belt）会把人声弄糊，拆到不同段落；“只在末遍副歌大唱”写进那一段的标签；更细的两条：喊型 V.phonation.belt-shouty、亮尖型 V.phonation.belt-edge
+- id: V.delivery.crooning
+  name: 低吟
+  what: 贴麦、松、圆的低声吟唱，字和字连着
+  seen_in: {jazz: 0.9, rnb-soul: 0.4, sophisti-pop: 0.7, tropicalia: 0.4}
+  suno: {text: [crooning, warm crooner male vocal, smooth crooning], control: strong, evidence: 官方}
+  tension: 0
+  source: vocal-tags.md 五层词与官方词汇表 crooning；style-vocab/jazz.md、rnb-soul.md VOCALS；creative/genre-pool.yaml sophisti-pop
+  status: assumption
+- id: V.delivery.legato
+  name: 连音唱
+  what: 字和字连成一条线，不断开
+  seen_in: {latin-afrobeats: 0.4, jazz: 0.4, mandopop-guofeng: 0.4, bossa-nova: 0.7}
+  conflicts: [V.delivery.staccato]
+  suno: {text: [gentle legato phrasing, restrained legato], control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/latin-afrobeats.md、jazz.md（v6 写法 gentle legato phrasing）、mandopop-guofeng.md VOCALS
+  status: assumption
+- id: V.delivery.staccato
+  name: 一字一顿
+  what: 每个字短促、分开，有打击感
+  seen_in: {hip-hop: 0.4}
+  suno: {text: [staccato delivery, punchy diction], tag: '[Verse 2 - staccato]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词与说唱演绎词
+  status: assumption
+- id: V.delivery.spoken-word
+  name: 念白
+  what: 不唱，直接念出来
+  seen_in: {hip-hop: 0.4, jazz: 0.4, ambient-newage: 0.4, classical-film-score: 0.1, mandarin-deadpan-minimal-trap: 0.9}
+  suno: {text: [spoken word, soft spoken-word female voice], tag: '[Spoken Word]', control: request, evidence: 社区无试听, exclude_hint: spoken word}
+  tension: 1
+  source: vocal-tags.md 五层词与说唱演绎词；_common.md 人声；style-vocab/hip-hop.md、jazz.md、ambient-newage.md、classical-film-score.md VOCALS
+  status: assumption
+  notes: 只有一段念白时写进那一段的标签（[Intro - spoken]），不写进 Style
+- id: V.delivery.sprechgesang
+  name: 半说半唱
+  what: 有音高但不稳定，介于说和唱之间
+  seen_in: {mandopop-guofeng: 0.4, country: 0.4, ambient-newage: 0.4, dongbei-shaman-orchestral-trap: 0.4, kr-rnb-trap-jersey-club: 0.4}
+  suno: {text: ['half-spoken, half-sung delivery', talk-singing, half-sung lines], control: request, evidence: 社区无试听}
+  tension: 1
+  source: 设计稿 3.4 V 示例；style-vocab/mandopop-guofeng.md（sprechgesang）、country.md（talk-singing）、ambient-newage.md（half-sung lines）VOCALS
+  status: assumption
+- id: V.delivery.deadpan
+  name: 冷淡单调
+  what: 几乎不带情绪起伏，音高平、语气冷
+  seen_in: {mandarin-deadpan-minimal-trap: 0.9, post-punk: 0.7, pop: 0.4, hip-hop: 0.4, rock: 0.4, darkwave: 0.6}
+  suno: {text: [deadpan vocal, detached deadpan baritone, low monotone delivery, detached monotone vocals], tag: '[Bridge - low monotone]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/pop.md、rock.md（monotone、detached vocal delivery）、hip-hop.md（deadpan flow、monotone delivery）VOCALS；vocal-tags.md 说唱演绎词；creative/vocal-archetypes.md D 族；AW rock.md（社区说法）
+  status: assumption
+  notes: deadpan 是模板 mandarin-deadpan-minimal-trap 用过的词，不是 vocal-archetypes 的坐标值
+- id: V.delivery.restrained
+  name: 克制
+  what: 收着唱，不推不炫，情绪靠留白
+  seen_in: {jazz: 0.7, sophisti-pop: 0.7, mandopop-guofeng: 0.4, latin-afrobeats: 0.4, pop-mandopop: 0.9}
+  suno: {text: [restrained vocal phrasing, understated delivery, low and controlled in the verses], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/jazz.md、mandopop-guofeng.md、hip-hop.md VOCALS；latin-afrobeats.md MOOD（emotional restraint）；creative/genre-pool.yaml sophisti-pop
+  status: assumption
+- id: V.delivery.chanting
+  name: 念诵
+  what: 用少数几个音反复念诵，像仪式或号子
+  seen_in: {classical-film-score: 0.7, latin-afrobeats: 0.4, chant: 0.9, dongbei-shaman-orchestral-trap: 0.4, dark-edm-cover-remix: 0.4}
+  suno: {text: [chanting, low male chants, tribal chants], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；_common.md 人声；style-vocab/classical-film-score.md、latin-afrobeats.md VOCALS
+  status: assumption
+- id: V.delivery.plainchant
+  name: 素歌式齐诵
+  what: 单旋律、无伴奏感的拉丁式齐诵，长线、平稳
+  seen_in: {classical-film-score: 0.7, chant: 0.9, dark-edm-cover-remix: 0.4}
+  suno: {text: [gregorian chant, latin chanting], control: request, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/classical-film-score.md VOCALS
+  status: assumption
+- id: V.delivery.operatic
+  name: 美声
+  what: 古典美声的发声与投射，颤音宽、共鸣大
+  seen_in: {classical-film-score: 0.7, metal: 0.7, mandopop-guofeng: 0.4, trap-classical-jersey-club-rap: 0.4}
+  suno: {text: [operatic soprano, operatic female vocals, classical tenor], control: request, evidence: 社区无试听, exclude_hint: operatic vocals}
+  tension: 1
+  source: style-vocab/classical-film-score.md、metal.md、mandopop-guofeng.md VOCALS；creative/vocal-archetypes.md B2、G1 失败模式
+  status: assumption
+  notes: 不想要时 Exclude 写 operatic vocals（vocal-archetypes 标 †，没测过）
+- id: V.delivery.xiqiang
+  name: 戏腔
+  what: 戏曲旦角式的高亢唱腔，咬字带韵白
+  seen_in: {mandopop-guofeng: 0.9, guofeng: 0.9}
+  suno: {text: [traditional opera vocal, Chinese opera vocal, Beijing opera style], tag: '[Chorus - traditional opera vocal]', control: request, evidence: 社区无试听}
+  tension: 2
+  source: vocal-tags.md 华语；style-vocab/mandopop-guofeng.md VOCALS 与使用要点
+  status: assumption
+  notes: 只放副歌，全曲戏腔会变成尖叫【社区，第三方平台手册】；剧种名时灵时不灵；layered female chorus 可以给戏腔加厚
+- id: V.delivery.torch
+  name: 火炬曲唱法
+  what: 成熟、慢、带伤感的夜总会式抒情唱法
+  seen_in: {jazz: 0.9}
+  suno: {text: [torch song delivery, torch vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/jazz.md VOCALS；vocal-tags.md 修法阶梯（人声太年轻时把 pop 换成 torch song）
+  status: assumption
+- id: V.delivery.scat
+  name: 拟声即兴
+  what: 用无意义音节模仿乐器即兴
+  seen_in: {jazz: 0.9, bebop: 0.9}
+  suno: {text: [scat singing, scatting], control: strong, evidence: 官方}
+  tension: 1
+  source: vocal-tags.md 官方词汇表 scat；_common.md 人声；style-vocab/jazz.md VOCALS
+  status: assumption
+  notes: PROMPT-SOP 铁律四只把爵士 scat 当作可用的拟声；音节由模型出，歌词里不写拟声
+- id: V.delivery.vocalese
+  name: 给器乐填词唱
+  what: 按器乐独奏的旋律填词来唱，字多、跟乐句走
+  seen_in: {jazz: 0.7}
+  suno: {text: [vocalese], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/jazz.md VOCALS
+  status: assumption
+- id: V.delivery.yodel
+  name: 约德尔
+  what: 真假声快速来回翻的高山唱法
+  seen_in: {country: 0.4}
+  suno: {text: [yodeling], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: vocal-tags.md 不稳定的词；_common.md 人声；style-vocab/country.md VOCALS
+  status: assumption
+  notes: vocal-tags：基本出不来
+- id: V.delivery.humming
+  name: 哼唱主旋律
+  what: 主唱不唱词，只哼旋律
+  seen_in: {kids-jingle-ad: 0.7, ambient-newage: 0.4, jazz: 0.4, lullaby: 0.9}
+  suno: {text: [gentle humming, warm hummed female vocals, wordless humming], control: request, evidence: 社区无试听, exclude_hint: humming}
+  tension: 1
+  source: _common.md 人声 humming；style-vocab/kids-jingle-ad.md、ambient-newage.md、jazz.md VOCALS；exclude-catalog.md（开头有哼唱）
+  status: assumption
+  notes: 歌词里不写 mm、la la 凑字（铁律四）；哼唱由 Style 和标签要
+- id: V.delivery.wordless-vocalise
+  name: 无词长线
+  what: 一个人声只唱元音的长线，当一件乐器
+  seen_in: {classical-film-score: 0.7, ambient-newage: 0.7, kids-jingle-ad: 0.1}
+  suno: {text: [ethereal female vocalise, one far-off soprano without words, wordless female vocal], control: request, evidence: 社区无试听, exclude_hint: sung lyrics}
+  tension: 1
+  source: style-vocab/classical-film-score.md、ambient-newage.md、kids-jingle-ad.md VOCALS；exclude-catalog.md 规则 2（要无词时排除 sung lyrics，不排除 vocals）
+  status: assumption
+  notes: ethereal 不稳定（vocal-tags），优先写 distant solo voice、wordless
+- id: V.delivery.sneer
+  name: 讥诮
+  what: 带鼻音、往外啐的挑衅唱法
+  seen_in: {punk: 0.9, rock: 0.7}
+  suno: {text: [snotty punk vocal, sneering, snarling], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/rock.md VOCALS
+  status: assumption
+- id: V.delivery.shouted
+  name: 喊唱
+  what: 不求音高的喊，短促有力
+  seen_in: {rock: 0.7, metal: 0.7, punk: 0.9, kpop-jpop: 0.4, mandarin-deadpan-minimal-trap: 0.4, tropicalia: 0.4}
+  suno: {text: [], tag: '[Hook - shouted]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 1
+  source: vocal-tags.md 说唱演绎词（喊不写进 Style，会整首喊）；style-vocab/rock.md、metal.md、kpop-jpop.md VOCALS；flow/flow-design.md 4（全大写偏向喊）
+  status: assumption
+  notes: 只走段落标签 [Shout]、[Hook - shouted]（标签通道，control 记 none 是因为 Style 文字不能用）；全大写只用一行；Style 里写 shouted vocals 会整首喊
+- id: V.delivery.clear-diction
+  name: 咬字清楚
+  what: 每个字的声母韵母都送到，字正腔圆
+  seen_in: {mandopop-guofeng: 0.7, hip-hop: 0.4, schlager: 0.7, pop-mandopop: 0.9, pop-rap-edm-switch: 0.4}
+  suno: {text: [clear diction, 'standard Mandarin, crisp diction', 'clear Mandarin articulation, forward placement'], control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词、修法阶梯“咬字糊”与华语；style-vocab/mandopop-guofeng.md（字正腔圆）、hip-hop.md（clear enunciation）VOCALS；creative/genre-pool.yaml schlager
+  status: assumption
+  notes: 咬字糊时先写 clear diction，再缩短歌词行，一段只用一种语言
+- id: V.delivery.drawl
+  name: 拖腔口音
+  what: 元音拉长、往下拖的南方口音唱法
+  seen_in: {country: 0.9}
+  suno: {text: [southern drawl, worn baritone with a light drawl, light southern female vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/country.md VOCALS
+  status: assumption
+  notes: 口音类；vocal-archetypes 第 6 节不把口音当轴（容易成模仿），只在要这个身份时用
+- id: V.delivery.high-lonesome
+  name: 高而孤的山歌腔
+  what: 偏高、发紧、带鼻音的男高音领唱，和声也在高处
+  seen_in: {bluegrass: 0.9, country: 0.7, gospel-worship: 0.4}
+  suno: {text: [high lonesome tenor, high lonesome harmony vocals, high lonesome four-part harmony], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/country.md、gospel-worship.md VOCALS；AW country.md（社区说法）
+  status: assumption
+- id: V.delivery.uniform-intensity
+  name: 全程同一强度
+  what: 每句力度、咬字一样，没有气声，也没有自由速度
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: V2
+  source: ai-defaults.md V2
+  status: assumption
+  notes: 拉开手段是段落提示写唱法变化（whisper、belt、spoken），一段一种
+- id: V.era.tape-saturated-vocal
+  name: 过磁带的人声
+  what: 人声过磁带后的饱和：暖、略压缩；这条只管人声，整体过磁带见 P.texture.tape-saturation
+  seen_in: {soul: 0.4, lofi: 0.4}
+  see_also: [P.texture.tape-saturation]
+  suno: {text: [tape-saturated vocal, tape grain on the vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.9；creative/descriptors-extra.md 3 tape grain
+  status: assumption
+- id: V.era.vintage-mic
+  name: 老式话筒唱法
+  what: 照老录音的话筒距离和唱法录，中频突出、离得稍远
+  seen_in: {jazz: 0.7, bebop: 0.7}
+  suno: {text: [vintage mic techniques, 1950s vocal recording], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/jazz.md PRODUCTION（vintage mic techniques）与 VOCALS（older wiki 1920s–1950s jazz with female vocals performs well）
+  status: assumption
+- id: V.era.80s-pop-vocal
+  name: 80 年代流行人声
+  what: 80 年代流行的人声：亮、带门限混响和合唱效果；这条只管人声，整体混音的 80 年代光亮见 P.era.1980s-glossy
+  seen_in: {electronic: 0.4, synthwave: 0.7, city-pop: 0.4}
+  see_also: [P.era.1980s-glossy]
+  suno: {text: [80s pop vocals], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/electronic.md VOCALS
+  status: assumption
+  notes: 写具体年代比 vintage、retro 准（vocal-archetypes 1.9）
+- id: V.era.raw-room-take
+  name: 房间里直接录
+  what: 在房间里直接录的原始感，不精修
+  seen_in: {folk-acoustic: 0.4, sea-shanties: 0.7}
+  suno: {text: [raw room recording], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.9
+  status: assumption
+- id: V.flow.rap-vocal
+  name: 这一段是说唱
+  what: 人声改成说唱念词，节奏由字的密度和重音决定
+  seen_in: {hip-hop: 0.9, kpop-jpop: 0.4, mandopop-guofeng: 0.4, kr-rap-jersey-club-dj-remix: 0.9, dongbei-shaman-orchestral-trap: 0.9, mandarin-deadpan-minimal-trap: 0.4, pop-rap-edm-switch: 0.7}
+  suno: {text: [rap vocal, gritty Mandarin male baritone rap vocal], tag: '[Rap Verse]', control: strong, evidence: 官方}
+  tension: 0
+  source: vocal-tags.md 说唱演绎词与官方词汇表 rapping；flow/rap-flow.md 8；style-vocab/hip-hop.md、kpop-jpop.md、mandopop-guofeng.md VOCALS
+  status: assumption
+  notes: 只在用户要求或曲风适用时加说唱段（铁律二）；不写演唱语言会默认英语人声（hip-hop.md）
+- id: V.flow.talk-rap
+  name: 像说话的说唱
+  what: 说唱贴近说话的语气和速度，不炫技
+  seen_in: {hip-hop: 0.7, jazz: 0.4, mandarin-deadpan-minimal-trap: 0.9, trap-classical-jersey-club-rap: 0.7}
+  suno: {text: [talk-rap delivery, conversational flow, dry low talk-rap voice], tag: '[Verse 1 - talk-rap]', control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词与说唱演绎词；flow/rap-flow.md 8；style-vocab/hip-hop.md、jazz.md VOCALS
+  status: assumption
+- id: V.flow.triplet
+  name: 三连音 flow
+  what: 说唱每拍三个音节
+  seen_in: {hip-hop: 0.9, trap: 0.9}
+  see_also: [V.flow.triplet-mixed]
+  suno: {text: [triplet flow, triplet-flow rap], tag: '[Verse 2 - triplet flow]', control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词与说唱演绎词；flow/rap-flow.md 8；设计稿 3.4 V 示例；style-vocab/hip-hop.md VOCALS；r17 调研
+  status: assumption
+  notes: 整首都是三连音时进 Style，否则只进那一段的标签；三种用法：只切一两小节、整句、整段（未核实）
+- id: V.flow.double-time
+  name: 倍速
+  what: 音节密度翻倍，一拍塞进两倍的字
+  seen_in: {hip-hop: 0.7, kr-rap-jersey-club-dj-remix: 0.7}
+  suno: {text: [], tag: '[Verse 3 - double-time]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 1
+  source: vocal-tags.md 说唱演绎词；flow/rap-flow.md 8；style-vocab/hip-hop.md VOCALS（double-time flow、fast flow、rapid-fire flow）
+  status: assumption
+  notes: 不写进 Style：整首倍速会被读成更快的 BPM；只走段落标签
+- id: V.flow.half-sung
+  name: 半唱说唱
+  what: 说唱带音高，介于唱和念之间
+  seen_in: {hip-hop: 0.7, emo-rap: 0.9, kpop-jpop: 0.4, latin-afrobeats: 0.4, lofi: 0.4, kr-rap-jersey-club-dj-remix: 0.7, kr-rnb-trap-jersey-club: 0.9}
+  suno: {text: [half-sung melodic rap, melodic rapping, auto-tuned singing-rap hybrid], tag: '[Hook - half-sung]', control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 说唱演绎词；flow/rap-flow.md 7–8；style-vocab/hip-hop.md、kpop-jpop.md、latin-afrobeats.md、lofi.md VOCALS；R genre-rap-rock-and-heavy
+  status: assumption
+  notes: 半唱 hook 有音高，中文倒字立刻适用，作为生成后的听项；旋律说唱先定说到哪个词变成长音、落哪个元音
+- id: V.flow.laid-back
+  name: 拍后松弛 flow
+  what: 说唱压在拍子后面，放松
+  seen_in: {hip-hop: 0.7, lofi: 0.7, latin-afrobeats: 0.4, jazz: 0.4}
+  suno: {text: ['laid-back, behind-the-beat flow', laid-back flow, smooth rap], tag: '[Verse 1 - laid-back]', control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 说唱演绎词；style-vocab/hip-hop.md、lofi.md、latin-afrobeats.md、jazz.md VOCALS
+  status: assumption
+- id: V.flow.on-top
+  name: 压在拍前的急 flow
+  what: 说唱顶在拍子前面，紧、急
+  seen_in: {hip-hop: 0.4, drill: 0.4, kr-rap-jersey-club-dj-remix: 0.4, trap-classical-jersey-club-rap: 0.4}
+  suno: {text: ['urgent, on-top-of-the-beat delivery'], tag: '[Verse 2 - urgent]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 说唱演绎词；style-vocab/hip-hop.md VOCALS（more urgent in the hook）
+  status: assumption
+- id: V.flow.aggressive
+  name: 攻击性 flow
+  what: 重音砸得很重、音量大的说唱
+  seen_in: {hip-hop: 0.7, drill: 0.7, kpop-jpop: 0.4}
+  suno: {text: [aggressive rap, aggressive delivery], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/hip-hop.md、kpop-jpop.md VOCALS
+  status: assumption
+- id: V.flow.mumble
+  name: 含混 flow
+  what: 字咬得含糊、拖、滑，音色比字重要
+  seen_in: {trap: 0.7, hip-hop: 0.4, rock: 0.1}
+  conflicts: [V.delivery.clear-diction]
+  suno: {text: [mumble rap, slurred delivery, mumbled vocals], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/hip-hop.md、rock.md VOCALS
+  status: assumption
+  notes: 可懂度选了“只要好听”时才用（rap-flow.md 1）
+- id: V.flow.storytelling
+  name: 讲故事的 flow
+  what: 说唱先保证字听得懂，节奏让给内容
+  seen_in: {hip-hop: 0.7, boom-bap: 0.9, jazz: 0.4}
+  suno: {text: [storytelling flow, lyric-focused rap, poetic delivery], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/hip-hop.md（storytelling pace、'telling a story rather than bragging'）、jazz.md（poetic delivery）VOCALS；flow/rap-flow.md 1
+  status: assumption
+- id: V.flow.toasting
+  name: 骑在律动上的念喊
+  what: 有节奏的念白骑在伴奏律动上，一边念一边招呼
+  seen_in: {ska: 0.7, dancehall: 0.9, zydeco: 0.4}
+  suno: {text: [rhythmic toasting over the groove], control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml ska（toasting）、zydeco（念唱般骑在律动上）
+  status: assumption
+- id: V.flow.sparse-syllables
+  name: 疏音节、可懂优先
+  what: 一小节约 8–10 个音节、2 处韵，字留给内容，第一遍就听得懂
+  params: {syllables_per_bar: [8, 10], rhymes_per_bar: [1, 2]}
+  seen_in: {boom-bap: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 每行字数按小节算；叙事型中文说唱每小节两处韵}
+  tension: 0
+  source: flow/rap-flow.md 1（三个数）
+  status: assumption
+  notes: 三个数（音节密度、韵密度、可懂度）互相制约，要写进 brief 的音步和 flow 表
+- id: V.flow.dense-syllables
+  name: 密音节、密韵
+  what: 一小节 14–16 个音节，韵也密，可懂度主动让出去
+  params: {syllables_per_bar: [14, 16], rhymes_per_bar: [3, 5]}
+  seen_in: {hip-hop: 0.4, kr-rap-jersey-club-dj-remix: 0.7, pop-rap-edm-switch: 0.7}
+  conflicts: [V.flow.sparse-syllables]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 先用无意义音节对着拍子打出格子再填词（只在草稿里，不进歌词）}
+  tension: 1
+  source: flow/rap-flow.md 1
+  status: assumption
+  notes: 中文同音字多、快念时声调被削平，可懂度比英文更吃紧
+- id: V.flow.rhyme-count-ramp
+  name: 韵数段内递增
+  what: 每小节的押韵音节数在一段里越来越多（如 2,2,3,3,4,5）
+  seen_in: {hip-hop: 0.7, boom-bap: 0.7, trap: 0.4, drill: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: flow 表“韵数串”栏写出这串数}
+  tension: 1
+  source: flow/rap-flow.md 2
+  status: assumption
+  notes: 韵数串从头到尾一样，写的是练习不是歌
+- id: V.flow.rhyme-count-switch
+  name: 段落交界换韵密度
+  what: 段落交界处突然变密或变疏，或跟着鼓的加花加倍，让变化本身成为段落信号
+  seen_in: {hip-hop: 0.7, trap: 0.7, drill: 0.4, pop-rap-edm-switch: 0.4, kr-rap-jersey-club-dj-remix: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: flow 表“韵数串”栏在交界处写出跳变}
+  tension: 1
+  source: flow/rap-flow.md 2
+  status: assumption
+- id: V.flow.link-by-rhyme
+  name: 按韵连接韵块
+  what: 两个韵块节奏不同也行，只要押韵的音节够强：块首一个、块尾两个押上
+  seen_in: {hip-hop: 0.7, boom-bap: 0.7, trap: 0.7, dancehall: 0.4, reggaeton: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 一块里至少一处韵母完全相同撑住}
+  tension: 0
+  source: flow/rap-flow.md 3
+  status: assumption
+- id: V.flow.link-by-rhythm
+  name: 按节奏连接韵块
+  what: 韵只是勉强相近，但两块的音节数和重音位置完全一样，耳朵照样听成一对
+  seen_in: {hip-hop: 0.7, trap: 0.7, drill: 0.4, mandarin-deadpan-minimal-trap: 0.4, kpop-jpop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 两块字数、重音位置对齐}
+  tension: 1
+  source: flow/rap-flow.md 3
+  status: assumption
+  notes: 中文双押的候选太少时，用它代替硬押
+- id: V.flow.link-by-partial
+  name: 零散同韵字挂靠
+  what: 零散的同韵字挂在已有的韵块上，自己不成完整的韵
+  seen_in: {hip-hop: 0.7, boom-bap: 0.7, trap: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rap-flow.md 3
+  status: assumption
+  notes: 提高韵密度最便宜的办法
+- id: V.flow.rest-split
+  name: 分段休止
+  what: 在 16 小节的第 8 或 9 小节放一次休止，分开内容或换韵式
+  seen_in: {hip-hop: 0.7, boom-bap: 0.7, trap: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 用换行和标点表现，不写“（停）”}
+  tension: 0
+  source: flow/rap-flow.md 5
+  status: assumption
+- id: V.flow.rest-gap-beat
+  name: 空一拍
+  what: 一小节里空出一拍，比一直塞满更抓耳
+  seen_in: {hip-hop: 0.7, trap: 0.7, drill: 0.4, dancehall: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: flow/rap-flow.md 5
+  status: assumption
+- id: V.flow.rest-after-punchline
+  name: 重句后休止
+  what: 最重要的一句之后，下一小节第 1 拍休止，让听众消化；或 1 拍休止隔开对句、第二行放重句
+  seen_in: {hip-hop: 0.7, boom-bap: 0.7, drill: 0.4, trap: 0.4, mandarin-deadpan-minimal-trap: 0.9}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: flow/rap-flow.md 5
+  status: assumption
+- id: V.flow.rest-three-beats
+  name: 三拍休止一字
+  what: 连续三拍休止，只在第 4 拍说一个词，带唱歌谣的感觉
+  seen_in: {trap: 0.4, mandarin-deadpan-minimal-trap: 0.4, hip-hop: 0.1, kids-jingle-ad: 0.1}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: flow/rap-flow.md 5
+  status: assumption
+- id: V.fx.autotune-hard
+  name: 明显修音
+  what: 修音开到听得出来，人声带机械的跳音，当效果用
+  seen_in: {hip-hop: 0.9, trap: 0.9, latin-afrobeats: 0.7, rnb-soul: 0.4, rai: 0.7, shaabi: 0.7, pop: 0.4, mandarin-deadpan-minimal-trap: 0.9, hyperpop: 0.9, corridos-tumbados: 0.5}
+  see_also: [V.fx.light-pitch-correction]
+  suno: {text: [auto-tuned vocals, auto-tuned melodic hooks, auto-tuned vocals as instrument, autotune as a melodic instrument], control: strong, evidence: 社区无试听, exclude_hint: autotune}
+  tension: 0
+  source: vocal-tags.md 五层词；_common.md 人声处理；style-vocab/hip-hop.md、latin-afrobeats.md、rnb-soul.md、pop.md VOCALS；creative/genre-pool.yaml rai、shaabi（mahraganat）；r17 调研；AW k-pop.md（社区说法）
+  status: assumption
+  notes: 不要修音时 Exclude autotune（vocal-archetypes 第 4 节；要 vocoder 质感的歌不排）；两种听感要分清：台阶式的机器人声（音高一级一级跳）和旋律说唱里的颤动。不要自动修音时 autotune 进 Exclude、Style 写 natural unprocessed vocal
+- id: V.fx.vocoder
+  name: 声码器
+  what: 人声经过声码器，变成机器人似的和声音色
+  seen_in: {electronic: 0.7, space-disco: 0.9, pop: 0.7}
+  see_also: [V.fx.talkbox]
+  suno: {text: [vocoded passages, vocoder vocal accents, robotic vocoder vocals, vocoder], control: strong, evidence: 社区无试听, exclude_hint: vocoder}
+  tension: 1
+  source: vocal-tags.md 五层词；_common.md 人声处理；style-vocab/electronic.md、pop.md VOCALS；creative/genre-pool.yaml space-disco；style-vocab/pop.md L43、L84；creative/genre-pool.yaml space-disco；exclude-catalog.md；r17 调研
+  status: assumption
+  notes: P1a 查重：合并了 T.gear.vocoder（同一个决定，另一维也写过）；和 talkbox 不是一回事，见 V.fx.talkbox
+- id: V.fx.telephone
+  name: 电话人声
+  what: 人声只留中频，像隔着电话或旧收音机
+  seen_in: {hip-hop: 0.4, alt-rock: 0.4, trip-hop: 0.4, lofi: 0.4, pop: 0.4, electronic: 0.1}
+  suno: {text: [a telephone-filtered vocal, telephone filter], control: request, evidence: 社区无试听, local_post: REAPER 里对人声分轨做带通即可}
+  tension: 2
+  source: vocal-tags.md 五层词；_common.md 人声处理；设计稿 3.4 V 示例
+  status: assumption
+  notes: 常放在一段（主歌或桥段）做对比，lyric-craft 3.6 把它列为 B 档新鲜点之一
+- id: V.fx.filtered
+  name: 扫频滤波人声
+  what: 人声被滤波器扫过，时闷时亮
+  seen_in: {electronic: 0.7, house: 0.7}
+  suno: {text: [filtered vocal phrases, filtered vocals], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/electronic.md VOCALS
+  status: assumption
+- id: V.fx.distorted
+  name: 失真人声
+  what: 人声推进过载，带破碎的毛边
+  seen_in: {industrial: 0.7, hyperpop: 0.7, metal: 0.4, rock: 0.4, garage-rock: 0.4, phonk: 0.4}
+  suno: {text: [distorted vocals], control: request, evidence: 社区无试听, exclude_hint: distorted vocals}
+  tension: 2
+  source: _common.md 人声处理 distorted；exclude-catalog.md unwanted vocal processing
+  status: assumption
+  notes: 不想要时（沙哑失控成失真）Exclude distorted vocals
+- id: V.fx.pitch-shifted
+  name: 移调人声
+  what: 人声被整体升高或降低，音色跟着变
+  seen_in: {electronic: 0.7, rnb-soul: 0.4, hyperpop: 0.8}
+  suno: {text: [pitch-shifted vocals, pitch-shifted ad-libs], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/electronic.md、rnb-soul.md VOCALS；AW k-pop.md（社区说法）
+  status: assumption
+- id: V.fx.screwed
+  name: 降调放慢人声
+  what: 人声降调、放慢，切碎重复，浑、拖、发暗
+  seen_in: {phonk: 0.7, memphis-rap: 0.7, witch-house: 0.9, hip-hop: 0.4}
+  suno: {text: [chopped and screwed vocal samples], control: request, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/hip-hop.md VOCALS（chopped & screwed、chopped vocal stabs）；creative/genre-pool.yaml witch-house
+  status: assumption
+- id: V.fx.formant-shift
+  name: 共振峰偏移
+  what: 改变共振峰，人声像换了一副喉咙
+  seen_in: {dubstep: 0.7}
+  suno: {text: [formant-shifted vocals], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/electronic.md PRODUCTION（formant shifting）
+  status: assumption
+- id: V.fx.glitch
+  name: 故障人声
+  what: 人声被切碎、卡顿、重复，像数字故障；这条只管人声，整体制作的故障质感见 P.texture.glitch
+  seen_in: {electronic: 0.4}
+  see_also: [P.texture.glitch]
+  suno: {text: [glitchy vocals], control: request, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/electronic.md VOCALS
+  status: assumption
+- id: V.fx.reverb-drenched
+  name: 人声泡在混响里
+  what: 人声带很长的混响，远、糊、梦；这条只管人声，全曲都泡在混响里见 P.space.reverb-drenched
+  seen_in: {electronic: 0.7, trance: 0.7, dream-pop: 0.7, schlager: 0.7, rnb-soul: 0.4, hip-hop: 0.4, witch-house: 0.7}
+  see_also: [P.space.reverb-drenched]
+  suno: {text: [reverb-drenched vocals, reverb-heavy vocals, wordless voice with a long reverb tail], control: request, evidence: 社区无试听, exclude_hint: heavy reverb}
+  tension: 0
+  source: _common.md 人声处理 reverb-drenched；style-vocab/electronic.md、rnb-soul.md、hip-hop.md、ambient-newage.md VOCALS；creative/genre-pool.yaml schlager、witch-house
+  status: assumption
+  notes: 字糊时 Exclude heavy reverb（制作句写了大混响时不排）
+- id: V.fx.plate-held-notes
+  name: 长音上的板式混响
+  what: 只有长音拖出一层板式混响，字头仍然干
+  seen_in: {gospel-worship: 0.7}
+  suno: {text: [plate reverb on held notes], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；style-vocab/gospel-worship.md PRODUCTION
+  status: assumption
+- id: V.fx.soft-reverb
+  name: 人声轻混响
+  what: 人声上一层轻混响，不糊字
+  seen_in: {pop: 0.7, mandopop-guofeng: 0.7, k-ballad: 0.7, folk-acoustic: 0.4, rnb-soul: 0.4}
+  suno: {text: [soft vocal reverb, light reverb on the vocal], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.9；style-vocab/mandopop-guofeng.md PRODUCTION（light reverb）
+  status: assumption
+- id: V.fx.dry-exposed
+  name: 干声暴露
+  what: 人声几乎不加混响，完全暴露在前面
+  seen_in: {hip-hop: 0.7, folk-acoustic: 0.4, dongbei-shaman-orchestral-trap: 0.4, mandarin-deadpan-minimal-trap: 0.7}
+  suno: {text: [vocal upfront and dry, an exposed dry vocal, dry close-mic], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词 dry；style-vocab/hip-hop.md PRODUCTION；creative/descriptors-extra.md 1（绝望路线一）
+  status: assumption
+- id: V.fx.untreated
+  name: 不加处理
+  what: 人声几乎不处理，保留细节和房间声
+  seen_in: {folk-acoustic: 0.9, sevdah: 0.7, rebetiko: 0.7, thai-pop: 0.4, pop-mandopop: 0.4}
+  suno: {text: [natural untreated voice, unprocessed vocals, conversational vocal delivery with minimal processing], control: request, evidence: 社区无试听, exclude_hint: autotune}
+  tension: 1
+  source: style-vocab/folk-acoustic.md VOCALS；creative/genre-pool.yaml sevdah、rebetiko、thai-pop
+  status: assumption
+- id: V.ornament.unadorned
+  name: 一字一音不装饰
+  what: 一字一音，不加任何装饰；这条管人声的装饰，旋律写成一字一音为主见 M.phrase.syllabic
+  seen_in: {folk-acoustic: 0.4, mandopop-ballad: 0.4, singer-songwriter: 0.4, pop-mandopop: 0.9}
+  pairs_well: [V.vibrato.straight-tone]
+  see_also: [M.phrase.syllabic]
+  suno: {text: [unadorned lines, unadorned vocal], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.5；设计稿 3.5 视图示例（那里的 id 是 V.ornament.minimal）
+  status: assumption
+  notes: 原型 A1、A2、H2；“字糊、转音太多”时沿 vocal runs → slides → unadorned 一轮走一步
+- id: V.ornament.scoops
+  name: 下滑进音
+  what: 从下往上滑进目标音
+  seen_in: {rnb-soul: 0.4, country: 0.4}
+  suno: {text: [scoops into notes], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5
+  status: assumption
+- id: V.ornament.late-scoops
+  name: 句尾上勾
+  what: 只在句尾往上勾一下
+  seen_in: {k-ballad: 0.1}
+  suno: {text: [late-phrase scoops], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5
+  status: assumption
+  notes: 原型 C 族的默认听感
+- id: V.ornament.slides
+  name: 滑音连接
+  what: 音和音之间连着滑过去
+  seen_in: {turkish-pop: 0.7, sevdah: 0.7, mandopop-guofeng: 0.4}
+  suno: {text: [gentle slides, quick slides, slow slides], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5；creative/genre-pool.yaml turkish-pop、sevdah
+  status: assumption
+  notes: 原型 B、E、G 族
+- id: V.ornament.runs
+  name: 转音
+  what: 一个字上快速走好几个音，要控制密度
+  seen_in: {rnb-soul: 0.9, gospel-worship: 0.9, latin-afrobeats: 0.4, pop: 0.4, kr-rnb-trap-jersey-club: 0.9}
+  conflicts: [V.ornament.unadorned]
+  see_also: [V.ornament.signature-riff, V.ornament.run-last-word]
+  gravity: R&B 慢歌（每个字都绕）
+  suno: {text: [melismatic runs, vocal runs, gospel-style riffs, subtle runs], control: request, evidence: 官方}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.5（S22）；vocal-tags.md 官方词汇表 melisma、vocal run；style-vocab/rnb-soul.md、gospel-worship.md、latin-afrobeats.md VOCALS；r17 调研
+  status: assumption
+  notes: 原型 H1；rnb-soul 使用要点：melismatic runs 只能当起点；ai-defaults V5 的拉开手段是转音只留给应答层和一两个长音位；固定的短花句见 V.ornament.signature-riff，只在末字转音见 V.ornament.run-last-word
+- id: V.ornament.quick-turns
+  name: 回音小转
+  what: 绕着主音上下快速转一圈的小装饰
+  seen_in: {indian-classical: 0.7, arabic-classical: 0.7, qawwali: 0.7, baroque: 0.7, rnb-soul: 0.4, gospel-worship: 0.4, chinese-traditional: 0.4}
+  suno: {text: [quick turns], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.5；乐理：回音装饰（turn / gruppetto）
+  status: assumption
+- id: V.ornament.cry-breaks
+  name: 哭腔
+  what: 带哭腔的断裂或下坠，像那一下哽咽
+  seen_in: {swamp-pop: 0.9, tango: 0.7, country: 0.4, k-trot: 0.4, mandarin-deadpan-minimal-trap: 0.4}
+  suno: {text: [cry-like breaks, tearful catch in the voice], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5；creative/genre-pool.yaml swamp-pop、tango
+  status: assumption
+- id: V.ornament.sighing-falls
+  name: 叹气下落
+  what: 句尾像叹气一样往下落
+  seen_in: {jazz: 0.4}
+  suno: {text: [sighing falls], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5
+  status: assumption
+  notes: 原型 I1、I2
+- id: V.ornament.blues-bends
+  name: 蓝调弯音
+  what: 蓝调式的音高弯曲，带略低的音；这条管人声的弯音技巧，落在哪个音上（典型是 ♭3 往 3 推）见 M.blue.bend-b3
+  seen_in: {blues: 0.9, rock: 0.4, country: 0.4}
+  see_also: [M.blue.bend-b3]
+  suno: {text: [blues bends, bluesy male vocals, bluesy bent notes], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5；style-vocab/rock.md VOCALS；设计稿 3.4 M.blue.bend-b3 的写法
+  status: assumption
+- id: V.ornament.fall-off
+  name: 句尾下甩
+  what: 每句最后一个音往下一甩就收，不拖
+  seen_in: {jazz: 0.4, hip-hop: 0.1}
+  suno: {text: [fall-offs, each line falling away at the end], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.5；设计稿 3.4 V 示例
+  status: assumption
+  notes: 原型 D、F 族的默认听感
+- id: V.ornament.kkeokgi
+  name: 韩式折音（꺾기）
+  what: 音高急速上折再回，一个字上打一个“结”
+  seen_in: {k-trot: 0.9, trot-edm-oneshot: 0.9, trot-dj-multigenre-remix: 0.9}
+  suno: {text: [Korean trot vocal breaks], control: request, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 V 示例
+  status: assumption
+- id: V.ornament.shuaiqiang
+  name: 甩腔
+  what: 句尾音甩上去再回落（戏曲、民歌）
+  seen_in: {chinese-traditional: 0.7, mandopop-guofeng: 0.4}
+  suno: {text: [an opera-style flick at the line ends], control: weak, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 V 示例
+  status: assumption
+- id: V.ornament.maqam-melisma
+  name: 调式小转音
+  what: 按中东和巴尔干调式走的小转音、倚音和滑音，不做满古典装饰
+  seen_in: {turkish-pop: 0.7, rai: 0.9, sevdah: 0.9, taarab: 0.7, rebetiko: 0.4, shaabi: 0.7, middle-eastern: 0.9}
+  suno: {text: [maqam-inflected melismas, ornamented modal vocal lines], control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml turkish-pop、rai、sevdah、taarab、rebetiko、shaabi vocal_habits
+  status: assumption
+  notes: 这些传统里情绪浓过技巧；一首里只放在长音和句尾，不每个字都绕
+- id: V.ornament.taan-sargam
+  name: 快速走句与唱名即兴
+  what: 快速走句（taan）、滑音（meend）和唱名即兴（sargam），从克制一路唱到满嗓
+  seen_in: {qawwali: 0.9, indian-classical: 0.7}
+  suno: {text: [rapid taan runs, improvised sargam passages], control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：苏菲派宗教礼拜音乐；只在题材相关时作为主体使用，不当异域点缀
+  source: creative/genre-pool.yaml qawwali vocal_habits 与 cultural_sensitivity
+  status: assumption
+- id: V.ornament.even-sprinkle
+  name: 装饰音均匀撒
+  what: 转音、滑音每句都撒一点，或者完全没有，没有选择
+  seen_in: {pop: 0.9, rnb-soul: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: V5
+  source: ai-defaults.md V5
+  status: assumption
+  notes: 拉开手段：转音只留给应答层和一两个长音位
+- id: V.part.soprano
+  name: 女高音声部
+  what: 女高音：高、亮，长音在上方
+  seen_in: {classical-film-score: 0.7, gospel-worship: 0.4, metal: 0.4, pop: 0.4, dance-pop-house: 0.4}
+  claims: {register: high}
+  suno: {text: [female soprano vocal, solo soprano, breathy soprano], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；_common.md 人声；style-vocab/classical-film-score.md、gospel-worship.md、metal.md、pop.md VOCALS
+  status: assumption
+  notes: 原型 B 族、I 族的女声；声部、Vocal Gender、Exclude 的性别词三处保持一致（vocal-archetypes 第 3 节）
+- id: V.part.mezzo
+  name: 女中音声部
+  what: 女中音：在中音区最结实
+  seen_in: {metal: 0.4, pop-mandopop: 0.7, kr-rnb-trap-jersey-club: 0.7}
+  claims: {register: mid}
+  suno: {text: [female mezzo vocal, mezzo-soprano], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/metal.md VOCALS
+  status: assumption
+  notes: 原型 C 族、H 族女声
+- id: V.part.alto
+  name: 女低音声部
+  what: 女低音或女倍低音：偏低，听着成熟
+  seen_in: {jazz: 0.7, rnb-soul: 0.7, folk-acoustic: 0.4, pop-rap-edm-switch: 0.7}
+  claims: {register: low}
+  suno: {text: [female alto vocal, contralto, smoky female alto], control: strong, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词与修法阶梯；style-vocab/jazz.md、rnb-soul.md、folk-acoustic.md VOCALS
+  status: assumption
+  notes: 原型 A 族、D1；“人声太年轻”时写 alto / contralto
+- id: V.part.tenor
+  name: 男高音声部
+  what: 男高音：亮，高处有力
+  seen_in: {pop: 0.7, rock: 0.4, gospel-worship: 0.7, swamp-pop: 0.7, classical-film-score: 0.4, kr-rap-jersey-club-dj-remix: 0.7, pop-rap-edm-switch: 0.7, trot-edm-oneshot: 0.9}
+  claims: {register: high}
+  suno: {text: [male tenor vocal, earnest male tenor, airy male tenor], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/pop.md、rock.md、gospel-worship.md、classical-film-score.md VOCALS；creative/genre-pool.yaml swamp-pop
+  status: assumption
+  notes: 原型 E 族、H 族男声
+- id: V.part.baritone
+  name: 男中音声部
+  what: 男中音：中低音区，结实、贴近说话
+  seen_in: {country: 0.7, jazz: 0.7, rock: 0.4, mandopop-guofeng: 0.4, metal: 0.4, dongbei-shaman-orchestral-trap: 0.7, mandarin-deadpan-minimal-trap: 0.7, pop-mandopop: 0.7, darkwave: 0.8}
+  claims: {register: mid}
+  suno: {text: [male baritone vocal, warm baritone, dramatic baritone], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/country.md、jazz.md、rock.md、mandopop-guofeng.md、metal.md VOCALS
+  status: assumption
+  notes: 原型 D2、F 族、I 族男声；本机男声用得多时先换声部（vocal-archetypes 第 0 节）
+- id: V.part.bass
+  name: 男低音声部
+  what: 男低音或低男中音：最低的人声，压得住低频
+  seen_in: {gospel-worship: 0.7, choral: 0.7}
+  claims: {register: low}
+  suno: {text: [male bass-baritone vocal, a deep bass singer], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；creative/vocal-archetypes.md G 族；style-vocab/gospel-worship.md VOCALS
+  status: assumption
+  notes: 原型 G1、G2；失败模式是被升成男中高音的流行抒情
+- id: V.part.countertenor
+  name: 男声女高音（countertenor）
+  what: 男声用头声唱女中音、女高音的音区
+  seen_in: {classical-film-score: 0.4, baroque: 0.7}
+  claims: {register: high}
+  suno: {text: [countertenor, classical countertenor], control: request, evidence: 社区无试听}
+  tension: 2
+  source: vocal-tags.md 五层词；style-vocab/classical-film-score.md VOCALS
+  status: assumption
+- id: V.part.child
+  name: 童声
+  what: 儿童或少年的声音：亮、薄、不成熟
+  seen_in: {kids-jingle-ad: 0.9, classical-film-score: 0.4}
+  claims: {register: high}
+  suno: {text: [child voice, boy soprano, clear cheerful child-friendly voice], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/kids-jingle-ad.md、classical-film-score.md VOCALS
+  status: assumption
+  notes: kids-jingle-ad：童声放在副歌或和声层最稳，不必整首
+- id: V.phonation.breath-veiled
+  name: 气纱
+  what: 实声外面罩一层气，字仍清楚；比 breathy 气少、芯多
+  seen_in: {dream-pop: 0.1, mandopop-guofeng: 0.1, rnb-soul: 0.1}
+  suno: {text: [breath-veiled tone, breath-veiled head voice, 'half air, half tone'], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2；r17 调研
+  status: assumption
+  notes: 原型 B1、E1、E2；“太甜、太年轻”时先把它换成 clean（vocal-archetypes 第 3 节）；韩语圈的叫法“공기 반 소리 반”（未核实）
+- id: V.phonation.clean
+  name: 干净闭合
+  what: 声带闭合干净，没有气声和沙，音准和字最清楚
+  seen_in: {metal: 0.7, schlager: 0.7, classical-film-score: 0.4, folk-acoustic: 0.1}
+  suno: {text: [clean vocal, clean singing, clean power vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.2；style-vocab/metal.md VOCALS（clean 与 harsh 对照）；creative/genre-pool.yaml schlager
+  status: assumption
+  notes: 原型 A1、A2、B2、G1、G2；金属里 clean 是和嘶吼对照的那一半
+- id: V.phonation.pressed
+  name: 压声
+  what: 声门压紧：紧、亮、急，过头会刺耳
+  seen_in: {k-ballad: 0.1, alt-rock: 0.1}
+  suno: {text: [pressed at peaks, pressed vocal tone], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2
+  status: assumption
+  notes: 原型 C1、C2；“副歌在喊、太用力”时先 pressed → clean
+- id: V.phonation.speech-like
+  name: 近说话
+  what: 接近说话的发声，音高起伏小，但仍然在唱
+  seen_in: {mandarin-deadpan-minimal-trap: 0.7, tango: 0.7, folk-acoustic: 0.4, post-punk: 0.4}
+  suno: {text: [speech-like delivery, speech-like phrasing], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2；style-vocab/folk-acoustic.md VOCALS；creative/genre-pool.yaml tango
+  status: assumption
+  notes: 原型 D1、D2；失败模式是被读成完全没有音高的念白，或变成 talk-rap
+- id: V.phonation.creaky
+  name: 气泡音
+  what: 句头句尾带一点 vocal fry，近而冷
+  seen_in: {pop: 0.4, alt-rnb: 0.4, country: 0.4, emo-rap: 0.4, mandarin-deadpan-minimal-trap: 0.4}
+  suno: {text: [creaky vocal fry at line ends], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.2
+  status: assumption
+- id: V.phonation.aspirate-onset
+  name: 软起音
+  what: 先出一点气再出声
+  seen_in: {rnb-soul: 0.1}
+  suno: {text: [aspirate onset, soft breathy onsets], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2
+  status: assumption
+  notes: 原型 H1、H2 的默认听感（没写进人声句）
+- id: V.phonation.glottal-onset
+  name: 硬起音
+  what: 字头有一下“顶”，节奏点清楚
+  seen_in: {grunge: 0.7, rock: 0.4, punk: 0.4, metal: 0.4, hip-hop: 0.4}
+  suno: {text: [glottal onset, hard glottal attacks], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.2
+  status: assumption
+- id: V.phonation.controlled-rasp
+  name: 控制的沙
+  what: 沙哑只在表面，里面的实声是清的
+  seen_in: {rock: 0.4, lofi: 0.1, rnb-soul: 0.1}
+  suno: {text: [controlled rasp], control: request, evidence: 社区无试听, exclude_hint: distorted vocals}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2
+  status: assumption
+  notes: 原型 F1、F2；失败模式是失控成失真
+- id: V.phonation.raw
+  name: 生糙
+  what: 不修饰、带毛边，听着没有精修过
+  seen_in: {folk-acoustic: 0.7, rock: 0.7, rebetiko: 0.9, rai: 0.7, sea-shanties: 0.7, shaabi: 0.7}
+  suno: {text: [raw unpolished vocal take, raw and unpolished, raw chest voice], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2（S22）；vocal-tags.md 修法阶梯“想要不完美的人声”；style-vocab/folk-acoustic.md、rock.md VOCALS；creative/genre-pool.yaml rebetiko、rai、sea-shanties、shaabi
+  status: assumption
+  notes: 官方说 v6 默认偏精致，要不完美得直接写出来（vocal-tags）；人声句里 check-input 不认 raw，制作词表认得
+- id: V.phonation.whispered
+  name: 耳语
+  what: 几乎没有声带振动，只剩气和字
+  seen_in: {folk-acoustic: 0.7, rnb-soul: 0.4, lofi: 0.4, pop: 0.4, memphis-rap: 0.7, witch-house: 0.7, latin-afrobeats: 0.4}
+  conflicts: [V.delivery.belting]
+  suno: {text: [whispered vocals, whispered verse, intimate whispered vocals], tag: '[Verse 1 - whispered]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词与不稳定的词；style-vocab/folk-acoustic.md、rnb-soul.md、lofi.md、pop.md、hip-hop.md（menacing whisper vocals）VOCALS；creative/genre-pool.yaml witch-house
+  status: assumption
+  notes: 会拉低整首能量，只放一段；和 belt 互相矛盾，拆到不同段落（pop.md 使用要点）
+- id: V.phonation.screamed
+  name: 撕裂嘶吼
+  what: 声带撕裂的喊唱，能量最大
+  seen_in: {metal: 0.9, metalcore: 0.9, rock: 0.4, grunge: 0.7, visual-kei: 0.7, trot-edm-oneshot: 0.7}
+  suno: {text: [screamed vocals, full-throated screams, rasped screams, 'unclean vocals throughout, growls and fry screams in every vocal section'], tag: '[Chorus - screamed]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.2（S22）；creative/descriptors-extra.md 3 screaming；style-vocab/metal.md、rock.md VOCALS；r17 调研，社区说法
+  status: assumption
+  notes: 金属、后硬核以外容易失控；metal 使用要点：嘶吼类提示不稳定，可能只出喊唱
+- id: V.phonation.growl
+  name: 低吼
+  what: 用假声带和喉部制造的低沉噪声，音高几乎听不出
+  seen_in: {metal: 0.9}
+  suno: {text: [death growls, guttural growls], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 不稳定的词；_common.md 人声 growling；style-vocab/metal.md、rock.md VOCALS
+  status: assumption
+  notes: growling 在金属语境之外基本无效（vocal-tags、metal.md）；pig squeals 这类更窄的技巧不单列
+- id: V.phonation.shriek
+  name: 高嘶
+  what: 高位尖利的嘶叫，比 scream 更薄更刺
+  seen_in: {black-metal: 0.9, metal: 0.4}
+  suno: {text: [high black-metal shriek, shrieked vocals], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/metal.md VOCALS
+  status: assumption
+- id: V.phonation.overtone-drone
+  name: 泛音喉唱（近似）
+  what: 同一口气发出低音持续音和高处的泛音旋律；Suno 只能近似成低音嗡鸣
+  seen_in: {throat-singing: 0.9, dongbei-shaman-orchestral-trap: 0.7}
+  suno: {text: [low droning throat-sung tone], control: weak, evidence: 社区无试听}
+  tension: 3
+  cultural_sensitivity: caution：民族传统，有的场合带仪式意味；只在题材相关时作为主体使用，不当异域点缀
+  source: creative/genre-pool.yaml throat-singing vocal_habits 与 cultural_sensitivity
+  status: assumption
+  notes: 上游写明 Suno 做不出真正的泛音唱法（khoomei、sygyt、kargyraa）
+- id: V.phonation.dead-center-pitch
+  name: 每个音都正中
+  what: 音准每个音都正中、没有偏差的“机器准”
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: V6
+  source: ai-defaults.md V6；style-vocab/pop.md VOCALS pitch-perfect
+  status: assumption
+  notes: Suno 控制不了，不计分，只记录
+- id: V.projection.close-mic
+  name: 贴麦
+  what: 嘴贴话筒，近、干、听得见口腔细节
+  seen_in: {folk-acoustic: 0.7, jazz: 0.7, latin-afrobeats: 0.4, lofi: 0.4, mandopop-guofeng: 0.4, pop-mandopop: 0.9}
+  suno: {text: [close-mic, close and intimate, breathy and close-mic'd], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.8；vocal-tags.md 五层词；style-vocab/folk-acoustic.md、jazz.md、latin-afrobeats.md VOCALS
+  status: assumption
+  notes: 原型 A1、D、F、H 族；intimate 一词可能只被读成小声（vocal-tags 不稳定的词），写 close-mic 更具体
+- id: V.projection.soft-sung
+  name: 轻声唱
+  what: 音量小但实声在，不是气声耳语
+  seen_in: {folk-acoustic: 0.7, jazz: 0.7, bossa-nova: 0.9, twee-pop: 0.9, kids-jingle-ad: 0.4, dance-pop-house: 0.4, pop-mandopop: 0.4}
+  suno: {text: [soft-sung, soft and hushed, hushed vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.8（S22）；style-vocab/folk-acoustic.md、jazz.md、latin-afrobeats.md VOCALS；creative/genre-pool.yaml twee-pop
+  status: assumption
+  notes: 原型 B、E 族的默认听感；soft 单用太泛，以 soft-sung 的形式收
+- id: V.projection.conversational
+  name: 对一个人说话的距离
+  what: 像对着一个人说话的距离
+  seen_in: {folk-acoustic: 0.9, rnb-soul: 0.4, jazz: 0.4, mandopop-ballad: 0.7, mandarin-deadpan-minimal-trap: 0.4, pop-mandopop: 0.7, trap-classical-jersey-club-rap: 0.7}
+  gravity: 本机最常用的人声写法
+  suno: {text: [conversational delivery, conversational phrasing, natural delivery], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.8；vocal-tags.md 五层词；style-vocab/folk-acoustic.md、rnb-soul.md VOCALS；设计稿 3.5 视图示例（那里的 id 是 V.delivery.conversational）
+  status: assumption
+  notes: vocal-archetypes 标“本机最常用，慎用”
+- id: V.projection.chamber
+  name: 小房间精致唱法
+  what: 小房间里的精致唱法，不推音量
+  seen_in: {chamber-pop: 0.4, jazz: 0.1}
+  suno: {text: [chamber vocal, chamber-style singing], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.8
+  status: assumption
+  notes: 原型 I 族的默认听感
+- id: V.projection.open-throat
+  name: 开嗓大声唱
+  what: 喉咙打开的大声唱，饱满不挤
+  seen_in: {sea-shanties: 0.7}
+  suno: {text: [open-throat, open-throat chant], tag: '[Chorus - open-throat]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.8；creative/genre-pool.yaml sea-shanties
+  status: assumption
+  notes: 原型 A2、G 族；“副歌撑不开”时 close-mic、soft-sung → open-throat；失败模式是被读成流行抒情高音大唱
+- id: V.projection.theatrical
+  name: 舞台式
+  what: 舞台式，字清楚、动作大
+  seen_in: {musical-theatre: 0.9, rock: 0.4, metal: 0.4}
+  suno: {text: [theatrical vocal, theatrical rock vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.8；style-vocab/rock.md VOCALS
+  status: assumption
+- id: V.projection.stadium
+  name: 体育场尺度
+  what: 宽、大，适合齐唱；这条管人声的投射尺度，混音的体育场空间回声见 P.space.stadium
+  seen_in: {rock: 0.7, schlager: 0.7}
+  see_also: [P.space.stadium]
+  suno: {text: [stadium vocal, high-register belted stadium vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.8（78·S22）；style-vocab/rock.md VOCALS；creative/genre-pool.yaml schlager
+  status: assumption
+- id: V.projection.choral-blend
+  name: 融进合唱
+  what: 收着个性，融进合唱
+  seen_in: {choral: 0.9, gospel-worship: 0.4}
+  suno: {text: [choral blend], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.8
+  status: assumption
+- id: V.projection.storytelling
+  name: 叙事
+  what: 先把故事讲清，字比音色要紧（≈ 叙事）；这条管唱法（字比音色要紧），歌词写成有时间线的故事见 L.type.narrative
+  seen_in: {country: 0.9, folk-acoustic: 0.9, hip-hop: 0.4}
+  see_also: [L.type.narrative]
+  gravity: 单用接近默认（歌手资料里同样常见）
+  suno: {text: [storytelling delivery, storytelling voice, intimate storytelling vocal], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.8（S22）；creative/descriptors-extra.md 3；style-vocab/country.md（'storytelling' steer phrasing）、folk-acoustic.md VOCALS
+  status: assumption
+- id: V.projection.powerhouse
+  name: 满嗓压全场
+  what: 音量大、胸声足，主唱一个人压住整个乐队和合唱
+  seen_in: {gospel-worship: 0.9, pop: 0.4, latin-afrobeats: 0.4, rnb-soul: 0.7}
+  suno: {text: [female powerhouse vocals, commanding female lead, powerful soul vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/pop.md、latin-afrobeats.md、rnb-soul.md、gospel-worship.md VOCALS
+  status: assumption
+  notes: powerful 单用是评价词（vocal-archetypes 第 6 节），要写成 powerhouse 加声部
+- id: V.register.chest-dominant
+  name: 真声为主
+  what: 以真声为主，扎实、贴近说话
+  seen_in: {folk-acoustic: 0.4, shaabi: 0.7, turkish-pop: 0.4, dongbei-shaman-orchestral-trap: 0.7}
+  claims: {register: low}
+  suno: {text: [chest-dominant voice, chest voice], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.3；creative/genre-pool.yaml shaabi、turkish-pop
+  status: assumption
+  notes: 原型 A、D、F、G 族的默认听感；预检认得 chest voice
+- id: V.register.mix-centered
+  name: 混声为主
+  what: 以混声为主，往上走也不换颜色
+  seen_in: {pop: 0.7, kpop-jpop: 0.4}
+  gravity: 最普通的流行男高音（混声本来就是默认）
+  suno: {text: [mix-voice centered], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.3
+  status: assumption
+  notes: 原型 E2、H 族
+- id: V.register.head-voice
+  name: 头声为主
+  what: 以头声为主，轻、高、飘
+  seen_in: {rnb-soul: 0.4, dream-pop: 0.4, mandopop-guofeng: 0.1}
+  claims: {register: high}
+  suno: {text: [head voice], tag: '[Bridge - head voice]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.3；style-vocab/rnb-soul.md VOCALS
+  status: assumption
+  notes: 原型 B1、B2；falsetto 不灵时在同一轴上改成 head voice
+- id: V.register.falsetto-forward
+  name: 假声当招牌
+  what: 把假声当招牌，hook 或句尾翻上去
+  seen_in: {rnb-soul: 0.7, kpop-jpop: 0.4, folk-acoustic: 0.4, mandopop-guofeng: 0.4, indie-folk: 0.7}
+  claims: {register: high}
+  suno: {text: [falsetto-forward, soft falsetto hook, smooth male falsetto, 'natural falsetto, airy high register, effortless'], control: weak, evidence: 社区无试听, exclude_hint: autotune}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.3；vocal-tags.md 不稳定的词；style-vocab/rnb-soul.md、kpop-jpop.md、folk-acoustic.md、mandopop-guofeng.md VOCALS；r17 调研，社区说法
+  status: assumption
+  notes: 原型 E1；falsetto 这个词不稳定（pop.md 使用要点），失败模式是整首都在假声或自动叠和声
+- id: V.register.falsetto-chorus
+  name: 副歌切假声
+  what: 主歌胸声，副歌整体切到假声
+  seen_in: {pop: 0.4, kpop-jpop: 0.4, rnb-soul: 0.4}
+  suno: {text: [male falsetto chorus, falsetto chorus], tag: '[Chorus - falsetto]', control: request, evidence: 社区无试听}
+  tension: 1
+  source: 设计稿 3.4 V 示例；style-vocab/pop.md、kpop-jpop.md VOCALS
+  status: assumption
+- id: V.register.break-embracing
+  name: 留着换声的破
+  what: 真假声交界的“破”留着当表情
+  seen_in: {indie-folk: 0.4, folk-acoustic: 0.4}
+  suno: {text: [break-embracing vocal, soft male tenor with cracked falsetto], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.3；style-vocab/folk-acoustic.md VOCALS
+  status: assumption
+- id: V.register.seamless
+  name: 换声无缝
+  what: 高低是一个颜色，听不出换声点
+  seen_in: {classical: 0.9, musical-theatre: 0.7, choral: 0.7, classical-film-score: 0.4, gospel-worship: 0.4, pop: 0.4}
+  suno: {text: [seamless register shifts], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.3；乐理与声乐通识：换声区统一（美声训练的 registration）
+  status: assumption
+- id: V.register.chesty-mix-belt
+  name: 胸声混声大唱
+  what: 带胸声的混声大唱，有力但不是喊
+  seen_in: {k-ballad: 0.4, rnb-soul: 0.4, mandopop-ballad: 0.4}
+  suno: {text: [chesty mix belt, chest voice belt], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.3；style-vocab/rnb-soul.md VOCALS
+  status: assumption
+  notes: 原型 C1、C2；还喊时下一轮改成 mix-voice centered
+- id: V.register.passaggio-exposed
+  name: 露出换声区
+  what: 让换声区的不稳露出来，听着脆弱
+  seen_in: {indie-folk: 0.4, singer-songwriter: 0.4, folk-acoustic: 0.4, emo-rap: 0.4, alt-rock: 0.4}
+  suno: {text: [passaggio-exposed vocal], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.3
+  status: assumption
+- id: V.register.upper-held
+  name: 高音区长音撑住
+  what: 高音区的长音往上扬、撑得住（≈ 高亢）
+  seen_in: {rock: 0.4, k-ballad: 0.4, mandopop-guofeng: 0.4}
+  claims: {register: high}
+  suno: {text: [upper-register held notes, high held notes in the chorus], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.3（S22 soaring upper register）；creative/descriptors-extra.md 3 soaring；style-vocab/rock.md VOCALS（high-register belted stadium vocals）
+  status: assumption
+  notes: 原文写法 soaring 是触发默认的词（_common.md、PROMPT-SOP 铁律四），已改写；“京剧青衣高亢戏腔”的高亢也在这条轴上
+- id: V.register.low-tessitura
+  name: 低音区居中
+  what: 整首唱在偏低的音区，往下坐
+  seen_in: {post-punk: 0.7, country: 0.4, lounge: 0.4, trip-hop: 0.4, mandarin-deadpan-minimal-trap: 0.4, jazz: 0.4}
+  claims: {register: low}
+  suno: {text: [low register, low-set tessitura], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词与坐标式示例
+  status: assumption
+- id: V.register.wide-range
+  name: 宽音域
+  what: 高低都唱得开，一首里跨度大
+  seen_in: {visual-kei: 0.9, metal: 0.4}
+  claims: {register: wide}
+  suno: {text: [wide-range tenor vocal, wide vocal range], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/descriptors-extra.md 3 wide-range；creative/genre-pool.yaml visual-kei
+  status: assumption
+- id: V.role.call-response
+  name: 一呼一应
+  what: 领唱一句，群体或另一个声部答一句（常是三四个字的短答）
+  sounds_like: 教堂里、田间、球场上
+  seen_in: {gospel-worship: 0.9, son-cubano: 0.9, sea-shanties: 0.9, soca: 0.9, latin-afrobeats: 0.7, rnb-soul: 0.7, ska: 0.7, zydeco: 0.7, hip-hop: 0.4, taarab: 0.4, bluegrass: 0.7, kpop-jpop: 0.4, dongbei-shaman-orchestral-trap: 0.7, pop-rap-edm-switch: 0.7, amapiano: 0.6, afro-house: 0.5, norteno-banda: 0.4, baltimore-club: 0.5}
+  claims: {mid_vocal: gaps-only}
+  suno: {text: [call-and-response vocals, call-and-answer coros, soloist and choir trade lines], control: request, evidence: 官方, lyric: 应答写进括号（括号里的字会被唱成应答层），括号里只放三个词以内的真歌词、只叠关键词；对唱写成男声一句（女声应答）, tag: '[Verse 3 - call and response, male lead]'}
+  tension: 0
+  source: vocal-tags.md 五层词与官方词汇表 call and response；style-vocab/gospel-worship.md、latin-afrobeats.md（官方 reggaeton 页提到应答式合唱）、rnb-soul.md、hip-hop.md VOCALS；creative/genre-pool.yaml son-cubano、sea-shanties、soca、ska、zydeco、taarab；style-vocab/_common.md 人声群体（call-and-response）；style-vocab/gospel-worship.md STRUCTURE（lead calls, choir answers 3–4 words）；style-vocab/country.md STRUCTURE（bluegrass call-and-response）；structure-tags.md 对唱写法；creative/strategy-deck.md K38
+  status: assumption
+  notes: 括号里的字会被唱出来，这里正要它唱；不放舞台指示。P2 合并了 X.answer.call-response（织体维那条，同一个决定）
+- id: V.role.improv-over-refrain
+  name: 领唱即兴、众人固定句
+  what: 合唱一直重复一句固定短句，领唱在上面即兴
+  seen_in: {son-cubano: 0.9, gospel-worship: 0.7, qawwali: 0.7, sea-shanties: 0.7}
+  suno: {text: [lead improvising over a repeated group refrain, ad-libbing soloist], control: weak, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml son-cubano（sonero 与 coro）、qawwali；style-vocab/gospel-worship.md VOCALS（ad-libbing soloist、improvised female vocal）
+  status: assumption
+- id: V.role.duet-trading
+  name: 对唱轮换
+  what: 两个人分段或分句轮唱，副歌合在一起
+  seen_in: {mandopop-guofeng: 0.7, schlager: 0.7, folk-acoustic: 0.4, kpop-jpop: 0.4, jazz: 0.4, rnb-soul: 0.4, turkish-pop: 0.4, twee-pop: 0.4, zouk: 0.4, pop-mandopop: 0.7, pop-rap-edm-switch: 0.9}
+  suno: {text: [male and female duet trading verses, male-female line trading, smooth duet vocals], tag: '[Verse 2 - male]', control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/mandopop-guofeng.md（男女声深情对唱）、kpop-jpop.md、folk-acoustic.md、jazz.md、rnb-soul.md VOCALS；creative/vocal-archetypes.md H、I 族；creative/genre-pool.yaml schlager、turkish-pop、twee-pop、zouk；Suno 官方博文（v6.1）
+  status: assumption
+  notes: Vocal Gender 不选，每段标签写谁唱（[Verse 2 - male]、[Chorus - both]）；失败模式是只出一个人或两人一直齐唱；v6.1 官方说对唱的进出更准，段落标签里写清谁唱；权重能不能上调待试
+- id: V.role.clean-harsh-split
+  name: 清唱与嘶吼分工
+  what: 一个声部唱干净旋律，另一个嘶吼或低吼，分段或分句轮换
+  seen_in: {metal: 0.9, metalcore: 0.9, visual-kei: 0.7}
+  suno: {text: [clean and harsh vocals, 'screaming verses, clean chorus', male growls with female clean vocals], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/metal.md VOCALS 与 MOOD（rap-to-scream）；creative/genre-pool.yaml visual-kei
+  status: assumption
+- id: V.role.hum-bed
+  name: 哼鸣铺底
+  what: 背景人声只哼、不唱词，当 pad 用
+  seen_in: {gospel-worship: 0.4, ambient-newage: 0.4}
+  suno: {text: [wordless hummed backing, soft choir hum], control: request, evidence: 社区无试听}
+  tension: 1
+  source: 设计稿 3.4 V 示例；style-vocab/gospel-worship.md、ambient-newage.md VOCALS
+  status: assumption
+- id: V.role.ad-libs
+  name: 即兴插词
+  what: 主唱句间插的短喊、短词，补空、加能量
+  seen_in: {hip-hop: 0.9, trap: 0.9, latin-afrobeats: 0.7, rnb-soul: 0.7, gospel-worship: 0.7, kpop-jpop: 0.4, pop: 0.4}
+  suno: {text: [sparse ad-libs, ad-libs in the final chorus, doubled ad-libs, ad-libs answering the end of each line], control: request, evidence: 社区无试听, lyric: 歌词括号里只叠关键词，例如每小节最后一个词, exclude_hint: ad-libs}
+  tension: 0
+  source: vocal-tags.md 说唱演绎词；flow/rap-flow.md 8；style-vocab/hip-hop.md、latin-afrobeats.md、rnb-soul.md、gospel-worship.md、kpop-jpop.md、pop.md VOCALS；r17 调研；CB genres/hip-hop-trap.md；R genre-rap-rock-and-heavy
+  status: assumption
+  notes: ad-lib 只录一遍、不叠轨；常见五种（重复句尾、应答、转音、说话、笑），三种作用（回答、强调、唱反调）
+- id: V.role.chant-hook
+  name: 口号式 hook
+  what: hook 是一句短口号，群体或主唱反复念喊
+  seen_in: {electronic: 0.7, hip-hop: 0.7, latin-afrobeats: 0.7, amapiano: 0.7, kpop-jpop: 0.4, trot-edm-oneshot: 0.4, k-pop: 0.6, baltimore-club: 0.6, jersey-club: 0.5}
+  suno: {text: [chant hook, chanted hooks, female vocal chant hook], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/electronic.md、hip-hop.md、latin-afrobeats.md、kpop-jpop.md VOCALS
+  status: assumption
+- id: V.role.crowd-hype
+  name: 招呼人群
+  what: 主唱对人群发号施令、喊口号、招呼舞者
+  seen_in: {soca: 0.9, zydeco: 0.7, rai: 0.4, dancehall: 0.7, baltimore-club: 0.6}
+  suno: {text: [a lead calling out commands to the crowd, hype calls to the dancers], control: weak, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml soca、zydeco、rai（句间常喊一声）vocal_habits
+  status: assumption
+- id: V.role.spoken-sample
+  name: 人声采样念白
+  what: 一句说话采样当音色，反复出现
+  seen_in: {electronic: 0.7, jazz: 0.4, lofi: 0.4, space-disco: 0.4}
+  suno: {text: [spoken word sample, subtle vocal samples], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/electronic.md、jazz.md VOCALS；creative/genre-pool.yaml space-disco（科幻念白）
+  status: assumption
+- id: V.role.narrator
+  name: 旁白
+  what: 一个讲述者的声音串起整首
+  seen_in: {kids-jingle-ad: 0.7}
+  suno: {text: [female narrator, single male voice], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/kids-jingle-ad.md VOCALS
+  status: assumption
+- id: V.role.single-phrase
+  name: 人声只露一句
+  what: 整首几乎没有人声，只在一处出现一句或一个长音
+  seen_in: {ambient-newage: 0.7}
+  suno: {text: [one whispered phrase, a hum or one held note], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/ambient-newage.md VOCALS 与使用要点（ambient 不适合人声发展）
+  status: assumption
+- id: V.role.a-cappella
+  name: 无伴奏
+  what: 只有人声，没有乐器；这条管整首无伴奏，只有某一段清唱见 X.density.a-cappella
+  seen_in: {gospel-worship: 0.7, sea-shanties: 0.9, sevdah: 0.4, choral: 0.7}
+  see_also: [X.density.a-cappella]
+  suno: {text: [a cappella], control: request, evidence: 官方}
+  tension: 2
+  source: vocal-tags.md 官方词汇表 a cappella；style-vocab/gospel-worship.md VOCALS（a cappella）；creative/genre-pool.yaml sea-shanties、sevdah
+  status: assumption
+- id: V.role.instrumental
+  name: 纯器乐
+  what: 整首没有人声
+  seen_in: {lofi: 0.9, ambient-newage: 0.7, classical-film-score: 0.7, electronic: 0.4, space-disco: 0.4, pop-rap-edm-switch: 0.4}
+  suno: {text: [Instrumental only.], control: request, evidence: 界面, exclude_hint: 'vocals, singing', lyric: 歌词框留空}
+  tension: 0
+  source: PROMPT-SOP 铁律三纯器乐；exclude-catalog.md instrumental track；style-vocab/lofi.md、classical-film-score.md 使用要点
+  status: assumption
+  notes: 界面没有 Instrumental 开关（2026-11-12 核对），歌词框留空就是纯器乐；不写 instrumental 会冒出人声（lofi.md、classical-film-score.md）；用 Voice 的歌不能纯器乐
+- id: V.stack.layered-harmonies
+  name: 叠和声
+  what: 主唱上方或下方叠几层和声
+  seen_in: {pop: 0.7, rnb-soul: 0.7, kpop-jpop: 0.7, folk-acoustic: 0.4, mandopop-guofeng: 0.4, latin-afrobeats: 0.4, zouk: 0.7, thai-pop: 0.4}
+  suno: {text: [layered harmonies, stacked harmonies, pop vocals with tight harmonies, layered vocals on chorus], control: request, evidence: 社区无试听, exclude_hint: layered vocals}
+  tension: 0
+  source: vocal-tags.md 五层词与不稳定的词；_common.md 人声；style-vocab/pop.md、rnb-soul.md、kpop-jpop.md、folk-acoustic.md、mandopop-guofeng.md、latin-afrobeats.md VOCALS；creative/genre-pool.yaml zouk；r17 调研，社区说法
+  status: assumption
+  notes: layered harmonies 有时只是把人声叠一遍（vocal-tags）；主歌要单声时配 solo vocal
+- id: V.stack.double-tracked
+  name: 双轨叠唱
+  what: 同一条旋律唱两遍叠在一起，厚、略带合唱感
+  seen_in: {pop: 0.7, rock: 0.7}
+  suno: {text: [double-tracked chorus, double-tracked vocals, multi-tracked vocals, doubles his own voice in the final chorus], control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；_common.md 人声；style-vocab/pop.md、rock.md VOCALS；r17 调研，社区说法
+  status: assumption
+  notes: v6 起不写就不加叠轨
+- id: V.stack.two-part
+  name: 二声部和声
+  what: 主唱加一条和声，常在三度或六度
+  seen_in: {folk-acoustic: 0.7, country: 0.7, pop-mandopop: 0.7, pop-rap-edm-switch: 0.9, norteno-banda: 0.6}
+  suno: {text: [two-part harmony, tenor harmony, two male voices in parallel thirds], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/folk-acoustic.md、country.md VOCALS；AW regional-mexican.md（社区说法）
+  status: assumption
+- id: V.stack.three-part-close
+  name: 三声部密集和声
+  what: 三个声部紧挨着唱和声，副歌整句合
+  seen_in: {bluegrass: 0.9, country: 0.7, folk-acoustic: 0.7, rocksteady: 0.9, rnb-soul: 0.4, gospel-worship: 0.4, sea-shanties: 0.4}
+  suno: {text: [close trio harmony in the chorus, layered three-part harmonies, trio oohs], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/country.md、folk-acoustic.md、rnb-soul.md、gospel-worship.md VOCALS；creative/genre-pool.yaml rocksteady、sea-shanties
+  status: assumption
+- id: V.stack.four-part-quartet
+  name: 四声部重唱
+  what: 四个声部的紧密和声，最下面有一个很低的男低音
+  seen_in: {gospel-worship: 0.9, choral: 0.7}
+  suno: {text: [male quartet with a low bass anchor, quartet], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/gospel-worship.md VOCALS
+  status: assumption
+- id: V.stack.parallel-4ths
+  name: 平行四度和声
+  what: 和声声部一直在主旋律下方四度，听着空、古
+  seen_in: {chant: 0.7, choral: 0.4, balkan: 0.4, mandopop-guofeng: 0.4, prog-rock: 0.4}
+  suno: {text: [open fourth harmonies], control: weak, evidence: 未验证}
+  tension: 2
+  notes: 乐器也可以这样叠
+  source: 设计稿 3.4 V 示例；乐理：平行四度（中世纪平行奥尔加农）
+  status: assumption
+- id: V.stack.gang-vocals
+  name: 群喊
+  what: 一群人一起喊副歌或口号，不讲究音准
+  seen_in: {punk: 0.9, rock: 0.7, metal: 0.7, kpop-jpop: 0.4, country: 0.4, pop-punk: 0.9, trot-edm-oneshot: 0.7, ska: 0.7}
+  suno: {text: [gang vocals, gang shouts on the chorus only, group shout-along choruses], control: strong, evidence: 社区无试听, exclude_hint: gang vocals}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/rock.md、metal.md、kpop-jpop.md、country.md VOCALS；exclude-catalog.md unwanted group vocals
+  status: assumption
+- id: V.stack.whoa-backing
+  name: 元音齐喊和声
+  what: 一群人用长元音齐喊的伴唱，在副歌后面托着
+  seen_in: {rock: 0.7, pop-punk: 0.9}
+  suno: {text: [whoa-oh backing vocals], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/rock.md VOCALS
+  status: assumption
+  notes: 只进 Style；歌词里写 whoa-oh 凑字违反铁律四（拟声词）
+- id: V.stack.chorus-goes-group
+  name: 副歌自己变群唱
+  what: 没要求时模型在副歌自动加群唱、叠声，主唱被盖住
+  seen_in: {pop: 0.9, gospel-worship: 0.7, k-pop: 0.7}
+  suno: {text: ['stacked group vocals, five or more voices on the chorus'], control: none, evidence: 社区无试听, exclude_hint: 'gang vocals, choir'}
+  tension: 0
+  ai_default: V3
+  source: ai-defaults.md V3；creative/vocal-archetypes.md 第 4 节；exclude-catalog.md unwanted group vocals；AW k-pop.md（社区说法）
+  status: assumption
+- id: V.stack.backing-choir
+  name: 主唱后面的合唱团
+  what: 一个合唱团站在主唱后面托和声、回应
+  seen_in: {gospel-worship: 0.9, rnb-soul: 0.4, metal: 0.4}
+  suno: {text: [backing choir, choir harmonies on chorus, soft choir backing vocals], control: strong, evidence: 社区无试听, exclude_hint: choir}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/gospel-worship.md、rnb-soul.md（church-inspired harmonies）、metal.md VOCALS
+  status: assumption
+  notes: gospel-worship 使用要点：领唱与合唱的应答要写清规模和角色；不写真实唱诗班名
+- id: V.stack.massed-choir
+  name: 大合唱团
+  what: 几十上百人的合唱，宽、厚、像电影
+  seen_in: {classical-film-score: 0.9, gospel-worship: 0.9, metal: 0.4, trap-classical-jersey-club-rap: 0.4}
+  suno: {text: [massed choir, mass choir, cathedral choir], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/classical-film-score.md、gospel-worship.md、metal.md VOCALS
+  status: assumption
+  notes: epic choir 的 epic 是评价词（banned），只写规模和空间
+- id: V.stack.wordless-choir-pad
+  name: 无词合唱铺底
+  what: 合唱只唱元音，当一层持续的 pad
+  seen_in: {ambient-newage: 0.7, classical-film-score: 0.7}
+  suno: {text: [wordless choir pads, women's choir pad on ah and oh, choir ahs under the last theme], control: request, evidence: 社区无试听, exclude_hint: sung lyrics}
+  tension: 1
+  source: style-vocab/ambient-newage.md、classical-film-score.md VOCALS；exclude-catalog.md 规则 2
+  status: assumption
+- id: V.stack.male-chant-choir
+  name: 低沉男声齐诵
+  what: 低音区的男声群体齐诵，压迫、仪式感
+  seen_in: {classical-film-score: 0.7, dark-edm-cover-remix: 0.4, dongbei-shaman-orchestral-trap: 0.4}
+  suno: {text: [low male choir, choir chants], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/classical-film-score.md VOCALS
+  status: assumption
+- id: V.stack.children-choir
+  name: 童声合唱
+  what: 一群孩子齐唱或回应领唱
+  seen_in: {kids-jingle-ad: 0.9, classical-film-score: 0.4, gospel-worship: 0.4}
+  suno: {text: [children's choir, children's backing vocals, kids answer the lead], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/kids-jingle-ad.md、classical-film-score.md VOCALS；gospel-worship.md MOOD（hopeful children's choir）
+  status: assumption
+- id: V.stack.female-group
+  name: 女团齐唱
+  what: 一组女声轮唱、齐唱，叠成很密的高声部
+  seen_in: {kpop-jpop: 0.9}
+  suno: {text: [female group vocals, layered female group harmonies, Korean mixed group vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/kpop-jpop.md VOCALS
+  status: assumption
+- id: V.stack.congregational
+  name: 会众齐唱
+  what: 一群普通人齐唱，好跟、音域窄，像礼拜现场
+  seen_in: {gospel-worship: 0.9, worship: 0.9}
+  suno: {text: [congregational chorus, congregational backing vocals, small group unison], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/gospel-worship.md VOCALS 与 MOOD
+  status: assumption
+- id: V.timbre.copper
+  name: 铜色
+  what: 暖里带亮，带一点铜管似的边，能从乐队里透出来
+  sounds_like: 有光泽、有穿透力的暖
+  seen_in: {k-ballad: 0.1, mandopop-ballad: 0.1, alt-rock: 0.1}
+  suno: {text: [copper vocal, copper-toned voice], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+  notes: 原型 C1 铜色迟颤女中音、C2 铜色直音女中音；失败模式是被磨成通用的明亮流行女声
+- id: V.timbre.reedy
+  name: 簧色
+  what: 细而集中，带簧片似的嗡声；比 nasal 少一点“捏着”
+  seen_in: {kpop-jpop: 0.1, rnb-soul: 0.1}
+  suno: {text: [reedy vocal, reedy tenor], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+  notes: 原型 E1 簧色假声男高音、E2 簧色混声男高音；容易被磨平
+- id: V.timbre.honeyed
+  name: 蜜色
+  what: 甜、厚、元音圆的暖
+  seen_in: {rnb-soul: 0.4, soul: 0.4, gospel-worship: 0.1}
+  gravity: R&B 慢歌
+  suno: {text: [honeyed vocal, honeyed female mezzo], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+  notes: 原型 H1 蜜色转音对唱、H2 蜜色素唱对唱
+- id: V.timbre.woody
+  name: 木色
+  what: 干、暖、发木，像原声吉他的琴箱，不发亮
+  seen_in: {folk-acoustic: 0.1, singer-songwriter: 0.1}
+  gravity: 温柔女声（自动加气声、颤音和上扬尾音）
+  suno: {text: [woody vocal, woody alto], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+  notes: 原型 A1 木色贴麦女低音、A2 木色开嗓女低音
+- id: V.timbre.matte
+  name: 哑光
+  what: 没有光泽和水分，听着冷静
+  seen_in: {mandarin-deadpan-minimal-trap: 0.1, post-punk: 0.1}
+  pairs_well: [V.phonation.speech-like, V.breath.clipped-endings]
+  suno: {text: [matte vocal, 'matte, dry voice'], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+  notes: 原型 D1 哑光念唱女低音、D2 哑光念唱男中音
+- id: V.timbre.steel
+  name: 钢色
+  what: 硬、窄、集中，穿透力强，压得住大编制
+  seen_in: {musical-theatre: 0.7, power-metal: 0.7, chinese-traditional: 0.7, classical: 0.4, kpop-jpop: 0.4}
+  suno: {text: [steely vocal, steel-edged voice], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+- id: V.timbre.dusky
+  name: 暮色
+  what: 暗而柔，像傍晚的光；比 smoky 少颗粒
+  seen_in: {jazz: 0.1}
+  gravity: 通用低音男声
+  suno: {text: [dusky vocal, dusky baritone], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1
+  status: assumption
+  notes: 原型 I1 暗色摇摆对唱的男声一方
+- id: V.timbre.ringing
+  name: 铃音
+  what: 长音带铃一样的余韵，亮而传得远
+  seen_in: {classical: 0.7, celtic: 0.4, choral: 0.4, musical-theatre: 0.4, gospel-worship: 0.4}
+  suno: {text: [ringing vocal, ringing tone on held notes], control: request, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.1；乐理与声乐通识：歌唱共振峰带来的铃音（squillo）
+  status: assumption
+- id: V.timbre.grainy
+  name: 细颗粒
+  what: 表面有细颗粒；比 gritty 轻，还不到沙哑
+  seen_in: {lofi: 0.1, rnb-soul: 0.1, post-punk: 0.1}
+  suno: {text: [grainy vocal, grainy baritone], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.1；creative/descriptors-extra.md 没收的（只一条记录）
+  status: assumption
+  notes: 原型 F1 颗粒后拍男中音、F2 颗粒抢拍男中音、I2 颗粒摇摆对唱；失败模式是颗粒变失真
+- id: V.timbre.mellow
+  name: 醇厚圆润
+  what: 圆、软、高频收着，不刺耳（≈ 醇厚、温润）
+  seen_in: {lofi: 0.7, jazz: 0.4}
+  suno: {text: [mellow vocal, rounded mellow tone], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.1（S22）；vocal-tags.md 五层词 rounded；creative/descriptors-extra.md 3；style-vocab/lofi.md VOCALS
+  status: assumption
+  notes: 原型 H 族的男高音一方；check-input 的人声词表不认 mellow，人声句里留一个音域词
+- id: V.timbre.thick
+  name: 浑厚
+  what: 声带闭合重，密、厚、中低频多，声音“占地方”
+  seen_in: {soul: 0.7, blues: 0.7, gospel-worship: 0.7, jazz: 0.4, rnb-soul: 0.4, fado: 0.4}
+  suno: {text: [thick vocal, thick and smoky alto], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.1（S22）；creative/descriptors-extra.md 3
+  status: assumption
+- id: V.timbre.resonant
+  name: 共鸣足
+  what: 胸腔或头腔在响，余音长，响亮但不尖
+  seen_in: {chant: 0.4, gospel-worship: 0.1}
+  suno: {text: [resonant vocal, resonant bass-baritone], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.1（S22）；creative/descriptors-extra.md 3；vocal-tags.md 修法阶梯“人声太年轻”
+  status: assumption
+  notes: 原型 G1 共鸣长线低男中音、G2 共鸣号子低男中音；vocal-tags 把它列为让人声显成熟的词
+- id: V.timbre.warm
+  name: 温暖
+  what: 中低频饱满、高频不刺，最常见的一种“好听”
+  seen_in: {pop: 0.7, jazz: 0.7, mandopop-guofeng: 0.7, folk-acoustic: 0.7, rnb-soul: 0.7, kids-jingle-ad: 0.4, thai-pop: 0.4, pop-mandopop: 0.7}
+  gravity: 温暖男声（本机最常见的人声句起点）
+  suno: {text: [warm vocal, warm baritone, warm female vocals], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/pop.md、jazz.md、mandopop-guofeng.md、folk-acoustic.md、kids-jingle-ad.md VOCALS；creative/genre-pool.yaml thai-pop
+  status: assumption
+  notes: vocal-archetypes 第 3 节例 3 的起点就是 warm；要辨识度时先换这一条轴
+- id: V.timbre.bright
+  name: 明亮
+  what: 高频多、音头亮，往前顶
+  seen_in: {pop: 0.7, kpop-jpop: 0.7, kids-jingle-ad: 0.7, dance-pop-house: 0.4, kr-rap-jersey-club-dj-remix: 0.7, pop-rap-edm-switch: 0.7, trot-edm-oneshot: 0.7}
+  gravity: 偏亮偏年轻的流行女声（pop.md 使用要点）
+  suno: {text: [bright female lead vocal, bright vocals], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/pop.md、kpop-jpop.md、kids-jingle-ad.md VOCALS
+  status: assumption
+  notes: kpop-jpop.md：bright 和 raspy 比 emotional 更能改变声音
+- id: V.timbre.dark
+  name: 暗色
+  what: 高频少、重心低，听着沉
+  seen_in: {post-punk: 0.7, doom: 0.4, trip-hop: 0.4, fado: 0.4, witch-house: 0.4, jazz: 0.4}
+  suno: {text: [dark vocal tone, dark low voice], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词
+  status: assumption
+- id: V.timbre.breathy
+  name: 气声音色
+  what: 声音里带明显的气，近、软、私密
+  seen_in: {pop: 0.7, rnb-soul: 0.7, folk-acoustic: 0.7, ambient-newage: 0.7, kpop-jpop: 0.7, mandopop-guofeng: 0.7, electronic: 0.4, city-pop: 0.7, bossa-nova: 0.7, dream-pop: 0.7, pop-mandopop: 0.7, twee-pop: 0.7}
+  conflicts: [V.projection.open-throat, V.delivery.belting]
+  gravity: 少女感甜嗓（vocal-tags：气声会让人声变年轻）
+  suno: {text: [breathy female vocals, breathy soprano, breathy close-mic vocals], control: strong, evidence: 社区无试听, exclude_hint: youthful or breathy vocals}
+  tension: 0
+  source: vocal-tags.md 五层词与修法阶梯；_common.md 人声；style-vocab/pop.md、rnb-soul.md、folk-acoustic.md、ambient-newage.md、kpop-jpop.md、mandopop-guofeng.md、latin-afrobeats.md、electronic.md VOCALS
+  status: assumption
+  notes: vocal-archetypes 把气写在发声轴（breath-veiled）；同一首里气声和大唱拆到不同段落
+- id: V.timbre.airy
+  name: 空气感
+  what: 轻、薄、高处带空气，几乎不压喉
+  seen_in: {pop: 0.7, electronic: 0.7, mandopop-guofeng: 0.7, trance: 0.7, dream-pop: 0.7, dance-pop-house: 0.4}
+  suno: {text: [airy female vocals, airy male tenor, airy vocal topline], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/pop.md、electronic.md、mandopop-guofeng.md VOCALS
+  status: assumption
+  notes: mandopop-guofeng 使用要点：语言写进人声短语，如 airy Mandarin female vocals
+- id: V.timbre.glassy
+  name: 玻璃质
+  what: 清、透、冷，高音像玻璃，几乎没有颗粒
+  seen_in: {mandopop-guofeng: 0.1, dream-pop: 0.1, chamber-pop: 0.1}
+  suno: {text: [glassy vocal, glassy soprano], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；creative/vocal-archetypes.md 2.1（B 族、I 族）
+  status: assumption
+  notes: 原型 B1、B2、I1、I2 的女高音；vocal-archetypes 用它代替不稳定的 ethereal
+- id: V.timbre.smoky
+  name: 烟嗓
+  what: 暗、带颗粒和一点气，像夜店里的嗓子
+  seen_in: {jazz: 0.9, rnb-soul: 0.7, blues: 0.7, rock: 0.4}
+  suno: {text: [smoky female alto, smoky lead vocal, smoky bluesy female vocals], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词与修法阶梯；style-vocab/jazz.md、rnb-soul.md、rock.md VOCALS；folk-acoustic.md 使用要点
+  status: assumption
+  notes: 沧桑大叔烟嗓（mandopop-guofeng 中文词条）对应这一条加 weathered
+- id: V.timbre.raspy
+  name: 沙哑
+  what: 声带不完全闭合带出的毛边，嗓子像磨过
+  seen_in: {rock: 0.7, metal: 0.4, rnb-soul: 0.4, gospel-worship: 0.4, kpop-jpop: 0.4, rebetiko: 0.7, trot-edm-oneshot: 0.4}
+  suno: {text: [raspy male vocals, raspy baritone, raspy lead voice], control: strong, evidence: 社区无试听, exclude_hint: distorted vocals}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/rock.md、metal.md、rnb-soul.md、gospel-worship.md、kpop-jpop.md VOCALS；creative/genre-pool.yaml rebetiko
+  status: assumption
+- id: V.timbre.husky
+  name: 低哑
+  what: 偏低、带气、略沙，比 raspy 软
+  seen_in: {mandarin-deadpan-minimal-trap: 0.7, jazz: 0.4, pop-mandopop: 0.4}
+  suno: {text: [husky vocal, husky low voice], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；creative/vocal-archetypes.md 2.2 D 族（模板 mandarin-deadpan-minimal-trap 用 husky）
+  status: assumption
+- id: V.timbre.gritty
+  name: 粗粝
+  what: 带砂砾感的实声，比沙哑更硬、更往前
+  seen_in: {rock: 0.7, blues: 0.9, country: 0.7, dongbei-shaman-orchestral-trap: 0.7}
+  suno: {text: [gritty male vocal, gravelly vocals, gruff weathered vocals], control: strong, evidence: 官方}
+  tension: 0
+  source: vocal-tags.md 原则（官方示例 blues rock with gritty male vocal）；style-vocab/rock.md、country.md VOCALS
+  status: assumption
+  notes: gravelly、gruff 归在这里（同一种砂砾感）
+- id: V.timbre.weathered
+  name: 沧桑
+  what: 有年头、有生活痕迹的嗓子，声音里带疲惫和磨损
+  seen_in: {folk-acoustic: 0.7, country: 0.7, gospel-worship: 0.4, mandopop-guofeng: 0.4, rebetiko: 0.7}
+  suno: {text: [weathered male vocals, weathered baritone, weathered voice], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词与修法阶梯；style-vocab/folk-acoustic.md、country.md、gospel-worship.md VOCALS；mandopop-guofeng.md 中文词条“沧桑厚重男声”
+  status: assumption
+  notes: folk-acoustic 使用要点：情绪词容易得到通用人声，smoky、weathered、gravelly 这类质感词更有效
+- id: V.timbre.velvety
+  name: 丝绒
+  what: 厚而顺，表面没有毛刺，低频有绒感
+  seen_in: {rnb-soul: 0.9, jazz: 0.4, kr-rnb-trap-jersey-club: 0.4}
+  suno: {text: [velvety vocal, velvet vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/rnb-soul.md VOCALS
+  status: assumption
+- id: V.timbre.silky
+  name: 丝滑
+  what: 薄而顺，音和音之间没有棱角
+  seen_in: {rnb-soul: 0.9, kpop-jpop: 0.4, latin-afrobeats: 0.4, rocksteady: 0.7, jazz: 0.4, kr-rnb-trap-jersey-club: 0.4}
+  gravity: R&B 慢歌带转音
+  suno: {text: [silky smooth vocals, silky falsetto, buttery smooth vocals], control: request, evidence: 社区无试听}
+  tension: 0
+  source: vocal-tags.md 五层词；style-vocab/rnb-soul.md、kpop-jpop.md、latin-afrobeats.md VOCALS；creative/genre-pool.yaml rocksteady
+  status: assumption
+  notes: smooth 单用太泛（descriptors-extra 3、vocal-archetypes 第 6 节没收）
+- id: V.timbre.nasal
+  name: 鼻音
+  what: 鼻腔共鸣多，声音窄、往前，带一点“捏着”
+  seen_in: {folk-acoustic: 0.7, country: 0.7, punk: 0.7, bluegrass: 0.7, swamp-pop: 0.4, shaabi: 0.7, rai: 0.4, mandarin-deadpan-minimal-trap: 0.7, trot-dj-multigenre-remix: 0.7, trot-edm-oneshot: 0.9}
+  suno: {text: [nasal folk vocal, nasal punk vocals, nasal mountain timbre], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；style-vocab/folk-acoustic.md、country.md、rock.md VOCALS；creative/genre-pool.yaml swamp-pop、shaabi、rai
+  status: assumption
+- id: V.timbre.twang
+  name: 鼻腔亮音（twang）
+  what: 鼻咽腔窄而亮的共鸣，元音往前、带弹性
+  seen_in: {country: 0.9, americana: 0.7, folk-acoustic: 0.4}
+  suno: {text: [twangy male vocals with slight rasp, warm baritone with light twang, country twang, 'clean bright twang, a metallic ping in the tone'], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/country.md、folk-acoustic.md VOCALS；r17 调研：Complete Vocal Technique、Estill 的说法
+  status: assumption
+  notes: 带口音色彩；vocal-archetypes 第 6 节不把口音当轴，只在要这个身份时用；金属感是发声模式的属性，和沙哑无关；要干净就别再写 raspy、gritty
+- id: V.timbre.throaty
+  name: 喉音
+  what: 共鸣靠后、靠喉，声音实而闷
+  seen_in: {blues: 0.7, flamenco: 0.7, rebetiko: 0.4, soul: 0.4, rock: 0.4, k-trot: 0.4}
+  suno: {text: [throaty vocal, 'chesty, throaty voice'], control: request, evidence: 社区无试听}
+  tension: 1
+  source: vocal-tags.md 五层词；_common.md 人声
+  status: assumption
+- id: V.timbre.youthful
+  name: 少年感
+  what: 声音年轻、亮、薄，像少年或青少年
+  seen_in: {pop: 0.4, kids-jingle-ad: 0.7, kpop-jpop: 0.4}
+  gravity: 只写 pop 时的默认倾向
+  suno: {text: [boyish vocal, teen voice, youthful energy], control: request, evidence: 社区无试听, exclude_hint: youthful or breathy vocals}
+  tension: 0
+  source: _common.md 人声 boyish；style-vocab/pop.md、kids-jingle-ad.md VOCALS；pop.md EXCLUDE
+  status: assumption
+- id: V.timbre.deep
+  name: 低沉
+  what: 低而沉，声音往下坐
+  seen_in: {latin-afrobeats: 0.4, gospel-worship: 0.4}
+  suno: {text: [deep male vocals, deep baritone vocal], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: creative/descriptors-extra.md 3；style-vocab/latin-afrobeats.md、gospel-worship.md VOCALS
+  status: assumption
+  notes: deep、rich 单用会退回流派默认（vocal-archetypes 第 6 节）；配一条别的音色轴
+- id: V.timbre.generic-pop
+  name: 通用精修流行嗓
+  what: 没写音色时模型给的流派平均音色：精修、偏亮、偏年轻、听不出是谁
+  seen_in: {pop: 0.9, kpop-jpop: 0.7, mandopop-guofeng: 0.7}
+  gravity: 流派默认歌手
+  suno: {text: [], control: none, evidence: 社区无试听, exclude_hint: generic polished pop vocal}
+  tension: 0
+  ai_default: V1
+  source: ai-defaults.md V1；vocal-tags.md 原则与修法阶梯；creative/vocal-archetypes.md 第 4 节；exclude-catalog.md wrong vocal identity
+  status: assumption
+  notes: 拉开手段是人声句写音域 + 音色 + 唱法 + 换声点；性格词、情绪词（powerful、emotional、charismatic）会把人声拉回这里
+- id: V.timing.on-grid
+  name: 卡在拍点上
+  what: 卡在拍点上，直、整齐
+  seen_in: {pop: 0.7, mandarin-deadpan-minimal-trap: 0.7}
+  suno: {text: [on the grid, delivery on the grid], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 A、C、D 族；“律动呆板”时换 backphrased 或 syncopated
+- id: V.timing.backphrased
+  name: 句头晚进
+  what: 句头故意晚进，句中追回来，老练
+  seen_in: {jazz: 0.4, rnb-soul: 0.4}
+  suno: {text: [backphrased lines], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 F1；失败模式是被唱成拖拍
+- id: V.timing.behind-beat
+  name: 拖在拍后
+  what: 整体略拖在拍子后面，松
+  seen_in: {rnb-soul: 0.9, jazz: 0.9, country: 0.4, neo-soul: 0.9, jazz-rnb-memphis-melodic-rap: 0.9}
+  suno: {text: [behind-the-beat vocal delivery, behind-the-beat phrasing, vocal jazz phrasing behind the beat], control: request, evidence: 官方}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.7；vocal-tags.md 五层词；style-vocab/rnb-soul.md（官方 neo soul 页提到）、jazz.md、country.md VOCALS
+  status: assumption
+  notes: 原型 H1、H2
+- id: V.timing.ahead-beat
+  name: 抢在拍前
+  what: 抢在拍子前面，急、推着走
+  seen_in: {post-punk: 0.1}
+  suno: {text: [ahead-of-the-beat lines], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 F2；失败模式是被纠正成正拍，或变成朋克式的喊
+- id: V.timing.laid-back
+  name: 松弛不着急
+  what: 松弛、不着急（≈ 慵懒）
+  seen_in: {hip-hop: 0.7, jazz: 0.7, lofi: 0.7, bossa-nova: 0.7, mandarin-deadpan-minimal-trap: 0.4}
+  gravity: 歌手资料里最常见，单用接近默认
+  suno: {text: [laid-back delivery, laid-back vocal phrasing, relaxed vocal delivery], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.7（S22）；creative/descriptors-extra.md 3；style-vocab/hip-hop.md、jazz.md、lofi.md VOCALS
+  status: assumption
+- id: V.timing.syncopated
+  name: 人声切分
+  what: 重音落在反拍和切分上
+  seen_in: {rnb-soul: 0.4, kpop-jpop: 0.4}
+  suno: {text: [syncopated phrasing, syncopated short phrases], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 E1、E2
+- id: V.timing.swung
+  name: 人声摇摆
+  what: 人声按三连音式的摇摆走
+  seen_in: {jazz: 0.9, big-band: 0.9}
+  suno: {text: [swung lines, trading swung lines], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 I1、I2；失败模式是被拉直成流行的平直四拍（jazz.md：Suno 默认直拍）
+- id: V.timing.rubato
+  name: 自由速度
+  what: 速度自由伸缩，像散板；这条管人声乐句的伸缩，可以只在一段；全曲不设拍、乐队跟人声走见 R.tempo.rubato-throughout
+  seen_in: {classical-film-score: 0.4, jazz: 0.4, sevdah: 0.9}
+  see_also: [R.tempo.rubato-throughout]
+  suno: {text: [rubato, free rubato phrasing], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.7；style-vocab/classical-film-score.md PRODUCTION（rubato phrasing）、jazz.md VOCALS（interpretive freedom）
+  status: assumption
+  notes: ai-defaults V2 的拉开手段之一（没有自由速度）
+- id: V.timing.floating
+  name: 飘在拍子上
+  what: 和拍子若即若离，飘在上面
+  seen_in: {dream-pop: 0.1, ambient-newage: 0.1}
+  suno: {text: [floating over the beat], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 B1、B2
+- id: V.timing.chant-pulse
+  name: 固定小单元念唱
+  what: 用固定的节奏小单元反复念唱
+  seen_in: {chant: 0.7, dongbei-shaman-orchestral-trap: 0.4}
+  suno: {text: [chant pulse, open-throat chant], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.7
+  status: assumption
+  notes: 原型 G1、G2
+- id: V.timing.clave-locked
+  name: 咬在 clave 上
+  what: 咬字有力，乐句卡在 clave 的骨架上
+  seen_in: {son-cubano: 0.9, salsa: 0.9}
+  suno: {text: [clave-locked vocal phrasing], control: weak, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml son-cubano vocal_habits；creative/descriptors-extra.md 2 clave-aware
+  status: assumption
+- id: V.timing.free-intro
+  name: 无拍花腔开头
+  what: 开头先来一段不设拍子的自由花腔，再进拍；这条管人声的无拍花腔，开头整体不设拍、之后节奏组进来见 R.tempo.free-time-intro
+  seen_in: {shaabi: 0.9, arabic-classical: 0.7, qawwali: 0.4, rai: 0.7}
+  see_also: [R.tempo.free-time-intro]
+  suno: {text: [a free-time melismatic vocal opening], tag: '[Intro - free time vocal]', control: weak, evidence: 未验证}
+  tension: 2
+  source: creative/genre-pool.yaml shaabi（mawwal）；creative/descriptors-extra.md 2 free time
+  status: assumption
+- id: V.timing.drawn-out
+  name: 慢慢拖开
+  what: 唱得很慢、很拖，每个字都拉开
+  seen_in: {ambient-newage: 0.7}
+  suno: {text: [slow drawn-out phrasing, slow unhurried delivery], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/ambient-newage.md VOCALS
+  status: assumption
+- id: V.vibrato.straight-tone
+  name: 直音
+  what: 长音几乎不抖，直而干净，像说话或合唱
+  seen_in: {choral: 0.4, folk-acoustic: 0.1, alt-rock: 0.1}
+  suno: {text: [straight-tone, a plain straight-tone vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.4；设计稿 3.4 V 示例（那里的 id 是 V.phonation.straight-tone）
+  status: assumption
+  notes: 原型 A1、A2、C2；失败模式是被忽略、照样加颤音
+- id: V.vibrato.delayed
+  name: 迟颤
+  what: 先直后抖，长音后半才开颤
+  seen_in: {k-ballad: 0.1, jazz: 0.1}
+  suno: {text: [delayed vibrato], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.4；vocal-tags.md 坐标式示例
+  status: assumption
+  notes: 原型 C1、G 族、I 族
+- id: V.vibrato.narrow-fast
+  name: 窄快颤音
+  what: 幅度小、速度快，细碎发亮
+  seen_in: {middle-eastern: 0.7, arabic-classical: 0.7, rebetiko: 0.7, rai: 0.4, fado: 0.4}
+  suno: {text: [narrow fast vibrato], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.4；r17 调研
+  status: assumption
+  notes: 原型 E 族、H 族的默认听感；日语叫“ちりめんビブラート”
+- id: V.vibrato.wide-slow
+  name: 宽慢颤音
+  what: 幅度大、速度慢，复古、戏剧化
+  seen_in: {schlager: 0.7, visual-kei: 0.7, metal: 0.4, sevdah: 0.4, rock: 0.4, trot-dj-multigenre-remix: 0.9, trot-edm-oneshot: 0.9}
+  suno: {text: [wide slow vibrato, clean high-register tenor with wide vibrato, vibrato-heavy], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.4；style-vocab/metal.md、rock.md VOCALS；creative/genre-pool.yaml schlager、visual-kei、sevdah
+  status: assumption
+  notes: 不想要时没有可用的裸词（exclude-catalog 规则 6），在颤音轴换成 delayed 或 straight-tone
+- id: V.vibrato.flutter
+  name: 抖颤
+  what: 快速抖动，有老派或紧张感；容易被听成不稳
+  seen_in: {country: 0.4}
+  suno: {text: [tremolo-like flutter, vocal bends and emotional tremor], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: creative/vocal-archetypes.md 1.4；style-vocab/country.md VOCALS
+  status: assumption
+- id: V.vibrato.phrase-end
+  name: 句尾颤
+  what: 句中直，只在句尾开颤
+  seen_in: {mandopop-guofeng: 0.4}
+  suno: {text: [phrase-end vibrato, sustained note endings with vibrato], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: creative/vocal-archetypes.md 1.4；style-vocab/mandopop-guofeng.md VOCALS（emotional vibrato、sustained note endings）
+  status: assumption
+- id: V.vibrato.minimal
+  name: 少颤
+  what: 很少颤，但不刻意拉直
+  seen_in: {jazz: 0.4, cool-jazz: 0.7}
+  suno: {text: [minimal vibrato, vibrato used sparingly], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/vocal-archetypes.md 1.4；style-vocab/jazz.md VOCALS
+  status: assumption
+  notes: 原型 B、D、F 族的默认听感
+- id: V.ornament.tuoqiang
+  name: 句尾拖腔（长腔）
+  what: 句子最后一个字拉长一两拍以上，在同一个元音上带着起伏往下走或绕一圈再落，像吆喝或戏曲的拖腔；和句尾甩上去的甩腔不同，它是拖长、往下沉
+  sounds_like: 苍、远、像在山野里喊人
+  seen_in: {chinese-traditional: 0.7, dongbei-shaman-orchestral-trap: 0.9, mandopop-guofeng: 0.4}
+  suno: {text: [long wailing drawn-out vowels at each line end], control: weak, evidence: 未验证, lyric: 句尾用开口元音的字，最后一个字后面别再挤字}
+  tension: 1
+  source: creative/genre-identity/dongbei-shaman-orchestral-trap.md 身份第 2 条（神调帮兵口吻、句尾拖腔）；genre-templates/dongbei-shaman-orchestral-trap.yaml vocal
+  status: assumption
+  notes: 和 V.ornament.shuaiqiang（甩腔，句尾甩上去再回落）、V.delivery.drawl（南方拖腔口音）不是同一个决定
+- id: V.fx.light-pitch-correction
+  name: 轻度音高修正
+  what: 音准修正只把明显跑调的音拉回来，修正速度慢，滑音和颤音保留，听不出“机器味”；和硬修音（台阶感）是两回事
+  sounds_like: 干净、准，但还是人在唱
+  seen_in: {pop: 0.7, kpop-jpop: 0.7, rnb-soul: 0.4, mandopop-guofeng: 0.7, pop-mandopop: 0.7}
+  see_also: [V.fx.autotune-hard]
+  suno: {text: [subtly tuned vocals, light natural pitch correction], control: weak, evidence: 未验证, local_post: 本地修音（只在 Suno 出得太硬或跑调时）}
+  tension: 0
+  source: 作者的旧卡写过轻度修音；制作常识
+  status: assumption
+# upgrade begin 2026-12-22 r17
+- id: V.phonation.curbing-hold
+  name: 收着的半金属声
+  what: 中等音量、带一点憋住的哀怨感，不气不喊；大不起来也小不下去
+  seen_in: {rnb-soul: 0.5, pop: 0.4, k-ballad: 0.4}
+  see_also: [V.delivery.restrained]
+  suno: {text: [a held-back plaintive mid voice, 'restrained, slightly moaning tone at medium volume'], control: weak, evidence: 未验证}
+  tension: 1
+  source: CVT 读了原文；CVT = https://completevocalinstitute.com/complete-vocal-technique/
+  status: assumption
+  notes: 相近的条目：V.delivery.restrained（那条管唱法，不管发声）
+- id: V.phonation.belt-shouty
+  name: 喊型大唱
+  what: 全金属、直、像喊出来的胸声大唱；eh、oh 这类开口元音最顺；有音高上限
+  seen_in: {rock: 0.6, gospel: 0.5, musical-theatre: 0.4}
+  see_also: [V.delivery.belting]
+  suno: {text: [shouted full-chest belt, 'a direct, shouty chest belt on the chorus'], tag: '[Chorus - shouted belt]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: CVT（Overdrive）读了原文；CVT = https://completevocalinstitute.com/complete-vocal-technique/
+  status: assumption
+  notes: 相近的条目：V.delivery.belting（不分喊型和亮型）
+- id: V.phonation.belt-edge
+  name: 亮尖型大唱
+  what: 带明显 twang 的全金属大唱，比喊型轻、尖，能上得更高
+  seen_in: {rock: 0.5, pop: 0.4, gospel: 0.4, k-pop: 0.4}
+  see_also: [V.delivery.belting, V.timbre.twang]
+  suno: {text: ['bright, piercing twang-driven belt', sharp cutting high belt], tag: '[Chorus - bright cutting belt]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: CVT（Edge）、EST（Belt = speech 加 twang）读了原文；CVT = https://completevocalinstitute.com/complete-vocal-technique/；EST = https://en.wikipedia.org/wiki/Estill_Voice_Training
+  status: assumption
+  notes: 相近的条目：V.delivery.belting、V.timbre.twang
+- id: V.phonation.sob
+  name: 低喉位的哭声质感
+  what: 喉位放低、声带变薄，暗、软、像在忍哭，但音不断
+  seen_in: {k-ballad: 0.5, mandopop-ballad: 0.5, enka: 0.5, country: 0.4}
+  see_also: [V.ornament.cry-breaks]
+  suno: {text: [soft dark sobbing tone, a low-larynx sob in the voice], tag: '[Verse 2 - sobbing tone]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: EST 读了原文；EST = https://en.wikipedia.org/wiki/Estill_Voice_Training
+  status: assumption
+  notes: 相近的条目：V.ornament.cry-breaks（那条是音断开的装饰）
+- id: V.phonation.fry-scream
+  name: fry 嘶吼
+  what: 从气泡音挤出来的高位嘶吼，薄、撕、亮
+  seen_in: {metalcore: 0.7, black-metal: 0.5}
+  see_also: [V.phonation.screamed]
+  suno: {text: [fry screams, high fry-screamed vocals], tag: '[Verse - fry screams]', control: request, tag_control: weak, evidence: 社区无试听}
+  tension: 2
+  source: RS 社区说法；SCR 页面没有这个词（未核实）；RS = 本地克隆 suno-songwriter-agent-skill/references/v6-production-direction.md；SCR = https://en.wikipedia.org/wiki/Screaming_(music)
+  status: assumption
+  notes: 相近的条目：V.phonation.screamed（不分类型）
+- id: V.phonation.false-cord-scream
+  name: 假声带嘶吼
+  what: 用声带上方的组织发的中低位嘶吼，厚、有咆哮感
+  seen_in: {death-metal: 0.6, metalcore: 0.6}
+  see_also: [V.phonation.growl]
+  suno: {text: [false cord screams, thick mid-range roared screams], tag: '[Chorus - roared screams]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: SCR 读了原文；SCR = https://en.wikipedia.org/wiki/Screaming_(music)
+  status: assumption
+  notes: 相近的条目：V.phonation.growl
+- id: V.phonation.pig-squeal
+  name: 猪叫式尖嚎
+  what: 高而挤的尖嚎
+  seen_in: {death-metal: 0.3, deathcore: 0.7}
+  see_also: [V.phonation.shriek]
+  suno: {text: [pig squeal vocals], tag: '[Breakdown - pig squeals]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  default_off: true
+  source: SCR 读了原文；SCR = https://en.wikipedia.org/wiki/Screaming_(music)
+  status: assumption
+  notes: 相近的条目：V.phonation.shriek
+- id: V.phonation.hardcore-bark
+  name: 硬核喊吠
+  what: 短促、像吠的喊唱，一句一顿，几乎不带音高
+  seen_in: {punk: 0.6, hardcore-punk: 0.8, metalcore: 0.5}
+  see_also: [V.delivery.shouted]
+  suno: {text: [barked hardcore shouts, short shouted bark vocals], tag: '[Verse - barked shouts]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: SCR 读了原文；SCR = https://en.wikipedia.org/wiki/Screaming_(music)
+  status: assumption
+  notes: 相近的条目：V.delivery.shouted（只有标签，control none）
+- id: V.phonation.grunge-yarl
+  name: 垃圾摇滚的嚎
+  what: 元音往后收、带喉的拖长嚎唱
+  seen_in: {grunge: 0.7, alt-rock: 0.3}
+  see_also: [V.timbre.throaty]
+  suno: {text: [yarling grunge vocal, 'drawn, throaty grunge howl'], control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.timbre.throaty
+- id: V.phonation.grit-on-accents
+  name: 只在重音字上带吼
+  what: 平时是清的，只有重音字或句子的最高点带一下吼的毛边（中文叫怒音，日文叫がなり）
+  seen_in: {rock: 0.5, soul: 0.4, j-pop: 0.4, anime: 0.4, mandopop-ballad: 0.3}
+  see_also: [V.phonation.controlled-rasp, V.phonation.pressed]
+  suno: {text: [a growled edge only on the accented words, grit only on the peak notes], tag: '[Chorus - grit on the peaks]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实（两个叫法这次都没读到原文）
+  status: assumption
+  notes: 相近的条目：V.phonation.controlled-rasp（整句表面带沙）、V.phonation.pressed
+- id: V.phonation.fry-onset
+  name: 句首气泡音起音
+  what: 每句第一个字从气泡音滑进实声
+  seen_in: {pop: 0.5, rnb-soul: 0.5, k-pop: 0.3}
+  see_also: [V.phonation.creaky]
+  suno: {text: [vocal fry on the first word of each line, lines easing in from a creaky onset], control: weak, evidence: 未验证}
+  tension: 1
+  source: EVT（vocal fry 的定义）读了原文；用法是常识，未核实；EVT = https://en.wikipedia.org/wiki/Extended_vocal_technique
+  status: assumption
+  notes: 相近的条目：V.phonation.creaky（句尾）
+- id: V.register.whistle
+  name: 哨音
+  what: D6 以上的哨音区，只在高潮或末遍副歌上面点几个音
+  seen_in: {rnb-soul: 0.3, pop: 0.2}
+  see_also: [V.register.upper-held]
+  suno: {text: [whistle notes above the final chorus, whistle-register high notes], tag: '[Final Chorus - whistle notes]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: WR 读了原文；WR = https://en.wikipedia.org/wiki/Whistle_register
+  status: assumption
+  notes: 相近的条目：V.register.upper-held
+- id: V.register.light-head-mix
+  name: 弱混
+  what: 高音不喊：用头声比例大的轻混声上去，亮、薄、不费力
+  seen_in: {k-pop: 0.5, mandopop-ballad: 0.5, j-pop: 0.4}
+  see_also: [V.register.mix-centered, V.register.chesty-mix-belt]
+  suno: {text: [light heady mix on the high notes, 'soft mixed voice, floating high notes'], tag: '[Chorus - light mix]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实（弱混、强混是中文声乐圈的通行叫法）
+  status: assumption
+  notes: 相近的条目：V.register.mix-centered、V.register.chesty-mix-belt（相当于强混）
+- id: V.register.falsetto-full-lead
+  name: 实心假声主唱
+  what: 假声不虚：整段用响、亮、带力度的假声当主唱
+  seen_in: {disco: 0.6, funk: 0.5, soul: 0.5, rnb-soul: 0.4}
+  see_also: [V.register.falsetto-forward]
+  suno: {text: [a full ringing falsetto lead, strong disco falsetto lead vocal], tag: '[Chorus - full falsetto]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识；HG2 说裸写 falsetto 不稳、要加语境词（社区说法）；HG2 = https://hookgenius.app/learn/suno-vocal-effects/
+  status: assumption
+  notes: 相近的条目：V.register.falsetto-forward（软假声）
+- id: V.register.final-chorus-octave-up
+  name: 末遍副歌翻高八度
+  what: 前两遍副歌在中音区，最后一遍同一句旋律整体翻高八度唱
+  seen_in: {pop: 0.4, rock: 0.4, k-pop: 0.4}
+  see_also: [M.range.low-verse-high-chorus]
+  suno: {text: [the final chorus sung an octave higher], tag: '[Final Chorus - octave up]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: SOS（高八度的用法）读了原文；这个决定本身是常识；SOS = https://www.soundonsound.com/techniques/crafting-perfect-pop-backing-vocals
+  status: assumption
+  notes: 相近的条目：M.range.low-verse-high-chorus（主歌对副歌，不是末遍）
+- id: V.register.stepwise-high-notes
+  name: 三段高音
+  what: 桥段末尾或末遍副歌前，连着三个一级比一级高的长音
+  seen_in: {k-ballad: 0.4, k-pop: 0.3}
+  see_also: [V.register.upper-held]
+  suno: {text: [three rising held high notes at the end of the bridge], tag: '[Bridge - three rising high notes]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实（韩国叫 3단 고음）
+  status: assumption
+  notes: 相近的条目：V.register.upper-held
+- id: V.delivery.patter
+  name: 快口
+  what: 中快到极快，一字一音，绕口的词连着念唱，伴奏要轻
+  seen_in: {musical-theatre: 0.6, kids-jingle-ad: 0.3}
+  see_also: [V.delivery.staccato, V.flow.double-time]
+  suno: {text: ['rapid-fire patter singing, one syllable per note', tongue-twisting comic patter], tag: '[Verse - patter]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: PAT 读了原文；PAT = https://en.wikipedia.org/wiki/Patter_song
+  status: assumption
+  notes: 相近的条目：V.delivery.staccato、V.flow.double-time
+- id: V.delivery.talking-blues
+  name: 讲着唱
+  what: 旋律自由、节奏卡死的近说话；每段两组对句后跟一句不押韵的冷面旁白
+  seen_in: {folk-acoustic: 0.4, country: 0.4, americana: 0.4}
+  see_also: [V.delivery.sprechgesang, V.flow.talk-rap]
+  suno: {text: ['talking blues delivery, rhythmic near-speech over steady picking', a dry spoken aside after each verse], tag: '[Verse - talking blues]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: TBL 读了原文；TBL = https://en.wikipedia.org/wiki/Talking_blues
+  status: assumption
+  notes: 相近的条目：V.delivery.sprechgesang、V.flow.talk-rap
+- id: V.delivery.cursive
+  name: “草书”唱法
+  what: 元音拖长、词尾辅音吞掉、字连成一串
+  seen_in: {indie-folk: 0.5, pop: 0.4, singer-songwriter: 0.4}
+  see_also: [V.flow.mumble]
+  conflicts: [V.delivery.clear-diction]
+  suno: {text: ['indie cursive singing, stretched vowels and dropped final consonants', words run together in a dreamy slur], control: request, evidence: 未验证}
+  tension: 1
+  source: CUR 读了原文；CUR = https://en.wikipedia.org/wiki/Cursive_singing
+  status: assumption
+  notes: 相近的条目：V.flow.mumble（说唱）；和 V.delivery.clear-diction 冲突
+- id: V.delivery.rolled-r
+  name: 弹舌
+  what: r 音打舌，带挑衅或戏剧感
+  seen_in: {latin-afrobeats: 0.4, enka: 0.4, visual-kei: 0.5, punk: 0.3}
+  suno: {text: ['rolled R''s', 'trilled R''s on the accented words'], control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实（日文叫巻き舌）
+  status: assumption
+- id: V.delivery.slurred-sung
+  name: 字融在一起的唱
+  what: 唱（不是说唱）的时候字头不咬实，音节之间连着滑
+  seen_in: {rnb-soul: 0.5, alt-rnb: 0.5, c-pop: 0.4}
+  see_also: [V.flow.mumble]
+  conflicts: [V.delivery.clear-diction]
+  suno: {text: ['slurred legato diction, syllables melting together'], tag: '[Verse - slurred, lazy diction]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.flow.mumble；和 V.delivery.clear-diction 冲突
+- id: V.delivery.dialect-zh
+  name: 方言腔
+  what: 用一种汉语方言或带口音的普通话唱或说唱
+  seen_in: {c-pop: 0.3, hip-hop: 0.3, chinese-traditional: 0.4}
+  see_also: [V.delivery.drawl]
+  suno: {text: [sung in Sichuanese dialect, Northeastern Mandarin accent rap, Taiwanese Hokkien ballad vocal], control: request, evidence: 未验证, lyric: 歌词用该方言的字写}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: CB 提到 Mandarin or Cantonese rap（社区说法）；其余常识；CB = 本地克隆 suno-v6-cookbook：docs/lyric-and-section-tags.md、library/genres/hip-hop-trap.md、library/failure-notes/mumbled-bilingual-lyrics.md、library/examples/23-mumbled-vocal-repair.md
+  status: assumption
+  notes: 相近的条目：V.delivery.drawl（美国南方口音）；要写 cultural_sensitivity
+- id: V.delivery.accent-forward
+  name: 留着口音唱
+  what: 不用中性的流行英语，口音听得出来
+  seen_in: {celtic: 0.6, punk: 0.4, rock: 0.3}
+  see_also: [V.delivery.drawl]
+  suno: {text: [British-accented indie vocal, Irish folk accent vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: BW、HTP 列了 British rock vocal、Irish folk（社区说法）；BW = 本地克隆 claude-ai-music-skills/reference/suno/voice-tags.md；HTP = https://howtopromptsuno.com/making-music/specific-vocal-styles
+  status: assumption
+  notes: 相近的条目：V.delivery.drawl
+- id: V.delivery.vocaloid-style
+  name: 合成歌手式唱法
+  what: 无颤音、音高台阶分明、音节很密的合成人声
+  seen_in: {j-pop: 0.4, anime: 0.4, hyperpop: 0.4}
+  see_also: [V.fx.vocoder, V.vibrato.straight-tone]
+  suno: {text: ['vocaloid-style synthetic female vocal, precise and vibrato-free, rapid syllabic lines'], control: request, evidence: 社区无试听}
+  tension: 2
+  default_off: true
+  source: BW 把 Vocaloid 列为人声流派（社区说法）；BW = 本地克隆 claude-ai-music-skills/reference/suno/voice-tags.md
+  status: assumption
+  notes: 相近的条目：V.fx.vocoder、V.vibrato.straight-tone
+- id: V.delivery.wail
+  name: 长嚎
+  what: 高位、拖长、带哭的嚎唱，介于唱和哭之间
+  seen_in: {blues: 0.4, middle-eastern: 0.4, celtic: 0.3, chinese-traditional: 0.3}
+  see_also: [V.ornament.tuoqiang]
+  suno: {text: [long keening wails, a wailing lament vocal over the drone], tag: '[Bridge - wailing]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.ornament.tuoqiang（只管句尾）
+- id: V.delivery.herding-call
+  name: 高位呼唤
+  what: 头声、不颤、很响的高位呼唤句，带半音和四分音，像隔着山谷喊
+  seen_in: {nordic-folk: 0.6, film-score: 0.3}
+  see_also: [V.delivery.wordless-vocalise]
+  suno: {text: ['kulning-style high herding calls, vibrato-free head tone, echoing', high wordless calls across a valley], tag: '[Intro - high herding call]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: KUL 读了原文；KUL = https://en.wikipedia.org/wiki/Kulning
+  status: assumption
+  notes: 相近的条目：V.delivery.wordless-vocalise
+- id: V.delivery.joik
+  name: 约伊克式吟唱
+  what: 词很少或没有、五声为主，唱的是那个人或那个地方本身
+  seen_in: {nordic-folk: 0.5}
+  see_also: [V.delivery.chanting]
+  suno: {text: ['joik-style chant, few words, pentatonic, circling phrase'], control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: JOI 读了原文（“circling”是我加的描述，页面没写循环形式）；JOI = https://en.wikipedia.org/wiki/Joik
+  status: assumption
+  notes: 相近的条目：V.delivery.chanting；要写 cultural_sensitivity
+- id: V.delivery.sean-nos
+  name: 无伴奏装饰独唱
+  what: 无伴奏、节拍自由、少颤、带鼻音，装饰落在非重读音节
+  seen_in: {celtic: 0.6}
+  see_also: [V.role.a-cappella, V.timing.rubato]
+  suno: {text: ['unaccompanied sean-nós style singing, free rhythm, nasal tone, ornaments on the weak syllables'], tag: '[Verse 1 - unaccompanied]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: SN 读了原文；SN = https://en.wikipedia.org/wiki/Sean-nós_singing
+  status: assumption
+  notes: 相近的条目：V.role.a-cappella、V.timing.rubato
+- id: V.delivery.spoken-last-line
+  name: 末句改成说
+  what: 整首唱到底，只有最后一句不唱，平平说出来
+  seen_in: {celtic: 0.3, folk-acoustic: 0.3, singer-songwriter: 0.3}
+  see_also: [F.unit.spoken-insert, F.open.spoken-intro]
+  suno: {text: [the last line spoken instead of sung], tag: '[Outro - spoken last line]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: SN 读了原文；SN = https://en.wikipedia.org/wiki/Sean-nós_singing
+  status: assumption
+  notes: 相近的条目：F.unit.spoken-insert（桥段）、F.open.spoken-intro（开头）
+- id: V.delivery.whooped-preaching
+  name: 布道式的说转唱
+  what: 从平静的说开始，越说越快、踩上固定的拍子，最高处变成有音高的喊唱，风琴在句间插和弦
+  seen_in: {gospel: 0.5, soul: 0.2}
+  see_also: [V.role.call-response]
+  suno: {text: ['a preacher-style whoop building from speech to tonal chant, organ answering each line'], tag: '[Bridge - preacher whoop]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: BST 读了原文；BST = https://en.wikipedia.org/wiki/Black_sermonic_tradition
+  status: assumption
+  notes: 相近的条目：V.role.call-response；要写 cultural_sensitivity
+- id: V.delivery.field-holler
+  name: 田间长呼
+  what: 一个人的无伴奏、自由节拍的长呼，句尾带假声翻折
+  seen_in: {blues: 0.4, americana: 0.2}
+  see_also: [V.timing.free-intro]
+  suno: {text: ['a lone field holler, free-time, unaccompanied'], tag: '[Intro - field holler]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.timing.free-intro
+- id: V.delivery.aniri-sori
+  name: 说白与唱交替
+  what: 不踩拍子的说白和粗哑的唱交替，只有一面鼓跟着
+  seen_in: {korean-traditional: 0.7}
+  see_also: [V.delivery.sprechgesang]
+  suno: {text: [pansori-style alternation of free spoken narration and hoarse sung passages over a single barrel drum], control: weak, evidence: 未验证, lyric: 段落标签交替写 spoken narration 和 sung}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: PAN 读了原文；PAN = https://en.wikipedia.org/wiki/Pansori
+  status: assumption
+  notes: 相近的条目：V.delivery.sprechgesang；要写 cultural_sensitivity
+- id: V.delivery.opera-speech-zh
+  name: 戏曲念白
+  what: 唱段之外插一句上韵的戏曲念白，拖腔、鼻音位置高
+  seen_in: {chinese-traditional: 0.6, guofeng: 0.4}
+  see_also: [V.delivery.xiqiang]
+  suno: {text: [a line of Chinese-opera heightened speech before the chorus], tag: '[Intro - opera speech]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: PK 读了原文（念白的分类；“韵白、京白”两个词页面没给，未核实）；PK = https://en.wikipedia.org/wiki/Peking_opera
+  status: assumption
+  notes: 相近的条目：V.delivery.xiqiang（那条管唱）
+- id: V.delivery.pingtan
+  name: 评弹腔
+  what: 吴语的软糯说唱，一句说一句唱，琵琶三弦跟着
+  seen_in: {chinese-traditional: 0.4, guofeng: 0.2}
+  see_also: [V.delivery.xiqiang]
+  suno: {text: [Suzhou pingtan style narrative singing in soft Wu dialect with pipa], control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.delivery.xiqiang
+- id: V.delivery.shan-ge-high
+  name: 高腔山歌
+  what: 真声顶上去的高亢山歌，节拍自由，句尾甩一下假声
+  seen_in: {chinese-traditional: 0.5, guofeng: 0.3}
+  see_also: [V.delivery.high-lonesome, V.projection.open-throat]
+  suno: {text: ['high open-throat northwestern Chinese mountain-song vocal, free rhythm, falsetto flick at the line ends'], tag: '[Intro - mountain song call]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实（信天游、花儿一类）
+  status: assumption
+  notes: 相近的条目：V.delivery.high-lonesome、V.projection.open-throat
+- id: V.delivery.long-song
+  name: 长调
+  what: 一个字拖得很长的自由节拍长音，中间带宽幅的颤折，音域很宽
+  seen_in: {chinese-traditional: 0.2, mongolian: 0.8}
+  see_also: [V.timing.rubato, V.phonation.overtone-drone]
+  suno: {text: ['Mongolian long-song style vocal, very long free-time notes with wide ornamental shakes'], tag: '[Intro - long song]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.timing.rubato、V.phonation.overtone-drone
+- id: V.delivery.mouth-music
+  name: 嘴上舞曲
+  what: 用无意义音节把一支舞曲唱出来，代替乐器
+  seen_in: {celtic: 0.5}
+  see_also: [V.delivery.scat]
+  suno: {text: ['lilted mouth music, a dance tune sung on nonsense syllables'], tag: '[Interlude - mouth music]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  source: BB 只在“参见”里列了 puirt à beul（未核实）；BB = https://en.wikipedia.org/wiki/Beatboxing
+  status: assumption
+  notes: 相近的条目：V.delivery.scat
+- id: V.delivery.hold-line-end
+  name: 副歌每行末字拖满一小节
+  what: 明写“每行最后一个字拖满一小节”，用来治 v6“念歌词不唱”的毛病
+  seen_in: {pop: 0.5, k-ballad: 0.5, country: 0.4}
+  see_also: [V.breath.sustained]
+  suno: {text: [holds the last word of each chorus line for a full bar, sings every line rather than speaking it], control: request, evidence: 社区无试听, lyric: 歌词侧配 L.prosody.vowel-spelled-hold}
+  tension: 0
+  source: UD 社区说法（2026-09-17，v6）；UD = 第三方提示词站 U（未列网址）
+  status: assumption
+  notes: 相近的条目：V.breath.sustained（泛写长音）
+- id: V.ornament.kobushi
+  name: 小节（こぶし）
+  what: 在一个音级之内不规则地上下折一下，强调腔调；不是有规律的颤音
+  seen_in: {enka: 0.9, japanese-traditional: 0.6, k-trot: 0.3}
+  see_also: [V.ornament.kkeokgi, V.ornament.quick-turns]
+  suno: {text: [enka-style kobushi turns on the long vowels], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: ENK、JP1、JP2 读了原文；ENK = https://en.wikipedia.org/wiki/Enka；JP1 = https://nlab.itmedia.co.jp/cont/articles/3272332/；JP2 = https://utaten.com/karaoke/karaoke-expressiveness/
+  status: assumption
+  notes: 相近的条目：V.ornament.kkeokgi（韩式折音）、V.ornament.quick-turns
+- id: V.ornament.falsetto-flip
+  name: 句尾翻假声
+  what: 句尾或某个字的尾巴很快翻到假声再收
+  seen_in: {country: 0.5, pop: 0.4, indie-folk: 0.4, k-pop: 0.3}
+  see_also: [V.register.break-embracing]
+  suno: {text: [quick flips into falsetto at the line ends], control: weak, evidence: 未验证}
+  tension: 1
+  source: CVT（intentional vocal breaks）、CUR（“有时像约德尔”）读了原文；CVT = https://completevocalinstitute.com/complete-vocal-technique/；CUR = https://en.wikipedia.org/wiki/Cursive_singing
+  status: assumption
+  notes: 相近的条目：V.register.break-embracing（那条是留着破音）
+- id: V.ornament.hiccup
+  name: 打嗝音
+  what: 字中间在喉咙后面掐一下再弹出来，多出一个短促的音节
+  seen_in: {rockabilly: 0.7, new-wave: 0.3, pop: 0.2}
+  see_also: [V.phonation.glottal-onset]
+  suno: {text: [hiccuping rockabilly vocal, clipped hiccup accents on key words], control: weak, evidence: 未验证}
+  tension: 2
+  source: HIC 读了原文；HIC = https://en.wikipedia.org/wiki/Vocal_hiccup
+  status: assumption
+  notes: 相近的条目：V.phonation.glottal-onset
+- id: V.ornament.signature-riff
+  name: 固定小花句
+  what: 一个 3–5 个音的短句，每遍副歌在同一个位置原样出现，像签名
+  seen_in: {rnb-soul: 0.5, gospel: 0.4, pop: 0.3}
+  see_also: [V.ornament.runs]
+  suno: {text: [one short repeated vocal riff at the end of each chorus line], control: weak, evidence: 未验证}
+  tension: 1
+  source: SPL（“加一个 riff”）读了原文；riff 短而重复、run 长而即兴这个分法是常识，未核实；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.ornament.runs（不分固定和即兴）
+- id: V.ornament.run-last-word
+  name: 只在末字转音
+  what: 全句一字一音，只有副歌最后一个字走一条下行的五声转音
+  seen_in: {rnb-soul: 0.6, gospel: 0.5, pop: 0.4, mandopop-ballad: 0.4}
+  see_also: [V.ornament.runs]
+  suno: {text: [a descending pentatonic run only on the last word of the chorus], control: request, evidence: 未验证}
+  tension: 1
+  source: MEL、SPL（“用一条 run 收句”）读了原文；MEL = https://en.wikipedia.org/wiki/Melisma；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.ornament.runs
+- id: V.ornament.upper-grace
+  name: 上方倚音
+  what: 主音前从上方很快带一个小音
+  seen_in: {celtic: 0.5, country: 0.4, chinese-traditional: 0.4}
+  see_also: [V.ornament.scoops]
+  suno: {text: [quick grace notes from above before the main note], control: weak, evidence: 未验证}
+  tension: 1
+  source: SN（装饰用来替换或强调音）读了原文；其余常识；SN = https://en.wikipedia.org/wiki/Sean-nós_singing
+  status: assumption
+  notes: 相近的条目：V.ornament.scoops（从下方）
+- id: V.ornament.squall
+  name: 福音式撕喊
+  what: 高潮处一声带撕裂的高位喊唱，短、爆
+  seen_in: {gospel: 0.6, soul: 0.4}
+  see_also: [V.phonation.screamed]
+  suno: {text: [gospel squalls at the peak of the vamp], tag: '[Vamp - squalls]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实（这次没读到讲 squall 的原文）
+  status: assumption
+  notes: 相近的条目：V.phonation.screamed
+- id: V.ornament.soul-growl
+  name: 起音带吼
+  what: 关键句的第一个音带一下短吼再清出来
+  seen_in: {soul: 0.6, blues: 0.5, gospel: 0.4, rnb-soul: 0.4}
+  see_also: [V.phonation.growl]
+  suno: {text: [a short soul growl into the first note of key lines], control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.phonation.growl（那条是死嗓）
+- id: V.ornament.exhale-tail
+  name: 句尾吐气
+  what: 每句最后一个字后面留一口听得见的气
+  seen_in: {pop: 0.4, lofi: 0.4, k-pop: 0.3}
+  see_also: [V.breath.audible, V.ornament.sighing-falls]
+  suno: {text: [lines ending in an audible breathy exhale], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: BW 的 Breathy exhale（社区说法）；BW = 本地克隆 claude-ai-music-skills/reference/suno/voice-tags.md
+  status: assumption
+  notes: 相近的条目：V.breath.audible（换气声）、V.ornament.sighing-falls
+- id: V.ornament.ayeo
+  name: 进词前的“ay”长腔
+  what: 进词之前先在“ay”上走一段自由的哭腔长音，试嗓、定调
+  seen_in: {flamenco: 0.8}
+  see_also: [V.timing.free-intro]
+  suno: {text: [an opening flamenco ay-lament melisma before the first line], tag: '[Intro - free ay melisma]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实（CF 页面没有 ayeo、quejío）；CF = https://en.wikipedia.org/wiki/Cante_flamenco
+  status: assumption
+  notes: 相近的条目：V.timing.free-intro
+- id: V.ornament.tahrir
+  name: 喉击上跳装饰
+  what: 在长音的转音里连着做很快的喉击上跳，像极小的约德尔
+  seen_in: {middle-eastern: 0.5, persian-classical: 0.8}
+  see_also: [V.ornament.maqam-melisma]
+  suno: {text: ['Persian tahrir ornaments, rapid glottal flips upward within the melisma'], control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: TAH 读了原文；TAH = https://en.wikipedia.org/wiki/Tahrir_(vocal_technique)
+  status: assumption
+  notes: 相近的条目：V.ornament.maqam-melisma
+- id: V.ornament.meend-gamak
+  name: 滑音与重摇
+  what: 音与音之间慢慢滑过去，或在一个音上重重地摇
+  seen_in: {indian-classical: 0.8, bollywood: 0.5}
+  see_also: [V.ornament.taan-sargam]
+  suno: {text: [slow meend glides between notes and heavy gamak shakes], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.ornament.taan-sargam
+- id: V.ornament.ululation
+  name: 颤舌长呼
+  what: 一声高而长、舌头快速颤动的呼喊，当喜庆的插入声
+  seen_in: {middle-eastern: 0.5, west-african: 0.4}
+  see_also: [V.role.crowd-hype]
+  suno: {text: [celebratory ululations between the lines], tag: '[Chorus - ululations]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: EVT 读了原文；EVT = https://en.wikipedia.org/wiki/Extended_vocal_technique
+  status: assumption
+  notes: 相近的条目：V.role.crowd-hype
+- id: V.ornament.sigimsae
+  name: 韩国传统装饰音
+  what: 摇声、折声、往下滑的退声三种装饰，按地方调式用
+  seen_in: {korean-traditional: 0.8, k-trot: 0.4}
+  see_also: [V.ornament.kkeokgi]
+  suno: {text: ['Korean minyo ornaments, shaking tones, breaking tones and downward slides'], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实（英文维基没有这一页）
+  status: assumption
+  notes: 相近的条目：V.ornament.kkeokgi
+- id: V.ornament.oversung
+  name: 句句转音（滑坡）
+  what: 每句都加转音、假声、高音，花活盖过了歌
+  seen_in: {rnb-soul: 0.4, pop: 0.3}
+  see_also: [V.ornament.even-sprinkle]
+  suno: {text: [], control: none, evidence: 未验证, lyric: 'exclude_hint：vocal runs, melisma'}
+  tension: 0
+  source: OS 读了原文；OS = https://en.wikipedia.org/wiki/Oversinging
+  status: assumption
+  notes: 相近的条目：V.ornament.even-sprinkle；建议标 ai_default
+- id: V.breath.staggered-choir
+  name: 合唱错开换气
+  what: 合唱团的人轮流换气，长音一直不断
+  seen_in: {choral: 0.6, film-score: 0.4}
+  see_also: [V.breath.hidden]
+  suno: {text: ['a choir sustaining long chords with staggered breathing, one unbroken tone'], control: weak, evidence: 未验证}
+  tension: 1
+  source: SB 读了原文；SB = https://en.wikipedia.org/wiki/Stagger_breathing
+  status: assumption
+  notes: 相近的条目：V.breath.hidden
+- id: V.breath.inhale-pickup
+  name: 吸气当弱起
+  what: 每句前一口很响的吸气，卡在拍子上当弱起
+  seen_in: {pop: 0.3, rnb-soul: 0.3}
+  see_also: [V.breath.audible]
+  suno: {text: [a sharp audible inhale as the pickup into each line], control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实；SPL 只说叠轨里的呼吸要处理；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.breath.audible
+- id: V.flow.bar-spill
+  name: 句子跨小节
+  what: 一句话不在小节末收，说过小节线再停，像说话
+  seen_in: {hip-hop: 0.4, boom-bap: 0.4}
+  see_also: [L.meter.en-enjambment]
+  suno: {text: ['lines spilling over the bar line, speech-like phrasing'], tag: '[Verse - run-on bars]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: ADM（enjambment）、RAP（speech-effusive）读了原文；ADM = https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.php；RAP = https://en.wikipedia.org/wiki/Rapping
+  status: assumption
+  notes: 相近的条目：L.meter.en-enjambment（歌词侧）；L.rhyme.cross-bar
+- id: V.flow.percussive
+  name: 打击型 flow
+  what: 音节像鼓点一样短、硬、切分密，辅音咬得重
+  seen_in: {hip-hop: 0.5, drill: 0.5, trap: 0.4}
+  see_also: [V.delivery.staccato]
+  suno: {text: ['percussive rap delivery, syllables hit like drum accents'], tag: '[Verse - percussive flow]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: RAP（percussion-effusive）、ADM（辅音咬字程度）读了原文；RAP = https://en.wikipedia.org/wiki/Rapping；ADM = https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.php
+  status: assumption
+  notes: 相近的条目：V.delivery.staccato
+- id: V.flow.old-school-on-beat
+  name: 老派踩拍 flow
+  what: 重音踩在四个拍点上，对句的韵落在第四拍，节奏型重复
+  seen_in: {boom-bap: 0.5, hip-hop: 0.3, funk: 0.2}
+  see_also: [V.timing.on-grid]
+  suno: {text: ['old-school on-the-beat rap cadence, rhymes landing on beat four'], tag: '[Verse - old-school cadence]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: RAP（sung rhythmic style）、ADM（old-school 对 new-school）读了原文；RAP = https://en.wikipedia.org/wiki/Rapping；ADM = https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.php
+  status: assumption
+  notes: 相近的条目：V.timing.on-grid
+- id: V.flow.offbeat-rhyme
+  name: 韵落反拍
+  what: 韵脚和重音故意放在拍与拍之间
+  seen_in: {hip-hop: 0.3, trap: 0.3}
+  see_also: [V.timing.syncopated]
+  suno: {text: ['off-beat flow, rhymes landing between the beats'], tag: '[Verse 2 - off-beat flow]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: RAP（offbeat style、offbeat rhymes）、ADM（韵脚位置）读了原文；RAP = https://en.wikipedia.org/wiki/Rapping；ADM = https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.php
+  status: assumption
+  notes: 相近的条目：V.timing.syncopated
+- id: V.flow.chopper
+  name: 极速连珠
+  what: 每小节塞进平常两三倍的音节，咬字还要清
+  seen_in: {hip-hop: 0.3}
+  see_also: [V.flow.double-time]
+  suno: {text: ['rapid-fire chopper flow, crisp enunciation'], tag: '[Verse 3 - chopper flow]', control: request, tag_control: weak, evidence: 社区无试听}
+  tension: 2
+  source: CHOP 读了原文；本机 style-vocab/hip-hop.md 已有 Fast Flow (Chopper) 这个词（社区）；CHOP = https://en.wikipedia.org/wiki/Chopper_(rap)
+  status: assumption
+  notes: 相近的条目：V.flow.double-time（只有标签、control none）
+- id: V.flow.triplet-mixed
+  name: 三连音只切一两小节
+  what: 直拍十六分的段里切进一两小节三连音，再切回去
+  seen_in: {trap: 0.5, hip-hop: 0.4}
+  see_also: [V.flow.triplet]
+  suno: {text: ['switching into triplets for one bar, then back to straight sixteenths'], tag: '[Verse 2 - triplets for one bar]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: DUI（mixed、phrasal、total 三类）**只看到搜索摘要**；DUI = Duinker 2019，Popular Music，三连音 flow 的三类
+  status: assumption
+  notes: 相近的条目：V.flow.triplet（整段）
+- id: V.flow.lazy-tails
+  name: 句尾拖懒
+  what: 每句最后一个音节拖长、往下滑，像懒得收
+  seen_in: {g-funk: 0.5, hip-hop: 0.3}
+  see_also: [V.ornament.fall-off, V.flow.laid-back]
+  suno: {text: [lazy drawn-out line endings that slide down], control: weak, evidence: 未验证}
+  tension: 1
+  source: RAP（lazy tails）读了原文；RAP = https://en.wikipedia.org/wiki/Rapping
+  status: assumption
+  notes: 相近的条目：V.ornament.fall-off、V.flow.laid-back
+- id: V.flow.nursery-cadence
+  name: 童谣式起伏
+  what: 说唱用儿歌一样上下摆的简单音高型
+  seen_in: {trap: 0.4, hip-hop: 0.3, kids-jingle-ad: 0.3}
+  see_also: [V.flow.half-sung]
+  suno: {text: [sing-song nursery-rhyme cadence], tag: '[Hook - sing-song cadence]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: RAP（slight melody）读了原文；叫法是常识；RAP = https://en.wikipedia.org/wiki/Rapping
+  status: assumption
+  notes: 相近的条目：V.flow.half-sung
+- id: V.flow.punch-in
+  name: 一句一录的叠压
+  what: 一句一句分开录，句尾压着下一句的句头，中间不留换气
+  seen_in: {trap: 0.4, hip-hop: 0.3}
+  see_also: [V.breath.hidden]
+  suno: {text: ['punch-in style delivery, each bar a separate take overlapping the last'], control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.breath.hidden
+- id: V.flow.one-breath-run
+  name: 一口气长段
+  what: 一长串不换气说到底，说完才停
+  seen_in: {hip-hop: 0.3}
+  see_also: [V.breath.long-arcs]
+  suno: {text: ['a long run of bars delivered in one breath, then a full stop'], tag: '[Verse 2 - one-breath run]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: CHOP（长段不换气）、RAP（breath control）读了原文；CHOP = https://en.wikipedia.org/wiki/Chopper_(rap)；RAP = https://en.wikipedia.org/wiki/Rapping
+  status: assumption
+  notes: 相近的条目：V.breath.long-arcs
+- id: V.flow.kuaiban
+  name: 快板式念诵
+  what: 按竹板的点有板有眼地念，七字句为主
+  seen_in: {chinese-traditional: 0.5, hip-hop: 0.1}
+  see_also: [V.delivery.chanting]
+  suno: {text: [kuaiban-style rhythmic patter over bamboo clappers], tag: '[Verse - kuaiban patter]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.delivery.chanting
+- id: V.flow.singjay
+  name: 半唱半 chat
+  what: 在 riddim 上一半唱一半念，带节奏装饰
+  seen_in: {dancehall: 0.7, reggae: 0.5, afrobeats: 0.3}
+  see_also: [V.flow.toasting]
+  suno: {text: ['singjay delivery, half-sung half-chatted over the riddim'], tag: '[Verse - singjay]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: SJ 读了原文；SJ = https://en.wikipedia.org/wiki/Singjay
+  status: assumption
+  notes: 相近的条目：V.flow.toasting
+- id: V.stack.key-word-harmonies
+  name: 只在关键字上叠和声
+  what: 整句是单声，只有每行最后一个词或标题字叠上和声
+  seen_in: {pop: 0.5, country: 0.4, rnb-soul: 0.4}
+  see_also: [V.stack.layered-harmonies]
+  suno: {text: [harmonies only on the last word of each line], control: request, evidence: 未验证, lyric: 歌词里把要叠的词放进括号}
+  tension: 1
+  source: KIM（只在某些时刻出现来强调）、SOS（点亮某几句）读了原文；KIM = https://flypaper.soundfly.com/write/kimbra-7-different-roles-for-background-vocals/；SOS = https://www.soundonsound.com/techniques/crafting-perfect-pop-backing-vocals
+  status: assumption
+  notes: 相近的条目：V.stack.layered-harmonies
+- id: V.stack.harmony-delayed-entry
+  name: 和声第二段才进
+  what: 第一段主歌和第一遍副歌是单声，和声从第二段起才出现
+  seen_in: {pop: 0.4, folk-acoustic: 0.4}
+  see_also: [X.entry.mid-song-entry]
+  suno: {text: ['solo voice until the second verse, where the harmonies first enter'], tag: '[Verse 2 - harmonies enter]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: SOS（旋律立住以后再加）读了原文；SOS = https://www.soundonsound.com/techniques/crafting-perfect-pop-backing-vocals
+  status: assumption
+  notes: 相近的条目：X.entry.mid-song-entry
+- id: V.stack.bgv-countermelody
+  name: 和声唱对位线
+  what: 和声不跟主旋律走，主唱拖长音时它唱另一条旋律
+  seen_in: {gospel: 0.4, musical-theatre: 0.4, pop: 0.3}
+  see_also: [X.relation.counterline]
+  suno: {text: [backing vocals singing a countermelody against the lead in the last chorus], tag: '[Final Chorus - vocal countermelody]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: KIM（fills and countermelodies）读了原文；KIM = https://flypaper.soundfly.com/write/kimbra-7-different-roles-for-background-vocals/
+  status: assumption
+  notes: 相近的条目：X.relation.counterline（乐器）
+- id: V.stack.descant
+  name: 末遍副歌上方的高声部
+  what: 最后一遍副歌，一个高声部在主旋律上面唱一条独立的长线
+  seen_in: {choral: 0.6, gospel: 0.4, pop: 0.2}
+  see_also: [V.register.upper-held]
+  suno: {text: [a high descant line above the final chorus], tag: '[Final Chorus - descant]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.register.upper-held
+- id: V.stack.nonsense-backing
+  name: 无意义音节和声
+  what: 和声唱 shoo-bop、dum-dum 这类音节，顶替鼓和贝斯的节奏
+  seen_in: {doo-wop: 0.9, soul: 0.3, pop: 0.2}
+  see_also: [V.stack.whoa-backing]
+  suno: {text: [doo-wop backing syllables under the lead, shoo-bop backing vocals], control: request, evidence: 未验证, lyric: 括号里写音节}
+  tension: 1
+  source: DW、SPL（vocables 当旋律线）读了原文；DW = https://en.wikipedia.org/wiki/Doo-wop；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.stack.whoa-backing；注意铁律四：只在曲风固有时用
+- id: V.stack.held-note-tag
+  name: 长持音收尾
+  what: 结尾一个声部把主音一直拖着，其他声部在下面换和弦，最后锁住
+  seen_in: {barbershop: 0.9, choral: 0.3, gospel: 0.3}
+  see_also: [F.close.big-finish]
+  suno: {text: ['a barbershop tag ending, one voice holding the tonic while the others move underneath'], tag: '[Outro - held-note tag]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: BBS 读了原文；BBS = https://en.wikipedia.org/wiki/Barbershop_music
+  status: assumption
+  notes: 相近的条目：F.close.big-finish
+- id: V.stack.close-seconds
+  name: 贴着的二度和声
+  what: 开嗓、亮、几乎不颤的女声合唱，两个声部隔二度贴着走
+  seen_in: {balkan: 0.7}
+  see_also: [V.stack.parallel-4ths, V.projection.open-throat]
+  suno: {text: ['open-throat women''s voices in close seconds'], control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: WV 读了原文（唱法）；“二度”那一句页面没写，未核实；WV = https://en.wikipedia.org/wiki/White_voice
+  status: assumption
+  notes: 相近的条目：V.stack.parallel-4ths、V.projection.open-throat
+- id: V.stack.unison-to-harmony
+  name: 齐唱到副歌才分声部
+  what: 主歌大家唱同一条线，副歌一进来分成三声部
+  seen_in: {choral: 0.5, k-pop: 0.4, pop: 0.3}
+  see_also: [V.stack.three-part-close]
+  suno: {text: [unison verses that split into harmony on the chorus], tag: '[Chorus - splits into harmony]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.stack.three-part-close
+- id: V.stack.cluster-stack
+  name: 密集爵士叠声
+  what: 同一个人把自己的声音叠成五六个声部的密集和弦，带九音、十一音
+  seen_in: {neo-soul: 0.6, jazz: 0.4, rnb-soul: 0.4}
+  see_also: [V.stack.layered-harmonies, H.voicing.cluster]
+  suno: {text: ['the lead''s own voice stacked into dense close-voiced jazz harmony'], tag: '[Bridge - dense vocal stack]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: SPL（pad 自带叠轨和和声）读了原文；其余常识；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.stack.layered-harmonies、H.voicing.cluster
+- id: V.stack.end-word-doubles
+  name: 句尾词叠一轨
+  what: 说唱每小节最后一个词叠一轨加重（或由第二个人喊），其余单轨
+  seen_in: {hip-hop: 0.6, trap: 0.6}
+  see_also: [V.role.ad-libs]
+  suno: {text: [doubled end-words on every bar, a hype voice doubling the last word of each line], control: request, evidence: 社区无试听, lyric: 歌词里把末词放进括号重复}
+  tension: 0
+  source: 本机 vocal-tags.md（“每小节最后一个词”，社区）；SPL 读了原文；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.role.ad-libs
+- id: V.stack.harmonized-rap
+  name: 和声化说唱
+  what: 说唱的句子叠上三度和声，快而有音高
+  seen_in: {hip-hop: 0.2, rnb-soul: 0.2}
+  see_also: [V.flow.half-sung]
+  suno: {text: [fast melodic rap lines in close harmony], tag: '[Verse - harmonized rap]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: RAP（harmonized raps、fast melodic and harmonic raps）读了原文；RAP = https://en.wikipedia.org/wiki/Rapping
+  status: assumption
+  notes: 相近的条目：V.flow.half-sung
+- id: V.stack.dong-polyphony
+  name: 侗族大歌式多声
+  what: 无伴奏、无指挥，低声部拖一个长音，高声部在上面模仿蝉鸣流水
+  seen_in: {chinese-traditional: 0.3}
+  see_also: [X.relation.drone-melody]
+  suno: {text: ['Dong grand-choir style polyphony, a held low drone under high cicada-like voices'], control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：X.relation.drone-melody；要写 cultural_sensitivity
+- id: V.stack.isicathamiya
+  name: 祖鲁男声轻合唱
+  what: 男声无伴奏，一个男高音领、其余大多唱低音，求的是融在一起而不是响
+  seen_in: {south-african: 0.8, west-african: 0.2}
+  see_also: [V.stack.four-part-quartet]
+  suno: {text: ['soft-blended Zulu male a cappella choir, bass-heavy, with a tenor lead'], control: request, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: ISI 读了原文；ISI = https://en.wikipedia.org/wiki/Isicathamiya
+  status: assumption
+  notes: 相近的条目：V.stack.four-part-quartet；要写 cultural_sensitivity
+- id: V.role.lining-out
+  name: 领一句、众人慢跟
+  what: 领唱先念唱一行，众人慢速、各带装饰地把这一行唱出来，不齐
+  seen_in: {gospel: 0.4, hymn: 0.4, celtic: 0.3}
+  see_also: [V.role.call-response]
+  suno: {text: ['a leader lining out each phrase, the congregation answering slowly, loosely together'], tag: '[Verse - lined out]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: LIN 读了原文；LIN = https://en.wikipedia.org/wiki/Lining_out
+  status: assumption
+  notes: 相近的条目：V.role.call-response
+- id: V.role.work-grunt
+  name: 号子的应声
+  what: 领唱一句，众人在落锤的那一拍齐声应一下
+  seen_in: {sea-shanties: 0.5, blues: 0.3, chinese-traditional: 0.3}
+  see_also: [V.role.call-response]
+  suno: {text: [a work-song lead with the group grunting on every downbeat stroke], control: weak, evidence: 未验证, lyric: 括号里写应声}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.role.call-response
+- id: V.role.chuimsae
+  name: 喝彩插入声
+  what: 鼓手或听众在句间喊“얼쑤”“좋다”之类的助兴词
+  seen_in: {korean-traditional: 0.8, k-trot: 0.3}
+  see_also: [V.role.crowd-hype]
+  suno: {text: [shouted chuimsae interjections between the phrases], control: weak, evidence: 未验证, lyric: 括号里写 얼쑤、좋다}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: PAN 读了原文；PAN = https://en.wikipedia.org/wiki/Pansori
+  status: assumption
+  notes: 相近的条目：V.role.crowd-hype
+- id: V.role.jaleo
+  name: 助兴喊声
+  what: 旁边的人在句间喊 olé、击掌助兴
+  seen_in: {flamenco: 0.8, latin-afrobeats: 0.2}
+  see_also: [R.perc.palmas-contratiempo]
+  suno: {text: [jaleo shouts of encouragement and handclaps around the singer], control: weak, evidence: 未验证, lyric: 括号里写 olé}
+  tension: 2
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: 常识，未核实（CF 只把 jaleo 列为曲种）；CF = https://en.wikipedia.org/wiki/Cante_flamenco
+  status: assumption
+  notes: 相近的条目：R.perc.palmas-contratiempo（击掌）
+- id: V.role.kakegoe
+  name: 句间齐喊
+  what: 句与句的空档里一群人齐喊短词（hey、はい、嘿）
+  seen_in: {japanese-traditional: 0.5, j-pop: 0.4, anime: 0.4, k-pop: 0.3}
+  see_also: [V.stack.gang-vocals]
+  suno: {text: [shouted group interjections in the gaps between lines], control: request, evidence: 未验证, lyric: 括号里写喊的词}
+  tension: 1
+  source: 常识，未核实（合いの手、应援口号）
+  status: assumption
+  notes: 相近的条目：V.stack.gang-vocals
+- id: V.role.echo-answers
+  name: 和声重复句尾
+  what: 主唱每句唱完，和声把最后两三个字重复一遍
+  seen_in: {pop: 0.5, soul: 0.5, rnb-soul: 0.4}
+  see_also: [V.role.call-response, L.device.response-brackets]
+  suno: {text: [backing vocals echoing the last words of each line], control: request, evidence: 社区无试听, lyric: 括号里重复末尾的字}
+  tension: 0
+  source: SPL 读了原文；FG（括号 = 应答或和声，v5 时期，社区）；SPL = https://splice.com/blog/vocal-layering-techniques/；FG = https://github.com/mttkllr/suno-field-guide
+  status: assumption
+  notes: 相近的条目：V.role.call-response（泛）、L.device.response-brackets
+- id: V.role.vocal-ostinato
+  name: 人声固定音型打底
+  what: 一个短的人声音型循环到底，别的声部叠在它上面
+  seen_in: {pop: 0.3, indie-folk: 0.3, alt-rnb: 0.3}
+  see_also: [X.relation.ostinato-free-vocal]
+  suno: {text: [a looped vocal ostinato as the foundation of the track], tag: '[Intro - vocal loop]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: KIM 读了原文；KIM = https://flypaper.soundfly.com/write/kimbra-7-different-roles-for-background-vocals/
+  status: assumption
+  notes: 相近的条目：X.relation.ostinato-free-vocal
+- id: V.role.vocal-bass
+  name: 人声唱贝斯
+  what: 一个低音歌手用 dum-dum 音节唱贝斯线，顶替贝斯乐器
+  seen_in: {doo-wop: 0.8, a-cappella: 0.8, soul: 0.2}
+  see_also: [V.part.bass]
+  suno: {text: [a vocal bass line sung on dum-dum syllables], control: request, evidence: 未验证}
+  tension: 2
+  source: DW 读了原文；DW = https://en.wikipedia.org/wiki/Doo-wop
+  status: assumption
+  notes: 相近的条目：V.part.bass
+- id: V.role.beatbox
+  name: 人声打鼓
+  what: 鼓组用嘴发：b 当底鼓、k 当军鼓、ts 当镲
+  seen_in: {hip-hop: 0.3, a-cappella: 0.6}
+  suno: {text: [beatboxed drums instead of a drum kit, vocal percussion groove], tag: '[Intro - beatbox]', control: request, tag_control: weak, evidence: 社区无试听}
+  tension: 2
+  source: BB 读了原文；BW 把 Beatboxing 列为人声流派（社区）；BB = https://en.wikipedia.org/wiki/Beatboxing；BW = 本地克隆 claude-ai-music-skills/reference/suno/voice-tags.md
+  status: assumption
+  notes: 相近的条目：R.kit 各条
+- id: V.role.konnakol
+  name: 口念节奏段
+  what: 一段念 ta-ka-di-mi 这类节奏音节的口头打击乐
+  seen_in: {indian-classical: 0.5}
+  see_also: [V.delivery.scat]
+  suno: {text: [a spoken konnakol rhythm break], tag: '[Break - konnakol]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 3
+  cultural_sensitivity: caution：具体族群、地方或宗教的唱法和用语；只在你要这个传统或锚定了对应流派视图时用，不当异域点缀
+  source: BB 只在“参见”里列了（未核实）；BB = https://en.wikipedia.org/wiki/Beatboxing
+  status: assumption
+  notes: 相近的条目：V.delivery.scat
+- id: V.role.whispered-line-before-drop
+  name: 副歌前的一句耳语
+  what: 伴奏全停，只有一句耳语或低声念的短句，然后副歌砸进来
+  seen_in: {k-pop: 0.5, pop: 0.3, trap: 0.3}
+  see_also: [V.role.single-phrase]
+  suno: {text: [one whispered line alone before the chorus drops], tag: '[Pre-Chorus - one whispered line, band out]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: KP（killing part：短而强的一下，只看到搜索摘要）；UD（副歌前的 [Break] 多半照做，社区）；KP = https://en.wikipedia.org/wiki/K-pop；UD = 第三方提示词站 U（未列网址）
+  status: assumption
+  notes: 相近的条目：V.role.single-phrase（整首只有一句）
+- id: V.role.high-lead-bass-talk
+  name: 高男高音领、低音念白
+  what: 高男高音唱主线，桥段换成男低音念一段白
+  seen_in: {doo-wop: 0.6, soul: 0.3}
+  see_also: [F.unit.spoken-insert]
+  suno: {text: [a high tenor lead answered by a spoken bass voice in the bridge], tag: '[Bridge - spoken bass voice]', control: weak, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: DW（top-and-bottom）读了原文；DW = https://en.wikipedia.org/wiki/Doo-wop
+  status: assumption
+  notes: 相近的条目：F.unit.spoken-insert
+- id: V.role.rotating-leads
+  name: 主唱轮换
+  what: 每两行换一个音色不同的人唱，副歌才合在一起
+  seen_in: {k-pop: 0.7, j-pop: 0.4}
+  see_also: [V.role.duet-trading]
+  suno: {text: [lead vocal rotating between four distinct singers every two lines], control: weak, evidence: 未验证, lyric: 每段标签写清谁唱}
+  tension: 1
+  source: KP（line distribution，只看到搜索摘要）；OFF1（v6.1 对唱的进出更准，官方）；KP = https://en.wikipedia.org/wiki/K-pop；OFF1 = https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration
+  status: assumption
+  notes: 相近的条目：V.role.duet-trading
+- id: V.role.second-voice-rap
+  name: 换一个人说唱
+  what: 说唱段由另一个嗓音完全不同的人来，不是主唱自己说
+  seen_in: {k-pop: 0.6, pop: 0.4, rnb-soul: 0.4}
+  see_also: [F.unit.verse2-rap]
+  suno: {text: [a contrasting second voice takes the rap verse], tag: '[Verse 2 - rap, second voice]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: KP（vocal line、rap line，只看到搜索摘要）；KP = https://en.wikipedia.org/wiki/K-pop
+  status: assumption
+  notes: 相近的条目：F.unit.verse2-rap（那条管曲式）
+- id: V.role.count-in
+  name: 开头数拍
+  what: 进歌前人声数拍
+  seen_in: {punk: 0.4, rock: 0.3, country: 0.2}
+  see_also: [F.open.spoken-intro]
+  suno: {text: [a spoken count-in before the band enters], control: request, evidence: 未验证, lyric: 歌词第一行写数拍的词}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：F.open.spoken-intro
+- id: V.role.nonverbal
+  name: 留一声笑或叹气
+  what: 录音里留一声笑、叹气或清嗓，只出现一次
+  seen_in: {singer-songwriter: 0.3, rnb-soul: 0.3, lofi: 0.3}
+  see_also: [F.event.crowd-sound, P.texture.performance-noise]
+  suno: {text: [a small laugh left in before the last chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: SPL（ad-lib 可以是说话、笑、喊）读了原文；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：F.event.crowd-sound、P.texture.performance-noise
+- id: V.role.crowd-singback
+  name: 人群接唱
+  what: 乐队停下，一群人把 hook 唱回来
+  seen_in: {rock: 0.4, pop: 0.3, k-pop: 0.3}
+  see_also: [V.stack.congregational, F.event.crowd-sound]
+  suno: {text: [the band drops out and a crowd sings the hook back], tag: '[Final Chorus - crowd sings]', control: weak, tag_control: weak, evidence: 社区无试听}
+  tension: 1
+  source: FG 的 [crowd-style vocals]（v5 时期，社区）；FG = https://github.com/mttkllr/suno-field-guide
+  status: assumption
+  notes: 相近的条目：V.stack.congregational、F.event.crowd-sound
+- id: V.role.hummed-reprise
+  name: 哼着收尾
+  what: 最后主唱一个人把 hook 哼一遍收住
+  seen_in: {folk-acoustic: 0.3, pop: 0.3, lofi: 0.3}
+  see_also: [V.delivery.humming, F.close.strip-per-pass]
+  suno: {text: [the lead hums the hook alone to end], tag: '[Outro - hummed hook]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.delivery.humming、F.close.strip-per-pass
+- id: V.role.mouth-clicks
+  name: 弹舌和唇音当打击
+  what: 弹舌、咂嘴、唇爆破音当小打击乐
+  seen_in: {pop: 0.2, alt-rnb: 0.2}
+  see_also: [V.role.beatbox]
+  suno: {text: [tongue clicks and lip pops as percussion], control: weak, evidence: 未验证}
+  tension: 2
+  source: BB（用唇、舌、喉发声）读了原文；BB = https://en.wikipedia.org/wiki/Beatboxing
+  status: assumption
+  notes: 相近的条目：V.role.beatbox（本表候选）
+- id: V.fx.talkbox
+  name: talkbox
+  what: 合成器或吉他的声音送进嘴里，用口型“说”出词来
+  seen_in: {g-funk: 0.7, funk: 0.6, rnb-soul: 0.3}
+  see_also: [V.fx.vocoder]
+  suno: {text: [talkbox lead melody, a talkbox hook answering the vocal], tag: '[Hook - talkbox]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: TB 读了原文；本机 kr-rap-jersey-club-dj-remix 模板的 roles 行里有这个词，但原子库没有；TB = https://en.wikipedia.org/wiki/Talk_box
+  status: assumption
+  notes: 相近的条目：V.fx.vocoder
+- id: V.fx.chipmunk-sample
+  name: 升调加速的人声采样
+  what: 一句灵魂乐式的人声采样升调加速，当 hook 垫在说唱下面
+  seen_in: {hip-hop: 0.4, boom-bap: 0.3}
+  see_also: [T.proc.pitched-vocal-chops, V.fx.pitch-shifted]
+  suno: {text: ['a sped-up, pitched-up soul vocal sample as the hook'], control: request, evidence: 未验证}
+  tension: 1
+  default_off: true
+  source: CS 读了原文；CS = https://en.wikipedia.org/wiki/Chipmunk_soul
+  status: assumption
+  notes: 相近的条目：T.proc.pitched-vocal-chops、V.fx.pitch-shifted
+- id: V.fx.sped-up-lead
+  name: 整体加速升调的主唱
+  what: 主唱整首像被加速过，音高偏高、字偏紧
+  seen_in: {hyperpop: 0.5, pop: 0.2}
+  see_also: [V.fx.pitch-shifted]
+  suno: {text: ['sped-up, pitched-up lead vocal throughout'], control: request, evidence: 未验证}
+  tension: 2
+  default_off: true
+  source: CS（升调人声的来历）读了原文；用法常识；CS = https://en.wikipedia.org/wiki/Chipmunk_soul
+  status: assumption
+  notes: 相近的条目：V.fx.pitch-shifted
+- id: V.fx.wet-adlibs
+  name: 主唱干、ad-lib 远
+  what: 主唱贴脸、干；ad-lib 泡在大混响和延迟里，放得很远
+  seen_in: {trap: 0.5, rnb-soul: 0.4, pop: 0.3}
+  see_also: [V.fx.dry-exposed, V.role.ad-libs]
+  suno: {text: ['dry upfront lead, ad-libs far back in long reverb'], control: request, evidence: 未验证}
+  tension: 1
+  source: SPL（ad-lib 单轨、要有个性）读了原文；其余常识；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：V.fx.dry-exposed、V.role.ad-libs
+- id: V.fx.reversed-phrase
+  name: 倒放的一句
+  what: 一句人声倒过来放，当过渡
+  seen_in: {psych-rock: 0.3, dream-pop: 0.3, trip-hop: 0.3}
+  see_also: [T.proc.reversed-piano]
+  suno: {text: [a reversed vocal phrase as the transition into the chorus], tag: '[Transition - reversed vocal]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：T.proc.reversed-piano
+- id: V.fx.vocal-riser
+  name: 人声上滑当推进
+  what: 一个人声长音往上滑、越来越亮，把段落推进 drop
+  seen_in: {electronic: 0.4, k-pop: 0.3}
+  see_also: [T.sfx.white-noise-riser]
+  suno: {text: [a rising pitched vocal swell into the drop], tag: '[Build - vocal riser]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：T.sfx.white-noise-riser
+- id: V.timbre.sugary-idol
+  name: 甜亮的偶像嗓
+  what: 甜、亮、略带鼻音、偏幼的偶像式音色
+  seen_in: {anime: 0.6, j-pop: 0.5, k-pop: 0.3}
+  see_also: [V.timbre.youthful, V.timbre.bright]
+  suno: {text: ['sweet, bright, slightly nasal idol vocal'], control: request, evidence: 未验证}
+  tension: 1
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.timbre.youthful、V.timbre.bright
+- id: V.timbre.brassy
+  name: 铜管似的亮硬
+  what: 亮、硬、往前顶，像小号
+  seen_in: {musical-theatre: 0.5, big-band: 0.5, soul: 0.3}
+  see_also: [V.timbre.steel, V.timbre.bright]
+  suno: {text: [brassy female vocal], control: request, evidence: 社区无试听}
+  tension: 1
+  source: BW（社区）；BW = 本地克隆 claude-ai-music-skills/reference/suno/voice-tags.md
+  status: assumption
+  notes: 相近的条目：V.timbre.steel、V.timbre.bright
+- id: V.timbre.androgynous
+  name: 中性嗓
+  what: 听不出男女的中性音色
+  seen_in: {art-pop: 0.3, new-wave: 0.3, pop: 0.2}
+  see_also: [V.part.countertenor]
+  suno: {text: [androgynous vocals], control: request, evidence: 社区无试听, lyric: Vocal Gender 不选}
+  tension: 2
+  source: BC（v5.5 时期的词表，v6 上没试，社区）；BC = https://www.blakecrosley.com/guides/suno
+  status: assumption
+  notes: 相近的条目：V.part.countertenor
+- id: V.timbre.elderly
+  name: 老人的嗓子
+  what: 年纪很大的声音，薄、抖、气不足
+  seen_in: {folk-acoustic: 0.3, blues: 0.3}
+  see_also: [V.timbre.weathered]
+  suno: {text: ['an elderly, quavering voice'], control: request, evidence: 未验证}
+  tension: 2
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.timbre.weathered
+- id: V.era.voice-memo
+  name: 手机录音的人声
+  what: 像手机语音备忘录录的：频带窄、有房间声和底噪
+  seen_in: {lofi: 0.4, singer-songwriter: 0.3}
+  see_also: [V.era.raw-room-take, V.fx.telephone]
+  suno: {text: ['voice-memo quality vocal, phone mic and room noise'], tag: '[Intro - voice memo]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: CB 有 voice-memo-to-song 工作流（社区）；写法是常识；CB = 本地克隆 suno-v6-cookbook：docs/lyric-and-section-tags.md、library/genres/hip-hop-trap.md、library/failure-notes/mumbled-bilingual-lyrics.md、library/examples/23-mumbled-vocal-repair.md
+  status: assumption
+  notes: 相近的条目：V.era.raw-room-take、V.fx.telephone
+- id: V.projection.lullaby
+  name: 摇篮曲距离
+  what: 比对一个人说话还轻，几乎是哼，像哄睡
+  seen_in: {lullaby: 0.9, children: 0.4, folk-acoustic: 0.3}
+  see_also: [V.projection.soft-sung]
+  suno: {text: ['sung like a lullaby, barely above a hum'], control: request, evidence: 未验证}
+  tension: 0
+  source: 常识，未核实
+  status: assumption
+  notes: 相近的条目：V.projection.soft-sung
+- id: V.projection.off-mic
+  name: 离麦
+  what: 人站得离话筒远，房间声比直达声多
+  seen_in: {indie-folk: 0.3, lofi: 0.3, garage-rock: 0.3}
+  see_also: [P.space.distant-source, V.projection.close-mic]
+  suno: {text: ['vocal recorded off-mic, heard from across the room'], tag: '[Outro - off-mic vocal]', control: request, tag_control: weak, evidence: 未验证}
+  tension: 2
+  source: SPL（换离麦距离来做不同的叠轨）读了原文；SPL = https://splice.com/blog/vocal-layering-techniques/
+  status: assumption
+  notes: 相近的条目：P.space.distant-source；和 V.projection.close-mic 相反
+# upgrade end 2026-12-22 r17
+# upgrade begin 2026-12-22 r01
+- id: V.role.duet-line-trade
+  name: 对唱逐句交替
+  what: 同一段里两个人一句一句换着唱
+  seen_in: {musical-theatre: 0.7, country: 0.5, k-pop: 0.5, mandopop-guofeng: 0.4}
+  see_also: [V.role.duet-trading]
+  suno: {text: [male and female leads trading lines within each verse], tag: '[Verse 2 - trading lines, female first]', tag_control: request, control: request, evidence: 未验证}
+  tension: 0
+  source: r01 调研：Suno 官方博文只说 v6.1 对唱的进出更准，写法是推的 https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration
+  status: assumption
+- id: V.role.duet-handoff-prechorus
+  name: 预副歌交接
+  what: 主歌一个人唱，到预副歌换另一个人接过去，副歌合在一起
+  seen_in: {k-ballad: 0.5, pop: 0.4, mandopop-ballad: 0.5, musical-theatre: 0.5}
+  see_also: [V.role.duet-trading]
+  suno: {text: [the male lead handing off to the female lead at the pre-chorus], tag: '[Pre-Chorus - male hands off to female]', tag_control: weak, control: weak, evidence: 未验证}
+  tension: 0
+  source: r01 调研：Suno 官方博文只说 v6.1 对唱的进出更准，写法是推的 https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration
+  status: assumption
+- id: V.stack.duet-octave-unison
+  name: 副歌男女八度齐唱
+  what: 副歌两个人唱同一条旋律，差一个八度，不分和声
+  seen_in: {k-ballad: 0.4, pop: 0.5, indie-folk: 0.5, mandopop-ballad: 0.4}
+  see_also: [V.role.duet-trading, V.stack.two-part]
+  suno: {text: [male and female voices in octave unison on the chorus], tag: '[Chorus - both, octave unison]', tag_control: weak, control: weak, evidence: 未验证}
+  tension: 0
+  source: r01 调研：写法是推的，未验证；乐理：八度齐唱
+  status: assumption
+- id: V.role.duet-answer-only
+  name: 一方只做应答
+  what: 一个人唱完整条主线，另一个人只在句尾的空里回一两个字
+  seen_in: {rnb-soul: 0.5, k-pop: 0.4, reggaeton: 0.4, soul: 0.5}
+  see_also: [V.role.ad-libs, X.answer.gap-answer]
+  suno: {text: [a female lead with a male voice answering only at the line ends], tag: '[Chorus - female lead, male answer ad-libs]', tag_control: weak, control: weak, evidence: 未验证}
+  tension: 0
+  source: r01 调研：写法是推的，未验证
+  status: assumption
+- id: V.stack.gospel-choir
+  name: 福音合唱
+  what: 多声部合唱用福音的发声：厚、亮、胸声为主，跟着主唱往上顶
+  seen_in: {gospel: 1.0, worship: 0.7, soul: 0.5, hip-hop: 0.3, pop: 0.3}
+  see_also: [V.stack.descant]
+  suno: {text: [a gospel choir lifting behind the lead], control: request, evidence: 官方}
+  tension: 0
+  source: Suno 官方术语表 https://help.suno.com/en/articles/9010177（官方说这些词可以写进提示词，没给试听）；官方 MIDI 起歌博文的示例里也用了 gospel choir https://suno.com/blog/MIDI-in-create
+  status: assumption
+# upgrade end 2026-12-22 r01
+# upgrade begin 2026-12-22 r02
+- id: V.delivery.grito
+  name: 墨西哥音乐里句间的长呼喊（grito）
+  what: 墨西哥音乐里句间的长呼喊。来源只在融合配比表里提了一句 “grito vocals”，没有展开
+  seen_in: {cumbia: 0.4, latin-afrobeats: 0.4, norteno-banda: 0.7, corridos-tumbados: 0.3}
+  suno: {text: [mariachi-style grito shouts between lines], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW examples/advanced-techniques.md 第 87 行（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.fx.megaphone
+  name: 扩音器式的失真人声
+  what: 扩音器式的失真人声，多放桥段
+  seen_in: {alt-rock: 0.4, hip-hop: 0.3, industrial: 0.4, punk: 0.4}
+  suno: {text: [a megaphone-distorted vocal in the bridge], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW README.md、examples/advanced-techniques.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.fx.section-fx-map
+  name: 人声处理按段换
+  what: 人声处理按段换：主歌干而近，副歌双轨加大混响，桥段过滤波
+  seen_in: {k-pop: 0.5, pop: 0.5}
+  suno: {text: ['dry close verses, doubled reverb-soaked choruses, a filtered bridge vocal'], control: request, evidence: 社区无试听, tag: '[Bridge - telephone vocal]', tag_control: weak}
+  tension: 1
+  source: r02 调研，社区说法：AW README.md、examples/advanced-techniques.md、prompts/pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.role.vocal-as-synth
+  name: 人声当成又一条合成器线处理
+  what: 人声当成又一条合成器线处理（synthwave）
+  seen_in: {electronic: 0.4, hyperpop: 0.4, synthwave: 0.4}
+  suno: {text: ['the voice treated as another synth line, vocoded and level with the synths'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/genres/synthwave.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.role.fx-layers-answers-only
+  name: 变声层只放应答和 ad-lib
+  what: 升调、机器人声这类变声层只放应答和 ad-lib，主唱不处理
+  seen_in: {hyperpop: 0.4, k-pop: 0.4, trap: 0.3}
+  suno: {text: [pitched-up and robotic vocal layers only on the answers and ad-libs], control: weak, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/genres/hyperpop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.role.shout-chop-answers
+  name: 一个词的喊声切片和节拍一问一答
+  what: 一个词的喊声切片和节拍一问一答（Baltimore club）
+  seen_in: {baltimore-club: 0.6, jersey-club: 0.7}
+  suno: {text: [shouted one-word vocal chops answering the beat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/jersey-club.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.fx.raw-to-tuned-arc
+  name: 主歌原声，副歌重修音
+  what: 主歌原声，副歌重 auto-tune，ad-lib 用喊的（emo hyperpop）
+  seen_in: {emo-rap: 0.4, hyperpop: 0.4, k-pop: 0.3}
+  suno: {text: [raw sung verses turning into heavily auto-tuned choruses with screamed ad-libs], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md、packs/heartbreak-emotional.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.delivery.whisper-to-scream
+  name: 同一条人声从耳语走到嘶喊
+  what: 同一条人声从耳语走到嘶喊
+  seen_in: {alt-rock: 0.4, metalcore: 0.5, musical-theatre: 0.3}
+  suno: {text: [vocals that climb from a whisper to a scream], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/rock.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.flow.section-flow-switch
+  name: 主歌叙事唱法，副歌换 reggaeton 的 flow
+  what: 主歌用叙事的 corrido 唱法，副歌换成 reggaeton 的 flow
+  seen_in: {hip-hop: 0.3, latin-afrobeats: 0.4}
+  suno: {text: [storytelling corrido verses switching to a reggaeton flow on the chorus], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/regional-mexican.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.delivery.soft-consonants
+  name: 辅音轻带过
+  what: 辅音轻带过（bossa、jazz pop）。vocal-tags.md 第 23 行的例句里有这个词，原子库没有
+  seen_in: {alt-rnb: 0.4, bossa-nova: 0.6, jazz: 0.4}
+  suno: {text: ['soft, light consonants'], control: request, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/genres/bossa-jazz.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: V.stack.panned-wide-harmonies
+  name: 和声左右摆开
+  what: 和声左右摆开
+  seen_in: {k-pop: 0.6, pop: 0.6, rnb-soul: 0.6}
+  suno: {text: [harmonies panned wide left and right], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW examples/advanced-techniques.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02
+# upgrade begin 2026-12-22 r04
+- id: V.role.group-answer-only
+  name: 群声只唱应答
+  what: '[Group Vocals - answer only] 放在应答句前'
+  seen_in: {gospel: 0.5, k-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Group Vocals - answer only]', tag_control: weak}
+  tension: 1
+  source: r04 调研：R suno-meta-tags（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：call-response（Style 层）
+- id: V.role.adlib-contradict
+  name: ad-lib 唱反调
+  what: 括号里的词和主唱的话相反
+  seen_in: {hip-hop: 0.4, musical-theatre: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R genre-rap-rock-and-heavy（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ad-libs
+- id: V.role.duet-overlap-finale
+  name: 对唱末段叠唱
+  what: 末段两人同时唱各自的词
+  seen_in: {k-ballad: 0.4, mandopop-ballad: 0.4, musical-theatre: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：duet-trading
+- id: V.fx.thought-voice
+  name: 心里话换处理
+  what: 「想」的那几句换更湿的混响、滤波、假声或第二个声音
+  seen_in: {alt-rnb: 0.3, anime: 0.3, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-narrative（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：reverb-drenched
+- id: V.ornament.ja-designed-fake
+  name: 设计好的フェイク
+  what: 先定好唱的音节，再配发音相近的英文
+  seen_in: {city-pop: 0.4, j-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-japanese/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：ad-libs
+- id: V.flow.rhythmic-cell-repeat
+  name: 重复节奏细胞
+  what: 一小节的重音形每小节重复，换词不换形
+  seen_in: {drill: 0.5, hip-hop: 0.6, trap: 0.6}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R genre-rap-rock-and-heavy（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：link-by-rhythm
+- id: V.flow.short-long-alternate
+  name: 长短句交替 flow
+  what: 短句和长句交替；论点转的地方换手法
+  seen_in: {boom-bap: 0.5, hip-hop: 0.6}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R genre-rap-rock-and-heavy（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：sparse-syllables、dense-syllables
+- id: V.flow.scooted
+  name: 整段挪位
+  what: 开头加几个词、结尾删几个词，韵落到想不到的位置
+  seen_in: {boom-bap: 0.4, hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: V.flow.three-bar-loop
+  name: 三小节循环写词
+  what: beat 是三小节循环时，词按三小节一组写
+  seen_in: {hip-hop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-rap（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：无；前提是能让 Suno 出三小节循环，未知
+- id: V.flow.gaps-between-riff
+  name: 说唱填在 riff 的空里
+  what: 说唱落在吉他重音之间，密韵放在不忙的小节
+  seen_in: {alt-rock: 0.4, hip-hop: 0.3, metalcore: 0.3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R genre-rap-rock-and-heavy（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: ''
+- id: V.flow.hook-lower-density
+  name: hook 降一档密度
+  what: hook 比主歌少字，或换一种 cadence
+  seen_in: {hip-hop: 0.7, k-pop: 0.5, trap: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-rap；R（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：sparse-syllables
+# upgrade end 2026-12-22 r04
+# upgrade begin 2026-12-22 r12
+- id: V.fx.quarter-note-echo
+  name: 四分音符回声
+  what: 四分音符回声
+  seen_in: {k-pop: 0.4, pop: 0.5, synthwave: 0.5}
+  suno: {text: [quarter-note vocal echo], control: weak, evidence: 未验证, local_post: 节拍延迟 1/4}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.dotted-eighth-echo
+  name: 附点八分回声
+  what: 附点八分回声
+  seen_in: {pop: 0.4, trance: 0.4, worship: 0.5}
+  suno: {text: [dotted-eighth vocal delay], control: weak, evidence: 未验证, local_post: 节拍延迟 3/16}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.ducked-delay
+  name: 闪避延迟
+  what: 闪避延迟
+  seen_in: {k-pop: 0.6, pop: 0.6, rnb-soul: 0.5}
+  suno: {text: [vocal delay that only blooms in the gaps], control: weak, evidence: 未验证, local_post: 侧链闪避 6–10 dB}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.ping-pong-adlibs
+  name: ad-lib 左右弹
+  what: ad-lib 左右弹
+  seen_in: {alt-rnb: 0.5, k-pop: 0.5, trap: 0.6}
+  suno: {text: [ping-pong delay on the ad-libs], control: weak, evidence: 未验证, local_post: delay_pong}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.micro-pitch-wide
+  name: 微移调加宽
+  what: 微移调加宽
+  seen_in: {k-pop: 0.5, pop: 0.6, rock: 0.4}
+  suno: {text: [wide chorused lead vocal], control: weak, evidence: 未验证, local_post: ±6 音分 / 12、17 ms}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.adt-double
+  name: 假双轨
+  what: 假双轨
+  seen_in: {indie-folk: 0.4, psych-rock: 0.6}
+  suno: {text: [artificial double-tracked lead], control: weak, evidence: 未验证, local_post: ADT 漂移版}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.octave-down-shadow
+  name: 低八度影子
+  what: 低八度影子
+  seen_in: {alt-rnb: 0.5, phonk: 0.3, trap: 0.5}
+  suno: {text: [a low octave double under the lead], control: weak, evidence: 未验证, local_post: −12 半音保共振峰，−12 dB}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.octave-up-shimmer
+  name: 高八度亮层
+  what: 高八度亮层
+  seen_in: {hyperpop: 0.4, k-pop: 0.5, pop: 0.4}
+  suno: {text: [a high octave vocal layer in the chorus], control: weak, evidence: 未验证, local_post: +12 半音，高通 400 Hz}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.whisper-double
+  name: 耳语叠层
+  what: 耳语叠层
+  seen_in: {alt-rnb: 0.6, k-pop: 0.5, pop: 0.5}
+  suno: {text: [a whispered double under the lead], control: weak, evidence: 未验证, local_post: 需生成或另录；本地只做混音}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.parallel-crush
+  name: 并联压碎
+  what: 并联压碎
+  seen_in: {hip-hop: 0.6, pop: 0.6, rock: 0.6}
+  suno: {text: [in-your-face compressed vocal], control: weak, evidence: 未验证, local_post: 人声并联重压，混回去一点}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.tape-saturated
+  name: 磁带饱和人声
+  what: 磁带饱和人声
+  seen_in: {indie-folk: 0.5, neo-soul: 0.5, soul: 0.6}
+  suno: {text: [warm tape-saturated vocal], control: weak, evidence: 未验证, local_post: 人声轻磁带饱和，湿四分之一}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.overdriven-edge
+  name: 过载毛边
+  what: 过载毛边
+  seen_in: {alt-rock: 0.5, garage-rock: 0.6, industrial: 0.4}
+  suno: {text: [slightly overdriven vocal], control: weak, evidence: 未验证, local_post: 非对称饱和，湿 30%}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.gated-reverb-vocal
+  name: 门限混响人声
+  what: 门限混响人声
+  seen_in: {new-wave: 0.3, synthwave: 0.4}
+  suno: {text: [gated reverb on the vocal], control: weak, evidence: 未验证, local_post: 混响回送加门，200–300 ms 切断}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.hall-ballad
+  name: 大厅抒情
+  what: 大厅抒情
+  seen_in: {k-ballad: 0.8, mandopop-ballad: 0.7, power-metal: 0.3}
+  suno: {text: [lush hall reverb on the vocal], control: weak, evidence: 未验证, local_post: hall 2.0–2.8 s}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.short-room-intimate
+  name: 贴身小房间
+  what: 贴身小房间
+  seen_in: {bossa-nova: 0.5, indie-folk: 0.6, singer-songwriter: 0.7}
+  suno: {text: [intimate vocal with a short room], control: weak, evidence: 未验证, local_post: room 0.3–0.6 s}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.bone-dry-rap
+  name: 全干说唱
+  what: 全干说唱
+  seen_in: {boom-bap: 0.5, drill: 0.5, hip-hop: 0.6}
+  suno: {text: [bone-dry rap vocal], control: weak, evidence: 未验证, local_post: 去混响 + 不加空间}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.harmonizer-stack
+  name: 硬修音和声器叠层
+  what: 硬修音和声器叠层
+  seen_in: {alt-rnb: 0.4, art-pop: 0.4, hyperpop: 0.4}
+  suno: {text: [hard-tuned harmonizer stack], control: weak, evidence: 未验证, local_post: 修音 τ=0 + 固定三度五度}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.vocoder-pad-under
+  name: 声码器垫底
+  what: 声码器垫底
+  seen_in: {art-pop: 0.4, electronic: 0.4, rnb-soul: 0.3}
+  suno: {text: [vocoded harmony pad under the lead], control: weak, evidence: 未验证, local_post: 生成为主}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.lofi-crushed
+  name: 低保真压碎人声
+  what: 低保真压碎人声
+  seen_in: {lofi-hip-hop: 0.5, memphis-rap: 0.5, trip-hop: 0.4}
+  suno: {text: [lo-fi bit-crushed vocal], control: weak, evidence: 未验证, local_post: 降采样 + 带通}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.chorus-ensemble
+  name: 合唱效果器
+  what: 合唱效果器
+  seen_in: {dream-pop: 0.6, new-wave: 0.5, synthwave: 0.5}
+  suno: {text: [chorus effect on the vocal], control: weak, evidence: 未验证, local_post: chorus_stereo}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.flanged
+  name: 镶边人声
+  what: 镶边人声
+  seen_in: {psych-rock: 0.7}
+  suno: {text: [flanged psychedelic vocal], control: weak, evidence: 未验证, local_post: flanger}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.tape-echo-wobble
+  name: 磁带回声抖动
+  what: 磁带回声抖动
+  seen_in: {dub: 0.6, psych-rock: 0.4, rockabilly: 0.5}
+  suno: {text: [wobbly tape echo on the vocal], control: weak, evidence: 未验证, local_post: 调制延迟 + 低通 + 饱和}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.auto-pan-adlibs
+  name: ad-lib 自动声像
+  what: ad-lib 自动声像
+  seen_in: {k-pop: 0.3, psych-rock: 0.4, trap: 0.4}
+  suno: {text: [ad-libs drifting side to side], control: weak, evidence: 未验证, local_post: LFO 声像}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.fx.airy-top
+  name: 空气感高频
+  what: 空气感高频
+  seen_in: {alt-rnb: 0.4, k-pop: 0.6, pop: 0.6}
+  suno: {text: ['airy, breathy top end on the vocal'], control: weak, evidence: 未验证, local_post: 12 kHz 高架 + 二次去齿音}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.third-above-chorus
+  name: 副歌上三度
+  what: 副歌上三度
+  seen_in: {country: 0.7, k-ballad: 0.6, pop: 0.7}
+  suno: {text: [a harmony a third above in the chorus], control: weak, evidence: 未验证, local_post: 优先用和声分轨；本地造和声要按调逐音移}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.third-below
+  name: 下三度和声
+  what: 下三度和声
+  seen_in: {country: 0.5, folk-acoustic: 0.5, rnb-soul: 0.4}
+  suno: {text: [a low harmony a third below], control: weak, evidence: 未验证, local_post: 优先用和声分轨；本地造和声要按调逐音移}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.fifth-above
+  name: 上五度和声
+  what: 上五度和声
+  seen_in: {celtic: 0.4, folk-acoustic: 0.4, rock: 0.4}
+  suno: {text: [an open fifth harmony above the lead], control: weak, evidence: 未验证, local_post: 优先用和声分轨；本地造和声要按调逐音移}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.sixth-below
+  name: 下六度和声
+  what: 下六度和声
+  seen_in: {choral: 0.4, country: 0.4, soul: 0.4}
+  suno: {text: [a harmony a sixth below], control: weak, evidence: 未验证, local_post: 优先用和声分轨；本地造和声要按调逐音移}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.octave-unison-stack
+  name: 八度齐唱叠层
+  what: 八度齐唱叠层
+  seen_in: {disco: 0.5, k-pop: 0.7, pop: 0.7}
+  suno: {text: [octave-doubled lead in the chorus], control: weak, evidence: 未验证, local_post: ±12 半音}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.wide-doubles
+  name: 左右双轨
+  what: 左右双轨
+  seen_in: {pop: 0.7, pop-punk: 0.7, rock: 0.6}
+  suno: {text: [hard-panned doubles in the chorus], control: weak, evidence: 未验证, local_post: ADT ×2，硬左硬右}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.triple-tracked
+  name: 三轨叠唱
+  what: 三轨叠唱
+  seen_in: {pop: 0.5, rock: 0.5, trap: 0.4}
+  suno: {text: [triple-tracked chorus vocal], control: weak, evidence: 未验证, local_post: 中 + 左 + 右}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.harmony-last-chorus-only
+  name: 末段副歌才上和声
+  what: 末段副歌才上和声
+  seen_in: {k-ballad: 0.5, musical-theatre: 0.4, singer-songwriter: 0.5}
+  suno: {text: [harmonies saved for the final chorus], control: weak, evidence: 未验证, local_post: 只在末段推出和声轨；本地造和声要按调逐音移}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.kpop-layer-cake
+  name: K-pop 多层叠
+  what: K-pop 多层叠
+  seen_in: {k-pop: 0.8}
+  suno: {text: ['tight layered lead, doubles and three-part harmonies'], control: weak, evidence: 未验证, local_post: 对齐 ±10 ms + 和声 + 和声齿音重削}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+- id: V.stack.chant-layer
+  name: 口号层
+  what: 口号层
+  seen_in: {k-pop: 0.7, pop: 0.5, rock: 0.4}
+  suno: {text: [group chant layer doubling the hook], control: weak, evidence: 未验证, local_post: 生成为主；本地压在一条总线上}
+  tension: 1
+  source: r12 调研：人声制作的通行做法；写法是拟的
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r12
+# upgrade begin 2026-12-22 r18
+- id: V.delivery.soft-sibilants
+  name: 齿音柔和
+  what: 齿音柔和；黑胶和去齿音
+  seen_in: {bossa-nova: 0.4, jazz: 0.4, k-ballad: 0.4}
+  see_also: [V.delivery.clear-diction]
+  suno: {text: ['soft, controlled s and sh sounds'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: 相近的条目：`V.delivery.clear-diction`
+# upgrade end 2026-12-22 r18
+# upgrade begin 2026-12-22 r03
+- id: V.delivery.coloratura
+  name: 花腔
+  what: 高音区里快速跑动的音阶、跳进和颤音，一个字唱十几个音
+  seen_in: {musical-theatre: 0.3, classical: 0.4, symphonic-metal: 0.3}
+  suno: {text: [agile coloratura soprano runs], control: request, evidence: 社区无试听}
+  tension: 3
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: V.delivery.declamatory
+  name: 宣告式
+  what: 一字一音、重音像演讲，音高变化少，像在广场上说话
+  seen_in: {punk: 0.3, rebetiko: 0.2, musical-theatre: 0.4, chanson: 0.3}
+  suno: {text: [a declamatory vocal that lands each word like a speech], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: V.delivery.character-voice
+  name: 角色嗓
+  what: 用一个明显不是自己平常嗓子的声音唱：老头、反派、机器人、小孩气的卡通
+  seen_in: {musical-theatre: 0.5, children: 0.4, game-music: 0.2}
+  suno: {text: [a theatrical character voice with exaggerated diction], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 一段一个角色，全曲都用会变滑稽
+- id: V.delivery.cabaret
+  name: 卡巴莱式
+  what: 成熟嗓子半说半唱，拖着节拍和听众调情，字尾带笑
+  seen_in: {chanson: 0.6, musical-theatre: 0.5, lounge: 0.4}
+  suno: {text: ['a mature cabaret vocal, half spoken and teasing'], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: V.timbre.mature-resonant
+  name: 成熟厚实的嗓音
+  what: 三四十岁以上的共鸣和颗粒，咬字从容；想让 Suno 不唱成少年音时用
+  seen_in: {soul: 0.4, country: 0.4, jazz: 0.3, mandopop-ballad: 0.3}
+  suno: {text: [a mature weathered alto with chest resonance, a seasoned resonant baritone], control: request, evidence: 社区无试听}
+  tension: 0
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 写年龄感时避开 breathy、whispered、delicate、intimate 这几个词，它们会把声音拉年轻（社区说法）
+# upgrade end 2026-12-22 r03

@@ -1,0 +1,257 @@
+# 模板基线化（创意升级设计稿 C11，2026-11-14）
+# 只在发散层总开关和 baselines 都 on 时读。
+# 用途：流派模板从“答案”变成“基线”。A 档照旧用模板原字段；B 档从这里挑替代写法。
+#
+# 规则（全部照工艺层）：
+# - 模板文件本身一个字都不改。B 档必须继承模板的 harmony_hint、bpm_range、qc、master（inherit 一栏）。
+# - variation_slots 里的每一条，替换的是 Style 某一句里的一部分。写法照工艺层：物理词；不写否定词、评价词、艺人名；
+#   流派词不超过 3 个、乐器 2–4 件、只写一个 BPM。人声的替代写法在 vocal-archetypes.md，人声句仍在最前、不超过 19 个词。
+# - 一次只放一个大的新鲜点（B 档），其余照模板。
+# - section_cue_sets 每个模板 2–3 套，按段落出现的顺序写 [段落, 提示]。第一套是模板原来的起伏（对照，标 drawable: false，B 档不抽）；
+#   另外至少一套带减法或回落，而且减法不放在桥段。提示 1–2 个、只写和上一段的差别；段落名只用 structure-tags.md 里有的。
+# - “最近用得太多的写法”不写在这里，运行时由 `sp.py ledger show --overused` 从账本算出来。
+# - 全部 status: assumption，没在本账号的 v6 上验证过。
+# - 2026-11-17 升级：[Build] / [Drop] 只出现在电子类模板（dance-pop-house、dark-edm-cover-remix、pop-rap-edm-switch 的电子段），
+#   其他模板不用它们（structure-tags.md：出了电子容易被忽略）。新加模板照此办理。
+# - 2026-11-17 升级：unheard_risky 列出还没听过、风险高的槽（全编制合唱、法式浩室、唢呐加合唱这类）。B 档默认不抽它们，
+#   直到这个模板的 evidence 里有一条用它生成并听过的 take；用户点名要时例外。
+
+dance-pop-house:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    genre_groove:
+      - "two-step garage swing at 126 BPM with shuffled hats"
+      - "filtered French house groove at 124 BPM with a steady four-on-the-floor"
+    instruments:
+      - "plucked koto riff answering the vocal, rubbery FM bass, open hi-hats"
+      - "filtered disco string stabs, warm Rhodes chords, sidechained sub bass"
+    mood:
+      - "bittersweet euphoria with a held-back first chorus"
+      - "cool late-night restraint that opens up at the drop"
+    production:
+      - "late-1990s warehouse grit with a dusty sampler tone"
+      - "dry close-mic vocal over a wide club mix"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Intro, "DJ-friendly, filtered"], [Build, "rising"], [Chorus, "full drop"]]
+    - name: 第一遍副歌只给半个 drop
+      cues: [[Intro, "koto riff alone"], [Verse 1, "kick and bass"], [Chorus, "half drop, vocal up front"], [Break, "bass and voice only"], [Chorus, "full drop"]]
+    - name: 主歌二去掉底鼓
+      cues: [[Verse 2, "kick drops out"], [Build, "short riser"], [Chorus, "full drop"], [Outro, "riff returns, thinned"]]
+  unheard_risky: ["filtered French house groove at 124 BPM with a steady four-on-the-floor"]
+  status: assumption
+
+dark-edm-cover-remix:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  note: "Cover 沿用原曲的歌和结构，变化只放在音色和 drop 的质感上。"
+  variation_slots:
+    instruments:
+      - "taiko hits under a growling reese bass, erhu lead, choir pad"
+      - "detuned hoover synth, distorted pipe organ, suona stabs"
+    production:
+      - "abrasive mid-heavy master with a narrow mono drop"
+      - "cavernous cathedral reverb on the build, dry punchy drop"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Build, "rising"], [Drop, "hardest"]]
+    - name: 第一次 drop 之前全停
+      cues: [[Build, "riser, then silence"], [Drop, "erhu leads"], [Verse 2, "drums out, choir pad"], [Drop, "full weight"]]
+  unheard_risky: ["taiko hits under a growling reese bass, erhu lead, choir pad", "detuned hoover synth, distorted pipe organ, suona stabs"]
+  status: assumption
+
+dongbei-shaman-orchestral-trap:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    genre_groove:
+      - "ritual folk trap at 140 BPM with a half-time frame drum pulse"
+      - "orchestral drill at 140 BPM with sliding low strings"
+    instruments:
+      - "taiko and frame drum low end, suona lead, contrabass drone"
+      - "jaw harp twang over cello ostinato, temple bells, sub bass"
+    mood:
+      - "eerie and hypnotic, rising like a trance ceremony"
+      - "playful and possessed, a village ritual turning wild"
+    production:
+      - "dry close-mic field recording texture with a modern low end"
+      - "vast temple reverb on the chant, tight dry drums"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Verse 1, "rap, sparse"], [Chorus, "throat-sung chant, strings enter"], [Bridge, "drumless, frame drum"]]
+    - name: 副歌前全停，主歌二只留鼓和人声
+      cues: [[Intro, "suona alone"], [Pre-Chorus, "beat stops"], [Chorus, "strings and 808 enter"], [Verse 2, "frame drum and voice"], [Outro, "suona returns, thinned"]]
+    - name: 第二遍副歌半速
+      cues: [[Chorus, "strings and 808 enter"], [Verse 2, "double-time rap"], [Chorus, "half-time, heavier"], [Final Chorus, "double chant layers"]]
+  unheard_risky: ["taiko and frame drum low end, suona lead, contrabass drone"]
+  status: assumption
+
+jazz-rnb-memphis-melodic-rap:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    genre_groove:
+      - "lazy swung boom-bap at 72 BPM with ghost-note snares"
+      - "slow jazz-rap shuffle at 72 BPM with a brushed snare"
+    instruments:
+      - "flugelhorn answering the vocal, upright bass, vibraphone chords"
+      - "detuned upright piano, muted guitar chops, sub bass"
+    production:
+      - "dusty cassette warmth with tape wobble"
+      - "late-night live room with audible room bleed"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Bridge, "drumless"], [Final Chorus, "full"]]
+    - name: 说唱段之前只留采样
+      cues: [[Intro, "flugelhorn line"], [Verse 1, "brushes and bass"], [Break, "sample only"], [Verse 2, "drums return"], [Outro, "flugelhorn returns"]]
+  status: assumption
+
+mandarin-deadpan-minimal-trap:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    instruments:
+      - "dry upright bass plucks, finger snaps, toy piano motif"
+      - "sub-heavy synth bass, dry hand claps, music box melody"
+    mood:
+      - "deadpan and wry, with one sudden sincere chorus"
+      - "sleepy and sarcastic, flat delivery over a cheerful bed"
+    production:
+      - "lo-fi bedroom recording with a close dry vocal"
+      - "crisp minimal mix with wide empty space between hits"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Intro, "spoken word, minimal beat"], [Verse 1, "conversational rap"], [Break, "beat stops, shouted"], [Chorus, "heavy autotune, emotional singing"], [Outro, "short, dead stop"]]
+    - name: 停拍挪到副歌里面
+      cues: [[Verse 1, "bass and snaps"], [Verse 2, "music box enters"], [Chorus, "beat stops mid-line"], [Outro, "toy piano alone"]]
+  status: assumption
+
+pop-mandopop:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    genre_groove:
+      - "Mandopop ballad in 6/8 at 96 BPM with a gentle lilt"
+      - "Mandopop mid-tempo at 96 BPM with a brushed shuffle"
+    instruments:
+      - "nylon-string guitar arpeggios, felt piano, pizzicato strings"
+      - "erhu countermelody over soft piano, warm upright bass"
+      - "accordion pad, fingerpicked guitar, light hand percussion"
+    mood:
+      - "wistful and plain-spoken, staying quiet until the last chorus"
+      - "warm and restrained, a smile through tears"
+    production:
+      - "1990s analog studio warmth with a close vocal"
+      - "bedroom-pop intimacy with soft room tone"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Verse 1, "quiet, close"], [Pre-Chorus, "rising"], [Chorus, "open, lifted"], [Bridge, "stripped, exposed"], [Final Chorus, "biggest, layered harmonies"], [Outro, "fade"]]
+    - name: 主歌二去鼓、第二遍副歌更安静
+      cues: [[Intro, "nylon guitar alone"], [Verse 1, "guitar and voice"], [Chorus, "full band"], [Verse 2, "drums out"], [Chorus, "softer, half-time"], [Final Chorus, "full band, open"]]
+    - name: hook 开场、没有预副歌
+      cues: [[Intro, "hook hummed on guitar"], [Chorus, "open"], [Verse 1, "close, sparse"], [Verse 2, "new stakes"], [Outro, "guitar alone, unresolved"]]
+  status: assumption
+
+pop-rap-edm-switch:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    genre_groove:
+      - "pop opening that switches to Brazilian funk rap at 130 BPM"
+      - "pop opening that switches to UK drill at 140 BPM"
+    instruments:
+      - "talkbox lead, funky bass, chopped vocals, supersaw synth"
+      - "marimba hook, funky bass, rolling hi-hats, synth brass"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Intro, "warm piano, finger snaps"], [Chorus, "bright pop, both"], [Build, "short repeating lines, rising"]]
+    - name: 切换前留一段空白
+      cues: [[Chorus, "bright pop, both"], [Break, "silence, voice alone"], [Beat Switch, "dark, half-time"], [Outro, "piano returns"]]
+  status: assumption
+
+trap-classical-jersey-club-rap:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    instruments:
+      - "timpani and contrabass as the low end, baroque string ostinato, harpsichord"
+      - "string quartet staccato, pipe organ swells, sliding sub bass"
+    production:
+      - "dry chamber room for the strings, punchy modern drums"
+      - "cathedral reverb on the organ, close dry rap vocal"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Bridge, "drumless organ"], [Final Hook, "full"]]
+    - name: 主歌一只有弦乐和人声
+      cues: [[Intro, "harpsichord alone"], [Verse 1, "strings and voice"], [Hook, "drums enter"], [Beat Switch, "Jersey club bounce"], [Outro, "harpsichord returns"]]
+  status: assumption
+
+trot-dj-multigenre-remix:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  note: "Remix 沿用原曲；变化只放在各段的音色和接缝上。"
+  variation_slots:
+    instruments:
+      - "ppongjjak brass stabs, accordion lead, rolling offbeat bass"
+      - "gayageum riff over supersaw chords, Jersey club kicks"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: []
+    - name: 两段之间留一拍空
+      cues: [[Interlude, "beat stops, accordion alone"], [Chorus, "Jersey club bounce"]]
+  status: assumption
+
+trot-edm-oneshot:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  variation_slots:
+    instruments:
+      - "ppongjjak brass stabs, wide supersaw chords, rubbery offbeat bass"
+      - "accordion lead over trance pads, bouncing Jersey club kicks"
+    production:
+      - "loud festival mix with a dry close trot vocal"
+      - "retro 1990s Korean dance-hall tone with tape saturation"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 2026-11-17 r3：只作对照，B 档不抽这一组
+      cues: [[Intro, "trance pads, filtered build"], [Verse 1, "house groove, offbeat bass"], [Pre-Chorus, "trance riser, snare roll"], [Chorus, "jersey club bounce, full supersaws"]]
+    - name: 第一遍副歌只有人声和贝斯
+      cues: [[Chorus, "voice and bass only"], [Interlude, "half-time trap"], [Chorus, "full supersaws"], [Outro, "accordion alone"]]
+  status: assumption
+
+kr-rap-jersey-club-dj-remix:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  note: "全曲 140 BPM，身份是“段与段换鼓型”；变化只放在应答乐器、drop 的质感和接缝上，鼓型分配照模板。"
+  variation_slots:
+    instruments:
+      - "a wah-wah clavinet riff answering every rap line, sliding 808 bass, stabbing house organ chords"
+      - "a talk-box lead answering the hooks, sliding 808 bass, crisp hi-hat rolls"
+    production:
+      - "dry close rap vocal over a wide club mix with a deep mono sub"
+      - "late-1980s drum-machine grit on the house sections, modern sub on the drop"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 只作对照，B 档不抽这一组
+      cues: [[Verse 1, "half-time trap"], [Pre-Chorus, "Jersey club bounce"], [Chorus, "four-on-the-floor"], [Build, "snare roll, riser"], [Drop, "wobble bass"]]
+    - name: 副歌前停拍、桥段减到 funk 两件
+      cues: [[Intro, "spoken, clavinet riff"], [Break, "beat stops"], [Chorus, "four-on-the-floor"], [Bridge, "funk bass, drums thin"], [Outro, "clavinet riff, drums out"]]
+  unheard_risky: ["a talk-box lead answering the hooks, sliding 808 bass, crisp hi-hat rolls"]
+  status: assumption
+kr-rnb-trap-jersey-club:
+  inherit: [harmony_hint, bpm_range, qc, master]
+  note: "2026-11-21 补登（模板 2026-11-19 建立，当时没进基线，发散层自测因此失败）。全曲 140 BPM，身份是“主歌半速 trap、副歌 Jersey 弹跳”；变化只放在应答乐器、空间和接缝上，鼓型分配照模板。"
+  variation_slots:
+    instruments:
+      - "warm Rhodes chords, sliding 808 bass, a soft-mallet vibraphone answering each run"
+      - "warm Rhodes chords, sliding 808 bass, a muted plucked koto answering each run"
+    production:
+      - "breathy close alto vocal over a dry low end with a short plate on the runs"
+      - "late-night bedroom mix, tape-saturated Rhodes, a deep mono sub"
+  section_cue_sets:
+    - name: 模板原来的起伏（对照）
+      drawable: false   # 只作对照，B 档不抽这一组
+      cues: [[Verse 1, "half-time trap"], [Pre-Chorus, "hi-hat rolls"], [Chorus, "Jersey club bounce"], [Break, "bed squeak chops"], [Bridge, "drums out"]]
+    - name: 副歌前停拍、二段主歌只剩 Rhodes
+      cues: [[Intro, "Rhodes alone"], [Verse 2, "808 only, triplet flow"], [Pre-Chorus, "beat stops"], [Chorus, "Jersey club bounce"], [Outro, "vibraphone, drums out"]]
+  unheard_risky: ["warm Rhodes chords, sliding 808 bass, a muted plucked koto answering each run"]
+  status: assumption

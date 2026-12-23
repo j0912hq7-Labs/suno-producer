@@ -1,0 +1,44 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/dark-edm-cover-remix.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：暗黑 EDM DJ Remix（Cover 路线：保留原曲旋律与歌词，重编成 DJ 舞曲）—— 全部数值为「待确认假设」。
+# 适用：把一首歌改成暗黑 EDM 的 DJ 版。Cover 跟随原曲速度，140 BPM 是默认值，按你的原曲改（trance 132–140、dubstep/riddim 140–150 half-time 都兼容 140）。
+# 参考：西方 EDM / trance / dubstep / 暗黑摇滚曲目，只做过本地分析；每首歌的参考写在各项目 brief 第 4 节。
+id: dark-edm-cover-remix
+label: 暗黑 EDM DJ Remix（Cover）
+status: assumption
+language: Mandarin
+bpm_default: 140
+bpm_range: [136, 145]
+time_signature: "4/4"
+target_duration_s: [180, 250]
+structure: "Intro – Chorus – Build – Drop – Verse 1 – Pre-Chorus – Chorus – Drop – Verse 2 – Pre-Chorus – Build – Chorus 女声 – Drop 最狠 – Chorus 女声 – Outro"
+harmony_hint: "E 小调（按你的原曲改）；只作提示词软约束"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/dark-edm-cover-remix.md"
+instrumentation: [rolling psy bass or growl wobble bass, acid 303, distorted church organ, supersaw risers, erhu, suona, chopped chant vocal stabs, occult monk choir]
+vocal: "普通话男声说唱 + 普通话女声；前半 hook 男声呼麦式诵唱，后半 hook 换成混响很重、叠低八度魔音的女声"
+harmony_vocals: "后半 hook 女声叠低八度变调人声"
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"            # Cover 官方建议开
+  weirdness: 50
+  style_influence: 50
+  slider_range: {weirdness: [30, 55], style_influence: [45, 65]}
+  style_box: ""
+  exclude: []
+  exclude_candidates: [acoustic guitar, autotune, dubstep wobble, four-on-the-floor kick, ballad]
+references: []
+evidence: []
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [3.0, 10.0]
+  duration_s: [160.0, 260.0]
+  bpm: [65, 150]
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 150.0

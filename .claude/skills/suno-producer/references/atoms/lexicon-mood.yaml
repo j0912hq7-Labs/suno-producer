@@ -1,0 +1,573 @@
+# 情绪词表（P1a，第 3 组，2026-11-21）。情绪词不是原子：它们说的是听感，不对应一个作曲或制作决定。
+# 来源：16 份 style-vocab 的 MOOD & ATMOSPHERE 节、_common.md 的 15 组中文情绪、creative/descriptors-extra.md 第 1 节的少见同义词；去重合并。
+# family 用 _common.md 的 15 组中文情绪名，外加 欢快、梦幻、神圣、律动、夜、冷峻、粗粝、史诗、童趣、场景、古风、浪漫 12 组。
+- {word: 1940s vintage warmth, zh: 1940 年代的老派暖意, family: 怀旧, links: [P.era.prewar-acoustic], source: style-vocab/jazz.md MOOD}
+- {word: 3am mood, zh: 凌晨三点, family: 夜, links: [], source: style-vocab/lofi.md MOOD}
+- {word: 60s nostalgia, zh: 60 年代怀旧, family: 怀旧, links: [P.era.1960s-analog], source: style-vocab/rnb-soul.md MOOD}
+- {word: 80s nostalgia, zh: 80 年代怀旧, family: 怀旧, links: [P.era.1980s-drum-machine, P.era.1980s-glossy], source: style-vocab/electronic.md MOOD}
+- {word: 80s tokyo night drive, zh: 80 年代东京夜行车, family: 夜, links: [P.era.1980s-glossy], source: style-vocab/kpop-jpop.md MOOD}
+- {word: abandoned, zh: 被遗弃, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/ambient-newage.md MOOD}
+- {word: aggressive, zh: 凶猛, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/electronic.md、hip-hop.md、metal.md、rock.md MOOD}
+- {word: airy, zh: 空灵轻盈, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/jazz.md MOOD}
+- {word: airy and spacey, zh: 轻飘空旷, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/ambient-newage.md MOOD}
+- {word: alienation, zh: 疏离, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/rock.md MOOD}
+- {word: ancient, zh: 古老, family: 古风, links: [P.space.temple-distant], source: style-vocab/gospel-worship.md MOOD}
+- {word: ancient atmosphere, zh: 古意, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: ancient feel, zh: 古朴, family: 古风, links: [P.space.temple-distant], source: style-vocab/folk-acoustic.md MOOD}
+- {word: angst-driven, zh: 焦躁不安, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md、rock.md MOOD}
+- {word: angst-filled, zh: 满是焦躁, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: angsty, zh: 躁郁, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/rock.md MOOD}
+- {word: anime-opening-track energy, zh: 动画片头的冲劲, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kpop-jpop.md MOOD}
+- {word: anointed, zh: 受膏般神圣, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/gospel-worship.md MOOD}
+- {word: anthem-like, zh: 口号般齐唱, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: anti-establishment, zh: 反叛体制, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/rock.md MOOD}
+- {word: aspirational, zh: 向上, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: atmospheric, zh: 氛围感, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/metal.md、rock.md MOOD}
+- {word: authentic, zh: 真实, family: 粗粝, links: [P.texture.raw-unpolished], avoid: 空泛，单用没有可听效果, source: style-vocab/country.md、folk-acoustic.md、kids-jingle-ad.md、latin-afrobeats.md MOOD}
+- {word: authentic attitude, zh: 真性情, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/country.md MOOD}
+- {word: authentic storytelling, zh: 真实叙事, family: 温暖, links: [V.projection.storytelling, L.type.narrative], source: style-vocab/country.md MOOD}
+- {word: awe, zh: 敬畏, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: awe struck, zh: 叹为观止, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/ambient-newage.md MOOD}
+- {word: bailando, zh: 跳舞, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: beach vibes, zh: 海滩, family: 场景, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: bedroom, zh: 卧室私语, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD}
+- {word: bedroom mood lighting vibe, zh: 卧室暗灯, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD}
+- {word: beer-and-bonfire energy, zh: 啤酒篝火, family: 欢快, links: [], source: style-vocab/country.md MOOD}
+- {word: bittersweet, zh: 苦乐参半, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: style-vocab/classical-film-score.md、electronic.md、folk-acoustic.md、lofi.md、mandopop-guofeng.md、pop.md、rnb-soul.md、country.md MOOD；_common.md 情绪（释然）}
+- {word: bittersweet and emotional, zh: 苦乐参半, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], avoid: emotional 是触发默认的评价词（ai-defaults P1）, source: style-vocab/kpop-jpop.md MOOD}
+- {word: bittersweet goodbye, zh: 离别的苦甜, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: blockbuster, zh: 大片感, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/classical-film-score.md MOOD}
+- {word: bluesy, zh: 蓝调味, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/rock.md MOOD}
+- {word: body-moving, zh: 让身体动起来, family: 律动, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: bombastic, zh: 浮夸轰鸣, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/metal.md MOOD}
+- {word: bouncy, zh: 弹跳, family: 律动, links: [], source: style-vocab/kids-jingle-ad.md、latin-afrobeats.md MOOD}
+- {word: bouncy and silly, zh: 弹跳又傻气, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: brazilian warmth, zh: 巴西式暖意, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: bright, zh: 明亮, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md、kpop-jpop.md、pop.md MOOD}
+- {word: bright and hopeful, zh: 明亮充满希望, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kpop-jpop.md MOOD}
+- {word: bright but bittersweet melody, zh: 明亮但苦甜的旋律, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: style-vocab/kpop-jpop.md MOOD}
+- {word: brooding, zh: 阴郁沉思, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/ambient-newage.md、classical-film-score.md、rock.md MOOD；_common.md 情绪（压抑）}
+- {word: brutal, zh: 残暴, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: cafe atmosphere, zh: 咖啡馆, family: 场景, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: caliente, zh: 火热, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: calm, zh: 平静, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、kids-jingle-ad.md、lofi.md MOOD}
+- {word: calm introspective atmosphere, zh: 平静内省, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: calming, zh: 安抚, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、kids-jingle-ad.md、lofi.md MOOD}
+- {word: calming peaceful, zh: 安宁, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: campfire, zh: 篝火边, family: 场景, links: [], source: style-vocab/folk-acoustic.md MOOD}
+- {word: candlelit, zh: 烛光, family: 浪漫, links: [], source: style-vocab/rnb-soul.md、jazz.md MOOD}
+- {word: carefree, zh: 无忧无虑, family: 欢快, links: [], source: style-vocab/country.md、hip-hop.md、latin-afrobeats.md MOOD}
+- {word: carnival, zh: 狂欢节, family: 欢快, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: cathartic, zh: 宣泄, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md、rock.md MOOD}
+- {word: cathartic peak, zh: 宣泄的顶点, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/rock.md MOOD}
+- {word: cathartic release, zh: 宣泄释放, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: style-vocab/rock.md MOOD}
+- {word: cavernous, zh: 洞穴般空阔, family: 孤独, links: [P.space.long-tail], source: style-vocab/ambient-newage.md MOOD}
+- {word: celebration, zh: 庆祝, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: celebratory, zh: 庆贺, family: 欢快, links: [], source: style-vocab/country.md、folk-acoustic.md、jazz.md、latin-afrobeats.md MOOD}
+- {word: cerebral, zh: 理性冷静, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/jazz.md MOOD}
+- {word: ceremonial, zh: 仪式感, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/latin-afrobeats.md MOOD；creative/descriptors-extra.md 1（庄严少见同义词）}
+- {word: cheerful, zh: 愉快, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md、kpop-jpop.md MOOD}
+- {word: chic, zh: 时髦, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: childlike, zh: 童真, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: chill, zh: 松弛, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/jazz.md MOOD}
+- {word: chill and nostalgic, zh: 松弛怀旧, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/lofi.md MOOD}
+- {word: chill summer vibe, zh: 松弛的夏天, family: 欢快, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: churchy, zh: 教堂味, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/rnb-soul.md MOOD}
+- {word: cinematic, zh: 电影感, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/electronic.md、jazz.md、mandopop-guofeng.md、metal.md、pop.md、rock.md、kpop-jpop.md MOOD}
+- {word: circle pit energy, zh: 乐迷绕圈冲撞的劲, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: climactic, zh: 高潮迭起, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/classical-film-score.md MOOD}
+- {word: club energy, zh: 俱乐部能量, family: 律动, links: [], source: style-vocab/electronic.md MOOD}
+- {word: club-ready, zh: 适合俱乐部, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: codeine haze, zh: 迷幻昏沉, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/hip-hop.md MOOD}
+- {word: coffee shop, zh: 咖啡店, family: 场景, links: [], source: style-vocab/jazz.md MOOD}
+- {word: coffee shop vibe, zh: 咖啡店氛围, family: 场景, links: [], source: style-vocab/lofi.md MOOD}
+- {word: coffee shop vibes, zh: 咖啡店氛围, family: 场景, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: cold, zh: 冰冷, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/ambient-newage.md、electronic.md、rock.md MOOD}
+- {word: cold atmosphere, zh: 冷的氛围, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/hip-hop.md MOOD}
+- {word: cold london street energy, zh: 冷峻的伦敦街头, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: colorful, zh: 五彩, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md、electronic.md MOOD}
+- {word: colorful and happy, zh: 缤纷快乐, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: comfortable, zh: 舒服, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md MOOD}
+- {word: comforting, zh: 抚慰, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md、folk-acoustic.md、kids-jingle-ad.md MOOD}
+- {word: communal, zh: 群体, family: 欢快, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: communal energy, zh: 一起来的劲, family: 欢快, links: [], source: style-vocab/country.md MOOD}
+- {word: confessional, zh: 告白式, family: 忧伤, links: [L.pov.first-speaking, V.projection.close-mic], source: style-vocab/rnb-soul.md MOOD}
+- {word: confident, zh: 自信, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/hip-hop.md、kids-jingle-ad.md、kpop-jpop.md、pop.md MOOD}
+- {word: confrontational, zh: 对抗, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD；_common.md 情绪（愤怒）}
+- {word: confrontational tone, zh: 对抗的语气, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: conscious, zh: 清醒自觉, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/rnb-soul.md MOOD}
+- {word: contemplative, zh: 沉思, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/folk-acoustic.md、jazz.md、lofi.md MOOD}
+- {word: controlled chaos, zh: 受控的混乱, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: cool, zh: 酷, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/jazz.md MOOD}
+- {word: cool and composed, zh: 冷静从容, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/jazz.md MOOD}
+- {word: cool and contemplative, zh: 冷静沉思, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/jazz.md MOOD}
+- {word: cool and sleek, zh: 冷而利落, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: cool understated sophistication, zh: 低调的冷雅, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/jazz.md MOOD}
+- {word: cozy, zh: 惬意, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md、folk-acoustic.md、jazz.md、lofi.md MOOD；creative/descriptors-extra.md 1（温暖少见同义词）}
+- {word: crowd-chant ready, zh: 适合全场齐喊, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md MOOD}
+- {word: cruising, zh: 兜风, family: 欢快, links: [], source: style-vocab/hip-hop.md、latin-afrobeats.md MOOD}
+- {word: crushing, zh: 碾压, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: curious, zh: 好奇, family: 童趣, links: [], source: style-vocab/classical-film-score.md、kids-jingle-ad.md MOOD}
+- {word: dance battle, zh: 斗舞, family: 律动, links: [], source: style-vocab/hip-hop.md MOOD}
+- {word: danceable, zh: 能跳, family: 律动, links: [], source: style-vocab/kids-jingle-ad.md、latin-afrobeats.md、pop.md、jazz.md MOOD}
+- {word: danceable groove, zh: 能跳的律动, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: dancefloor-ready, zh: 适合舞池, family: 律动, links: [], source: style-vocab/pop.md MOOD}
+- {word: dark, zh: 黑暗, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/electronic.md、hip-hop.md、kpop-jpop.md、latin-afrobeats.md、metal.md、rock.md MOOD}
+- {word: dark aggression, zh: 黑暗的凶狠, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: dark and moody, zh: 暗而阴郁, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/rnb-soul.md MOOD}
+- {word: dark and powerful, zh: 暗而有力, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/kpop-jpop.md MOOD}
+- {word: dark atmosphere, zh: 黑暗氛围, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/electronic.md、metal.md MOOD}
+- {word: dark but warm, zh: 暗里带暖, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kpop-jpop.md MOOD}
+- {word: dark fantasy, zh: 黑暗奇幻, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: dark hypnotic energy, zh: 黑暗催眠, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/hip-hop.md MOOD}
+- {word: dark warehouse, zh: 黑暗仓库, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/electronic.md MOOD}
+- {word: deep groove, zh: 深律动, family: 律动, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: deeply calm, zh: 深深的平静, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: defiant, zh: 不屈, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/country.md、folk-acoustic.md、rock.md MOOD；_common.md 情绪（愤怒）}
+- {word: delicate, zh: 纤细, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md MOOD}
+- {word: despair, zh: 绝望, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: style-vocab/metal.md MOOD}
+- {word: detached cool, zh: 抽离的酷, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/rock.md MOOD}
+- {word: determined, zh: 坚定, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/classical-film-score.md MOOD}
+- {word: diary-like, zh: 日记般, family: 忧伤, links: [L.pov.first-thinking], source: style-vocab/folk-acoustic.md MOOD}
+- {word: digital precision, zh: 数字式精准, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/electronic.md MOOD}
+- {word: dignified, zh: 庄重, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/mandopop-guofeng.md MOOD；_common.md 情绪（庄严）}
+- {word: disillusionment, zh: 幻灭, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: style-vocab/rock.md MOOD}
+- {word: doom-laden, zh: 末日阴沉, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/metal.md MOOD}
+- {word: down-home, zh: 乡土亲切, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/country.md MOOD}
+- {word: dramatic, zh: 戏剧性, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/classical-film-score.md、metal.md MOOD}
+- {word: dread, zh: 恐惧, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: dreamy, zh: 梦幻, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/ambient-newage.md、electronic.md、hip-hop.md、kids-jingle-ad.md、kpop-jpop.md、lofi.md、pop.md MOOD}
+- {word: driving, zh: 推进, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md、pop.md、rock.md MOOD；_common.md 情绪（燃）}
+- {word: driving rhythm, zh: 推进的节奏, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/country.md MOOD}
+- {word: drugged-out, zh: 恍惚, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/hip-hop.md MOOD}
+- {word: dusty, zh: 蒙尘, family: 怀旧, links: [P.texture.dusty-samples], source: style-vocab/jazz.md MOOD}
+- {word: dusty and reflective, zh: 蒙尘回望, family: 怀旧, links: [P.texture.dusty-samples], source: style-vocab/lofi.md MOOD}
+- {word: dusty road atmosphere, zh: 尘土路, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/country.md MOOD}
+- {word: dynamic, zh: 有起伏, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/jazz.md MOOD}
+- {word: dystopian, zh: 反乌托邦, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/electronic.md MOOD}
+- {word: earnest, zh: 恳切, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/country.md MOOD}
+- {word: earthy, zh: 泥土气, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD}
+- {word: ecstatic, zh: 狂喜, family: 欢快, links: [], source: style-vocab/gospel-worship.md MOOD}
+- {word: eerie, zh: 阴森, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/hip-hop.md MOOD；_common.md 情绪（神秘）}
+- {word: elegant, zh: 优雅, family: 浪漫, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: elevating, zh: 提升, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/ambient-newage.md MOOD}
+- {word: emotional, zh: 动情, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], avoid: 触发默认的评价词（ai-defaults P1），换成物理词, source: style-vocab/classical-film-score.md、electronic.md、gospel-worship.md MOOD}
+- {word: emotional crescendo, zh: 情绪推到高点, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md MOOD}
+- {word: emotional honesty, zh: 情感坦白, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/folk-acoustic.md MOOD}
+- {word: emotional intensity, zh: 情绪浓烈, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kpop-jpop.md、metal.md MOOD}
+- {word: emotional restraint, zh: 情感克制, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: energetic, zh: 充满活力, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/gospel-worship.md、jazz.md、kpop-jpop.md、kids-jingle-ad.md、latin-afrobeats.md MOOD}
+- {word: energetic and addictive, zh: 活力上头, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kpop-jpop.md MOOD}
+- {word: epic, zh: 史诗, family: 史诗, links: [P.space.cinematic-wide], avoid: 在 banned_in_text 里，不进 Style, source: style-vocab/classical-film-score.md、mandopop-guofeng.md、metal.md、rock.md MOOD}
+- {word: epic atmosphere, zh: 史诗氛围, family: 史诗, links: [P.space.cinematic-wide], avoid: epic 在 banned_in_text 里，不进 Style, source: style-vocab/metal.md MOOD}
+- {word: ethereal, zh: 空灵, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], avoid: vocal-tags 记为不稳定, source: style-vocab/ambient-newage.md、classical-film-score.md、lofi.md、mandopop-guofeng.md MOOD}
+- {word: ethereal and majestic, zh: 空灵壮丽, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], avoid: ethereal 不稳定, source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: euphoric, zh: 狂喜, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md、hip-hop.md、pop.md MOOD}
+- {word: euphoric chorus, zh: 狂喜的副歌, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kpop-jpop.md MOOD}
+- {word: evening ambiance, zh: 傍晚氛围, family: 夜, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: evening lounge vibe, zh: 傍晚酒廊, family: 夜, links: [], source: style-vocab/jazz.md MOOD}
+- {word: evocative, zh: 唤起回忆, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/country.md MOOD}
+- {word: experimental textures, zh: 实验质感, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/rnb-soul.md MOOD}
+- {word: explosive, zh: 爆发, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/rock.md MOOD}
+- {word: family-friendly, zh: 合家欢, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: fast-paced and dramatic, zh: 快而戏剧化, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kpop-jpop.md MOOD}
+- {word: feel-good, zh: 心情好, family: 欢快, links: [], source: style-vocab/jazz.md、kids-jingle-ad.md、pop.md、latin-afrobeats.md MOOD}
+- {word: festival energy, zh: 音乐节能量, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md MOOD}
+- {word: festive, zh: 喜庆, family: 欢快, links: [], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: film noir, zh: 黑色电影, family: 夜, links: [], source: style-vocab/jazz.md MOOD}
+- {word: filthy, zh: 脏, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/electronic.md MOOD}
+- {word: fist-pumping, zh: 挥拳, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/rock.md MOOD}
+- {word: flirtatious, zh: 调情, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: floating, zh: 漂浮, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、electronic.md、hip-hop.md MOOD；_common.md 情绪（平静）}
+- {word: floating in space, zh: 漂在太空, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/ambient-newage.md MOOD}
+- {word: focused, zh: 专注, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/hip-hop.md MOOD}
+- {word: formal, zh: 正式, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: forward-thinking, zh: 前瞻, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: friendly, zh: 友善, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: front porch feel, zh: 门廊闲坐, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/folk-acoustic.md MOOD}
+- {word: front-porch warmth, zh: 门廊的暖, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/country.md MOOD}
+- {word: fun and bouncy, zh: 好玩弹跳, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: futuristic, zh: 未来感, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/classical-film-score.md、electronic.md、pop.md MOOD}
+- {word: gentle, zh: 温柔, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md、kids-jingle-ad.md、lofi.md MOOD}
+- {word: glacial, zh: 冰川般缓慢, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/metal.md、rock.md MOOD}
+- {word: glossy, zh: 光亮, family: 欢快, links: [P.texture.radio-polish], source: style-vocab/pop.md MOOD}
+- {word: glossy polished, zh: 光亮精致, family: 欢快, links: [P.texture.radio-polish], source: style-vocab/kpop-jpop.md MOOD}
+- {word: golden era vibe, zh: 黄金年代, family: 怀旧, links: [P.era.1990s-boom-bap], source: style-vocab/hip-hop.md MOOD}
+- {word: gospel roots, zh: 福音根源, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/rnb-soul.md MOOD}
+- {word: gothic, zh: 哥特, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: gothic ambiance, zh: 哥特氛围, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/metal.md MOOD}
+- {word: grand, zh: 宏大, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md、metal.md MOOD}
+- {word: grand historical atmosphere, zh: 宏大历史感, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: grateful, zh: 感恩, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md MOOD}
+- {word: grief-held stoicism, zh: 忍住悲伤的坚忍, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/country.md MOOD}
+- {word: grimy, zh: 脏污, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: gritty, zh: 粗粝, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/hip-hop.md、latin-afrobeats.md、rock.md MOOD}
+- {word: groove, zh: 律动, family: 律动, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: groovy, zh: 带劲的律动, family: 律动, links: [], source: style-vocab/electronic.md、latin-afrobeats.md、metal.md、rnb-soul.md MOOD}
+- {word: grounded and introspective, zh: 踏实内省, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/folk-acoustic.md MOOD}
+- {word: grounding, zh: 让人落地, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: hands-in-the-air energy, zh: 举手合拍的劲, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/hip-hop.md MOOD}
+- {word: hands-in-the-air moment, zh: 全场举手的时刻, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md MOOD}
+- {word: happy and confident, zh: 快乐自信, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: hard-hitting, zh: 重击, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: haunting, zh: 萦绕不散, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/folk-acoustic.md、metal.md、rock.md MOOD}
+- {word: haunting and sparse, zh: 萦绕而稀疏, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/folk-acoustic.md MOOD}
+- {word: hazy, zh: 朦胧, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/hip-hop.md、lofi.md MOOD；_common.md 情绪（暧昧）}
+- {word: head-nodding, zh: 让人点头, family: 律动, links: [], source: style-vocab/rnb-soul.md、lofi.md MOOD}
+- {word: head-nodding groove, zh: 点头律动, family: 律动, links: [], source: style-vocab/hip-hop.md MOOD}
+- {word: healing, zh: 疗愈, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], avoid: 功能词，不对应声音（descriptors-extra 没收）, source: style-vocab/ambient-newage.md、latin-afrobeats.md MOOD}
+- {word: healing energy, zh: 疗愈能量, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], avoid: 功能词, source: style-vocab/ambient-newage.md MOOD}
+- {word: heartbroken and raw, zh: 心碎而赤裸, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: style-vocab/rnb-soul.md MOOD}
+- {word: heartfelt, zh: 真挚, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/classical-film-score.md、country.md、folk-acoustic.md、gospel-worship.md、kids-jingle-ad.md、kpop-jpop.md、mandopop-guofeng.md、pop.md、rnb-soul.md MOOD；_common.md 情绪（温暖）}
+- {word: heartland, zh: 腹地乡土, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/country.md、folk-acoustic.md MOOD}
+- {word: heavy, zh: 沉重, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/rock.md、electronic.md MOOD}
+- {word: heavy as hell, zh: 重到极点, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: heroic, zh: 英雄气, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/classical-film-score.md、mandopop-guofeng.md MOOD}
+- {word: heroic battle theme, zh: 英雄战斗, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/kpop-jpop.md MOOD}
+- {word: heroic themes, zh: 英雄主题, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/metal.md MOOD}
+- {word: high energy, zh: 高能量, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: high stakes, zh: 生死攸关, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/classical-film-score.md MOOD}
+- {word: high-energy, zh: 高能, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/hip-hop.md MOOD}
+- {word: hollow, zh: 空洞, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/ambient-newage.md MOOD；_common.md 情绪（孤独）}
+- {word: holy, zh: 圣洁, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/ambient-newage.md MOOD}
+- {word: honest and unadorned, zh: 坦白不修饰, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/folk-acoustic.md MOOD}
+- {word: honest storytelling, zh: 坦白叙事, family: 温暖, links: [V.projection.storytelling, L.type.narrative], source: style-vocab/folk-acoustic.md MOOD}
+- {word: hopeful, zh: 充满希望, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/ambient-newage.md、folk-acoustic.md、mandopop-guofeng.md、pop.md、gospel-worship.md MOOD；_common.md 情绪（希望）}
+- {word: horror, zh: 恐怖, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/hip-hop.md MOOD}
+- {word: hushed, zh: 压低声音, family: 平静, links: [V.projection.soft-sung], source: style-vocab/jazz.md MOOD}
+- {word: hypnotic, zh: 催眠, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/ambient-newage.md、electronic.md、latin-afrobeats.md MOOD}
+- {word: ibiza sunset vibe, zh: 海岛日落派对, family: 欢快, links: [], source: style-vocab/electronic.md MOOD}
+- {word: imaginative, zh: 想象力, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: immersive, zh: 沉浸, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/ambient-newage.md MOOD}
+- {word: infectious, zh: 有感染力, family: 欢快, links: [], avoid: 评价词，没有可听效果, source: style-vocab/pop.md MOOD}
+- {word: innocent, zh: 天真, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: innovative, zh: 新颖, family: 冷峻, links: [V.delivery.deadpan], avoid: 评价词，没有可听效果, source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: inspirational, zh: 鼓舞, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: intense, zh: 激烈, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/jazz.md、metal.md、electronic.md、latin-afrobeats.md MOOD}
+- {word: intense energy, zh: 激烈能量, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: intimate, zh: 亲密, family: 暧昧, links: [V.projection.close-mic, P.space.dry-small], avoid: 可能只被读成小声（vocal-tags 不稳定的词）, source: style-vocab/folk-acoustic.md、gospel-worship.md、jazz.md、latin-afrobeats.md、lofi.md、mandopop-guofeng.md、pop.md、rnb-soul.md MOOD}
+- {word: intimate and confessional, zh: 亲密告白, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/folk-acoustic.md MOOD}
+- {word: intimate and late-night, zh: 亲密深夜, family: 夜, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: intimidating, zh: 压迫威慑, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/kpop-jpop.md MOOD}
+- {word: introspective, zh: 内省, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/electronic.md、folk-acoustic.md、hip-hop.md、latin-afrobeats.md、pop.md、rnb-soul.md、rock.md、jazz.md MOOD}
+- {word: introspective melancholic, zh: 内省忧郁, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/classical-film-score.md MOOD}
+- {word: inviting, zh: 邀请, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: ironic, zh: 反讽, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/rock.md MOOD}
+- {word: isolation, zh: 隔绝, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/classical-film-score.md MOOD}
+- {word: joyful, zh: 喜悦, family: 欢快, links: [], source: style-vocab/gospel-worship.md、pop.md MOOD}
+- {word: joyful and triumphant, zh: 喜悦凯旋, family: 欢快, links: [], source: style-vocab/gospel-worship.md MOOD}
+- {word: joyful energy, zh: 喜悦的能量, family: 欢快, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: joyful yet emotionally deep, zh: 喜悦又深沉, family: 欢快, links: [], source: style-vocab/country.md MOOD}
+- {word: jumping, zh: 跳跃, family: 律动, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: kawaii aesthetic, zh: 可爱风, family: 童趣, links: [], source: style-vocab/kpop-jpop.md MOOD}
+- {word: lagos party energy, zh: 拉各斯派对, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: laid-back, zh: 慵懒, family: 平静, links: [V.timing.laid-back], source: style-vocab/hip-hop.md、rnb-soul.md、jazz.md MOOD}
+- {word: laid-back groove, zh: 慵懒律动, family: 律动, links: [], source: style-vocab/latin-afrobeats.md、lofi.md MOOD}
+- {word: lantern festival, zh: 灯会, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: larger-than-life, zh: 比现实更大, family: 史诗, links: [P.space.cinematic-wide], avoid: 评价词, source: style-vocab/rock.md MOOD}
+- {word: late night, zh: 深夜, family: 夜, links: [], source: style-vocab/jazz.md、rnb-soul.md MOOD}
+- {word: late night club, zh: 深夜俱乐部, family: 夜, links: [], source: style-vocab/electronic.md MOOD}
+- {word: late night study vibe, zh: 深夜自习, family: 夜, links: [], source: style-vocab/lofi.md MOOD}
+- {word: late-night, zh: 深夜, family: 夜, links: [], source: style-vocab/folk-acoustic.md、hip-hop.md MOOD}
+- {word: late-night elegance, zh: 深夜的优雅, family: 夜, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: late-night lounge, zh: 深夜酒廊, family: 夜, links: [], source: style-vocab/jazz.md MOOD}
+- {word: late-night mood, zh: 深夜情绪, family: 夜, links: [], source: style-vocab/kpop-jpop.md MOOD}
+- {word: late-night radio vibe, zh: 深夜电台, family: 夜, links: [P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD}
+- {word: late-night vibe, zh: 深夜氛围, family: 夜, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: lazy, zh: 懒洋洋, family: 平静, links: [V.timing.laid-back], source: style-vocab/lofi.md MOOD}
+- {word: like it's playing in the next room, zh: 像隔壁房间在放, family: 怀旧, links: [P.tone.rolled-off-highs], source: style-vocab/lofi.md MOOD}
+- {word: lilting rhythm, zh: 轻快摇曳的节奏, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: style-vocab/folk-acoustic.md MOOD}
+- {word: lived-in, zh: 有生活痕迹, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/country.md MOOD}
+- {word: lonely, zh: 孤单, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/mandopop-guofeng.md MOOD；_common.md 情绪（孤独）}
+- {word: lonesome, zh: 寂寥, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/folk-acoustic.md MOOD}
+- {word: loud, zh: 响, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/rock.md MOOD}
+- {word: low-flame temperature, zh: 文火温度, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/country.md MOOD}
+- {word: lush, zh: 丰盈, family: 浪漫, links: [], source: style-vocab/jazz.md MOOD}
+- {word: lyrical gut-punch, zh: 一记重拳的歌词, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: style-vocab/country.md MOOD}
+- {word: magical, zh: 魔幻, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: magical atmosphere, zh: 魔幻氛围, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: magical but grounded, zh: 魔幻但落地, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: magical isekai, zh: 异世界魔幻, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/kpop-jpop.md MOOD}
+- {word: majestic, zh: 雄伟, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md、metal.md MOOD；_common.md 情绪（庄严）}
+- {word: martial arts, zh: 武侠, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: mechanical, zh: 机械, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/electronic.md MOOD}
+- {word: meditative, zh: 冥想, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、classical-film-score.md、electronic.md、gospel-worship.md、latin-afrobeats.md、lofi.md、mandopop-guofeng.md MOOD}
+- {word: meditative spaciousness, zh: 冥想般空阔, family: 平静, links: [P.space.spacious, P.dyn.soft-transients], source: style-vocab/ambient-newage.md MOOD}
+- {word: melancholic, zh: 忧郁, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/ambient-newage.md、classical-film-score.md、country.md、electronic.md、folk-acoustic.md、hip-hop.md、latin-afrobeats.md、lofi.md、mandopop-guofeng.md、pop.md、rnb-soul.md、rock.md MOOD；_common.md 情绪（忧伤）}
+- {word: melancholy, zh: 惆怅, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/folk-acoustic.md MOOD}
+- {word: mellow, zh: 醇和, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/jazz.md、lofi.md MOOD}
+- {word: mellow and nostalgic, zh: 醇和怀旧, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/kpop-jpop.md MOOD}
+- {word: mellow groove, zh: 醇和律动, family: 律动, links: [], source: style-vocab/jazz.md MOOD}
+- {word: memory-like, zh: 像记忆, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/lofi.md MOOD}
+- {word: menacing, zh: 威胁, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md、hip-hop.md MOOD}
+- {word: mixed quiet and close, zh: 小声贴近, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/lofi.md MOOD}
+- {word: modern and heartfelt, zh: 现代而真挚, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/gospel-worship.md MOOD}
+- {word: modern melancholic energy, zh: 现代忧郁, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/hip-hop.md MOOD}
+- {word: monumental, zh: 纪念碑式, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md、gospel-worship.md MOOD}
+- {word: moody, zh: 阴晴不定, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/pop.md、rock.md、rnb-soul.md MOOD}
+- {word: moody and atmospheric, zh: 阴郁有氛围, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/rnb-soul.md MOOD}
+- {word: motivational, zh: 激励, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: mournful, zh: 哀伤, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/classical-film-score.md、folk-acoustic.md MOOD}
+- {word: mysterious, zh: 神秘, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md、mandopop-guofeng.md MOOD；_common.md 情绪（神秘）}
+- {word: mystical wondrous mood, zh: 神秘奇妙, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: nature, zh: 自然, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: neon, zh: 霓虹, family: 夜, links: [], source: style-vocab/pop.md MOOD}
+- {word: neon-lit, zh: 霓虹照亮, family: 夜, links: [], source: style-vocab/electronic.md MOOD}
+- {word: night drive, zh: 夜间行车, family: 夜, links: [], source: style-vocab/electronic.md MOOD}
+- {word: night drive atmosphere, zh: 夜驾氛围, family: 夜, links: [], source: style-vocab/electronic.md MOOD}
+- {word: nihilistic, zh: 虚无, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: style-vocab/hip-hop.md MOOD}
+- {word: noble, zh: 高贵, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: nocturnal, zh: 夜行, family: 夜, links: [], source: style-vocab/hip-hop.md、rnb-soul.md、jazz.md MOOD}
+- {word: nocturnal metropolitan, zh: 夜里的都会, family: 夜, links: [], source: style-vocab/jazz.md MOOD}
+- {word: noir, zh: 黑色, family: 夜, links: [], source: style-vocab/jazz.md MOOD}
+- {word: nostalgic, zh: 怀旧, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/ambient-newage.md、country.md、electronic.md、folk-acoustic.md、hip-hop.md、jazz.md、lofi.md、mandopop-guofeng.md、pop.md、classical-film-score.md、latin-afrobeats.md MOOD；_common.md 情绪（怀旧）}
+- {word: nostalgic night-drive mood, zh: 怀旧夜驾, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/kpop-jpop.md MOOD}
+- {word: notting hill carnival energy, zh: 街头狂欢节, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: nurturing, zh: 呵护, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: ominous, zh: 不祥, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md、metal.md MOOD；_common.md 情绪（神秘）}
+- {word: open, zh: 开阔, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/ambient-newage.md MOOD}
+- {word: optimistic, zh: 乐观, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: organic, zh: 自然原声, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: party, zh: 派对, family: 欢快, links: [], source: style-vocab/hip-hop.md MOOD}
+- {word: party anthem energy, zh: 派对齐唱, family: 欢快, links: [], source: style-vocab/country.md MOOD}
+- {word: passionate, zh: 热烈, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/latin-afrobeats.md、rnb-soul.md MOOD}
+- {word: pastoral, zh: 田园, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、classical-film-score.md、folk-acoustic.md MOOD}
+- {word: patient, zh: 耐心, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/rock.md MOOD}
+- {word: peaceful, zh: 宁静, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、folk-acoustic.md、lofi.md MOOD；_common.md 情绪（平静）}
+- {word: peaceful and ethereal, zh: 宁静空灵, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: peaceful uplifting, zh: 宁静向上, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/ambient-newage.md MOOD}
+- {word: peak time energy, zh: 高峰时段, family: 律动, links: [], source: style-vocab/electronic.md MOOD}
+- {word: playful, zh: 俏皮, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: style-vocab/jazz.md、kids-jingle-ad.md、pop.md MOOD；_common.md 情绪（俏皮）}
+- {word: powerful, zh: 有力, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], avoid: 评价词（vocal-archetypes 第 6 节没收）, source: style-vocab/gospel-worship.md、metal.md MOOD}
+- {word: prayerful, zh: 祈祷般, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/gospel-worship.md MOOD}
+- {word: primal, zh: 原始, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/rock.md MOOD}
+- {word: provocative, zh: 挑逗, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: pure, zh: 纯净, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: pure and child-like, zh: 纯净童真, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: quietly dramatic, zh: 安静的戏剧性, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/kpop-jpop.md MOOD}
+- {word: railroad rhythm, zh: 火车节奏, family: 律动, links: [], source: style-vocab/country.md MOOD}
+- {word: rainy afternoon, zh: 雨天午后, family: 场景, links: [], source: style-vocab/jazz.md MOOD}
+- {word: rainy day vibe, zh: 雨天, family: 场景, links: [], source: style-vocab/lofi.md MOOD}
+- {word: rainy dorm atmosphere, zh: 雨天宿舍, family: 场景, links: [], source: style-vocab/lofi.md MOOD}
+- {word: raw, zh: 赤裸粗糙, family: 粗粝, links: [P.texture.raw-unpolished, V.phonation.raw], source: style-vocab/rock.md MOOD}
+- {word: raw and honest, zh: 粗糙坦白, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/country.md MOOD}
+- {word: raw and rebellious, zh: 粗糙叛逆, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/country.md MOOD}
+- {word: raw energy, zh: 原始能量, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/rock.md MOOD}
+- {word: raw new york energy, zh: 粗粝的纽约街头, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: raw power, zh: 原始力量, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: reassuring, zh: 让人安心, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: rebellious, zh: 叛逆, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/country.md、rock.md MOOD}
+- {word: reflective, zh: 回望, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、classical-film-score.md、folk-acoustic.md、gospel-worship.md、hip-hop.md MOOD}
+- {word: reflective minor-key melancholy, zh: 小调的回望与忧郁, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: refreshing, zh: 清爽, family: 欢快, links: [], source: style-vocab/kpop-jpop.md MOOD}
+- {word: relaxed, zh: 放松, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/jazz.md MOOD}
+- {word: relaxing, zh: 放松, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md、lofi.md MOOD}
+- {word: relentless, zh: 不停歇, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md、metal.md、rock.md、hip-hop.md MOOD}
+- {word: restless, zh: 不安分, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/country.md、jazz.md MOOD}
+- {word: restrained, zh: 克制, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/electronic.md、mandopop-guofeng.md MOOD}
+- {word: reverent, zh: 虔敬, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/ambient-newage.md、classical-film-score.md、gospel-worship.md、country.md MOOD}
+- {word: romantic, zh: 浪漫, family: 浪漫, links: [], source: style-vocab/jazz.md、latin-afrobeats.md、pop.md、rnb-soul.md MOOD}
+- {word: romantic atmosphere, zh: 浪漫氛围, family: 浪漫, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: romantic late-night, zh: 浪漫深夜, family: 浪漫, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: romantic urban night mood, zh: 都市夜浪漫, family: 夜, links: [], source: style-vocab/kpop-jpop.md MOOD}
+- {word: rootsy, zh: 根源味, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/folk-acoustic.md MOOD}
+- {word: rugged, zh: 粗犷, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: rustic, zh: 乡野, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/folk-acoustic.md MOOD}
+- {word: sacred, zh: 神圣, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/ambient-newage.md、gospel-worship.md MOOD}
+- {word: sad-boy aesthetic, zh: 丧系男孩, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/hip-hop.md MOOD}
+- {word: sassy, zh: 骄纵俏皮, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: style-vocab/kpop-jpop.md MOOD}
+- {word: seductive, zh: 诱惑, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD；_common.md 情绪（暧昧）}
+- {word: sensual, zh: 感官, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/electronic.md、latin-afrobeats.md、rnb-soul.md MOOD}
+- {word: sentimental, zh: 感伤, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: sepia-toned, zh: 泛黄旧照, family: 怀旧, links: [P.tone.rolled-off-highs, P.texture.tape-hiss], source: style-vocab/lofi.md MOOD}
+- {word: serene, zh: 安详, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: style-vocab/ambient-newage.md、classical-film-score.md MOOD；_common.md 情绪（释然）}
+- {word: shopping spree energy, zh: 疯狂购物, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: silly, zh: 傻气, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: simple, zh: 简单, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: simple beauty, zh: 朴素的美, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: sincere, zh: 诚恳, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: sinister, zh: 阴险, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/hip-hop.md MOOD}
+- {word: sleepy, zh: 困倦, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/kids-jingle-ad.md、ambient-newage.md MOOD}
+- {word: slick, zh: 圆滑利落, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/pop.md MOOD}
+- {word: slow aggression, zh: 慢慢逼近的凶狠, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: slow and heavy, zh: 慢而沉, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/metal.md MOOD}
+- {word: sludgy, zh: 泥浆般厚重, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/metal.md MOOD}
+- {word: small-town imagery, zh: 小镇画面, family: 场景, links: [], source: style-vocab/folk-acoustic.md MOOD}
+- {word: small-town nostalgia, zh: 小镇怀旧, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/country.md MOOD}
+- {word: smoky, zh: 烟雾缭绕, family: 夜, links: [V.timbre.smoky], source: style-vocab/hip-hop.md、jazz.md MOOD}
+- {word: smooth, zh: 顺滑, family: 浪漫, links: [], source: style-vocab/rnb-soul.md MOOD}
+- {word: smooth and rolling, zh: 顺滑滚动, family: 律动, links: [], source: style-vocab/electronic.md MOOD}
+- {word: soft, zh: 柔软, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/lofi.md MOOD}
+- {word: soft and cozy, zh: 柔软惬意, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md MOOD}
+- {word: soft glow, zh: 柔光, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/lofi.md MOOD}
+- {word: solemn, zh: 肃穆, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: style-vocab/classical-film-score.md、gospel-worship.md MOOD；_common.md 情绪（庄严）}
+- {word: soothing, zh: 舒缓, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: sophisticated, zh: 精致老练, family: 浪漫, links: [], source: style-vocab/jazz.md、kids-jingle-ad.md、latin-afrobeats.md、rnb-soul.md MOOD}
+- {word: sophisticated but accessible, zh: 精致又好入口, family: 浪漫, links: [], source: style-vocab/jazz.md MOOD}
+- {word: soul-stirring, zh: 触动灵魂, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], avoid: 评价词, source: style-vocab/gospel-worship.md MOOD}
+- {word: soulful, zh: 有灵魂, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], avoid: 单用是评价词（vocal-archetypes 第 6 节没收）, source: style-vocab/rnb-soul.md MOOD}
+- {word: spacey, zh: 太空感, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/hip-hop.md、rock.md MOOD}
+- {word: spacious, zh: 空阔, family: 平静, links: [P.space.spacious], source: style-vocab/ambient-newage.md、jazz.md、lofi.md MOOD}
+- {word: spiritual, zh: 灵性, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/ambient-newage.md、gospel-worship.md、latin-afrobeats.md、rnb-soul.md MOOD}
+- {word: spiritual chants, zh: 灵性念诵, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: spiritual power, zh: 灵性力量, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/gospel-worship.md MOOD}
+- {word: stadium energy, zh: 体育场能量, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/electronic.md MOOD}
+- {word: starlit, zh: 星光下, family: 夜, links: [], source: style-vocab/folk-acoustic.md MOOD}
+- {word: steady, zh: 稳定, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/lofi.md MOOD}
+- {word: still, zh: 静止, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD；creative/descriptors-extra.md 1（平静少见同义词）}
+- {word: storytelling, zh: 叙事, family: 温暖, links: [V.projection.storytelling, L.type.narrative], source: style-vocab/country.md、folk-acoustic.md MOOD}
+- {word: street, zh: 街头, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/hip-hop.md MOOD}
+- {word: street energy, zh: 街头能量, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: studious, zh: 用功, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: suburban angst, zh: 郊区少年的焦躁, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/rock.md MOOD}
+- {word: sultry, zh: 闷热撩人, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD；_common.md 情绪（暧昧）}
+- {word: summer anthem, zh: 夏日齐唱, family: 欢快, links: [], source: style-vocab/rock.md MOOD}
+- {word: summer anthem energy, zh: 夏日齐唱的劲, family: 欢快, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: summer vibes, zh: 夏日, family: 欢快, links: [], source: style-vocab/country.md、kpop-jpop.md、latin-afrobeats.md、pop.md MOOD}
+- {word: summer-anthem energy, zh: 夏日齐唱的劲, family: 欢快, links: [], source: style-vocab/pop.md MOOD}
+- {word: sunrise optimism, zh: 日出般乐观, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/electronic.md MOOD}
+- {word: sunrise set, zh: 日出时分的演出, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: suspenseful, zh: 悬疑, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/classical-film-score.md MOOD}
+- {word: swaggering, zh: 大摇大摆, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/hip-hop.md、kpop-jpop.md、rock.md MOOD}
+- {word: sweet, zh: 甜美, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: swinging, zh: 摇摆, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: style-vocab/jazz.md MOOD}
+- {word: syrupy, zh: 糖浆般黏稠, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: style-vocab/hip-hop.md MOOD}
+- {word: tearful, zh: 含泪, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/kpop-jpop.md MOOD}
+- {word: tender, zh: 温柔, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md、folk-acoustic.md、gospel-worship.md、mandopop-guofeng.md MOOD；_common.md 情绪（温暖）}
+- {word: tense, zh: 紧张, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/classical-film-score.md、electronic.md MOOD；_common.md 情绪（压抑）}
+- {word: tense and angular, zh: 紧张棱角, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/rock.md MOOD}
+- {word: tense anxious atmosphere, zh: 紧张焦虑, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/classical-film-score.md MOOD}
+- {word: tension-building, zh: 张力累积, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: style-vocab/kpop-jpop.md MOOD}
+- {word: theatrical, zh: 戏剧化, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/pop.md、rock.md MOOD}
+- {word: then jubilant, zh: 随后欢腾, family: 欢快, links: [], source: style-vocab/gospel-worship.md MOOD}
+- {word: timeless, zh: 永恒, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], avoid: 评价词（vocal-archetypes 第 6 节没收）, source: style-vocab/folk-acoustic.md MOOD}
+- {word: touching melody, zh: 动人的旋律, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], avoid: 评价词, source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: township party, zh: 小镇街区派对, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: trance-like, zh: 恍惚出神, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/hip-hop.md MOOD}
+- {word: tranquil, zh: 安宁, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD；_common.md 情绪（平静）}
+- {word: transcendent, zh: 超然, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/rock.md MOOD}
+- {word: tribal, zh: 部落, family: 律动, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: trippy, zh: 迷幻, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/rock.md MOOD}
+- {word: triumphant, zh: 凯旋, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/classical-film-score.md、gospel-worship.md、hip-hop.md、kpop-jpop.md、metal.md、rock.md MOOD；_common.md 情绪（燃）}
+- {word: tropical, zh: 热带, family: 欢快, links: [], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: ultra slow, zh: 极慢, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: underground, zh: 地下, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/electronic.md MOOD}
+- {word: understated, zh: 低调, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/gospel-worship.md MOOD}
+- {word: unhurried, zh: 不慌不忙, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/jazz.md MOOD；creative/descriptors-extra.md 1（平静少见同义词）}
+- {word: unity, zh: 团结, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: unsettling atmospheric, zh: 不安的氛围, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: style-vocab/ambient-newage.md MOOD}
+- {word: upbeat, zh: 轻快, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md、latin-afrobeats.md、pop.md MOOD}
+- {word: uplifting, zh: 振奋, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/electronic.md、gospel-worship.md、kpop-jpop.md、latin-afrobeats.md、metal.md、pop.md、rnb-soul.md、rock.md MOOD；_common.md 情绪（希望）}
+- {word: uplifting emotional climax, zh: 振奋的情绪高点, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/gospel-worship.md MOOD}
+- {word: uplifting major-key energy, zh: 大调的振奋, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/gospel-worship.md MOOD}
+- {word: uplifting spiritual energy, zh: 振奋的灵性, family: 神圣, links: [P.space.cathedral, V.stack.wordless-choir-pad], source: style-vocab/gospel-worship.md MOOD}
+- {word: urbane, zh: 都会老练, family: 夜, links: [], source: style-vocab/jazz.md MOOD}
+- {word: urgent, zh: 急迫, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/classical-film-score.md、rock.md MOOD}
+- {word: vast, zh: 辽阔, family: 孤独, links: [P.space.distant-source, P.space.long-tail], source: style-vocab/ambient-newage.md MOOD}
+- {word: very calm and slow, zh: 非常平静缓慢, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: vintage warmth, zh: 老派暖意, family: 怀旧, links: [P.texture.analog-warm], source: style-vocab/rnb-soul.md MOOD}
+- {word: violent, zh: 暴烈, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: style-vocab/metal.md MOOD}
+- {word: vulnerable, zh: 脆弱, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/pop.md、rnb-soul.md MOOD}
+- {word: wandering, zh: 漫游, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: style-vocab/classical-film-score.md MOOD}
+- {word: warehouse vibe, zh: 仓库派对, family: 冷峻, links: [V.delivery.deadpan], source: style-vocab/electronic.md MOOD}
+- {word: warm, zh: 温暖, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/ambient-newage.md、country.md、folk-acoustic.md、jazz.md、latin-afrobeats.md、mandopop-guofeng.md、rnb-soul.md、electronic.md MOOD；_common.md 情绪（温暖）}
+- {word: warm and dark mood, zh: 暖而暗, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: warm and festive, zh: 温暖喜庆, family: 欢快, links: [], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: warm and intimate, zh: 温暖亲密, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/latin-afrobeats.md MOOD}
+- {word: warm and inviting, zh: 温暖邀约, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: warm and nostalgic, zh: 温暖怀旧, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/rnb-soul.md MOOD}
+- {word: warm and organic, zh: 温暖自然, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/rnb-soul.md MOOD}
+- {word: warm and relaxed, zh: 温暖放松, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/lofi.md MOOD}
+- {word: weightless, zh: 失重, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/ambient-newage.md MOOD}
+- {word: west coast swagger, zh: 西海岸的大摇大摆, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: style-vocab/hip-hop.md MOOD}
+- {word: whimsical, zh: 奇想, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: style-vocab/classical-film-score.md、kids-jingle-ad.md MOOD；_common.md 情绪（俏皮）}
+- {word: whiskey-soaked, zh: 威士忌浸透, family: 夜, links: [], source: style-vocab/country.md MOOD}
+- {word: wholesome, zh: 健康纯良, family: 童趣, links: [], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: wide, zh: 开阔, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/rock.md MOOD}
+- {word: wide open spaces, zh: 开阔的原野, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/folk-acoustic.md MOOD}
+- {word: wistful, zh: 怅惘, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/folk-acoustic.md、lofi.md、mandopop-guofeng.md、pop.md MOOD；_common.md 情绪（忧伤）}
+- {word: wooden warmth, zh: 木头的暖, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/folk-acoustic.md MOOD}
+- {word: woodland, zh: 林间, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/folk-acoustic.md MOOD}
+- {word: working-class, zh: 劳动者, family: 粗粝, links: [P.texture.raw-unpolished], source: style-vocab/country.md MOOD}
+- {word: world-weary, zh: 厌倦世事, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/country.md MOOD}
+- {word: yearning, zh: 渴望, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/mandopop-guofeng.md、pop.md、rnb-soul.md MOOD}
+- {word: youthful, zh: 年轻, family: 欢快, links: [], source: style-vocab/kpop-jpop.md、rock.md MOOD}
+- {word: youthful energy, zh: 青春的劲, family: 欢快, links: [], source: style-vocab/kids-jingle-ad.md、rock.md MOOD}
+- {word: zen, zh: 禅意, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 江湖, zh: 江湖, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 侠客快意恩仇, zh: 侠客快意恩仇, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 充满母爱与安全感, zh: 充满母爱与安全感, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: 刀光, zh: 刀光, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 唯美意境, zh: 唯美意境, family: 古风, links: [P.space.temple-distant], avoid: 中文意境词，进卡前换成英文物理词, source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 宁静致远, zh: 宁静致远, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 市井, zh: 市井, family: 场景, links: [], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 庭院月下微醺, zh: 庭院月下微醺, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 彻底放松身心, zh: 彻底放松身心, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: style-vocab/ambient-newage.md MOOD}
+- {word: 快意恩仇, zh: 快意恩仇, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 怀旧伤感, zh: 怀旧伤感, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 悲壮苍茫, zh: 悲壮苍茫, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 操场阳光与栀子花香, zh: 操场阳光与栀子花香, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 明月, zh: 明月, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 梦境, zh: 梦境, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 气吞万里如虎, zh: 气吞万里如虎, family: 史诗, links: [P.space.cinematic-wide], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 烟雨朦胧, zh: 烟雨朦胧, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 现代高级感, zh: 现代高级感, family: 冷峻, links: [V.delivery.deadpan], avoid: 评价词, source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: 痛彻心扉的释怀, zh: 痛彻心扉的释怀, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 相思, zh: 相思, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 神女, zh: 神女, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 离愁, zh: 离愁, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 长安, zh: 长安, family: 古风, links: [P.space.temple-distant], source: style-vocab/mandopop-guofeng.md MOOD}
+- {word: 阳光明媚治愈感, zh: 阳光明媚治愈感, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: style-vocab/kids-jingle-ad.md MOOD}
+- {word: 零重力悬浮感, zh: 零重力悬浮感, family: 梦幻, links: [P.space.reverb-drenched, P.space.shimmer], source: style-vocab/ambient-newage.md MOOD}
+- {word: sorrowful, zh: 悲伤, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: _common.md 情绪（忧伤）}
+- {word: pounding, zh: 重击般的, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: _common.md 情绪（燃）}
+- {word: desolate, zh: 荒凉, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: _common.md 情绪（孤独）}
+- {word: oppressive, zh: 压迫, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: _common.md 情绪（压抑）}
+- {word: cheeky, zh: 调皮, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: _common.md 情绪（俏皮）}
+- {word: desperate, zh: 绝望, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: _common.md 情绪（绝望）}
+- {word: anguished, zh: 痛苦, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: _common.md 情绪（绝望）}
+- {word: luminous, zh: 明亮发光, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: _common.md 情绪（希望）}
+- {word: furious, zh: 狂怒, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: _common.md 情绪（愤怒）}
+- {word: vintage, zh: 复古, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], avoid: 太泛，写具体年代（vocal-archetypes 1.9）, source: _common.md 情绪（怀旧）}
+- {word: faded, zh: 褪色, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: _common.md 情绪（怀旧）}
+- {word: rueful, zh: 懊悔, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: creative/descriptors-extra.md 1（忧伤少见同义词）}
+- {word: forlorn, zh: 凄凉, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: creative/descriptors-extra.md 1（忧伤少见同义词）}
+- {word: aching, zh: 隐痛, family: 忧伤, links: [P.space.dry-small, V.breath.long-gaps], source: creative/descriptors-extra.md 1（忧伤少见同义词）}
+- {word: unburdened, zh: 卸下重担, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: creative/descriptors-extra.md 1（释然少见同义词）}
+- {word: lightened, zh: 轻松了, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: creative/descriptors-extra.md 1（释然少见同义词）}
+- {word: settled, zh: 安定, family: 释然, links: [P.stereo.mono-to-wide, P.space.plate], source: creative/descriptors-extra.md 1（释然少见同义词）}
+- {word: rousing, zh: 激昂, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: creative/descriptors-extra.md 1（燃少见同义词）}
+- {word: rallying, zh: 振臂, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: creative/descriptors-extra.md 1（燃少见同义词）}
+- {word: galvanizing, zh: 激发, family: 燃, links: [P.space.live-room, P.stereo.doubled-wide-chorus, P.dyn.sidechain-pump], source: creative/descriptors-extra.md 1（燃少见同义词）}
+- {word: smoldering, zh: 闷燃, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: creative/descriptors-extra.md 1（暧昧少见同义词）}
+- {word: slinky, zh: 妖娆, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: creative/descriptors-extra.md 1（暧昧少见同义词）}
+- {word: coy, zh: 羞涩, family: 暧昧, links: [P.space.dry-small, P.tone.warm-round], source: creative/descriptors-extra.md 1（暧昧少见同义词）}
+- {word: solitary, zh: 独处, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: creative/descriptors-extra.md 1（孤独少见同义词）}
+- {word: stranded, zh: 困住, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: creative/descriptors-extra.md 1（孤独少见同义词）}
+- {word: adrift, zh: 漂泊, family: 孤独, links: [P.space.distant-source, P.space.room-tone, V.breath.long-gaps], source: creative/descriptors-extra.md 1（孤独少见同义词）}
+- {word: glowing, zh: 发着暖光, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: creative/descriptors-extra.md 1（温暖少见同义词）}
+- {word: affectionate, zh: 深情, family: 温暖, links: [P.space.wooden-room, P.texture.tape-saturation, P.tone.warm-round], source: creative/descriptors-extra.md 1（温暖少见同义词）}
+- {word: airless, zh: 透不过气, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: creative/descriptors-extra.md 1（压抑少见同义词）}
+- {word: smothering, zh: 窒息, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: creative/descriptors-extra.md 1（压抑少见同义词）}
+- {word: pent-up, zh: 憋着, family: 压抑, links: [P.tone.rolled-off-highs, P.stereo.mono-leaning, P.dyn.compressed-close], source: creative/descriptors-extra.md 1（压抑少见同义词）}
+- {word: uncanny, zh: 诡异, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: creative/descriptors-extra.md 1（神秘少见同义词）}
+- {word: cryptic, zh: 隐晦, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: creative/descriptors-extra.md 1（神秘少见同义词）}
+- {word: veiled, zh: 蒙着面纱, family: 神秘, links: [P.space.vocal-buried, P.space.near-far-split], source: creative/descriptors-extra.md 1（神秘少见同义词）}
+- {word: impish, zh: 顽皮, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: creative/descriptors-extra.md 1（俏皮少见同义词）}
+- {word: sly, zh: 狡黠, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: creative/descriptors-extra.md 1（俏皮少见同义词）}
+- {word: puckish, zh: 淘气, family: 俏皮, links: [P.dyn.crisp-transients, P.space.small-band-close], source: creative/descriptors-extra.md 1（俏皮少见同义词）}
+- {word: stately, zh: 端庄, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: creative/descriptors-extra.md 1（庄严少见同义词）}
+- {word: regal, zh: 帝王般, family: 庄严, links: [P.space.concert-hall, P.space.near-far-split], source: creative/descriptors-extra.md 1（庄严少见同义词）}
+- {word: bereft, zh: 失去一切, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: creative/descriptors-extra.md 1（绝望少见同义词）}
+- {word: harrowing, zh: 惨痛, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: creative/descriptors-extra.md 1（绝望少见同义词）}
+- {word: forsaken, zh: 被抛弃, family: 绝望, links: [V.fx.dry-exposed, P.texture.crushed], source: creative/descriptors-extra.md 1（绝望少见同义词）}
+- {word: buoyant, zh: 轻扬, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: creative/descriptors-extra.md 1（希望少见同义词）}
+- {word: sanguine, zh: 乐天, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: creative/descriptors-extra.md 1（希望少见同义词）}
+- {word: heartening, zh: 鼓舞人心, family: 希望, links: [P.stereo.mono-to-wide, P.tone.bright-top], source: creative/descriptors-extra.md 1（希望少见同义词）}
+- {word: seething, zh: 怒火中烧, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: creative/descriptors-extra.md 1（愤怒少见同义词）}
+- {word: irate, zh: 恼怒, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: creative/descriptors-extra.md 1（愤怒少见同义词）}
+- {word: incensed, zh: 激怒, family: 愤怒, links: [P.dyn.compressed-close, P.texture.raw-unpolished], source: creative/descriptors-extra.md 1（愤怒少见同义词）}
+- {word: placid, zh: 平和, family: 平静, links: [P.dyn.soft-transients, P.tone.rolled-off-highs, P.space.gentle-room], source: creative/descriptors-extra.md 1（平静少见同义词）}
+- {word: reminiscent, zh: 追忆, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: creative/descriptors-extra.md 1（怀旧少见同义词）}
+- {word: bygone, zh: 往昔, family: 怀旧, links: [P.era.1980s-drum-machine], source: creative/descriptors-extra.md 1（怀旧少见同义词）}
+- {word: homesick, zh: 思乡, family: 怀旧, links: [P.texture.tape-wobble, P.texture.vinyl-crackle], source: creative/descriptors-extra.md 1（怀旧少见同义词）}

@@ -1,0 +1,695 @@
+# 冷门流派池（创意升级设计稿 C5，批次 2，分项开关 genre_pool）
+# 2026-11-14 起草，批次 2 装进 skill。
+#
+# ── 用途 ──
+#   给发散层的 B 档（拉伸）和 C 档（大胆）候选提供“一个新鲜点”：从这里取一个流派的一个元素，
+#   加进 Style 的乐器句或流派句。现有 17 份 style-vocab 和 10 个 genre-templates 已经覆盖的流派不收。
+#
+# ── 什么时候读 ──
+#   只在 references/creative/switches.yaml 的总开关 divergence 和分项开关 genre_pool 都是 on 时读；
+#   单首歌以那首 project.json 的 creative 覆盖为准（scripts/creative_switches.py 可查）。
+#   任何一个是 off，本文件整份不适用。A 档卡不用本文件。
+#
+# ── 用法 ──
+#   1. 默认只当“修饰”：一张卡最多用池里一个条目，只取一个元素（一件乐器，或一个律动），
+#      不当主流派，不搬整套配器，不借它的唱腔。modifier_example 就是这种写法，选的尽量是现有词库里
+#      没有的那一件。用户指定的曲风、语言、人声、歌名、hook 永远优先，池子只在没指定的地方用。
+#   2. 修饰写进 Style 后仍守 suno-prompting.md 和 PROMPT-SOP 的全部规则：
+#      - 流派词合计不超过 3 个，修饰里的流派名也算；满了就去掉流派名，只留乐器或律动的物理描述；
+#      - 乐器 2–4 件，修饰算其中一件；只写主流派的一个 BPM；不写否定词和评价词；
+#      - 律动类修饰（groove、beat、pulse）要主流派的 BPM 落在条目的 bpm_range 里，乐器类修饰不受这条限制。
+#      接法示例：Mandarin R&B ballad at 84 BPM in D minor over a slow zouk love groove with soft rim clicks
+#   3. 宗教、仪式类标“慎用”（cultural_sensitivity.level 为 caution）：只在题材相关时作为主体使用，
+#      不当异域点缀。这类条目的 modifier_example 是题材相关、作为主体时核心元素的写法，不拿去点缀别的歌。
+#      其他原因的 caution 按 reason 写的限制使用；level 为 none 的条目，reason 里可能有备注，用之前读一眼。
+#   4. 试样：某个流派第一次当修饰用时，先按 producer-playbook 第 2 节已有的“先器乐后人声（可选）”
+#      出一次纯器乐试样：歌词框留空，用短版 Style（按 PROMPT-SOP 的纯器乐写法：Style 以 Instrumental only.
+#      开头，Exclude 写 vocals, singing；短于约 2 分钟时 Max Mode 关，约 10 积分）。
+#      试样算 SOP 3 轮里的 1 轮。用户听一次，回答一道缺陷题：这个元素听不听得出来，有没有把歌搞糊。
+#        A 听得出，歌没糊：保留，正式卡照用
+#        B 听得出，但把歌搞糊了：不过
+#        C 听不出：不过
+#      不过就在这首歌里撤掉这个修饰，不再为它花积分；把条目的 status 改成 rejected，
+#      evidence 写明主流派和失败原因（设计稿 R2、V4）。
+#   5. lyric_conventions 只在这个流派被用户点名、或 caution 条目作为主体时参考；当修饰时不借。
+#      它不覆盖 PROMPT-SOP 铁律四，也不覆盖默认的歌词尺度（原型、普遍人性、第一人称）。
+#
+# ── 字段 ──
+#   id                     小写连字符，和上游文件夹名一致
+#   name                   Style 里用的英文写法
+#   family                 声音大类 / 地区
+#   groove                 律动一句话
+#   bpm_range              [低, 高]，上游给的这个流派常见速度
+#   signature_instruments  2–4 件标志乐器，英文，可以直接写进 Style
+#   vocal_habits           人声习惯，供理解流派；当修饰时不借
+#   production             年代、空间、器材
+#   lyric_conventions      歌词惯例的要点
+#   fits_mandarin          配华语人声（当修饰时）：rating 取 "yes" | "partly" | "no"，why 一句理由
+#   fits_korean            配韩语人声，格式同上
+#   cultural_sensitivity   level 取 "none" | "caution"；caution 必须写 reason，none 的 reason 留空或写备注
+#   modifier_example       一句英文短语，可以直接放进 Style 的乐器句或流派句；只含一个元素，不含否定词
+#   status                 assumption：没在本账号上用 v6 试过（目前全部是这个）
+#                          confirmed：两条以上一致的实测记录后才改
+#                          rejected：试样不过，不再使用；条目保留，evidence 记原因
+#   evidence               每次试样或实测后追加 {date, clip, worked, failed}，格式同 genre-templates/_template.yaml
+#   （rating、level 的值都加了引号：PyYAML 会把裸的 yes、no 读成布尔值。）
+#
+# ── 来源和许可 ──
+#   - 上游：bitwize-music-studio/claude-ai-music-skills 0.103.0 的 genres/<id>/README.md。
+#     这里只看了其中按字母排在后面的 100 个。许可 CC0-1.0（依据上游的 LICENSE 和 plugin.json）。
+#   - 转化（设计稿 S20）：只取 Characteristics、Lyric Conventions、Suno Prompt Keywords 三节；
+#     对照 references/artist-blocklist.txt 去名，再删掉所有 -style、-inspired、-influenced、某某风、某某式的写法，
+#     以及人名、乐队名、歌名、专辑名、厂牌和录音棚名、品牌和平台名；删掉评价词（radio-ready、polished、
+#     sophisticated、legendary 之类）；用中文改写，补齐字段，BPM 取上游区间；最后人工通读复核。
+#   - ska、soca、zouk 的底鼓型和速度另参考了 mc-style-latin
+#     （jtydhr88/music-composition-skills，MIT），只取事实，没有搬原文。
+#   - 不是 Suno 官方资料。所有条目 status: assumption、evidence: []。
+#
+# ── 没收的（上游 100 个里） ──
+#   已被现有词库或模板覆盖：quiet storm、psychedelic soul、soul jazz、vocal jazz、smooth jazz、swing、shoegaze、
+#   surf rock、psychedelic rock、space rock、stoner rock、rockabilly、trip-hop、UK garage、vaporwave、synthwave、
+#   synth-pop、tropical house、vocal house、tech house、techno、trance、riddim、samba、reggae、reggaeton、soukous、
+#   vallenato、western swing、red dirt、trot、worship、spaghetti western、slowcore（folk 词库有 slowcore folk）。
+#   其他原因：vocaloid（商标）、sega（和游戏公司同名）、turbo-folk（巴尔干的政治含义）、sufi（和 qawwali 重叠）、
+#   punta（源自守灵仪式）、ranchera（latin 词库已有 mariachi）、tejano、uk-funky、rave（和华语、韩语人声的契合度低，
+#   或者又是一个 EDM）。上面两行不是全部：其余的金属、朋克、嘻哈分支、trance 分支、soundtrack、spoken word 等，
+#   大多已在现有词库里，或者和给华语、韩语人声当修饰关系不大。
+#   第二期可以从上游的 claude-ai-music-skills 补另外 287 个。
+
+genres:
+
+  # ── 流行与独立 ──
+
+  # 上游：genres/sophisti-pop/README.md（CC0）
+  - id: sophisti-pop
+    name: "sophisti-pop"
+    family: "pop / UK"
+    groove: "中速、松弛的直拍，鼓用爵士的手法打得很轻，贝斯走线或 slap，编曲留足呼吸"
+    bpm_range: [70, 120]
+    signature_instruments: ["tenor saxophone", "Rhodes electric piano", "slap bass", "horn section"]
+    vocal_habits: "平稳克制，带灵魂乐和爵士的乐句处理，松弛而笃定；男声偏低吟，女声冷淡含蓄；不炫技、不嘶喊"
+    production: "1980 年代中后期的英国录音棚：真乐器现场演奏为主，宽而干净、细节多的混音，夜晚都市的空间感，模拟录音配早期数字混响"
+    lyric_conventions: "都市夜生活、欲望和成年人的感情，口吻像深夜的谈话；每段约 4 行，回避粗口、俚语和孩子气的说法"
+    fits_mandarin:
+      rating: "yes"
+      why: "华语都会抒情和 R&B 常用萨克斯和电钢琴，副歌后加一条萨克斯应答很自然"
+    fits_korean:
+      rating: "yes"
+      why: "韩语 R&B 和都会流行同样常用电钢琴和铜管；和 kpop-jpop 词库的 city pop 用词有重叠，只借萨克斯这一件就能分开"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a breathy sophisti-pop tenor sax answering each vocal line"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/twee-pop/README.md（CC0）
+  - id: twee-pop
+    name: "twee pop"
+    family: "indie pop / UK"
+    groove: "轻快的中速直拍或 shuffle，鼓很简单、常用鼓机，靠一直扫弦的 jangle 吉他往前推"
+    bpm_range: [100, 130]
+    signature_instruments: ["jangly clean electric guitar", "glockenspiel", "tambourine", "toy-like home keyboard"]
+    vocal_habits: "未经训练、害羞的轻声和气声，不往前顶；男女声交替或对唱常见，人声稍微埋在乐队里，保留口音"
+    production: "1980 年代末到 1990 年代的卡带四轨和卧室录音，低保真到中保真，房间声和磁带底噪都留着，刻意不打磨"
+    lyric_conventions: "像日记一样写私人小事：暗恋、心碎、下雨的下午；真诚、不讽刺，每段 2–4 行。这条和本机的原型尺度相冲，当修饰时不借"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语独立民谣和清新流行接得上它的轻快和玩具感音色；它刻意含糊的人声和华语要咬字清楚冲突，只借电子琴"
+    fits_korean:
+      rating: "partly"
+      why: "韩语独立流行接得上；放进偶像流行的密集混音里，这种细小的音色容易被盖住"
+    cultural_sensitivity:
+      level: "none"
+      reason: "jangly 吉他在 pop 词库的 indie pop 里已有，所以修饰取玩具感的电子琴"
+    modifier_example: "a thin toy-like twee pop home keyboard melody"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/thai-pop/README.md（CC0）
+  - id: thai-pop
+    name: "Thai pop"
+    family: "pop / Thailand"
+    groove: "以欧美流行的直拍为底，慢情歌是主流，也有中速流行和舞曲；情歌常有很长的前奏，慢慢推到最后一遍副歌"
+    bpm_range: [60, 140]
+    signature_instruments: ["fingerpicked acoustic guitar", "piano", "warm synth pads", "ranat wooden xylophone"]
+    vocal_habits: "温暖、直接的抒情唱法，人声处理很轻，偏自然音色；泰语有五个声调，旋律走向受声调影响，和粤语流行相近"
+    production: "1990 年代起的泰国唱片工业：主流流行的干净混音；现在也用韩流和欧美流行的侧链、叠唱和陷阱打击乐"
+    lyric_conventions: "情歌为主，真诚、直接、敢示弱，不绕弯、不讽刺；每段 4–8 行，副歌交代核心情绪"
+    fits_mandarin:
+      rating: "yes"
+      why: "声调语言、情歌为主、长前奏推副歌，和华语抒情的路子很近；能借的新东西主要是 ranat 木琴"
+    fits_korean:
+      rating: "partly"
+      why: "韩语抒情接得上，但泰国流行本身吸收了很多韩流手法，借过来的新鲜感有限，只借木琴"
+    cultural_sensitivity:
+      level: "none"
+      reason: "ranat 在上游里出现在泰国民谣流行的融合作品中，不是主流泰国流行的常备乐器"
+    modifier_example: "a soft Thai ranat wooden xylophone motif"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/turkish-pop/README.md（CC0）
+  - id: turkish-pop
+    name: "Turkish pop"
+    family: "pop / Turkey"
+    groove: "直拍 4/4 为主，情歌慢、舞曲 120 以上；偶尔用土耳其民间 9/8 的 aksak 跛行节奏"
+    bpm_range: [60, 150]
+    signature_instruments: ["baglama saz", "string section", "ney reed flute", "kanun zither"]
+    vocal_habits: "情绪直接，带 makam 传统的小转音和滑音，但不做满古典装饰；情歌用胸声，舞曲更轻、更有气声；男女对唱常见"
+    production: "1990 年代起的伊斯坦布尔流行：合成器和程序鼓为底，弦乐铺满；saz 或 ney 出现时当质感层，混在后面"
+    lyric_conventions: "情感直给，浪漫的思念为主，也写集体的忧伤（hüzün）；副歌一听就能跟唱，复杂的话留给主歌"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语抒情和 guofeng 常用小调和弦乐，接一条 saz 能带出新音色；它的转音会和华语咬字冲突，只借乐器"
+    fits_korean:
+      rating: "partly"
+      why: "韩语抒情和偶像流行的戏剧化编曲能接 saz 短句；唱腔同样不借"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a bright Turkish pop baglama riff"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/schlager/README.md（CC0）
+  - id: schlager
+    name: "schlager"
+    family: "pop / Germany and Central Europe"
+    groove: "直拍 4/4，热门曲多在 100–130；派对版是四踩的 discofox，慢歌 60–80，民俗分支偶尔用华尔兹"
+    bpm_range: [60, 140]
+    signature_instruments: ["accordion", "bright synth keyboards", "string section", "brass section"]
+    vocal_habits: "干净、有力、咬字清楚，颤音常见；男女对唱多；副歌用大嗓唱，为全场齐唱设计"
+    production: "混音以人声清晰为先，人声混响重；键盘和弦乐铺满；现代版加入 EDM 的侧链、铺垫和 drop"
+    lyric_conventions: "副歌第一次听就能被一群人齐唱；爱、思念、夏天、旅行和怀旧，情感直给，不讽刺，不写抽象的诗"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语里全场大合唱的副歌思路和它很近，discofox 四踩能借；整套编配放进华语流行会显得过时"
+    fits_korean:
+      rating: "yes"
+      why: "韩语 trot 和它一样是成人大众的派对和抒情音乐，四踩配 accordion 接得很顺"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a bouncy schlager discofox beat"
+    status: assumption
+    evidence: []
+
+  # ── 电子与迪斯科 ──
+
+  # 上游：genres/space-disco/README.md（CC0）
+  - id: space-disco
+    name: "space disco"
+    family: "disco / Europe"
+    groove: "机器般规整的四踩（four-on-the-floor）加开镲，排序器琶音贝斯一刻不停，侧链让整体一起起伏"
+    bpm_range: [100, 130]
+    signature_instruments: ["string machine", "arpeggiated analog sequencer bass", "vocoder", "phased analog synth lead"]
+    vocal_habits: "常用声码器做机器人声，或把人声当一层电子质感；也有迪斯科女声主唱和科幻念白；很多曲子全程器乐"
+    production: "1970 年代末的欧洲录音室：模拟合成器、弦乐机、相位和镶边效果，宇宙感的长混响和延迟，鼓机和真鼓混用"
+    lyric_conventions: "太空旅行、未来、爱和跳舞，简单重复，每段 2–4 行；这是逃离现实的音乐，不写沉重和焦虑"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语舞曲和复古流行能借弦乐机的铺底；它轻快、逃离现实的情绪和华语抒情的重情绪不太搭"
+    fits_korean:
+      rating: "yes"
+      why: "韩语复古合成器流行和偶像舞曲常用这类 1970 年代音色；琶音贝斯和 synthwave 太像，所以修饰只取弦乐机"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a phased space disco string machine swell"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/witch-house/README.md（CC0）
+  - id: witch-house
+    name: "witch house"
+    family: "electronic / US internet underground"
+    groove: "放慢的嘻哈或 house 拍子，拖沓失真的 808，半速感，靠循环和叠加噪声推进，几乎不发展"
+    bpm_range: [60, 100]
+    signature_instruments: ["slowed distorted 808 drums", "dark detuned synth pads", "sub-bass drone", "pitched-down vocal chops"]
+    vocal_habits: "人声降调，泡在混响和失真里，耳语或喃喃，常用 chopped and screwed 的切碎放慢手法，刻意听不清"
+    production: "2010 年前后的网络地下电子：把低保真当审美，磁带劣化、浑浊，高频被卷掉，母带保留浑浊而不追求清晰"
+    lyric_conventions: "只写会被降调和混响吞掉的短句，像咒语一样循环，每段 2–3 行；意象是夜、不安和暗处的欲望"
+    fits_mandarin:
+      rating: "partly"
+      why: "能给华语暗黑陷阱和说唱的前奏、间奏垫底；华语主歌要听清，所以只借合成器垫子"
+    fits_korean:
+      rating: "partly"
+      why: "韩语暗黑嘻哈和另类 R&B 能用这层垫子；人声的处理同样不借"
+    cultural_sensitivity:
+      level: "none"
+      reason: "神秘学意象只是视觉审美，不是宗教音乐"
+    modifier_example: "a murky detuned witch house synth pad"
+    status: assumption
+    evidence: []
+
+  # ── 摇滚 ──
+
+  # 上游：genres/visual-kei/README.md（CC0）
+  - id: visual-kei
+    name: "visual kei"
+    family: "rock / Japan"
+    groove: "一首里常切换几种速度：慢歌 50–70，中速摇滚 100–130，激烈段 160 以上；倍速和半速切换是常用手法"
+    bpm_range: [50, 220]
+    signature_instruments: ["twin lead electric guitars", "harpsichord", "double-kick drums", "violin"]
+    vocal_habits: "音域跨度大：干净唱、歌剧感假声、嘶吼、低吼和耳语在一首里轮换；抒情段颤音很重"
+    production: "1990 到 2000 年代的日本摇滚录音：吉他叠很多层，动态范围大，安静段和爆发段反差强，交响部分用真乐团或细致的编程"
+    lyric_conventions: "戏剧化的诗意意象（玫瑰、血、镜子、黄昏、翅膀、荆棘），在脆弱和愤怒、美和黑暗之间摆动；不用日常口语"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语摇滚抒情能借双主音吉他的三度和声；嘶吼和整套哥特编配和华语流行不搭"
+    fits_korean:
+      rating: "partly"
+      why: "韩语偶像流行里的摇滚段落能借吉他和声；嘶吼同样不借"
+    cultural_sensitivity:
+      level: "none"
+      reason: "rock 词库已有 dual harmonised lead guitars，新鲜点主要靠 visual kei 这个流派词带出的日本摇滚音色"
+    modifier_example: "visual kei twin lead guitars harmonizing in thirds"
+    status: assumption
+    evidence: []
+
+  # ── 加勒比 ──
+
+  # 上游：genres/ska/README.md（CC0）；底鼓型另参考 mc-style-latin（MIT）
+  - id: ska
+    name: "ska"
+    family: "caribbean dance / Jamaica"
+    groove: "直拍，吉他在每个反拍上闷音上扫（skank），走动贝斯，底鼓接近四踩、第 3 拍打鼓边；比雷鬼快，也更直"
+    bpm_range: [110, 170]
+    signature_instruments: ["offbeat upstroke guitar", "walking bass", "trumpet and trombone horns", "organ skank"]
+    vocal_habits: "从顺滑的灵魂唱法到冷淡的念唱都有；呼应和群唱常见；早期的 toasting 是有节奏的念白，后来通向 DJ 喊麦和说唱"
+    production: "1960 年代初牙买加的现场同录，回声和混响明显，铜管在混音里很靠前；后来的英国浪潮更干净、更冲"
+    lyric_conventions: "词要卡进反拍留下的空隙：短句、能喊、能重复；社会话题、庆祝、讲故事都行，但律动优先"
+    fits_mandarin:
+      rating: "partly"
+      why: "反拍吉他能给华语轻快流行和带幽默的说唱加弹跳感；华语一字一拍，填词时要给反拍留空"
+    fits_korean:
+      rating: "partly"
+      why: "韩语偶像流行偶尔用斯卡铜管做亮点，接得上；整套律动会把歌拉成复古派对曲"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a choppy ska upstroke guitar on every offbeat"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/rocksteady/README.md（CC0）
+  - id: rocksteady
+    name: "rocksteady"
+    family: "caribbean dance / Jamaica"
+    groove: "比斯卡慢得多的反拍律动，贝斯突出、旋律化，鼓强调鼓边和踩镲，适合贴身慢舞"
+    bpm_range: [80, 100]
+    signature_instruments: ["melodic bass guitar", "offbeat muted guitar chop", "rhythmic piano comping", "organ"]
+    vocal_habits: "顺滑、浪漫真诚，接近灵魂乐和 doo-wop 的唱法；三声部和声是核心"
+    production: "1960 年代后期的牙买加录音棚：温暖的模拟录音，贝斯混得很大，几乎不加效果（dub 还没出现），单声道或早期立体声，编曲紧凑"
+    lyric_conventions: "直接对爱人说话，浪漫真诚；旋律第一，词为曲服务；每段 4–6 行，副歌常常只有一两句"
+    fits_mandarin:
+      rating: "yes"
+      why: "华语 R&B 和抒情慢歌多在 80–100，旋律化的贝斯加反拍吉他能垫在下面，不抢人声"
+    fits_korean:
+      rating: "yes"
+      why: "韩语 R&B 和抒情同理，三声部和声也接近韩语 R&B 的叠唱习惯"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a warm rocksteady bassline walking under the vocal"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/soca/README.md（CC0）；底鼓型和速度下限另参考 mc-style-latin（MIT）
+  - id: soca
+    name: "soca"
+    family: "caribbean dance / Trinidad and Tobago"
+    groove: "四踩更重，军鼓切分突出，反拍踩镲或开镲往前推；groovy soca 中快、偏摇，power soca 很快很冲"
+    bpm_range: [108, 170]
+    signature_instruments: ["steelpan", "brass section stabs", "cowbell and congas", "heavy synth bass"]
+    vocal_habits: "高能量、向人群发号施令，呼应和口号贯穿全曲，旋律唱和快速念唱都有"
+    production: "1970 年代起特立尼达的狂欢节音乐；现在以电子鼓、厚低音和叠层合成器为主，上面再叠真铜管，响度压得很满，为大音响和街头游行而做"
+    lyric_conventions: "每句都要能在狂欢节的街上被上万人喊出来；副歌最重要，短而好记；要有给身体的指令（跳、挥手）和人群互动"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语舞曲和派对歌的中快板（115–140）能换上这种弹跳鼓型；soca 喊口号的互动放进华语容易生硬，不借"
+    fits_korean:
+      rating: "partly"
+      why: "韩语夏日偶像舞曲接得上；power soca 的 155 以上对韩语念唱偏快"
+    cultural_sensitivity:
+      level: "none"
+      reason: "钢鼓在 latin-afrobeats 词库的 afro-swing 里已有，所以修饰取 groovy soca 的鼓型"
+    modifier_example: "a bouncing groovy soca beat with a syncopated snare"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/zouk/README.md（CC0）；律动另参考 mc-style-latin（MIT）
+  - id: zouk
+    name: "zouk"
+    family: "caribbean dance / French Antilles"
+    groove: "带摇摆感的切分律动，四踩感强，军鼓鼓边反复出现；zouk love 慢而贴身，派对 zouk 快"
+    bpm_range: [80, 145]
+    signature_instruments: ["drum machine with rim clicks", "syncopated bass guitar", "congas", "warm synth pads"]
+    vocal_habits: "以安的列斯克里奥尔语为主，男女主唱都常见，叠和声和呼应；派对 zouk 节奏感强，zouk love 顺滑、长音多"
+    production: "1980 年代法属安的列斯的多轨录音室：合成器叠层，编排紧凑；现在用 DAW 和采样打击乐，律动的底子不变"
+    lyric_conventions: "音节顺着切分律动落，不按节拍器硬卡；情感直接，题材是爱、庆祝和怀旧；zouk love 更疏，每段 4–6 行"
+    fits_mandarin:
+      rating: "yes"
+      why: "zouk love 的慢摇律动和华语 R&B、抒情很合拍，能替掉常见的直拍慢歌鼓"
+    fits_korean:
+      rating: "yes"
+      why: "韩语 R&B 的慢歌同理，贴身的律动对韩语的长音友好"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a slow zouk love groove with soft rim clicks"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/son-cubano/README.md（CC0）
+  - id: son-cubano
+    name: "son cubano"
+    family: "afro-cuban / Cuba"
+    groove: "一切围绕 clave 组织的切分摇摆律动，贝斯提前落音、跨过下一小节的正拍一；后半首进入 montuno 的呼应段"
+    bpm_range: [100, 160]
+    signature_instruments: ["Cuban tres guitar", "bongos", "claves", "maracas"]
+    vocal_habits: "主唱（sonero）在 montuno 段即兴，合唱（coro）重复固定的短句，一呼一应是核心；咬字有力，卡在 clave 上"
+    production: "1920 到 1950 年代古巴小乐队的原声录音：每件乐器各管一个节奏角色，律动只在合奏里成立；现代录音更亮，结构不变"
+    lyric_conventions: "重音落在 clave 的击点上；主歌只是铺垫，后半首的 coro 和 soneo 呼应才是落点；每段 4–6 行"
+    fits_mandarin:
+      rating: "partly"
+      why: "tres 的 guajeo 短句能放进华语流行和 R&B；整套 clave 语法要求重音卡位，华语一字一拍很难贴，只借乐器"
+    fits_korean:
+      rating: "partly"
+      why: "韩语同理，借 tres 的音色就够，整套律动会把歌变成拉丁曲"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a bright Cuban tres guitar guajeo riff"
+    status: assumption
+    evidence: []
+
+  # ── 拉丁美洲 ──
+
+  # 上游：genres/tango/README.md（CC0）
+  - id: tango
+    name: "tango"
+    family: "latin / Argentina and Uruguay"
+    groove: "4/4 或 2/4，habanera 的附点和 syncopa 切分制造张力，marcato 的重拍很硬；在沉郁的慢和突然爆发的推进之间来回"
+    bpm_range: [60, 140]
+    signature_instruments: ["bandoneon", "violin section", "piano", "double bass"]
+    vocal_habits: "直接、不设防、以词为先，戏剧化但不歌剧化，接近说话；装饰很少，情绪靠时值、断句和那一下哽咽"
+    production: "1940 到 1950 年代的乐团录音：中频饱满，bandoneon 的簧片填满中频，小提琴给亮度和起音，低音沉；现场房间声。nuevo tango 和 electrotango 更有电影感"
+    lyric_conventions: "第一人称，对缺席或不忠的爱人说话，怀念失去的人和时光；意象具体（一条街、一张脸、一个手势），不写抽象"
+    fits_mandarin:
+      rating: "yes"
+      why: "华语抒情和 R&B 偏爱第一人称的苦情和具体意象，和探戈的惯例很近；bandoneon 的呼吸感能直接放进副歌"
+    fits_korean:
+      rating: "yes"
+      why: "韩语抒情本来就偏爱戏剧化的悲情，bandoneon 短句接得上"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a tango bandoneon pulsing in sharp marcato"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/tropicalia/README.md（CC0）
+  - id: tropicalia
+    name: "tropicalia"
+    family: "latin psychedelic / Brazil"
+    groove: "巴西 samba、baião 和 bossa 的切分垫底，上面叠摇滚的反拍和迷幻的松散感，两套传统之间有拉扯"
+    bpm_range: [80, 130]
+    signature_instruments: ["warm fuzz electric guitar", "cuica", "berimbau", "orchestral strings and brass"]
+    vocal_habits: "从贴耳的低吟到粗粝、对抗的喊唱都有；群唱和合唱段常见；实验段落给人声加混响、失真和磁带效果"
+    production: "1960 年代末的巴西录音棚拼贴：磁带剪接、倒放、现场声和流行编曲并置，低保真段落和干净段落故意对撞"
+    lyric_conventions: "并置是核心：具体的城市意象撞上热带自然和民间传说；政治意味藏在超现实和玩笑里，不喊口号"
+    fits_mandarin:
+      rating: "partly"
+      why: "fuzz 吉他配巴西打击乐能给华语独立流行、迷幻民谣一点意外；拼贴和跳切主流抒情接不住"
+    fits_korean:
+      rating: "partly"
+      why: "韩语独立和另类流行接得上 fuzz 吉他；同样只借一件"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a warm tropicalia fuzz guitar riff"
+    status: assumption
+    evidence: []
+
+  # ── 美国根源音乐 ──
+
+  # 上游：genres/ragtime/README.md（CC0）
+  - id: ragtime
+    name: "ragtime"
+    family: "american roots / US"
+    groove: "左手稳定地跨步（stride），低音和和弦交替，右手的切分旋律压在反拍上；像进行曲那样分成几段，每段 16 小节"
+    bpm_range: [80, 140]
+    signature_instruments: ["bright upright piano", "banjo", "tuba", "clarinet"]
+    vocal_habits: "以器乐为核心；歌曲版用口语化、带幽默的唱法，乐句跟着切分走"
+    production: "1900 年前后的原声：酒馆和客厅里的立式钢琴，明亮、击弦感强，自然房间声；也有自动钢琴纸卷的机械感"
+    lyric_conventions: "重音落在拉格泰姆的反拍重音上；对句押韵，轻松口语，带幽默；不写沉重题材"
+    fits_mandarin:
+      rating: "partly"
+      why: "跨步钢琴能给华语俏皮流行和说唱加老电影般的滑稽感；抒情慢歌不适合"
+    fits_korean:
+      rating: "partly"
+      why: "韩语俏皮流行和音乐剧感的歌接得上；同样不适合抒情"
+    cultural_sensitivity:
+      level: "none"
+      reason: "钢琴和器乐本身没有问题；早期有一类丑化黑人的方言歌曲，不借那种唱法和歌词。jazz 词库里有 stride piano，新鲜点靠 ragtime 这个流派词"
+    modifier_example: "a jaunty ragtime piano with a striding left hand"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/swamp-pop/README.md（CC0）
+  - id: swamp-pop
+    name: "swamp pop"
+    family: "american roots / Louisiana"
+    groove: "1950–60 年代的慢舞律动：钢琴滚动的三连音，shuffle 或直八分，中速也能跳慢舞"
+    bpm_range: [70, 130]
+    signature_instruments: ["rolling triplet piano", "tenor saxophone", "clean electric guitar", "organ"]
+    vocal_habits: "带哭腔的真诚唱法，兼有 R&B 的大嗓和卡津（Cajun）唱法的鼻音和哀切；男高音多，重真诚不重炫技"
+    production: "温暖的模拟录音，小录音棚里一起演奏的房间声；钢琴饱满，萨克斯靠前，人声靠前、偏干或轻混响"
+    lyric_conventions: "情感直给，直接说我爱你、我想你；题材是爱、心碎和孤独的周六夜；不讽刺，不用复杂的比喻"
+    fits_mandarin:
+      rating: "yes"
+      why: "华语老派情歌和 R&B 慢歌本来就常用三连音钢琴，接得上；萨克斯间奏也顺"
+    fits_korean:
+      rating: "yes"
+      why: "韩语抒情和复古 R&B 同理"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a rolling swamp pop triplet piano"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/zydeco/README.md（CC0）
+  - id: zydeco
+    name: "zydeco"
+    family: "american roots / Louisiana"
+    groove: "切分的舞曲律动，强反拍，搓板和鼓锁在一起；传统的 two-step 和 shuffle，新派用更重的 funk 鼓型（double clutching）"
+    bpm_range: [110, 160]
+    signature_instruments: ["piano accordion", "rubboard frottoir", "electric bass", "drums"]
+    vocal_habits: "英语、路易斯安那克里奥尔法语，或两者混用；念唱般骑在律动上；呼应、喊叫、招呼舞者"
+    production: "现场、出汗的舞厅感，搓板的金属刮擦声在混音里很突出，贝斯饱满推进，accordion 明亮刺耳或温暖带簧片声"
+    lyric_conventions: "词为律动服务：短句、重复的副歌和呼应；题材是跳舞、爱、好时光和社区，比布鲁斯更群体、更欢快"
+    fits_mandarin:
+      rating: "partly"
+      why: "搓板的刮擦律动能给华语说唱和俏皮流行加一层质感；accordion 整套带进来会太乡村"
+    fits_korean:
+      rating: "partly"
+      why: "韩语同理，只借搓板这一层"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a scraping zydeco rubboard on the offbeats"
+    status: assumption
+    evidence: []
+
+  # ── 欧洲民间 ──
+
+  # 上游：genres/sea-shanties/README.md（CC0）
+  - id: sea-shanties
+    name: "sea shanty"
+    family: "work song folk / Atlantic maritime"
+    groove: "跟着劳动动作走的强拍：拉帆索的号子快，绞盘号子稳；跺脚和拍手就是鼓"
+    bpm_range: [80, 140]
+    signature_instruments: ["concertina", "fiddle", "bodhran frame drum", "foot stomps and hand claps"]
+    vocal_habits: "领唱（shantyman）唱主歌，众人用固定的副歌回应；嗓音粗、往外放，不求训练；三度和声的群唱，传统上多是男声"
+    production: "粗粝、不打磨：自然混响和房间声，一群人一起现场录，不逐轨叠录；传统上无伴奏"
+    lyric_conventions: "副歌要让一群人第一次就能跟唱：旋律简单、节奏强、词好记；主歌 2–4 行可以换，副歌永远不变"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语也有一领众和的劳动号子，群唱副歌能给民谣和说唱加集体感；海洋题材以外，凯尔特色彩会显得突兀"
+    fits_korean:
+      rating: "partly"
+      why: "韩国民谣的一领众和（메기고 받기）和它同构，群唱副歌容易接；同样只借跺脚拍手的脉冲"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a heavy sea shanty stomp-and-clap pulse"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/rebetiko/README.md（CC0）
+  - id: rebetiko
+    name: "rebetiko"
+    family: "urban folk / Greece"
+    groove: "几种舞曲节奏：zeibekiko 是 9/8 的慢、沉、内省；hasapiko 是 2/4 中速；hasaposerviko 快而欢；tsifteteli 是性感的肚皮舞拍子"
+    bpm_range: [60, 140]
+    signature_instruments: ["bouzouki", "baglamas", "nylon-string guitar", "violin"]
+    vocal_habits: "生糙、直接，带调式花腔；这个流派看重沙哑、有生活痕迹的音色，不求光滑；人声和 bouzouki 互相应答"
+    production: "1920 到 1950 年代小录音棚的原声录音，几乎不加处理，混响很少，乐器串音和房间声都在，声像窄"
+    lyric_conventions: "第一人称的自白，要像亲身经历：流亡、单恋、牢狱、贫穷和街头求生；对句直白，不用华丽的比喻"
+    fits_mandarin:
+      rating: "partly"
+      why: "bouzouki 的颤音能给华语抒情和民谣加地中海的苦味；9/8 拍子 Suno 未必出得来，拍子留在主流派的 4/4 或 6/8"
+    fits_korean:
+      rating: "partly"
+      why: "韩语抒情的悲情和它的苦味相通；同样只借 bouzouki"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a Greek rebetiko bouzouki tremolo answering the vocal"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/sevdah/README.md（CC0）
+  - id: sevdah
+    name: "sevdah"
+    family: "folk ballad / Bosnia"
+    groove: "慢到中慢，大量自由速度（rubato）：歌手定速度，乐队跟着走；分节歌，没有标准副歌"
+    bpm_range: [50, 100]
+    signature_instruments: ["accordion", "saz lute", "violin", "clarinet"]
+    vocal_habits: "花腔和装饰很多：颤音、倚音、滑音，情绪浓过技巧；男女声都常见；传统上无伴奏或只配 saz"
+    production: "原声、亲密的录音，处理很少，保留人声细节和房间声；人声永远在混音中心，避开重压缩和电子元素"
+    lyric_conventions: "每个具体意象（花园、河、窗、月光）都为相思服务；不直说欲望，不赶，慢慢停在情绪里；每段约 4 行，最多 6 行"
+    fits_mandarin:
+      rating: "partly"
+      why: "华语 guofeng 和抒情的相思题材和它相通，一条叹息般的 accordion 能接；它的自由速度会和固定 BPM 的流行编曲打架，只借乐器"
+    fits_korean:
+      rating: "partly"
+      why: "韩语抒情的한和 sevdah 的相思相通；同样只借 accordion"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a sighing Bosnian sevdah accordion line"
+    status: assumption
+    evidence: []
+
+  # ── 北非与东非 ──
+
+  # 上游：genres/rai/README.md（CC0）
+  - id: rai
+    name: "rai"
+    family: "maghreb pop / Algeria"
+    groove: "传统 rai 带三连音的摇摆，流行 rai 是直拍；常先无伴奏地唱一段慢引子，节奏再进来"
+    bpm_range: [80, 140]
+    signature_instruments: ["gasba reed flute", "darbuka", "bendir frame drum", "1980s FM synth"]
+    vocal_habits: "生糙、动情，带 maqam 花腔，用胸声和鼻腔共鸣，句间常喊一声 ya；现在的 rai 普遍用 Auto-Tune"
+    production: "1980 年代阿尔及利亚西部用便宜的电子琴和鼓机录音；现在的 rai 加陷阱踩镲、Auto-Tune 和 reggaeton 节奏"
+    lyric_conventions: "口语方言，要像亲身经历：心碎、庆祝、社会的苦闷；直白地写欲望本身就是它的反叛；副歌短、可跟唱"
+    fits_mandarin:
+      rating: "partly"
+      why: "rai 的 Auto-Tune 唱法和陷阱踩镲本来就接近华语说唱和 R&B，一条 gasba 笛能加北非色彩；花腔不借"
+    fits_korean:
+      rating: "partly"
+      why: "韩语 R&B 和嘻哈同理"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a reedy Algerian rai gasba flute riff"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/shaabi/README.md（CC0）
+  - id: shaabi
+    name: "shaabi"
+    family: "street pop / Egypt"
+    groove: "masmudi 节奏（重-轻-重-重）是骨架；传统 shaabi 摇摆、偏律动，电子 shaabi（mahraganat）更直、更冲"
+    bpm_range: [80, 150]
+    signature_instruments: ["accordion", "darbuka", "riqq tambourine", "frantic electronic keyboard"]
+    vocal_habits: "胸腔发声、刻意粗糙的街头嗓，带鼻音；开头常有一段无节拍的 mawwal 花腔；mahraganat 把 Auto-Tune 当效果，念唱接近说唱"
+    production: "传统 shaabi 是卡带时代的温暖低保真，乐器互相串音；mahraganat 是刺耳的极繁制作：削波的合成器、失真低音、叠层 Auto-Tune，故意很响"
+    lyric_conventions: "埃及口语，工人阶级的街头视角，直接；双关和暗讽是传统；hook 一两句，重复四次以上"
+    fits_mandarin:
+      rating: "partly"
+      why: "mahraganat 的 Auto-Tune 念唱和急促电子琴能接华语说唱；darbuka 鼓型会改掉主流派的律动，只在想要街头感时借"
+    fits_korean:
+      rating: "partly"
+      why: "韩语嘻哈同理"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a rattling Egyptian shaabi darbuka groove"
+    status: assumption
+    evidence: []
+
+  # 上游：genres/taarab/README.md（CC0）
+  - id: taarab
+    name: "taarab"
+    family: "sung poetry ensemble / Swahili coast"
+    groove: "温和的摇曳律动；古典 taarab 偏慢，kidumbak 的打击乐更有推进，现代 taarab 吸收东非舞曲"
+    bpm_range: [80, 130]
+    signature_instruments: ["qanun zither", "oud", "violin section", "dumbak drums"]
+    vocal_habits: "独唱为主，很多乐团传统上是女声，用斯瓦希里语或阿拉伯语，带 maqam 花腔；现代 taarab 有合唱回应"
+    production: "古典 taarab 追求现场合奏的温暖和自然混响，oud、qanun、小提琴共享前景；现代 taarab 换成合成器和程序节奏"
+    lyric_conventions: "诗为先：守斯瓦希里诗的格律，用比喻、寓言和双关，情诗借自然意象，社会评论用暗语；歌词要经得起细听"
+    fits_mandarin:
+      rating: "partly"
+      why: "qanun 的拨弦是古筝的远亲，能给华语 guofeng 和抒情加一点意外的近亲音色；斯瓦希里诗的格律不借"
+    fits_korean:
+      rating: "partly"
+      why: "qanun 和伽倻琴的拨弦感相近，韩语抒情可以借一条短句"
+    cultural_sensitivity:
+      level: "none"
+      reason: ""
+    modifier_example: "a rippling Zanzibar taarab qanun line"
+    status: assumption
+    evidence: []
+
+  # ── 慎用：宗教与仪式 ──
+
+  # 上游：genres/throat-singing/README.md（CC0）
+  - id: throat-singing
+    name: "throat singing"
+    family: "traditional vocal / Tuva, Mongolia, Inuit"
+    groove: "图瓦传统歌稳、不急，像骑马的步子，kargyraa 更慢；因纽特的 katajjaq 是两人面对面互锁的快节奏游戏（100–140）"
+    bpm_range: [40, 80]
+    signature_instruments: ["igil horsehead fiddle", "doshpuluur lute", "khomus jaw harp", "frame drum"]
+    vocal_habits: "同一口气发出低音持续音和高处的泛音旋律：khoomei 在中音区，sygyt 是口哨般的高泛音，kargyraa 是极低的次谐音。上游写明 Suno 做不出真正的泛音唱法，只能近似低音嗡鸣的冥想感"
+    production: "传统录音重自然声学、极少处理，近距离拾音保留泛音细节；融合作品才加混响、延迟和电子层"
+    lyric_conventions: "图瓦歌词重头韵，赞美家乡的山河和马；词极少，多用开口元音撑住持续音，避开辅音堆"
+    fits_mandarin:
+      rating: "partly"
+      why: "只在题材相关时用（萨满、草原、祭祀）；dongbei-shaman-orchestral-trap 和 dark-edm-cover-remix 两个模板已经在用 throat-sung chant 的写法"
+    fits_korean:
+      rating: "partly"
+      why: "同上，只在题材相关时用；韩国巫俗（굿）有自己的仪式音乐，不能拿呼麦代替"
+    cultural_sensitivity:
+      level: "caution"
+      reason: "图瓦、蒙古的呼麦和因纽特的 katajjaq 是民族传统，有的场合带萨满和仪式意味。只在题材相关时作为主体使用，不当异域点缀"
+    modifier_example: "a low Tuvan throat-sung drone chant"   # 慎用：只在题材相关、作为主体时用这句
+    status: assumption
+    evidence: []
+
+  # 上游：genres/qawwali/README.md（CC0）
+  - id: qawwali
+    name: "qawwali"
+    family: "devotional / Pakistan and North India"
+    groove: "从安静的慢开头（60–80）一路加速到狂喜的高潮（120–160），众人拍手从慢脉冲变成急促的推进；加速本身就是结构"
+    bpm_range: [60, 160]
+    signature_instruments: ["harmonium", "tabla", "dholak", "group hand claps"]
+    vocal_habits: "主唱（qawwal）用快速走句（taan）、滑音（meend）和唱名即兴（sargam），一两位副唱应和，众人合唱副歌并拍手；从克制的冥想句一路唱到满嗓的狂喜"
+    production: "传统录音重现场合奏：近距离拾音的人声、自然房间声、清楚的拍手声；harmonium 的簧片持续音垫在人声下面"
+    lyric_conventions: "乌尔都语、波斯语、旁遮普语的 ghazal 和 kafi 诗体，副歌一遍遍回来；歌词是灵性的载体，不讲故事，要经得起极多次重复"
+    fits_mandarin:
+      rating: "no"
+      why: "宗教礼拜音乐，放进华语流行和说唱当修饰就是异域点缀；只有歌的题材本身是苏菲信仰或这一传统时才考虑，而且作为主体"
+    fits_korean:
+      rating: "no"
+      why: "同上"
+    cultural_sensitivity:
+      level: "caution"
+      reason: "苏菲派伊斯兰的宗教礼拜音乐，用来赞颂真主、先知和圣徒。只在题材相关时作为主体使用，不当异域点缀；上游也写明不要把它当成有劲的世界音乐。它从 60–80 加速到 120–160，和一个 Style 只写一个 BPM 冲突，要按 suno-prompting.md 第 6 节的顺序处理（倍速切换、Extend 换 Style、分段生成）"
+    modifier_example: "a reedy qawwali harmonium drone"   # 慎用：只在题材相关、作为主体时用这句
+    status: assumption
+    evidence: []

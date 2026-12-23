@@ -1,0 +1,857 @@
+# 旁表：音乐原子在本地后期怎么补。
+#
+# 用途：段落矩阵里选了某条原子，Suno 出来的 take 却没做到（听题答“没有”，或 audit 没量到），
+#       而这件事属于混音或效果，就按这里在分轨上补，不必为它再烧一轮积分。
+# 查法：sp.py post-atoms for-atoms <音乐原子 id…>。原子库本身（各维的 yaml）不改，这张表只是旁边的对照。
+#
+# 写法
+#   map:
+#     <音乐原子 id>:
+#       how    Suno 没做到时本地怎么补，一两句话
+#       stems  要动哪几条轨（角色名，见 ../post/schema.yaml 的 roles）
+#       post   后期原子列表：{atom, roles, preset 或 params, where}。where 写在哪一段做；整首都做就不写
+#       sends  送进哪个返回：{to, level_db, from}。返回的定义在 ../post/chains/routing.yaml
+#       ear    做完要问用户的听题，最多 3 个选项（可省；后期原子自己带的听题照问）
+#   why_none:
+#     <音乐原子 id>: 本地为什么补不了，该怎么办
+#
+# 边界
+#   补的前提是分轨上有这个素材。编曲、演奏、唱法本身没有的，后期变不出来，写进 why_none 或换 take。
+#   不加底噪、嘶声、噼啪声（铁律 8）；要这种年代感，用限带、走带抖动和降位深去做。
+#   Suno 已经做到的不要再做一遍。先量、先听，再补。
+#   参数都在后期原子的推荐范围里，全部是待确认假设，没有盲听过。
+# 来源：各后期原子的 source。
+# 核对：sp.py post-atoms check（音乐原子 id、后期原子 id、预设、参数范围、返回名都会查）。
+
+version: 1
+
+map:
+  # ---------------------------------------------------------------- 动态
+  P.dyn.sidechain-pump:
+    how: 用底鼓分轨当键控，压铺底和合成器；要每拍都听得见就用 hard 预设。
+    stems: [synth, keys, strings]
+    post: [{atom: BUS.duck.pump, roles: [synth, keys, strings]}]
+  P.dyn.punchy-compressed:
+    how: 鼓轨先抬起音，再用慢起音的压缩把尾巴压下去，最后混一点重压的并联。
+    stems: [drums]
+    post: [{atom: DRM.env.attack, preset: snap}, {atom: DRM.comp.punch, preset: tight}, {atom: DRM.comp.parallel, params: {mix: 0.3}}]
+  P.dyn.loud-dense:
+    how: 总线轻压加软削，再由母带限幅推到目标响度。响度目标照旧是 −14，密度靠峰均比，不靠推响。
+    stems: [mixbus, master]
+    post: [{atom: MIX.comp.glue, params: {ratio: 2, range_db: 3}}, {atom: MST.clip.soft}, {atom: MST.limit.true-peak, preset: punch}]
+  P.dyn.light-compression:
+    how: 不做总线压缩和软削，限幅用慢放的预设；压过了就从链里去掉这几步。
+    stems: [master]
+    post: [{atom: MST.limit.true-peak, preset: acoustic}]
+  P.dyn.glue:
+    how: 混音总线上低比例、慢起音压一两个分贝。
+    stems: [mixbus]
+    post: [{atom: MIX.comp.glue}]
+  P.dyn.wide-range:
+    how: 原来就被压扁的拉不回来；能做的是限幅时少压，另出一份动态版母带。
+    stems: [master]
+    post: [{atom: MST.loud.target, preset: dynamic}, {atom: MST.limit.true-peak, preset: acoustic}]
+  P.dyn.soft-transients:
+    how: 鼓和打击乐的起音往下磨。
+    stems: [drums, percussion]
+    post: [{atom: DRM.env.soften}]
+  P.dyn.crisp-transients:
+    how: 抬鼓的起音，再提起音所在的频段。
+    stems: [drums, percussion]
+    post: [{atom: DRM.env.attack, preset: snap}, {atom: DRM.eq.attack}]
+  P.dyn.compressed-close:
+    how: 人声用说唱预设的快压加慢压，混一层重压，把房间声往下推。
+    stems: [lead_vocals]
+    post: [{atom: VOC.comp.fast-peak, preset: rap}, {atom: VOC.comp.slow-level}, {atom: VOC.comp.parallel}]
+
+  # ---------------------------------------------------------------- 剪辑
+  P.edit.filter-sweep:
+    how: 在进段落前的一两小节，把低通从低往高开。渲染器还没有自动化，先切出那一小节单独压暗再接回，做出来是台阶，不是平滑的扫。
+    stems: [music_bus]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [music_bus], preset: underwater, where: 段落前一两小节}]
+  P.edit.chopped-screwed:
+    how: 整首降速降调，再把几个字切出来重复。
+    stems: [master, lead_vocals]
+    post: [{atom: DLV.version.slowed}, {atom: MUS.fx.chop, roles: [lead_vocals]}]
+  P.edit.tape-collage:
+    how: 从分轨里切素材、改速度，拼接时每段至少 1 秒、按小节切，接点做交叉淡化。
+    stems: [mixbus]
+    post: [{atom: MUS.fx.chop}, {atom: MUS.fx.tape-wow, preset: worn}]
+  P.edit.loopable:
+    how: 找首尾能接上的小节，接点交叉淡化，导出循环段。
+    stems: [master]
+    post: [{atom: DLV.version.loop}]
+  P.edit.dj-edges:
+    how: 用鼓分轨在头尾各接 16 到 32 小节。
+    stems: [drums, master]
+    post: [{atom: DLV.version.dj-edges}]
+
+  # ---------------------------------------------------------------- 年代
+  P.era.mpc-grit:
+    how: 鼓和采样类乐器降到 12 位、降采样，再轻推一点饱和。
+    stems: [drums, keys]
+    post: [{atom: MUS.fx.bitcrush, roles: [drums, keys], preset: mpc}, {atom: DRM.sat.tape}]
+  P.era.1950s-mono:
+    how: 整首收成接近单声道，两头限带，加弹簧混响。
+    stems: [mixbus]
+    post: [{atom: MST.stereo.width, params: {width: 0.6}}, {atom: MUS.fx.lofi-lpf, roles: [mixbus], preset: tape}, {atom: SPC.return.mono}]
+    sends: [{to: spring, level_db: -16, from: [lead_vocals, guitar]}]
+  P.era.1960s-analog:
+    how: 人声和乐器轻饱和，高频往下倾，混响用板式收成窄的。
+    stems: [lead_vocals, guitar, keys, drums]
+    post: [{atom: VOC.sat.tape, preset: tube}, {atom: MUS.sat.warm}, {atom: MUS.eq.tilt-warm, roles: [guitar, keys]}, {atom: SPC.return.mono}]
+    sends: [{to: plate, level_db: -14, from: [lead_vocals]}]
+  P.era.1970s-tape:
+    how: 鼓干、紧，各轨磁带饱和，顶端收一点。
+    stems: [drums, bass, keys, guitar]
+    post: [{atom: DRM.env.tighten}, {atom: DRM.sat.tape}, {atom: MUS.sat.warm}, {atom: MUS.fx.lofi-lpf, preset: tape}]
+  P.era.late70s-space-studio:
+    how: 铺底过移相，延迟和大厅都给足，主唱留在前面。
+    stems: [synth, guitar, lead_vocals]
+    post: [{atom: MUS.mod.phaser, roles: [synth, guitar]}]
+    sends: [{to: hall, level_db: -10, from: [synth, guitar]}, {to: echo, level_db: -16, from: [lead_vocals]}]
+  P.era.1980s-drum-machine:
+    how: 鼓送进门限混响，起音抬高，尾巴切短。
+    stems: [drums]
+    post: [{atom: DRM.env.attack, preset: snap}]
+    sends: [{to: gated, level_db: -10, from: [drums]}]
+  P.era.1980s-glossy:
+    how: 键盘和吉他过合唱，人声叠一层，长一点的板式，整体往亮倾。
+    stems: [synth, keys, guitar, lead_vocals]
+    post: [{atom: MUS.mod.chorus, roles: [synth, keys, guitar], preset: 80s}, {atom: VOC.double.adt, preset: wide}, {atom: MUS.eq.tilt-bright, roles: [synth, keys]}]
+    sends: [{to: plate, level_db: -11, from: [lead_vocals]}]
+  P.era.mid80s-studio:
+    how: 鼓送门限混响，键盘过合唱，贝斯上半截加一点合唱。
+    stems: [drums, synth, bass]
+    post: [{atom: MUS.mod.chorus, roles: [synth, keys], preset: 80s}, {atom: BAS.fx.chorus-top}]
+    sends: [{to: gated, level_db: -13, from: [drums]}]
+  P.era.1980s-budget:
+    how: 键盘和鼓降一点位深，压暗，混响短。
+    stems: [synth, drums]
+    post: [{atom: MUS.fx.bitcrush, roles: [synth, drums], preset: mpc}, {atom: MUS.fx.lofi-lpf, roles: [synth, drums], preset: tape}]
+  P.era.1990s-boom-bap:
+    how: 鼓降到 12 位、抬军鼓的起音，采样类乐器压暗。
+    stems: [drums, keys]
+    post: [{atom: MUS.fx.bitcrush, roles: [drums], preset: mpc}, {atom: DRM.env.attack, preset: snap}, {atom: MUS.fx.lofi-lpf, roles: [keys, guitar, strings], preset: tape}]
+  P.era.late2000s-lofi:
+    how: 降位深、走带抖、压暗三样一起轻轻做，不加噪声。
+    stems: [keys, guitar, drums]
+    post: [{atom: MUS.fx.bitcrush, roles: [keys, guitar, drums], preset: grit}, {atom: MUS.fx.tape-wow, roles: [keys, guitar], preset: worn}, {atom: MUS.fx.lofi-lpf, roles: [keys, guitar, drums], preset: tape}]
+  P.era.2010s-indie:
+    how: 铺底和吉他过合唱，人声叠一层并多送一点板式。
+    stems: [guitar, synth, lead_vocals]
+    post: [{atom: MUS.mod.chorus, roles: [guitar, synth], preset: subtle}, {atom: VOC.double.adt}]
+    sends: [{to: plate, level_db: -10, from: [lead_vocals]}]
+  P.era.prewar-acoustic:
+    how: 整首做窄带、收成接近单声道，不加噼啪声。只适合一小段，或整首都这样的设计。
+    stems: [mixbus]
+    post: [{atom: MUS.fx.band-limit, roles: [mixbus], preset: am-radio}, {atom: MST.stereo.width, params: {width: 0.6}}]
+
+  # ---------------------------------------------------------------- 空间
+  P.space.dry-small:
+    how: 分轨本身带的混响先减掉一点，只送短房间，板式和大厅都不送。
+    stems: [lead_vocals, drums]
+    post: [{atom: REP.room.light, roles: [lead_vocals]}, {atom: DRM.env.tighten}]
+    sends: [{to: short-room, level_db: -24, from: [lead_vocals, drums, keys, guitar]}]
+  P.space.minimal-reverb:
+    how: 不送混响；源里带的减一点。
+    stems: [lead_vocals]
+    post: [{atom: REP.room.light, roles: [lead_vocals]}]
+  P.space.live-room:
+    how: 所有轨送同一个短房间，鼓送得最多，像在一间屋里。
+    stems: [drums, guitar, keys, lead_vocals]
+    post: [{atom: DRM.env.room-up}]
+    sends: [{to: short-room, level_db: -11, from: [drums]}, {to: short-room, level_db: -16, from: [guitar, keys, lead_vocals]}]
+  P.space.wooden-room:
+    how: 原声乐器直接套一个小木屋。
+    stems: [guitar, keys, strings]
+    post: [{atom: SPC.insert.room, roles: [guitar, keys, strings], preset: wood}]
+  P.space.bedroom:
+    how: 人声和主要乐器套同一个小而闷的房间。
+    stems: [lead_vocals, guitar, keys]
+    post: [{atom: SPC.insert.room, roles: [lead_vocals, guitar, keys], preset: bedroom}]
+  P.space.stairwell:
+    how: 人声送长尾，用楼梯间预设。
+    stems: [lead_vocals]
+    post: [{atom: SPC.long.cathedral, preset: stairwell}]
+    sends: [{to: cathedral, level_db: -12, from: [lead_vocals]}]
+  P.space.concert-hall:
+    how: 弦乐、铜管、钢琴送大厅，用弦乐预设，低频不送。
+    stems: [strings, winds, keys]
+    post: [{atom: SPC.hall.wide, preset: strings}]
+    sends: [{to: hall, level_db: -8, from: [strings, winds, keys]}, {to: hall, level_db: -14, from: [lead_vocals]}]
+  P.space.cathedral:
+    how: 人声、合唱和铺底送很长的尾巴，唱的时候尾巴自动退。
+    stems: [lead_vocals, backing_vocals, synth]
+    post: [{atom: SPC.long.cathedral}]
+    sends: [{to: cathedral, level_db: -9, from: [backing_vocals, synth]}, {to: cathedral, level_db: -14, from: [lead_vocals]}]
+  P.space.long-tail:
+    how: 只把每段最后一个音送进长尾；整首都送会糊。
+    stems: [lead_vocals, synth, keys]
+    post: [{atom: SPC.long.cathedral}]
+    sends: [{to: cathedral, level_db: -10, from: [lead_vocals, synth, keys]}]
+  P.space.stadium:
+    how: 大厅用体育场预设，主唱再加一次同步延迟。
+    stems: [lead_vocals, drums, guitar]
+    post: [{atom: SPC.hall.wide, preset: stadium}]
+    sends: [{to: hall, level_db: -9, from: [drums, guitar]}, {to: echo, level_db: -15, from: [lead_vocals]}]
+  P.space.plate:
+    how: 人声送板式，尾巴拉长。
+    stems: [lead_vocals]
+    post: [{atom: SPC.plate.vocal, preset: long}]
+    sends: [{to: plate, level_db: -10, from: [lead_vocals]}]
+  P.space.spring:
+    how: 吉他和人声送弹簧，返回限带。
+    stems: [guitar, lead_vocals]
+    post: [{atom: SPC.spring.retro}]
+    sends: [{to: spring, level_db: -10, from: [guitar]}, {to: spring, level_db: -16, from: [lead_vocals]}]
+  P.space.shimmer:
+    how: 混响里叠一层高八度再返回。渲染器还没有这条反馈路径，在那之前先多送大厅，得到的只有尾巴，没有八度的光。
+    stems: [synth, guitar]
+    post: [{atom: SPC.shimmer.octave}]
+    sends: [{to: hall, level_db: -9, from: [synth, guitar]}]
+  P.space.reverb-drenched:
+    how: 除低频和鼓以外都往大厅多送，返回稍微加饱和。
+    stems: [lead_vocals, synth, guitar, keys]
+    post: [{atom: SPC.return.warm}]
+    sends: [{to: hall, level_db: -5, from: [synth, guitar, keys]}, {to: plate, level_db: -8, from: [lead_vocals]}]
+  P.space.gentle-room:
+    how: 所有轨轻轻送短房间。
+    stems: [lead_vocals, keys, guitar, strings]
+    sends: [{to: short-room, level_db: -17, from: [lead_vocals, keys, guitar, strings]}]
+  P.space.temple-distant:
+    how: 用寺庙预设，预延迟长、顶端暗，把那件乐器同时压暗推远。
+    stems: [winds, strings, percussion]
+    post: [{atom: SPC.long.cathedral, preset: temple}, {atom: MUS.fx.lofi-lpf, roles: [winds, strings, percussion], preset: far}]
+    sends: [{to: cathedral, level_db: -4, from: [winds, strings, percussion]}]
+  P.space.distant-source:
+    how: 那件乐器压暗、直达声降下来、混响送满。
+    stems: [keys, guitar, winds]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [keys, guitar, winds], preset: far}]
+    sends: [{to: hall, level_db: 0, from: [keys, guitar, winds]}]
+  P.space.near-far-split:
+    how: 主唱和主奏不送大厅，铺底和弦乐多送。
+    stems: [lead_vocals, synth, strings, backing_vocals]
+    sends: [{to: short-room, level_db: -22, from: [lead_vocals]}, {to: hall, level_db: -8, from: [synth, strings, backing_vocals]}]
+  P.space.vocal-forward:
+    how: 主唱推子抬到区间上半段，伴奏在 2 到 5 kHz 给它让位，混响少送。
+    stems: [lead_vocals, music_bus]
+    post: [{atom: VOC.level.lead, params: {gain_db: 2}}, {atom: VOC.eq.presence}, {atom: BUS.music.duck-presence}]
+    sends: [{to: plate, level_db: -20, from: [lead_vocals]}]
+  P.space.vocal-buried:
+    how: 主唱退到区间下半段，多送一点大厅，伴奏不让位。
+    stems: [lead_vocals]
+    post: [{atom: VOC.level.lead, params: {gain_db: -2}}]
+    sends: [{to: hall, level_db: -10, from: [lead_vocals]}]
+  P.space.spacious:
+    how: 返回推到两边，乐器分左右，中间留给主唱和低频。
+    stems: [music_bus]
+    post: [{atom: SPC.return.widen}, {atom: BUS.pan.layout}]
+    sends: [{to: hall, level_db: -13, from: [synth, strings, keys]}]
+  P.space.cinematic-wide:
+    how: 弦乐和铺底往两边开，大厅送足，两侧的高频抬一点，低频收中间。
+    stems: [strings, synth, winds]
+    post: [{atom: MUS.width.open, roles: [strings, synth], preset: wide}, {atom: BUS.music.side-lift}, {atom: BAS.low.mono}]
+    sends: [{to: hall, level_db: -7, from: [strings, winds, synth]}]
+  P.space.slapback:
+    how: 主唱或吉他送单次短回声，不带反馈。
+    stems: [lead_vocals, guitar]
+    post: [{atom: SPC.echo.slap}]
+    sends: [{to: slap, level_db: -11, from: [lead_vocals, guitar]}]
+  P.space.dub-delay:
+    how: 军鼓、吉他切分和人声的个别字送磁带回声，反馈开大，只甩那几下。
+    stems: [drums, guitar, lead_vocals]
+    post: [{atom: SPC.echo.dub}, {atom: SPC.echo.throw}]
+    sends: [{to: dub, level_db: -9, from: [guitar, drums]}]
+  P.space.delay-trails:
+    how: 句尾送附点八分的同步延迟，别的字不送。
+    stems: [lead_vocals]
+    post: [{atom: SPC.echo.sync, preset: dotted}, {atom: SPC.echo.throw}]
+    sends: [{to: echo, level_db: -13, from: [lead_vocals]}]
+  P.space.close-miked:
+    how: 乐器起音抬一点，提清晰度，混响少送。
+    stems: [guitar, keys]
+    post: [{atom: MUS.env.pick, roles: [guitar, keys]}, {atom: MUS.eq.presence, roles: [guitar, keys]}]
+    sends: [{to: short-room, level_db: -26, from: [guitar, keys]}]
+  P.space.small-band-close:
+    how: 各轨套同一个小录音间，不送大厅。
+    stems: [drums, keys, guitar]
+    post: [{atom: SPC.insert.room, roles: [drums, keys, guitar], preset: booth}]
+
+  # ---------------------------------------------------------------- 立体声
+  P.stereo.wide:
+    how: 单声道样的乐器往两边开，两侧高频抬一点；做完看折单声道掉多少。
+    stems: [guitar, synth, keys, strings]
+    post: [{atom: MUS.width.open, roles: [guitar, synth, keys, strings], preset: wide}, {atom: BUS.music.side-lift}]
+  P.stereo.mono-to-wide:
+    how: 主歌把伴奏收窄，副歌放开。按段落切开做，接点放在小节线上。
+    stems: [music_bus]
+    post: [{atom: BUS.auto.width-lift}]
+  P.stereo.mono-leaning:
+    how: 整首收窄到六七成，混响收成单声道。
+    stems: [mixbus]
+    post: [{atom: MST.stereo.width, params: {width: 0.7}}, {atom: SPC.return.mono}]
+  P.stereo.panned-percussion:
+    how: 打击乐自动左右走，或固定摆到一边。
+    stems: [percussion]
+    post: [{atom: MUS.mod.auto-pan, roles: [percussion]}, {atom: BUS.pan.layout}]
+  P.stereo.doubled-wide-chorus:
+    how: 副歌的主唱叠一层铺到两边，和声再铺宽，主歌不叠。
+    stems: [lead_vocals, backing_vocals]
+    post: [{atom: VOC.double.adt, preset: wide, where: 只在副歌}, {atom: VOC.stereo.backing-wide, where: 只在副歌}]
+
+  # ---------------------------------------------------------------- 质感
+  P.texture.tape-saturation:
+    how: 每条轨各加一点磁带饱和，总线再加一点。
+    stems: [drums, keys, guitar, lead_vocals, mixbus]
+    post: [{atom: DRM.sat.tape}, {atom: VOC.sat.tape}, {atom: MUS.sat.warm}, {atom: MIX.sat.tape}]
+  P.texture.tape-wobble:
+    how: 键盘、吉他或铺底加走带的抖，主唱不加。
+    stems: [keys, guitar, synth]
+    post: [{atom: MUS.fx.tape-wow, roles: [keys, guitar, synth]}]
+  P.texture.tape-wow-rising:
+    how: 抖的深度分两三级加上去，每级按小节切。
+    stems: [keys, synth]
+    post: [{atom: MUS.fx.tape-wow, roles: [keys, synth], preset: worn, where: 前半段}, {atom: MUS.fx.tape-wow, roles: [keys, synth], preset: warble, where: 后半段}]
+  P.texture.dusty-samples:
+    how: 采样类乐器降位深、压暗；不加噼啪声。
+    stems: [keys, strings, guitar]
+    post: [{atom: MUS.fx.bitcrush, roles: [keys, strings, guitar], preset: mpc}, {atom: MUS.fx.lofi-lpf, roles: [keys, strings, guitar], preset: tape}]
+  P.texture.cassette-4track:
+    how: 各轨轻过载、压暗、抖一点，整首收窄。
+    stems: [guitar, keys, drums, lead_vocals]
+    post: [{atom: MUS.fx.lofi-lpf, preset: tape}, {atom: MUS.fx.tape-wow, roles: [guitar, keys], preset: worn}, {atom: MUS.sat.warm}, {atom: MST.stereo.width, params: {width: 0.75}}]
+  P.texture.lofi-warm:
+    how: 乐器往暖倾、压暗顶端，鼓的起音磨圆。
+    stems: [keys, guitar, drums]
+    post: [{atom: MUS.eq.tilt-warm, roles: [keys, guitar]}, {atom: MUS.fx.lofi-lpf, roles: [keys, guitar, drums], preset: tape}, {atom: DRM.env.soften}]
+  P.texture.analog-warm:
+    how: 轻饱和加一点往暖的倾斜。
+    stems: [keys, synth, lead_vocals]
+    post: [{atom: MUS.sat.warm}, {atom: MUS.eq.tilt-warm, roles: [keys, synth]}, {atom: VOC.eq.warm-tilt}]
+  P.texture.saturated-edge:
+    how: 主奏乐器或人声并一层带毛边的过载，干声留着。
+    stems: [guitar, synth, lead_vocals]
+    post: [{atom: MUS.fx.drive, roles: [guitar, synth], preset: crunch}, {atom: VOC.fx.distort, preset: edge}]
+  P.texture.crushed:
+    how: 把要碎的那条轨降到几位，再并一点干声。
+    stems: [drums, synth]
+    post: [{atom: MUS.fx.bitcrush, roles: [drums, synth], preset: broken}]
+  P.texture.soft-clip:
+    how: 鼓削掉尖峰，总线限幅前再软削一点；后面一定接真峰值限幅。
+    stems: [drums, master]
+    post: [{atom: DRM.clip.peaks}, {atom: MST.clip.soft}]
+  P.texture.radio-polish:
+    how: 人声压平、提临场、去齿音，总线胶水，母带照常限幅。
+    stems: [lead_vocals, mixbus]
+    post: [{atom: VOC.comp.fast-peak}, {atom: VOC.comp.slow-level}, {atom: VOC.eq.presence}, {atom: VOC.deess.split-band}, {atom: MIX.comp.glue}]
+  P.texture.raw-unpolished:
+    how: 靠少做。不修音、不去气口、不叠声、不加亮，把这几条从链里跳过，限幅用慢放的预设。
+    stems: [lead_vocals, master]
+    post: [{atom: MST.limit.true-peak, preset: acoustic}]
+  P.texture.glitch:
+    how: 碎的感觉用按拍切断做；重排的片段按小节切，每片不短于 1 秒。
+    stems: [synth, backing_vocals]
+    post: [{atom: MUS.fx.trem-gate, roles: [synth, backing_vocals]}, {atom: MUS.fx.chop, roles: [synth, backing_vocals]}]
+  P.texture.wall-of-sound:
+    how: 吉他和铺底铺宽，都送同一个大厅，乐器总线压一点，让它们糊成一片。
+    stems: [guitar, synth, keys, backing_vocals]
+    post: [{atom: MUS.width.open, roles: [guitar, synth, keys], preset: wide}, {atom: BUS.music.glue}]
+    sends: [{to: hall, level_db: -8, from: [guitar, synth, keys, backing_vocals]}]
+  P.texture.modulation-fx:
+    how: 铺底或吉他过移相，键盘过镶边，一件乐器只用一种。
+    stems: [synth, guitar, keys]
+    post: [{atom: MUS.mod.phaser, roles: [synth, guitar]}, {atom: MUS.mod.flanger, roles: [keys]}]
+  P.texture.murky:
+    how: 整层压到很暗，再加一点抖。
+    stems: [keys, synth, guitar]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [keys, synth, guitar], preset: underwater}, {atom: MUS.fx.tape-wow, roles: [keys, synth, guitar], preset: worn}]
+
+  # ---------------------------------------------------------------- 音色平衡
+  P.tone.bright-top:
+    how: 先看高频有没有东西。有就抬高架，没有就用谐波补，抬完再查齿音。
+    stems: [lead_vocals, drums, keys, guitar, synth]
+    post: [{atom: VOC.eq.air}, {atom: DRM.eq.air}, {atom: MUS.eq.tilt-bright, roles: [keys, guitar, synth]}, {atom: VOC.deess.after-tone}]
+  P.tone.rolled-off-highs:
+    how: 乐器和鼓压暗，主唱只轻轻往暖倾，字还要听得清。
+    stems: [keys, guitar, drums, lead_vocals]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [keys, guitar, drums], preset: tape}, {atom: VOC.eq.warm-tilt}]
+  P.tone.mid-forward:
+    how: 乐器提清晰度那一段，两头不抬；人声同时被盖住就不做。
+    stems: [guitar, keys]
+    post: [{atom: MUS.eq.presence, roles: [guitar, keys]}]
+  P.tone.sub-heavy:
+    how: 贝斯补 60 Hz 以下，底鼓补下潜，再给小喇叭补谐波；低频收中间。
+    stems: [bass, drums]
+    post: [{atom: BAS.eq.sub-lift}, {atom: DRM.eq.kick-weight}, {atom: BAS.sat.small-speaker}, {atom: BAS.low.mono}]
+  P.tone.tight-low-end:
+    how: 贝斯和底鼓各占一段，贝斯给底鼓让位，次声切掉，音符压匀。
+    stems: [bass, drums]
+    post: [{atom: BAS.hpf.clean}, {atom: BAS.eq.kick-slot}, {atom: BAS.duck.kick}, {atom: BAS.comp.level, preset: tight}, {atom: DRM.env.tighten}]
+  P.tone.warm-round:
+    how: 贝斯加偶次泛音，乐器往暖倾，低中频不要挖。
+    stems: [bass, keys, guitar]
+    post: [{atom: BAS.sat.small-speaker, preset: warm}, {atom: MUS.eq.tilt-warm, roles: [keys, guitar]}]
+  P.tone.separation:
+    how: 每件乐器高通、减浑、分左右，给人声让出 2 到 4 kHz。
+    stems: [keys, guitar, synth, strings]
+    post: [{atom: MUS.hpf.clear}, {atom: MUS.eq.mud}, {atom: MUS.eq.vocal-slot}, {atom: BUS.pan.layout}]
+
+  # ---------------------------------------------------------------- 用途
+  P.use.underscore-bed:
+    how: 有旁白时让伴奏跟着旁白整体退，中间挖一点。
+    stems: [music_bus]
+    post: [{atom: BUS.vocal.duck-music-own}, {atom: BUS.music.mid-scoop}]
+  P.use.short-cue:
+    how: 从成品里按小节切一段，头尾淡化，自带收尾。
+    stems: [master]
+    post: [{atom: DLV.version.clip-short}]
+
+  # ---------------------------------------------------------------- 音色加工
+  T.proc.distorted-808:
+    how: 贝斯轨并联失真，低端留干净的一份，只让泛音毛。
+    stems: [bass]
+    post: [{atom: BAS.fx.distort}, {atom: BAS.sat.small-speaker, preset: edge}]
+  T.proc.distorted-bass:
+    how: 贝斯轨并联法兹。
+    stems: [bass]
+    post: [{atom: BAS.fx.distort, preset: fuzz}]
+  T.proc.gated-reverb-drums:
+    how: 鼓轨送门限混响；只想要军鼓的话先把鼓拆件。
+    stems: [drums]
+    post: [{atom: SPC.gate.return}]
+    sends: [{to: gated, level_db: -8, from: [drums]}]
+  T.proc.arena-reverb-drums:
+    how: 鼓送大厅，再把鼓轨里原有的房间声抬起来。
+    stems: [drums]
+    post: [{atom: DRM.env.room-up}, {atom: SPC.hall.wide, preset: stadium}]
+    sends: [{to: hall, level_db: -8, from: [drums]}]
+  T.proc.triggered-kick:
+    how: 底鼓叠一层采样的点头，或整条换成采样；力度抄原来的。
+    stems: [drums]
+    post: [{atom: UPG.kick.click-top}, {atom: UPG.kick.replace}]
+  T.proc.distorted-kick:
+    how: 先拆出底鼓，过载以后低端并回干净的一份。
+    stems: [drums]
+    post: [{atom: PRE.split.drum-parts}, {atom: MUS.fx.drive, roles: [drums], preset: kick}]
+  T.proc.pumping-pads:
+    how: 铺底轨用底鼓分轨做键控压下去。
+    stems: [synth, strings]
+    post: [{atom: BUS.duck.pump, roles: [synth, strings], preset: hard}]
+  T.proc.crunch-overdrive:
+    how: 吉他轨轻过载，自动补回电平。
+    stems: [guitar]
+    post: [{atom: MUS.fx.drive, roles: [guitar], preset: crunch}]
+  T.proc.fuzz-guitar:
+    how: 吉他轨用法兹预设，后面压一点刺耳的高频。
+    stems: [guitar]
+    post: [{atom: MUS.fx.drive, roles: [guitar], preset: fuzz}, {atom: MUS.eq.harsh-dip, roles: [guitar]}]
+  T.proc.high-gain-wall:
+    how: 吉他轨高增益，再做左右两边。原来是清音的，和弦会糊，只适合五度和单音。
+    stems: [guitar]
+    post: [{atom: MUS.fx.drive, roles: [guitar], preset: wall}, {atom: MUS.width.haas-guitar, roles: [guitar]}]
+  T.proc.double-tracked-guitars:
+    how: 真叠录要再弹一遍；只要宽度的话一边晚十几毫秒，做完查折单声道。
+    stems: [guitar]
+    post: [{atom: MUS.width.haas-guitar, roles: [guitar]}, {atom: UPG.guitar.double-track}]
+  T.proc.chorus-guitar:
+    how: 吉他轨过合唱。
+    stems: [guitar]
+    post: [{atom: MUS.mod.chorus, roles: [guitar], preset: 80s}]
+  T.proc.wah-guitar:
+    how: 要跟着拍子扫的带通，渲染器没有，先在 REAPER 里做。
+    stems: [guitar]
+    post: [{atom: MUS.fx.wah, roles: [guitar]}]
+  T.proc.dotted-eighth-delay-guitar:
+    how: 吉他送附点八分延迟，送得和干声差不多响才有交织的感觉。
+    stems: [guitar]
+    post: [{atom: SPC.echo.sync, preset: dotted}]
+    sends: [{to: echo, level_db: -4, from: [guitar]}]
+  T.proc.leslie-rotary-organ:
+    how: 风琴轨用旋转预设的左右走，再加一点轻过载。
+    stems: [keys]
+    post: [{atom: MUS.mod.auto-pan, roles: [keys], preset: rotary}, {atom: MUS.sat.warm, roles: [keys]}]
+  T.proc.phaser-swirl:
+    how: 那件乐器过慢移相。
+    stems: [synth, guitar, keys]
+    post: [{atom: MUS.mod.phaser, roles: [synth, guitar, keys]}]
+  T.proc.detuned-piano:
+    how: 钢琴轨叠走带抖，听起来像没调准。真正每根弦不准的，要转 MIDI 用采样重弹。
+    stems: [keys]
+    post: [{atom: MUS.fx.tape-wow, roles: [keys], preset: warble}]
+  T.proc.reversed-piano:
+    how: 截一两小节钢琴倒放，接在段落前面。
+    stems: [keys]
+    post: [{atom: MUS.fx.reverse, roles: [keys], where: 段落前一两小节}]
+  T.proc.radio-band-piano:
+    how: 钢琴轨做窄带。
+    stems: [keys]
+    post: [{atom: MUS.fx.band-limit, roles: [keys], preset: am-radio}]
+  T.proc.tape-warped-strings:
+    how: 弦乐轨加走带抖，压暗一点。
+    stems: [strings]
+    post: [{atom: MUS.fx.tape-wow, roles: [strings], preset: warble}, {atom: MUS.fx.lofi-lpf, roles: [strings], preset: tape}]
+  T.proc.filtered-disco-strings:
+    how: 主歌里弦乐轨压暗，进副歌放开。
+    stems: [strings]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [strings], preset: far, where: 主歌}]
+  T.proc.chopped-sample:
+    how: 从分轨里按小节切一段重排，压暗、降位深。
+    stems: [keys, strings]
+    post: [{atom: MUS.fx.chop, roles: [keys, strings]}, {atom: MUS.fx.bitcrush, roles: [keys, strings], preset: mpc}]
+  T.proc.pitched-vocal-chops:
+    how: 从和声轨切几个乐句，移高八度，按小节排开；每片不短于 1 秒，更碎的做不了。
+    stems: [backing_vocals]
+    post: [{atom: MUS.fx.chop, roles: [backing_vocals]}, {atom: VOC.fx.pitch, roles: [backing_vocals], preset: chipmunk}]
+  T.proc.rumble-kick:
+    how: 鼓轨送短混响，再被底鼓自己压下去，送进低频总线。
+    stems: [drums]
+    post: [{atom: SPC.rumble.body}]
+    sends: [{to: rumble, level_db: -10, from: [drums]}]
+
+  # ---------------------------------------------------------------- 人声效果
+  V.fx.autotune-hard:
+    how: 主唱轨硬修音，要先知道调；滑音多的地方会一格一格跳，这就是要的效果。
+    stems: [lead_vocals]
+    post: [{atom: VOC.tune.hard}]
+  V.fx.light-pitch-correction:
+    how: 量到偏得多才修，留住滑音和颤音。
+    stems: [lead_vocals]
+    post: [{atom: VOC.tune.light}]
+  V.fx.telephone:
+    how: 那一段主唱做窄带，再加一点破。
+    stems: [lead_vocals]
+    post: [{atom: MUS.fx.band-limit, roles: [lead_vocals], preset: telephone}, {atom: VOC.fx.distort, preset: edge}]
+  V.fx.filtered:
+    how: 那一段主唱压暗，进下一段放开；是台阶，不是平滑的扫。
+    stems: [lead_vocals]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [lead_vocals], preset: far, where: 设计里写的那一段}]
+  V.fx.distorted:
+    how: 主唱并联过载，留住干声，字才听得清。
+    stems: [lead_vocals]
+    post: [{atom: VOC.fx.distort}]
+  V.fx.pitch-shifted:
+    how: 整条或某几句移调，喉咙大小单独保。
+    stems: [lead_vocals]
+    post: [{atom: VOC.fx.pitch}]
+  V.fx.screwed:
+    how: 人声降速降调；伴奏不跟着降的话只适合单独一句。
+    stems: [lead_vocals]
+    post: [{atom: VOC.fx.slowed}]
+  V.fx.formant-shift:
+    how: 音高不动，只改共振峰。
+    stems: [lead_vocals]
+    post: [{atom: VOC.fx.formant}]
+  V.fx.glitch:
+    how: 和声轨按拍切断；重排的片段按小节切。
+    stems: [backing_vocals]
+    post: [{atom: MUS.fx.trem-gate, roles: [backing_vocals]}, {atom: MUS.fx.chop, roles: [backing_vocals]}]
+  V.fx.reverb-drenched:
+    how: 主唱多送大厅。字会糊，只在不靠歌词的段落做。
+    stems: [lead_vocals]
+    post: [{atom: SPC.hall.wide}]
+    sends: [{to: hall, level_db: -4, from: [lead_vocals]}]
+  V.fx.plate-held-notes:
+    how: 只把长音和句尾送板式，尾巴长，别的字不送。
+    stems: [lead_vocals]
+    post: [{atom: SPC.plate.vocal, preset: long}, {atom: SPC.echo.throw}]
+    sends: [{to: plate, level_db: -8, from: [lead_vocals]}]
+  V.fx.soft-reverb:
+    how: 主唱轻送板式。
+    stems: [lead_vocals]
+    sends: [{to: plate, level_db: -16, from: [lead_vocals]}]
+  V.fx.dry-exposed:
+    how: 减掉源里带的房间声，不送混响，停顿处压干净。
+    stems: [lead_vocals]
+    post: [{atom: REP.room.light, roles: [lead_vocals]}, {atom: REP.gap.expand, roles: [lead_vocals]}]
+  V.era.tape-saturated-vocal:
+    how: 主唱轻磁带饱和，顶端往暖倾。
+    stems: [lead_vocals]
+    post: [{atom: VOC.sat.tape}, {atom: VOC.eq.warm-tilt}]
+  V.era.vintage-mic:
+    how: 主唱限带、加一点电子管式的饱和；唱法本身补不了。
+    stems: [lead_vocals]
+    post: [{atom: MUS.fx.band-limit, roles: [lead_vocals], preset: am-radio}, {atom: VOC.sat.tape, preset: tube}]
+  V.era.80s-pop-vocal:
+    how: 主唱叠一层铺两边，长板式，提高架。
+    stems: [lead_vocals]
+    post: [{atom: VOC.double.adt, preset: wide}, {atom: VOC.eq.air}]
+    sends: [{to: plate, level_db: -10, from: [lead_vocals]}]
+  V.era.raw-room-take:
+    how: 主唱套一个小房间，不修音、不去气口。
+    stems: [lead_vocals]
+    post: [{atom: SPC.insert.room, roles: [lead_vocals], preset: bedroom}]
+
+  # ---------------------------------------------------------------- 人声叠层
+  V.stack.double-tracked:
+    how: 主唱复制一份，错开十几毫秒、偏几音分，左右各放一份，比主唱低十几分贝。
+    stems: [lead_vocals]
+    post: [{atom: VOC.double.adt}]
+  V.stack.layered-harmonies:
+    how: 按调把主唱移三度做一两条，再当和声轨处理；机器味重，只适合垫在下面。
+    stems: [lead_vocals, backing_vocals]
+    post: [{atom: VOC.layer.harmony}, {atom: VOC.stereo.backing-wide}]
+  V.stack.two-part:
+    how: 按调移一条三度或六度，电平比主唱低。
+    stems: [lead_vocals]
+    post: [{atom: VOC.layer.harmony}]
+  V.stack.chorus-goes-group:
+    how: 副歌的主唱叠厚、和声铺宽；真的多人声音补不出来。
+    stems: [lead_vocals, backing_vocals]
+    post: [{atom: VOC.double.adt, preset: thick, where: 只在副歌}, {atom: VOC.stereo.backing-wide, where: 只在副歌}]
+  V.stack.backing-choir:
+    how: 已有的和声轨铺宽、压匀、送大厅，听起来人更多更远。
+    stems: [backing_vocals]
+    post: [{atom: VOC.stereo.backing-wide}, {atom: VOC.comp.backing}, {atom: VOC.eq.backing-dip}]
+    sends: [{to: hall, level_db: -7, from: [backing_vocals]}]
+
+  # ---------------------------------------------------------------- 织体
+  X.register.mid-yield:
+    how: 人声一出来，伴奏在 2 到 5 kHz 退两三分贝。
+    stems: [music_bus]
+    post: [{atom: BUS.music.duck-presence}, {atom: MUS.eq.vocal-slot}]
+  X.register.filtered-band:
+    how: 那一段的伴奏整体压暗，下一段放开。
+    stems: [music_bus]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [music_bus], preset: far, where: 设计里写的那一段}]
+  X.register.split-ranges:
+    how: 各乐器高通抬到自己的音区下沿，重叠的地方减一点。
+    stems: [keys, guitar, synth, strings]
+    post: [{atom: MUS.hpf.clear}, {atom: MUS.eq.mud}]
+  X.relation.bass-kick-lock:
+    how: 音对不对得上改不了；能做的是把两条轨对齐，再让贝斯给底鼓让一下。
+    stems: [bass, drums]
+    post: [{atom: PRE.time.stem-align, roles: [bass]}, {atom: BAS.duck.kick}]
+  X.relation.octave-double:
+    how: 主奏转 MIDI，用采样叠一条高或低八度。
+    stems: [keys, synth, guitar]
+    post: [{atom: UPG.lead.octave}]
+
+  # ---------------------------------------------------------------- 能量
+  E.contrast.louder-only:
+    how: 副歌整体抬半个到一个半分贝。
+    stems: [music_bus]
+    post: [{atom: BUS.auto.chorus-lift, where: 副歌}]
+  E.contrast.timbre-only:
+    how: 主歌把乐器压暗，副歌放开，电平不变。
+    stems: [music_bus]
+    post: [{atom: MUS.fx.lofi-lpf, roles: [music_bus], preset: tape, where: 主歌}]
+  E.contrast.quiet-loud:
+    how: 主歌伴奏降下来、收窄，副歌恢复；编曲没留空的话只能差两三分贝。
+    stems: [music_bus]
+    post: [{atom: BUS.auto.chorus-lift, where: 副歌}, {atom: BUS.auto.width-lift}]
+  E.dynamics.crescendo:
+    how: 进副歌前几小节伴奏一路推上去一两分贝，每级按小节走。
+    stems: [music_bus]
+    post: [{atom: BUS.auto.chorus-lift, where: 预副歌到副歌之间}]
+  E.dynamics.decrescendo:
+    how: 尾奏最后淡出；整段一路渐弱要分段推子。
+    stems: [mixbus]
+    post: [{atom: REP.tail.fade, where: 尾奏}]
+  E.dynamics.squashed:
+    how: 那条轨或总线重压，电平补回来。
+    stems: [drums, mixbus]
+    post: [{atom: DRM.comp.parallel, params: {mix: 0.4}}, {atom: MIX.comp.glue, params: {ratio: 2, range_db: 3}}]
+
+  # ---------------------------------------------------------------- 微时值
+  R.micro.swing16-58:
+    how: 鼓轨按新的摇摆量重排；只有鼓动，贝斯不动。
+    stems: [drums]
+    post: [{atom: DRM.time.groove}]
+  R.micro.swing16-hard:
+    how: 鼓轨重排到 62% 以上的摇摆时，贝斯也要跟着改，不然会打架。
+    stems: [drums, bass]
+    post: [{atom: DRM.time.groove}, {atom: UPG.midi.transcribe, roles: [bass]}]
+  R.micro.drunk-drift:
+    how: 先把鼓拆成底鼓、军鼓、踩镲，军鼓提前、踩镲拖后，各挪十来毫秒。
+    stems: [drums]
+    post: [{atom: PRE.split.drum-parts}, {atom: DRM.time.groove}]
+  R.micro.flam-width:
+    how: 军鼓复制一份、提前十到六十毫秒、降几分贝。
+    stems: [drums]
+    post: [{atom: DRM.fx.flam}]
+
+  # ---------------------------------------------------------------- 2026-12-22 补：人声效果、叠唱、空间、介质
+  V.fx.quarter-note-echo:
+    how: 人声送四分音符延迟的返回，低频和高频切掉，唱的时候退下去。
+    stems: [lead_vocals]
+    sends: [{to: echo, level_db: -16, from: [lead_vocals]}]
+  V.fx.dotted-eighth-echo:
+    how: 人声送附点八分延迟的返回。
+    stems: [lead_vocals]
+    sends: [{to: echo, level_db: -16, from: [lead_vocals]}]   # 返回里 SPC.echo.sync 的预设换成 dotted
+  V.fx.ducked-delay:
+    how: 延迟照送，返回轨再用人声当键控压下去，唱完一句尾巴才冒出来。
+    stems: [lead_vocals]
+    sends: [{to: echo, level_db: -13, from: [lead_vocals]}]   # 返回里带 SPC.return.duck
+  V.fx.ping-pong-adlibs:
+    how: 只对插词那几句送左右弹跳的延迟，主唱不送。
+    stems: [backing_vocals]
+    sends: [{to: echo, level_db: -12, from: [backing_vocals]}]   # 返回里 SPC.echo.sync 的预设换成 pingpong
+  V.fx.micro-pitch-wide:
+    how: 做一层很轻的失谐叠声，低于 250 Hz 不参与，做完听单声道。
+    stems: [lead_vocals]
+    post: [{atom: VOC.double.adt, preset: wide}]
+  V.fx.adt-double:
+    how: 做一层漂移式叠声，比主唱低十几分贝。
+    stems: [lead_vocals]
+    post: [{atom: VOC.double.adt, params: {mode: drift}}]
+  V.fx.parallel-crush:
+    how: 人声复制一路重压，压到几乎不动，再混回去一点。
+    stems: [lead_vocals]
+    post: [{atom: VOC.comp.parallel}]
+  V.fx.tape-saturated:
+    how: 人声轻磁带饱和，湿度四分之一左右。
+    stems: [lead_vocals]
+    post: [{atom: VOC.sat.tape}]
+  V.fx.overdriven-edge:
+    how: 用非对称的管式饱和，湿度三成，听得出毛边就停。
+    stems: [lead_vocals]
+    post: [{atom: VOC.fx.distort, preset: edge, params: {mix: 0.3}}]
+  V.fx.gated-reverb-vocal:
+    how: 人声送大厅混响，返回轨加门，尾巴两三百毫秒内切断。
+    stems: [lead_vocals]
+    sends: [{to: gated, level_db: -13, from: [lead_vocals]}]
+  V.fx.hall-ballad:
+    how: 人声送长一点的大厅，预延迟留够，返回轨切掉低频和最高频。
+    stems: [lead_vocals]
+    sends: [{to: hall, level_db: -13, from: [lead_vocals]}]
+  V.fx.short-room-intimate:
+    how: 人声只送一个很短的房间，听得到地方、听不到尾巴。
+    stems: [lead_vocals]
+    sends: [{to: short-room, level_db: -16, from: [lead_vocals]}]
+  V.fx.chorus-ensemble:
+    how: 人声加一层很轻的失谐叠声，或者只在副歌把和声推宽；主唱本身留在中间。
+    stems: [lead_vocals, backing_vocals]
+    post: [{atom: VOC.double.adt, preset: thick}, {atom: VOC.stereo.backing-wide, roles: [backing_vocals]}]
+  V.fx.tape-echo-wobble:
+    how: 人声送磁带回声，回声里带一点走带抖动和饱和。
+    stems: [lead_vocals]
+    sends: [{to: dub, level_db: -16, from: [lead_vocals]}]
+  V.fx.airy-top:
+    how: 先用谐波补亮再抬高架，抬完再去一次齿音。
+    stems: [lead_vocals]
+    post: [{atom: VOC.exciter.air}, {atom: VOC.eq.air}, {atom: VOC.deess.after-tone}]
+  V.fx.octave-down-shadow:
+    how: 主唱复制一份移低，单独一条轨放到很低的电平；一次最多移七个半音，要整八度用 sp.py stretch。
+    stems: [lead_vocals]
+    post: [{atom: VOC.fx.pitch, params: {semitones: -7}}]
+  V.stack.wide-doubles:
+    how: 主唱做两层失谐叠声，一左一右，比主唱低十几分贝；是真人叠录的替代品，不如重唱自然。
+    stems: [lead_vocals]
+    post: [{atom: VOC.double.adt, preset: wide}]
+  V.stack.triple-tracked:
+    how: 主唱留中间，再做左右两层漂移叠声。
+    stems: [lead_vocals]
+    post: [{atom: VOC.double.adt, preset: thick}]
+  P.space.highpassed-reverb-return:
+    how: 混响返回轨切掉 300 Hz 以下。
+    stems: [lead_vocals]
+    sends: [{to: plate, level_db: -14, from: [lead_vocals]}]   # 返回自带 SPC.return.eq，低切要更高就用 narrow 预设
+  P.space.dark-reverb-return:
+    how: 混响返回轨收成中频一段，两头都切。
+    stems: [lead_vocals]
+    sends: [{to: plate, level_db: -13, from: [lead_vocals]}]   # 返回里 SPC.return.eq 换 narrow 预设
+  P.space.instrumental-ducks-vocal:
+    how: 人声出来时伴奏只在 2–5 kHz 让一让，整体音量不动。
+    stems: [keys, guitar, synth, strings]
+    post: [{atom: BUS.music.duck-presence}]
+  P.dyn.vocal-keyed-ducking:
+    how: 用人声当键控，压伴奏的临场频段。
+    stems: [keys, guitar, synth, strings]
+    post: [{atom: BUS.music.duck-presence}]
+  P.dyn.ducked-reverb:
+    how: 用干的人声当键控压混响返回，唱的时候清楚，句尾才有尾巴。
+    stems: [lead_vocals]
+    sends: [{to: plate, level_db: -12, from: [lead_vocals]}]   # 返回里带 SPC.return.duck
+  P.dyn.staged-drive:
+    how: 分轨和总线各饱和一点点，不在一处推满。
+    stems: [lead_vocals, drums, mixbus]
+    post: [{atom: VOC.sat.tape}, {atom: DRM.sat.tape}, {atom: MIX.sat.tape}]
+  P.stereo.haas-widening:
+    how: 吉他做短延迟展宽，做完一定听单声道。
+    stems: [guitar]
+    post: [{atom: MUS.width.haas-guitar}]
+  P.stereo.chorus-diffusion:
+    how: 铺底和键盘加合唱效果把边缘化开，主唱和低音不加。
+    stems: [synth, keys]
+    post: [{atom: MUS.mod.chorus}]
+  P.stereo.auto-pan-spot:
+    how: 只在那一两小节让一件乐器左右走，低频件不动。
+    stems: [synth]
+    post: [{atom: MUS.mod.auto-pan}]
+  P.depth.delay-instead-of-reverb:
+    how: 主唱不送混响，改送同步延迟。
+    stems: [lead_vocals]
+    sends: [{to: echo, level_db: -15, from: [lead_vocals]}]
+  P.depth.two-reverb:
+    how: 乐队共用一只短房间，人声单独送板式。
+    stems: [lead_vocals, drums, guitar, keys]
+    sends: [{to: short-room, level_db: -18, from: [drums, guitar, keys]}, {to: plate, level_db: -14, from: [lead_vocals]}]
+  P.depth.detuned-back-pads:
+    how: 铺底加合唱效果，再收一点高频，让它退到后面。
+    stems: [synth]
+    post: [{atom: MUS.mod.chorus}, {atom: MUS.eq.tilt-warm}]
+  P.medium.low-sample-rate:
+    how: 只在一层或一段上降位深降采样，主版本的文件格式不动。
+    stems: [synth, keys]
+    post: [{atom: MUS.fx.bitcrush}]
+  P.medium.vhs-tape:
+    how: 铺底和键盘加慢的走带抖动，再把高频收掉；不加底噪。
+    stems: [synth, keys]
+    post: [{atom: MUS.fx.tape-wow}, {atom: MUS.fx.lofi-lpf}]
+  P.medium.small-radio-speaker:
+    how: 那一段的伴奏限到电话频段，再加一点失真。
+    stems: [keys, guitar, synth]
+    post: [{atom: MUS.fx.band-limit}, {atom: MUS.fx.drive}]
+  T.synth.gated-pad:
+    how: 铺底用节奏门切成十六分。
+    stems: [synth]
+    post: [{atom: MUS.fx.trem-gate}]
+  T.proc.bitcrushed-lead:
+    how: 只处理主奏那一条轨。
+    stems: [synth]
+    post: [{atom: MUS.fx.bitcrush}]
+  T.proc.clicky-kick:
+    how: 底鼓起音那一段提一点；分轨里没有起音时叠一层很短的敲击。
+    stems: [drums]
+    post: [{atom: DRM.eq.attack}, {atom: UPG.kick.click-top}]
+  X.register.low-mid-clear:
+    how: 键盘和吉他先高通，再减 250 Hz 附近，把低中频让给人声和贝斯。
+    stems: [keys, guitar]
+    post: [{atom: MUS.hpf.clear}, {atom: MUS.eq.mud}]
+  X.role.single-foreground:
+    how: 人声在的时候主奏退两三个分贝，人声停了再回来。
+    stems: [keys, guitar, synth, strings]
+    post: [{atom: BUS.music.duck-presence}]
+
+why_none:
+  V.fx.vocoder-pad-under: 声码器要载波和滤波器组，现在没有适配器；用 Suno 重出。
+  V.fx.harmonizer-stack: 固定三度五度的和声要按调逐音移调，一次整条平移会唱错音；优先用 Suno 自己出的和声轨。
+  V.stack.third-above-chorus: 三度和声要按调逐音移（大三度、小三度交替），整条平移会出错音；优先用 Suno 的和声轨，没有就换 take。
+  V.stack.third-below: 同上，三度要按调逐音移；优先用 Suno 的和声轨。
+  V.stack.sixth-below: 六度要按调逐音移；优先用 Suno 的和声轨。
+  V.stack.chant-layer: 群口喊的层要另有素材；本地只能把已有的那层压成一条总线。
+  P.edit.tape-stop: 要在一两拍里把速度连续降到零，渲染器和 sp.py stretch 都只做固定倍速；在 REAPER 里对结尾那一下做播放速率包络。
+  P.edit.one-take: 一遍过是演奏本身的样子，剪辑做不出来；换 take。
+  P.space.live-bleed: 同屋串音要多支话筒的录音，分轨上补串音只会让混音更糊。
+  P.space.room-tone: 要加房间底噪，铁律 8 不加噪声；换 take。
+  P.texture.tape-hiss: 要加底噪，铁律 8 不加噪声；要年代感改用限带和走带抖动（P.texture.tape-wobble、P.texture.lofi-warm）。
+  P.texture.vinyl-crackle: 要加噼啪声，铁律 8 不加噪声；改用降位深加压暗（P.texture.dusty-samples）。
+  P.texture.granular-smear: 颗粒合成要很短的切片，和铁律 8 的 1 秒下限冲突，也没有适配器。
+  P.texture.performance-noise: 指擦弦、换气这些演奏声，源里没有就没有；有的话别去修掉它（跳过 VOC.breath.tame、REP.click.isolated）。
+  P.texture.organic: 说的是全用真乐器，是编曲的事；换 take。
+  P.texture.sample-based: 采样拼贴是编曲做法，靠后期只能做出一部分（见 T.proc.chopped-sample）。
+  T.proc.granular-texture: 颗粒合成要很短的切片，和铁律 8 的 1 秒下限冲突，也没有适配器。
+  T.proc.field-recording: 要另找环境录音，本地没有授权清楚的素材。
+  V.fx.vocoder: 需要载波和分析滤波器组，现在没有适配器；用 Suno 重出。
+  V.fx.untreated: 不处理就是不处理：这条轨跳过整条链，只做电平。
+  V.stack.gang-vocals: 群喊要很多个不同的人，同一条声音复制出来还是一个人；换 take 或另录。
+  V.stack.massed-choir: 大合唱要很多个不同的人，叠一条主唱做不出来；换 take。
+  V.stack.children-choir: 换不了年龄；换 take。
+  X.density.a-cappella: 没有伴奏的那一段直接把伴奏静音就行，用分轨导出的清唱，不用后期原子。
+  X.density.two-layer: 层数靠静音其余分轨来减，属于编排，不是处理。
+  R.bass.psy-rolling: 律动本地补不了，只能换 take，或转 MIDI 重写贝斯（UPG.midi.transcribe）。
+  R.tempo.rit-a-tempo: 渐慢要连续改速度，sp.py stretch 只有固定倍速；在 REAPER 里按小节做速率包络。
+  F.transition.beat-switch: 换律动是编曲的事；按提示词规范分段生成再拼接。
+  E.contrast.peak-by-register: 高潮靠主唱唱到高音，后期抬不出音区；换 take。

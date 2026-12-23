@@ -1,0 +1,3438 @@
+# R 节奏与律动（原子化升级 P1a，第 2 组，2026-11-21）。只迁 skill 里已有的内容，未在本账号用 v6 逐条验证。
+# 速度：不做一速度一条，按速度带归并，子流派速度写进 seen_in 和 notes。
+# 分工：有名字的打击乐器（congas、tabla、taiko……）放 T.inst；R.perc 只放“谁来给脉冲、打什么型”的编排决定。
+# P1b 第 3 组（2026-11-21）按乐理补写节奏原子（source 以“乐理：”开头，evidence 一律未验证）；params 里的 grid 是鼓 MIDI 用的网格：x 击、X 重音、g 很轻的鬼音、o 开镲、. 空；“|”隔开小节，只写一小节的行每小节重复；unit 是一格的时值，meter 缺省 4/4。
+# 鼓型条目 source 里的代号（没有 S1–S3：以前引用过三份许可不清楚的鼓型资料，网格已经全部换成自己写的，条目里写着“网格为本项目自写”）：
+#   S4 = valongo-audio/trado-casal 的 styles（CC BY 4.0）；S5 = Native Instruments 博客；S6 = Attack Magazine “Beat Dissected”；S7 = 维基百科（CC BY-SA 4.0，只取事实）；S8 = Suno 官网的流派页（只取事实，说法转述）；S10 = Friberg & Sundström 2002；S11 = maqamworld。许可汇总见仓库根目录 NOTICE.md。
+# ── R.tempo 速度带 ──
+- id: R.accent.ghost-notes
+  name: 军鼓鬼音
+  what: 主拍之间很轻的军鼓装饰音，让律动发“活”
+  sounds_like: 细碎、有弹性
+  params: {level: 鬼音比主击低 6–12 分贝}
+  seen_in: {funk: 0.9, soul: 0.7, rnb-soul: 0.7, jazz: 0.7, boom-bap: 0.4, jazz-rnb-memphis-melodic-rap: 0.4}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [ghost-note snare, ghost-note snares in the verses], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/descriptors-extra.md 第 2 节 ghost notes；style-vocab/rnb-soul.md L40；creative/baselines.yaml jazz-rnb-memphis-melodic-rap；r15 调研 S63
+  status: assumption
+- id: R.accent.offbeat-skank
+  name: 反拍短和弦
+  what: 每个反拍（“&”）上一下短促的吉他或风琴和弦
+  sounds_like: 一跳一跳、轻快、阳光
+  params: {grid: .x.x.x.x, unit: 8th, bars: 1}
+  seen_in: {reggae: 0.9, ska: 0.9, rocksteady: 0.9, dub: 0.7}
+  claims: {pulse_grid: straight-8, mid_vocal: gaps-only}
+  suno: {text: [offbeat guitar skanks, a choppy upstroke guitar on every offbeat, an offbeat muted guitar chop, organ skank], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/descriptors-extra.md 第 2 节 offbeat skank；creative/genre-pool.yaml ska、rocksteady
+  status: assumption
+- id: R.accent.backbeat-chop
+  name: 闷音和弦当军鼓
+  what: 在 2、4 拍（或二拍子的反拍）上扫一下闷掉的短和弦，代替军鼓的位置
+  sounds_like: 干脆、打击感、往前带
+  params: {grid: ..x...x., unit: 8th, bars: 1}
+  seen_in: {bluegrass: 0.9, country: 0.7, kpop-jpop: 0.4}
+  claims: {pulse_grid: straight-8, mid_vocal: gaps-only}
+  suno: {text: [mandolin chop on the offbeats, clean guitar chops, muted guitar chops], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/country.md L31；style-vocab/kpop-jpop.md L32；creative/baselines.yaml jazz-rnb-memphis-melodic-rap（muted guitar chops）
+  status: assumption
+  notes: 传统 bluegrass 不用鼓，靠 mandolin chop 给反拍；源文件的 no drums 改成正面写法，鼓放进 Exclude
+- id: R.accent.la-pompe
+  name: “打泵”节奏吉他（低音与闷和弦交替）
+  what: 节奏吉他 1、3 拍轻弹低音、2、4 拍狠扫闷和弦，整首代替鼓给脉冲
+  sounds_like: 欢快、火车头、咖啡馆
+  params: {grid: x.X.x.X., unit: 8th, bars: 1, legend: x 第 1、3 拍轻弹低音 X 第 2、4 拍重扫闷和弦}
+  seen_in: {jazz: 0.7}
+  claims: {pulse_grid: swung-8, mid_vocal: gaps-only}
+  suno: {text: [la pompe rhythm guitar, la pompe rhythm guitar carrying the beat], control: request, evidence: 社区无试听, exclude_hint: drums（源文件写 no drums，改成正面写法）}
+  tension: 1
+  source: style-vocab/jazz.md L34、L97；AW jazz-blues.md（社区说法）
+  status: assumption
+  notes: gypsy jazz 200 BPM（site U）
+- id: R.accent.funk-scratch
+  name: 十六分闷音扫弦
+  what: 吉他闷音扫十六分，只露出几下切分重音
+  sounds_like: 抖动、俏皮、舞池
+  seen_in: {funk: 0.9, disco: 0.7, rnb-soul: 0.7, city-pop: 0.7, kpop-jpop: 0.7}
+  claims: {pulse_grid: straight-16, mid_vocal: gaps-only}
+  suno: {text: [funky rhythm guitar, clean funk guitar scratches], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/rnb-soul.md L36（guitar scratches）；style-vocab/kpop-jpop.md L39、L42
+  status: assumption
+- id: R.accent.gallop
+  name: 马蹄节奏
+  what: 一个八分加两个十六分（嗒—嗒嗒）反复，吉他闷音和双踩一起走
+  sounds_like: 奔马、冲锋
+  params: {grid: x.xxx.xxx.xxx.xx, unit: 16th, bars: 1}
+  seen_in: {metal: 0.9, rock: 0.4, throat-singing: 0.4}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [T.artic.palm-mute, R.kit.double-kick]
+  suno: {text: [galloping palm-muted riffs], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/metal.md L32；style-vocab/rock.md L48
+  status: assumption
+- id: R.accent.breakdown-chug
+  name: 半速闷音重击
+  what: 降到半速，吉他空弦闷音和底鼓同节奏打切分重击
+  sounds_like: 砸地、压迫、全场点头
+  seen_in: {metalcore: 0.9, metal: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [60, 90], low_end: shares}
+  suno: {text: [a half-time breakdown with open-string chugs], tag: '[Breakdown]', control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/metal.md L34、L98、L101
+  status: assumption
+  notes: metalcore 的 breakdown 60–90 BPM
+- id: R.accent.downbeat-slams
+  name: 每个重拍砸下去
+  what: 全队在每个正拍上加重齐击，中间几乎不加花
+  sounds_like: 愤怒、硬、直来直去
+  seen_in: {rock: 0.4, metal: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [hard accents slamming every downbeat], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 第 1 节“愤怒”路线二
+  status: assumption
+- id: R.accent.son-clave
+  name: 3-2 克拉维
+  what: 两小节的 3-2（或 2-3）节奏骨架，乐句和其他乐器的律动都按它对齐
+  sounds_like: 拉丁、骨架清楚、身体跟着扭
+  params: {grid: x..x..x...x.x..., unit: 8th, bars: 2, orientation: 3-2（2-3 见 R.accent.son-clave-2-3）}
+  seen_in: {salsa: 0.9, son-cubano: 0.9, latin-afrobeats: 0.7, jazz: 0.4, reggaeton: 0.4}
+  claims: {pulse_grid: straight-8}
+  pairs_well: [R.accent.montuno-guajeo, R.bass.tumbao]
+  suno: {text: [a 3-2 son clave, clave-aware phrasing, a 3-2 clave implied in ghost notes], control: request, evidence: 社区无试听}
+  tension: 0
+  notes: 加纳 kpanlogo、fufume 的铃型和它是同一个型（en.wikipedia Bell pattern）
+  source: style-vocab/latin-afrobeats.md L34；style-vocab/jazz.md L33；creative/descriptors-extra.md 第 2 节 clave-aware；creative/genre-pool.yaml son-cubano；AW afrobeats.md（社区说法）
+  status: assumption
+- id: R.accent.montuno-guajeo
+  name: 钢琴蒙图诺 / tres 固定型
+  what: 钢琴或 tres 吉他两小节的切分固定音型，八分错落，和克拉维对齐
+  sounds_like: 闪烁、推动、不停转圈
+  seen_in: {salsa: 0.9, son-cubano: 0.9, latin-afrobeats: 0.7, jazz: 0.4}
+  claims: {pulse_grid: straight-8, register: mid, mid_vocal: occupies}
+  pairs_well: [R.accent.son-clave, R.bass.tumbao, T.inst.cuban-tres]
+  suno: {text: [a syncopated piano montuno, a clave-aware piano montuno, a bright Cuban tres guitar guajeo riff], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/latin-afrobeats.md L40；style-vocab/jazz.md L33；creative/descriptors-extra.md 第 2 节 clave-aware；creative/genre-pool.yaml son-cubano modifier_example
+  status: assumption
+- id: R.accent.batida
+  name: 拇指低音加切分和弦的尼龙吉他型
+  what: 尼龙吉他拇指走低音、其余手指切分拨和弦，两小节循环
+  sounds_like: 轻、海风、低声说话
+  seen_in: {bossa-nova: 0.9, latin-afrobeats: 0.9, mpb: 0.7, samba: 0.4, tropicalia: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [80, 128], mid_vocal: yields}
+  pairs_well: [T.inst.nylon-guitar]
+  suno: {text: [nylon-string guitar comping with a syncopated batida, nylon guitar with syncopated fingerpicking, a syncopated bossa batida pattern], control: request, evidence: 官方}
+  tension: 0
+  source: style-vocab/latin-afrobeats.md L23、L30、L100、L126
+  status: assumption
+  notes: 官方 bossa nova 页给的例子是 92 BPM、尼龙弦吉他伴奏（意思转述）；bossa nova 要写人声方向，否则人声随机
+- id: R.accent.habanera
+  name: 附点拖步切分
+  what: 一小节“附点八分 + 十六分 + 两个八分”的拖步切分
+  sounds_like: 慵懒、诱惑、拖着脚步
+  params: {grid: x..xx.x., unit: 16th, meter: 2/4, bars: 1}
+  seen_in: {tango: 0.9, tango-nuevo: 0.7}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a habanera rhythm], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml tango groove（habanera 的附点和 syncopa 切分）
+  status: assumption
+- id: R.accent.tango-marcato
+  name: 四拍都重的断奏
+  what: 每拍都短、重、硬的 marcato 踏点，在沉郁的慢和突然爆发之间来回
+  sounds_like: 决绝、紧张、舞步顿挫
+  params: {grid: x.x.x.x., unit: 8th, bars: 1}
+  seen_in: {tango: 0.9, tango-nuevo: 0.7}
+  claims: {pulse_grid: straight-8}
+  pairs_well: [T.inst.bandoneon]
+  suno: {text: [sharp marcato accents on all four beats, a bandoneon pulsing in sharp marcato], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml tango groove、modifier_example
+  status: assumption
+- id: R.accent.snare-roll-build
+  name: 军鼓越打越密推向下一段
+  what: 军鼓从四分到八分、十六分越打越密，常配噪声上扬，推向 drop 或副歌
+  sounds_like: 憋气、倒数、要爆了
+  params: {pattern: 四分两小节、八分两小节、十六分、三十二分；每击力度递增, length: 常见 4 或 8 小节，末尾留一小节空, variants: 换成拍手、通鼓、底鼓；下面叠一层更轻的十六分军鼓}
+  seen_in: {electronic: 0.9, trance: 0.9, house: 0.7, dance-pop-house: 0.9, pop-rap-edm-switch: 0.4, kr-rap-jersey-club-dj-remix: 0.9, trot-edm-oneshot: 0.7, k-pop: 0.6}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [T.sfx.white-noise-riser]
+  suno: {text: [long builds with a snare roll into each drop, a snare roll building into the chorus, a snare roll and riser into the chorus], tag: '[Build - snare roll]', control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/electronic.md L32；genre-templates/dance-pop-house.yaml style_box；creative/baselines.yaml 规则；AW k-pop.md；r15 调研 S01、S02、S08、S09、S46（MusicRadar、iZotope、Soundfly、Native Instruments）
+  status: assumption
+  notes: Build、Drop 标签出了电子语境容易被忽略（structure-tags.md）
+- id: R.accent.fill-every-four
+  name: 过门每 4 小节一次
+  what: 鼓过门死板地落在每 4 小节的末尾
+  sounds_like: 可预测、像节拍器在提醒
+  seen_in: {pop: 0.9, rock: 0.7}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: R3
+  source: ai-defaults.md R3
+  status: assumption
+  notes: 这是模型默认。拉开手段：段落标签写鼓的进出，不写 fill
+- id: R.accent.son-clave-2-3
+  name: 2-3 克拉维（从“二”边起）
+  what: 和 3-2 son 克拉维是同一个两小节骨架，只是从“二”的一边开始：第一小节只打第 2、3 拍，第二小节打第 1 拍、2 拍后半、第 4 拍。乐句和旋律重音从第一小节起就跟着“二”边走。
+  sounds_like: 先轻轻迈两步，再一连三步落下，先悬后落
+  params: {grid: ..x.x...x..x..x., unit: 8th, bars: 2}
+  seen_in: {salsa: 0.9, son-cubano: 0.7, latin-afrobeats: 0.5, jazz: 0.4}
+  claims: {pulse_grid: straight-8}
+  pairs_well: [R.accent.montuno-guajeo, R.bass.tumbao, R.perc.conga-marcha]
+  suno: {text: [a 2-3 son clave, clave-driven phrasing that starts on the two side], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：son 克拉维的方向（拉丁打击乐通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 和 R.accent.son-clave（3-2）同型、方向相反；同一段里两种方向不能叠用，方向由旋律的重音位置决定
+- id: R.accent.rumba-clave
+  name: rumba 克拉维（3 边的第三下晚一个八分）
+  what: 两小节骨架。3 边打第 1 拍、2 拍后半、4 拍后半（比 son 克拉维的第三下晚一个八分），2 边打第 2、3 拍。第三下落在小节最后一个弱位，把重心往下一小节推。
+  sounds_like: 比 son 克拉维更紧、更扭，像差半步才踩到地
+  params: {grid: x..x...x..x.x..., unit: 8th, bars: 2}
+  seen_in: {salsa: 0.7, son-cubano: 0.5, latin-afrobeats: 0.5, jazz: 0.4}
+  claims: {pulse_grid: straight-8}
+  pairs_well: [R.perc.conga-marcha, R.bass.tumbao]
+  suno: {text: [a 3-2 rumba clave on wooden sticks, an Afro-Cuban rumba clave pattern], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：rumba 克拉维（拉丁打击乐通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 也可以 2-3 方向；和 son 克拉维只差一下的位置，同一段只用一种
+- id: R.accent.bossa-clave
+  name: bossa 鼓边克拉维 + 附点低音鼓
+  what: 鼓边（cross-stick）打两小节型：前一小节第 1 拍、2 拍后半、第 4 拍，后一小节第 2 拍、3 拍后半，也就是 3-2 son 克拉维的最后一下晚一个八分。底鼓配“附点四分 + 八分”的低音型（第 1 拍、2 拍后半、第 3 拍、4 拍后半），踩镲或沙锤铺八分。
+  sounds_like: 轻、滑、低声说话，什么都不说满
+  params: {grid_rim: x..x..x...x..x.., grid_kick: x..xx..xx..xx..x, unit: 8th, bars: 2}
+  seen_in: {bossa-nova: 0.9, mpb: 0.7, lounge: 0.5, jazz: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [100, 150]}
+  pairs_well: [R.accent.batida, T.inst.nylon-guitar, T.artic.brushed-drums]
+  suno: {text: [a bossa nova cross-stick clave, soft bossa rim clicks over a gentle bass drum], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：bossa nova 克拉维与低音鼓型（巴西打击乐通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 吉他的 batida 是另一条原子（R.accent.batida），两者可只用一个；低音鼓型和鼓组桑巴（R.kit.samba-drumset）的附点型同形，这里以八分为一格，桑巴以十六分为一格
+- id: R.accent.cinquillo
+  name: cinquillo（五下：长短长短长）
+  what: 一个 2/4 小节（八个十六分）里打五下，按 2+1+2+1+2 分布：长、短、长、短、长。比 tresillo（3+3+2）多两下，往前推得更密。
+  sounds_like: 一颠一颠、裙摆转起来的加勒比舞厅
+  params: {grid: x.xx.xx., unit: 16th, meter: 2/4, bars: 1}
+  seen_in: {zouk: 0.7, son-cubano: 0.7, salsa: 0.4, latin-afrobeats: 0.4}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [R.kit.tresillo, T.inst.guira, T.inst.cowbell]
+  suno: {text: [a cinquillo rhythm on bell and congas, a syncopated five-stroke Caribbean rhythm], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：cinquillo（拉丁打击乐通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 古巴 danzón 与法属加勒比 biguine、kompa、zouk 的骨架之一；常和一个只打正拍的小节组成两小节型
+- id: R.accent.charleston
+  name: Charleston 节奏（第 1 拍 + 2 拍后半）
+  what: 每小节只两下：第 1 拍、2 拍后半（附点四分 + 八分），后半小节空着。常由钢琴或整个乐队做伴奏刺点，在摇摆里把和弦提前打在弱位。
+  sounds_like: 跳一下、停一下，老式舞厅
+  params: {grid: x..x...., unit: 8th, bars: 1}
+  seen_in: {jazz: 0.7, big-band: 0.7, ragtime: 0.4, gypsy-jazz: 0.4, musical-theatre: 0.4}
+  claims: {pulse_grid: swung-8}
+  pairs_well: [R.micro.swing-eighths, R.bass.walking, T.artic.jazz-piano-comping]
+  suno: {text: [Charleston-rhythm piano comping, short swung piano stabs on one and the and of two], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：Charleston 节奏（爵士伴奏通识）
+  status: assumption
+  notes: 它的两下正好是 tresillo 的前两下
+- id: R.accent.calypso-strum
+  name: calypso 扫弦（下、下上、上下上）
+  what: 一小节八个八分里扫六下：第 1 拍下扫，第 2 拍下扫、2 拍后半上扫，第 3 拍空，3 拍后半上扫，第 4 拍下扫、4 拍后半上扫。第 3 拍那个空把重心推到后半拍上。
+  sounds_like: 海岛、轻快、阳光下的尤克里里
+  params: {grid: x.xx.xxx, strokes: D . D U . U D U, unit: 8th, bars: 1}
+  seen_in: {soca: 0.7, folk-acoustic: 0.5, children: 0.4, pop: 0.4}
+  claims: {pulse_grid: straight-8, register: mid}
+  pairs_well: [T.inst.ukulele, T.inst.steel-pan, T.inst.acoustic-guitar]
+  suno: {text: [a bright calypso strum on acoustic guitar, island-style ukulele strumming], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：calypso 扫弦型（吉他伴奏通识）
+  status: assumption
+  notes: 需要新语境 id calypso（现在只能借 soca）
+- id: R.accent.three-sixteenth-cycle
+  name: 每三个十六分一个重音（3+3+3+3+4）
+  what: 一小节十六个十六分，重音每三个一下（3+3+3+3），最后补 4 回到小节线；重音和四拍底鼓错开，形成“三对四”的切分，又每小节准时对齐。
+  sounds_like: 一圈圈往前绕，和底鼓擦肩而过
+  params: {grid: x..x..x..x..x..., unit: 16th, bars: 1}
+  seen_in: {house: 0.7, techno: 0.7, electronic: 0.7, funk: 0.5, future-bass: 0.4}
+  claims: {pulse_grid: straight-16, overlay: true}
+  pairs_well: [R.kit.four-on-the-floor]
+  suno: {text: [syncopated synth stabs grouped in threes against a straight kick, a dotted-eighth accent pattern over four-on-the-floor], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：重音移位与 3+3+2 一类不等分组（节奏理论通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 和 R.poly.odd-group-riff 的区别：那条跨小节、几小节后才对齐；这条每小节收回。和附点八分回声吉他（T.proc.dotted-eighth-delay-guitar）听感接近；等于欧几里得节奏 E(5,16)，间隔 3-3-3-3-4（Toussaint 2005）
+- id: R.accent.on-the-one
+  name: 砸在“一”上（全队重拍一）
+  what: 每小节第一拍全队一起重落（贝斯、底鼓、铜管或吉他刺点），其余位置用十六分切分避开正拍；律动的“家”就是那个一。
+  sounds_like: 咚！然后一路扭回来，再咚！
+  params: {grid_accent: X..............., unit: 16th, bars: 1, rule: 第一格全队重击，其余避开正拍}
+  seen_in: {funk: 0.9, soul: 0.4, g-funk: 0.4}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [R.bass.funk-syncopated, R.accent.funk-scratch, X.answer.downbeat-impacts]
+  suno: {text: [heavy funk accents on the one, the whole band hitting hard on the downbeat], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：重拍“一”的放克律动观念（放克律动通识）
+  status: assumption
+  notes: 和 R.accent.downbeat-slams（每个重拍都砸）不同：这条只砸每小节第一拍，其余刻意避开
+- id: R.bass.walking
+  name: 行进贝斯
+  what: 每拍一个音，级进或跳进连接和弦，一直往前走
+  sounds_like: 散步、优雅、托着全队
+  seen_in: {jazz: 0.9, big-band: 0.7, ska: 0.7, rocksteady: 0.4, country: 0.4, gospel-worship: 0.4, sophisti-pop: 0.4}
+  claims: {pulse_grid: any, low_end: owner, register: low}
+  pairs_well: [R.micro.swing-eighths, T.inst.upright-bass]
+  suno: {text: [a walking upright bass, a walking bass line, 'a walking upright bass carries the groove, drums keep a light pulse'], control: strong, evidence: 官方}
+  tension: 0
+  legacy: K06
+  source: 设计稿 3.4 R.bass.walking；style-vocab/jazz.md L26、L40；style-vocab/country.md L34；style-vocab/gospel-worship.md L31；creative/genre-pool.yaml ska、rocksteady、sophisti-pop；creative/strategy-deck.md K06
+  status: assumption
+  notes: 官方 swing 页提到 walking bass
+- id: R.bass.two-beat
+  name: 根音五音二拍低音（嘭—嚓）
+  what: 低音在 1、3 拍走根音和五音，2、4 拍留给和弦，形成“嘭—嚓”的踏步
+  sounds_like: 乡土、喜庆、一蹦一跳
+  params: {grid: x...x..., unit: 8th, bars: 1, grid_note: 第 1 拍根音、第 3 拍五音}
+  seen_in: {country: 0.9, bluegrass: 0.7, k-trot: 0.9, trot-edm-oneshot: 0.4, trot-dj-multigenre-remix: 0.7, zydeco: 0.7, ragtime: 0.7}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  suno: {text: [walking two-beat bass, a bouncing two-step rhythm], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/country.md L37；creative/descriptors-extra.md 第 2 节 two-step；creative/genre-pool.yaml zydeco；creative/baselines.yaml trot-dj-multigenre-remix、trot-edm-oneshot（ppongjjak）
+  status: assumption
+  notes: trot 的 ppongjjak 就是这种二拍子；和 UK garage 的 2-step 碎拍不是一回事
+- id: R.bass.tumbao
+  name: 图姆包切分低音
+  what: 贝斯的切分固定型：跳过正拍一，提前落在“二的后半拍”和第四拍，跨小节连起来
+  sounds_like: 悬着、推着、让舞步往前
+  params: {grid: '...x..x.', unit: 8th, bars: 1, grid_note: 第 4 拍那下常连到下一小节，正拍一不弹}
+  seen_in: {salsa: 0.9, son-cubano: 0.9, latin-afrobeats: 0.7, jazz: 0.4}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  suno: {text: [a syncopated tumbao bass line], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/descriptors-extra.md 第 2 节 tumbao；creative/genre-pool.yaml son-cubano groove（贝斯提前落音、跨过下一小节的正拍一）
+  status: assumption
+- id: R.bass.offbeat-rolling
+  name: 反拍滚动低音
+  what: 贝斯落在每个反拍，填在四踩底鼓之间，一推一推往前滚；这条管贝斯的具体节奏型，贝斯和底鼓错开互答这层关系本身见 X.relation.bass-kick-answer
+  sounds_like: 流动、催着跳
+  params: {grid: .x.x.x.x, unit: 8th, bars: 1}
+  seen_in: {trance: 0.9, house: 0.9, deep-house: 0.7, electronic: 0.9, trot-edm-oneshot: 0.9, trot-dj-multigenre-remix: 0.7, dance-pop-house: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [118, 146], low_end: owner, register: low}
+  pairs_well: [R.kit.four-on-the-floor]
+  see_also: [X.relation.bass-kick-answer]
+  suno: {text: [rolling offbeat bass, a rolling bassline], control: strong, evidence: 官方}
+  tension: 0
+  source: style-vocab/electronic.md L35、L45；creative/fusion-and-signature.md 第 7 节；genre-templates/trot-edm-oneshot.yaml instruments；creative/baselines.yaml trot-dj-multigenre-remix
+  status: assumption
+  notes: 官方 trance 页提到四拍底鼓配反拍滚动贝斯（意思转述）；808 的替代表把它列为 EDM、舞曲的小偏离换法
+- id: R.bass.octave-disco
+  name: 八度跳的低音
+  what: 贝斯在低八度和高八度之间来回跳八分音符
+  sounds_like: 弹、亮、闪光球下面
+  params: {grid: lhlhlhlh, unit: 8th, bars: 1, legend: l 低八度 h 高八度}
+  seen_in: {disco: 0.9, space-disco: 0.7, k-trot: 0.4}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  suno: {text: [an octave disco bass], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/fusion-and-signature.md 第 7 节（EDM、舞曲行）
+  status: assumption
+- id: R.bass.sequenced-arp-bass
+  name: 排序器琶音低音
+  what: 排序器驱动的十六分（或八分）琶音低音，一刻不停
+  sounds_like: 机械、前进、霓虹夜路
+  seen_in: {synthwave: 0.9, space-disco: 0.9, electronic: 0.7}
+  claims: {pulse_grid: straight-16, low_end: owner, register: low}
+  suno: {text: [an arpeggiated sawtooth bassline, arpeggiated analog sequencer bass], control: strong, evidence: 官方}
+  tension: 0
+  source: style-vocab/electronic.md L45；creative/genre-pool.yaml space-disco
+  status: assumption
+  notes: 官方 synthwave 页提到锯齿波的琶音贝斯（意思转述）
+- id: R.bass.driving-eighths
+  name: 根音八分一直推
+  what: 贝斯在根音上平均打八分音符，不加花
+  sounds_like: 推进、紧、公路
+  params: {grid: xxxxxxxx, unit: 8th, bars: 1}
+  seen_in: {rock: 0.7, punk: 0.7, new-wave: 0.7, synthwave: 0.7, kpop-jpop: 0.4}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  suno: {text: [a driving eighth-note bass, pulsing synth bass, a pulsing bassline], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/rock.md L44（driving bass）；style-vocab/kpop-jpop.md L33；style-vocab/electronic.md L44
+  status: assumption
+- id: R.bass.funk-syncopated
+  name: 十六分切分低音
+  what: 十六分切分的低音，带休止和八度跳，和底鼓互相咬
+  sounds_like: 弹、扭、带劲
+  seen_in: {funk: 0.9, disco: 0.7, city-pop: 0.7, kpop-jpop: 0.4, pop-rap-edm-switch: 0.4, kr-rap-jersey-club-dj-remix: 0.7}
+  claims: {pulse_grid: straight-16, low_end: owner, register: low}
+  suno: {text: [funky syncopated bass, groovy bass, a warm melodic bassline], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/kpop-jpop.md L39、L42；creative/baselines.yaml pop-rap-edm-switch（funky bass）
+  status: assumption
+- id: R.bass.bouncy-staccato
+  name: 跳音低音
+  what: 短促、留空的低音，每个音之间有明显停顿
+  sounds_like: 蹦跳、卡通、俏皮
+  seen_in: {kids-jingle-ad: 0.7, kpop-jpop: 0.4, anime: 0.4, latin-afrobeats: 0.4}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  suno: {text: [bouncy synth bass, a bouncy bass], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/kpop-jpop.md L36；style-vocab/kids-jingle-ad.md L34、L36；style-vocab/latin-afrobeats.md L38
+  status: assumption
+- id: R.bass.tresillo-bass
+  name: tresillo 贝斯（附点四分、附点四分、四分）
+  what: 贝斯每小节落三下：第 1 拍、2 拍后半、第 4 拍（3+3+2 个八分）。常见是根音、根音或五音、再一个通往下一和弦的引导音。
+  sounds_like: 一摇一晃，总往下一小节靠
+  params: {grid: x..x..x., unit: 8th, bars: 1}
+  seen_in: {reggaeton: 0.7, dancehall: 0.7, latin-afrobeats: 0.7, son-cubano: 0.5, afrobeats: 0.5, rockabilly: 0.4, pop: 0.4}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  pairs_well: [R.kit.dembow, R.kit.tresillo, H.rhythm.tresillo-changes]
+  suno: {text: [a tresillo bass line, a 3-3-2 syncopated bass groove], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：tresillo 在低音声部的用法（拉丁节奏通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: R.kit.tresillo 管底鼓或整体重音，这条只管贝斯落点。habanera（R.accent.habanera）比它多一下落在第二拍正拍上
+- id: R.bass.afrobeat-ostinato
+  name: afrobeat 贝斯固定型（一两小节、带空拍、整段不变）
+  what: 贝斯弹一个一到两小节的切分短句，句中留空拍，整段甚至整首不变；闷音节奏吉他和底鼓都咬着它，变化只靠别的乐器进出。
+  sounds_like: 催眠、绕圈、越绕越深
+  params: {bars: [1, 2], rule: 句中至少留一处整拍空白，整段不变}
+  seen_in: {west-african: 0.5, funk: 0.5, afrobeats: 0.4}
+  claims: {pulse_grid: straight-16, low_end: owner, register: low}
+  pairs_well: [R.kit.afrobeat-hat-drive, H.static.one-chord, R.kit.locked-groove]
+  suno: {text: [a hypnotic repeating afrobeat bass riff, an ostinato bass line locked with the drums], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：固定低音（ostinato）在 afrobeat 里的用法（固定音型通识；民族音乐学通识）
+  status: assumption
+  notes: 网格因曲而异，没写；做实可用 sp.py midi 写一条两小节低音
+- id: R.bass.one-drop-hole
+  name: 第一拍留空的雷鬼贝斯
+  what: 贝斯句子避开小节第一拍，从第 1 拍后半或更晚进来，句中留大段空白；和 one drop 鼓一起把第一拍“空”出来。音多在低音区，圆、短句反复。
+  sounds_like: 低频像在呼吸，空的地方比弹的地方还重
+  params: {rule: 每小节第一拍那一格不弹, unit: 8th, bars: [1, 2]}
+  seen_in: {reggae: 0.9, dub: 0.9, rocksteady: 0.7}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  pairs_well: [R.kit.one-drop, R.kit.steppers]
+  suno: {text: [a deep round reggae bass line that leaves the downbeat empty, heavy dub bass with space on the one], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：雷鬼贝斯避开第一拍的写法（雷鬼贝斯与鼓组通识）
+  status: assumption
+  notes: 和 R.kit.one-drop 是同一个“空第一拍”分在鼓和贝斯上，可以只用一个
+- id: R.bass.displaced-eighth
+  name: 整句贝斯后移半拍
+  what: 把一条本来落在正拍上的贝斯句整体推迟一个八分，所有重音落到后半拍上，鼓不动；同样的音高，换了重心。
+  sounds_like: 一直在“错”的地方落脚，紧张又上头
+  params: {grid_a: x..x..x., grid_b: .x..x..x, unit: 8th, bars: 1, legend: grid_a 原句 grid_b 后移一个八分}
+  seen_in: {math-rock: 0.5, jazz-fusion: 0.5, funk: 0.4, prog-rock: 0.4}
+  claims: {pulse_grid: straight-8, low_end: owner, register: low}
+  pairs_well: [R.kit.backbeat-live]
+  suno: {text: [a displaced bass line landing on the offbeats against straight drums], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：节奏移位（displacement，节奏理论通识）
+  status: assumption
+  notes: 和 R.bass.offbeat-rolling 不同：那条每个反拍一下，是舞曲惯例；这条是一个有形状的句子整体错位
+- id: R.bass.pedal-pulse
+  name: 同一个低音音高上的十六分脉冲
+  what: 贝斯（或低音合成器、低音弦乐）在一个音高上不停打十六分或八分，上面的和弦照换；推进力来自脉冲本身，和声张力来自上方和弦与这个低音的摩擦。
+  sounds_like: 发动机、倒计时，越来越紧
+  params: {grid: xxxxxxxxxxxxxxxx, unit: 16th, bars: 1}
+  seen_in: {film-score: 0.9, classical-film-score: 0.9, synthwave: 0.7, post-rock: 0.5, trance: 0.5, rock: 0.4}
+  claims: {pulse_grid: straight-16, low_end: owner, register: low}
+  pairs_well: [H.pedal.tonic, H.pedal.dominant, T.synth.analog-synth-bass]
+  suno: {text: [a relentless pulsing sixteenth-note pedal bass, driving ostinato low strings on one note], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：持续音与固定音型（和声与配器通识）
+  status: assumption
+  notes: 和 R.bass.driving-eighths 的区别：那条跟着和弦根音走，这条音高不动
+- id: R.kit.four-on-the-floor
+  name: 四踩底鼓
+  what: 底鼓每拍一下，开镲或踩镲落在反拍，军鼓或拍手在 2、4 拍
+  sounds_like: 一直往前、身体自动跟着动
+  params: {grid_kick: x...x...x...x..., grid_hat: ..x...x...x...x., grid_clap: '....x.......x...', unit: 16th, bars: 1}
+  seen_in: {house: 0.9, techno: 0.9, electronic: 0.9, disco: 0.9, space-disco: 0.9, dance-pop-house: 0.9, trot-edm-oneshot: 0.9, kr-rap-jersey-club-dj-remix: 0.7, pop: 0.7, schlager: 0.7, soca: 0.7, zouk: 0.4, trot-dj-multigenre-remix: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [115, 135], low_end: shares}
+  suno: {text: [four-on-the-floor kick, a steady four-on-the-floor, four-on-the-floor pop beat], control: strong, evidence: 官方}
+  tension: 0
+  source: style-vocab/_common.md L7；style-vocab/electronic.md L26、L30、L45；creative/theory-pocket.md 第 1 节；creative/genre-pool.yaml space-disco、schlager、soca、zouk
+  status: assumption
+  notes: theory-pocket：给舞曲、house、disco，伤民谣、抒情、trap。discofox（schlager 派对版）、soca、zouk 都是它的变体
+- id: R.kit.backbeat-live
+  name: 现场鼓的 2、4 拍反拍
+  what: 底鼓落 1、3 拍附近，军鼓重打 2、4 拍，踩镲或叮叮镲走八分，段落交界用镲
+  sounds_like: 结实、往前推、乐队在房间里
+  params: {grid_kick: x.......x......., grid_snare: '....x.......x...', grid_hat: x.x.x.x.x.x.x.x., unit: 16th, bars: 1}
+  seen_in: {rock: 0.9, punk: 0.9, pop: 0.7, country: 0.7, kpop-jpop: 0.7, gospel-worship: 0.4, tropicalia: 0.7, zydeco: 0.7}
+  claims: {pulse_grid: straight-8, tempo_band: [90, 200], low_end: shares}
+  gravity: 中速通用摇滚（rock.md：只写 rock 得到中速通用摇滚）
+  suno: {text: [a driving live drum beat, a snare backbeat with crash cymbals, driving drums], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/_common.md L7（driving live drum beat）；style-vocab/rock.md L43、L48；style-vocab/kpop-jpop.md L38
+  status: assumption
+- id: R.kit.trap-half-time
+  name: 半速稀疏鼓型（军鼓在第三拍）
+  what: 按 140 左右计速，军鼓只在第 3 拍，底鼓稀疏切分并和 808 一起走，踩镲十六分加滚奏
+  sounds_like: 沉、空、点头
+  params: {grid_kick: x.....x.......x.|x..x......x....., grid_808: x.....x.........|x.........x....., grid_snare: '........X.......|........X......g', grid_hat: XxxxXxx.XxxxXxx.|XxxxXxx.XxxxXxxx, grid_ohat: '................|.......x........', unit: 16th, bars: 2, grid_note: 底鼓切分各曲不同，这里是两小节一句的一种；拍手可以叠在军鼓上, variants: {kick_sparse: x.............x.|...x......x....., hat_eighths: X.x.X.x.X.x.X.xx}, swing_pct: [50, 53], humanize: {vel: 4, ms: 3}}
+  seen_in: {trap: 0.9, hip-hop: 0.9, rnb-soul: 0.7, latin-afrobeats: 0.4, kr-rnb-trap-jersey-club: 0.9, mandarin-deadpan-minimal-trap: 0.9, dongbei-shaman-orchestral-trap: 0.9, trap-classical-jersey-club-rap: 0.9, kr-rap-jersey-club-dj-remix: 0.9, pop-rap-edm-switch: 0.7, trot-edm-oneshot: 0.4, phonk: 0.5, dubstep: 0.6, corridos-tumbados: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [130, 150], low_end: shares}
+  pairs_well: [R.kit.hihat-rolls, T.inst.808-glide]
+  gravity: 作者的旧卡每张都写了 808，trap 鼓型是最常被顺手带进来的默认
+  suno: {text: [a half-time 808 trap beat, trap drums with the snare on three, a half-time snare on three], control: strong, evidence: 社区无试听, exclude_hint: 想避开时排 trap hi-hats、808（流派句写了 trap 就不排）}
+  tension: 0
+  source: style-vocab/_common.md L7；style-vocab/hip-hop.md L29、L42、L125；creative/fusion-and-signature.md 第 7 节；通行写法，网格为本项目自写（2026-12-23）；AW 多处（社区说法）
+  status: assumption
+  notes: hip-hop 使用要点：trap 与 boom bap 混写会变成没有特征的 beat（社区观察，当组合风险看）；可信度：网格按通行写法自拟，没有听过
+- id: R.kit.hihat-rolls
+  name: 踩镲滚奏
+  what: 踩镲以十六分为底，句尾插三连音、三十二分的滚奏，有时带音高起伏
+  sounds_like: 碎、抖、紧张地往前爬
+  params: {unit: 32nd, bars: 2, grid_hat_roll: '............xxxx................|........................ggxxxxXX', roll: {len: [4, 8], unit: 32nd, at_beats: [2.5, 8], vel: [70, 105]}, grid_note: 只写滚奏那几下，平常的镲另算；两小节里先在第二拍后半滚四下，句尾再由轻到重滚八下。三连滚奏改用 unit 16th-triplet（一小节 24 格）}
+  seen_in: {trap: 0.9, drill: 0.9, hip-hop: 0.9, rnb-soul: 0.7, kr-rnb-trap-jersey-club: 0.7, kr-rap-jersey-club-dj-remix: 0.7, latin-afrobeats: 0.4, dongbei-shaman-orchestral-trap: 0.7, jazz-rnb-memphis-melodic-rap: 0.9, pop-rap-edm-switch: 0.4, trap-classical-jersey-club-rap: 0.4, trot-dj-multigenre-remix: 0.4, corridos-tumbados: 0.4}
+  claims: {pulse_grid: straight-16}
+  gravity: trap
+  suno: {text: [rolling triplet hi-hats, skittering hi-hats, rattling triplet hats, 32nd note hi-hats, rapid thirty-second-note hi-hat rolls], control: strong, evidence: 官方, exclude_hint: trap hi-hats}
+  tension: 0
+  source: style-vocab/hip-hop.md L28、L33、L43；style-vocab/rnb-soul.md L28；style-vocab/latin-afrobeats.md L29、L39；exclude-catalog.md“wrong texture”；通行写法，网格为本项目自写（2026-12-23）；AW hip-hop.md（社区说法）
+  status: assumption
+  notes: 官方 drill 页提到三连音踩镲；拉丁里 reggaeton 和 afro-swing 也借 trap 踩镲；可信度：网格按通行写法自拟，没有听过
+- id: R.kit.drill-bounce
+  name: 错拍滑步律动
+  what: 约 140 BPM、半速感；军鼓落第 3 拍附近并常错开半拍，底鼓切分、跟着滑音低音走，踩镲带三连音抖动
+  sounds_like: 冷、硬、步步紧逼
+  params: {unit: 16th, bars: 2, grid_hat: x..x..x.x..x..xg|x..x..x.x..x..xg, grid_snare: '........x.......|............x...', grid_kick: x.............x.|x..x..x.......x., vel: {hat_step4: 87, hat_step16: 52, kick_step15: 96}, grid_note: 镲每半小节一个 3+3+2；军鼓第一小节在第三拍、第二小节在第四拍，这一前一后就是 drill 的“错拍”}
+  seen_in: {drill: 0.9, hip-hop: 0.7, latin-afrobeats: 0.4, pop-rap-edm-switch: 0.4, dongbei-shaman-orchestral-trap: 0.1}
+  claims: {pulse_grid: straight-16, tempo_band: [138, 146], low_end: shares}
+  pairs_well: [R.kit.hihat-rolls, T.inst.808-glide, T.artic.sliding-low-strings]
+  suno: {text: [a skippy drill beat with sliding 808s, a UK drill bounce at 140 BPM, drill with a sliding 808 sub and rattling triplet hats, UK drill hi-hat triplets with sliding 808s], control: request, evidence: 官方}
+  tension: 0
+  source: style-vocab/hip-hop.md L33、L102；style-vocab/latin-afrobeats.md L100；creative/baselines.yaml pop-rap-edm-switch、dongbei-shaman-orchestral-trap genre_groove；S5 drill 一文（146 BPM；踩镲在第 1、4、7 个十六分；军鼓第一小节第 9 格、第二小节第 13 格；底鼓第一小节第 1、15 格，第二小节第 1、4、7、15 格）；S6 UK Drill（踩镲按 3+3+2 的间隔排）；S8 drill 页（提到滑音 808、三连音踩镲，低音落得比预想的晚；意思转述）；AW hip-hop.md（社区说法）
+  status: assumption
+  notes: 官方 drill 页提到滑音 808、三连音踩镲和稀疏的小调钢琴（意思转述）；Chicago drill 实际约 60–70；afro-drill 140 半速；B 档基线有 orchestral drill（滑音低音弦乐）；位置读了原文；后半小节的镲是按“每半小节重复”推的，原图没读
+- id: R.kit.boom-bap
+  name: 采样鼓的点头律动（嘭—啪）
+  what: 采样鼓，底鼓切分、军鼓重落 2、4 拍，踩镲带轻摇摆；手指在 MPC 上打，不完全对齐网格
+  sounds_like: 老练、点头、旧唱片的灰
+  params: {grid_kick: x......x.x......|x.x....x..x....., grid_snare: '....X.......X...|....X..g.g..X...', grid_hat: x.xxx.x.x...x.x.|x.xxx.x.x.x.x.x., grid_ohat: '..........x.....|................', unit: 16th, bars: 2, grid_note: 底鼓变化很多，这是两小节一句的一种；踩镲可以比底鼓军鼓摇得更多, variants: {kick_lazy: x..x......x.....|x........x.x...., kick_plain: x.......x....x..}, swing_pct: [56, 64], swing_unit: 16th, offset_ms: {snare: [8, 14], hat: [-4, 0]}, humanize: {vel: 6, ms: 5}}
+  seen_in: {boom-bap: 0.9, hip-hop: 0.9, lofi-hip-hop: 0.9, lofi: 0.7, jazz: 0.7, jazz-rnb-memphis-melodic-rap: 0.4}
+  claims: {pulse_grid: swung-16, tempo_band: [80, 98], low_end: shares}
+  pairs_well: [R.micro.swing16-58, T.gear.mpc-sampler, T.proc.chopped-sample]
+  suno: {text: [a laid-back boom bap groove, dusty drum breaks, hand-played MPC drums], control: strong, evidence: 官方, exclude_hint: '808 slides, trap hi-hats'}
+  tension: 0
+  source: style-vocab/_common.md L7、L11（1994 boom bap）；style-vocab/hip-hop.md L21、L30、L31；style-vocab/lofi.md L35、L37；creative/baselines.yaml jazz-rnb-memphis-melodic-rap；exclude-catalog.md；通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 官方 boom bap 页提到 90 BPM、MPC 手打的鼓和旧唱片鼓段（意思转述）；排除清单取自 exclude-catalog 的 90s boom bap 行；可信度：网格按通行写法自拟，没有听过；摇摆和偏移是自定的设计值
+- id: R.kit.jersey-bounce
+  name: 五下一组的底鼓弹跳
+  what: 五下一组的底鼓弹跳（kick-kick-休-kick 的口型，带三连音感），配床垫吱声切片铺十六分
+  sounds_like: 一蹦一蹦、停不下来
+  params: {unit: 16th, bars: 2, grid_kick: x...x...x..x..x.|x...x...x..x..x., grid_snare: '........x..x....|........x.xx....', grid_hat: '....x.......x...|....x.......x...', grid_vocal_chop: ..x...x.........|..x...x........., vel: {snare_bar2_step11: 84}, grid_note: 底鼓是两个四分、两个附点八分、一个八分；人声切片那一行不是鼓，写在这里是因为原文把它当律动的一部分}
+  seen_in: {jersey-club: 0.9, hip-hop: 0.7, kr-rap-jersey-club-dj-remix: 0.9, kr-rnb-trap-jersey-club: 0.9, trap-classical-jersey-club-rap: 0.9, trot-dj-multigenre-remix: 0.4, latin-afrobeats: 0.4, pop-rap-edm-switch: 0.7, trot-edm-oneshot: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [130, 145], overlay: true, low_end: shares}
+  pairs_well: [T.proc.bed-squeak-chops]
+  suno: {text: [bouncing Jersey club kicks, a Jersey club five-kick pattern, a stutter kick pattern, a Jersey club beat with a triple-kick bounce, a five-beat kick pattern with chopped vocal stabs], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: 设计稿 3.4 R.kit.jersey-bounce；style-vocab/hip-hop.md L37、L43、L102；style-vocab/latin-afrobeats.md L18；creative/baselines.yaml trot-dj-multigenre-remix；S5 jersey-club 一文（工程 142 BPM；“Sequence the C#1 kick drum to play on the first, fifth, ninth, twelfth and fifteenth 16th notes”；军鼓第 9、12 格，偶数小节加第 11 格力度 84；镲在第 2、4 拍；人声切片第 3、7 格）；S7 Jersey club（约 130–140 BPM）；S8 jersey-club 页（示例曲目 127–160 BPM，Style 摘要里有 five-beat kick pattern、triple-kick bounce）
+  status: assumption
+  notes: jersey club 132–138（135 常用）；拉丁里有 afro-jersey、jersey dembow 这类混种；位置读了原文。原文没给摇摆设置，也没写床垫吱嘎声放哪
+- id: R.kit.club-break-chops
+  name: 切碎重排的老唱片鼓点
+  what: 把老唱片的鼓 break 切碎重排，底鼓密集弹跳，配喊句应答
+  sounds_like: 街头、粗、像派对现场
+  seen_in: {jersey-club: 0.7, hip-hop: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 135]}
+  pairs_well: [T.sfx.air-horn]
+  suno: {text: [chopped breakbeat samples, Baltimore club break chops, a Baltimore club breakbeat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/hip-hop.md L15、L38、L102；AW jersey-club.md（社区说法）
+  status: assumption
+  notes: 源文件写的是以两首老歌命名的 break（Think、Amen），歌名不进卡。Baltimore club 128–132
+- id: R.kit.dnb-breakbeat
+  name: 鼓打贝斯碎拍
+  what: 约 174 的切分碎拍：底鼓在第 1 拍和第 3 拍的后半拍，军鼓 2、4 拍，鬼音和切片快速滚动
+  sounds_like: 飞驰、紧绷、底下有一条大河
+  params: {unit: 16th, bars: 2, grid_kick: x.........x..x..|x.x.......xx...., grid_snare: '....X..g.g..X...|....X..g.g..X..g', grid_hat: xgxgxgxgxgxgxgxg|xgxgxgxgxgxgxgxx, variants: {kick_sparse: x.............x.|..x.......x....., ohat_lift: '..............x.|......x.........'}, swing_pct: [50, 57], swing_unit: 16th, grid_note: 这是 DnB 的 two-step 骨架加鬼音；碎拍采样在它上面叠}
+  seen_in: {drum-and-bass: 0.9, jungle: 0.9, electronic: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [165, 180]}
+  gravity: 不写 breakbeat 会回到四踩；写成 128 就不再是 DnB
+  suno: {text: [rolling breakbeats at 174 BPM, chopped breakbeats, rolling breaks], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/electronic.md L37、L103、L127；通行写法，网格为本项目自写（2026-12-23）；速度参考 S5（DnB 174 BPM）、S6 Raw Drum & Bass 页头（168–178 BPM）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过
+- id: R.kit.garage-2-step
+  name: 跳过正拍的摇摆碎拍
+  what: 底鼓跳过一部分正拍，形成断续的“咚—咚咚”，踩镲和军鼓带十六分摇摆
+  sounds_like: 滑、跳、带一点城市夜里的痞
+  params: {unit: 16th, bars: 2, grid_kick: x......x..x.....|x..x......x....., grid_snare: '....X.......X...|....X.......X..g', grid_hat: ..x..xx...x..xx.|..x..xx..xx...x., grid_rim: '...x.....x......|...x......x..x..', variants: {hat_sparse: ..x..x....x..x.., rim_only_end: '................|.........x...x..'}, swing_pct: [58, 66], swing_unit: 16th, grid_note: 底鼓从不落在第二、第四拍的正拍上；2、4 拍可以用拍手或鼓边代替军鼓}
+  seen_in: {uk-garage: 0.9, 2-step: 0.9, electronic: 0.7, dance-pop-house: 0.4}
+  claims: {pulse_grid: swung-16, tempo_band: [124, 138]}
+  suno: {text: [two-step garage swing with shuffled hats, a skippy 2-step garage beat, UK garage with swung two-step drums and skippy hi-hats], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/electronic.md L27（UK garage、2-step）；creative/baselines.yaml dance-pop-house genre_groove；creative/fusion-and-signature.md 第 7 节；通行写法，网格为本项目自写（2026-12-23）；速度参考 S6 UK Garage 页头（124–132 BPM）；S8 uk-garage 页（提到带摇摆的 two-step 鼓，示例速度 132、150、160）
+  status: assumption
+  notes: 和 trot、乡村的 two-step（嘭嚓）不是一回事（descriptors-extra 第 2 节）。808 的替代表把它列为舞曲的换法之一；可信度：网格按通行写法自拟，没有听过；摇摆是自定的设计值
+- id: R.kit.dembow
+  name: 每拍底鼓加 3+3+2 军鼓
+  what: 底鼓每拍一下；军鼓落在第 1 拍最后一个十六分和第 2 拍的后半拍（即 3+3+2 的后两个重音），每两拍重复
+  sounds_like: 贴身、摇摆、一下下往前顶
+  params: {grid_kick: X...x...X...x...|X...x...X...x.x., grid_snare: '...x..X....x..X.|...x..X....x.gX.', unit: 16th, bars: 2, grid_hat: ..x...x...x...x., grid_shaker: xgxgxgxgxgxgxgxg, grid_timbale: '................|..........xx.xx.', grid_note: 每拍底鼓加 3+3+2 军鼓是 dembow 的定义，换了就不是它；其余几行可以增减, swing_pct: [50, 54], swing_unit: 16th, humanize: {vel: 4, ms: 3}}
+  seen_in: {reggaeton: 0.9, dembow: 0.9, latin-afrobeats: 0.9, dancehall: 0.4, k-pop: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [88, 100], low_end: shares}
+  pairs_well: [R.kit.tresillo]
+  gravity: 通用拉丁流行（不写 dembow 时）
+  suno: {text: [a dembow beat, a hard and punchy dembow drum pattern], control: strong, evidence: 官方}
+  tension: 0
+  source: 设计稿 3.4 R.kit.dembow；style-vocab/latin-afrobeats.md L8、L22、L24、L27、L123；通行写法，网格为本项目自写（2026-12-23）；速度参考 S4 reggaeton（88–100 BPM，S4 数据为 CC-BY-4.0）；AW packs（社区说法）
+  status: assumption
+  notes: BPM 出了 88–100 律动就散；moombahton 是 house 加 dembow（108–112）；可信度：网格按通行写法自拟，没有听过
+- id: R.kit.tresillo
+  name: 3+3+2 切分
+  what: 八个八分音符按 3+3+2 分组重音，底鼓或低音落在三个重音上
+  sounds_like: 摇曳、往前倾
+  params: {grid: x..x..x., unit: 8th, bars: 1}
+  seen_in: {reggaeton: 0.7, afrobeats: 0.7, latin-afrobeats: 0.7, dancehall: 0.7, pop: 0.4}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a 3-3-2 syncopated kick pattern], control: request, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 R.kit.tresillo
+  status: assumption
+- id: R.kit.logdrum
+  name: 原木鼓低音
+  what: 带音高、短促发闷的“咚”当贝斯，按切分落点（第 1 拍、1 拍后的“&a”、第 3 拍），上面铺十六分沙锤和鼓边
+  sounds_like: 圆、弹、在胸口跳
+  params: {tempo: 108-120（社区说法）}
+  seen_in: {amapiano: 0.9, latin-afrobeats: 0.9, afro-house: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [110, 120], low_end: owner, register: low}
+  pairs_well: [R.perc.shaker-sixteenths, T.artic.rimshot-snare]
+  suno: {text: [amapiano log drum bass with shaker sixteenths, log drum syncopation, a log drum bassline, a signature log drum bassline with shakers and cabasa], control: strong, evidence: 官方}
+  tension: 0
+  source: 设计稿 3.4 R.kit.logdrum；style-vocab/latin-afrobeats.md L23、L33、L41、L100、L125；AW afrobeats.md（社区说法）
+  status: assumption
+  notes: amapiano 要写 log drum（使用要点）；官方 amapiano 页给的例子是 112 BPM 配切分的 log drum（意思转述）；amapiano 112–118
+- id: R.kit.afrobeats-syncopated
+  name: 避开正拍的中速切分律动
+  what: 中速直拍上，底鼓切分避开每拍正位，军鼓或鼓边落在 3+3+2 的重音上，沙锤、手鼓铺十六分
+  sounds_like: 轻松、晃动、阳光
+  seen_in: {afrobeats: 0.9, latin-afrobeats: 0.9, highlife: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [95, 115]}
+  pairs_well: [R.kit.tresillo, R.perc.shaker-sixteenths, T.artic.highlife-guitar-licks]
+  suno: {text: [a syncopated afrobeats groove, layered percussion with highlife guitar], control: request, evidence: 官方}
+  tension: 0
+  source: style-vocab/_common.md L7；style-vocab/latin-afrobeats.md L42、L100、L125
+  status: assumption
+  notes: 非洲各地区的节奏型不能互换，不要只写 African（使用要点 L125）；官方 afrobeat 页提到多层打击乐、highlife 吉他和铜管应答（意思转述）
+- id: R.kit.tamborzao
+  name: 低鼓加拍手的切分循环
+  what: 低沉的鼓和拍手按切分循环（近似 3+3+2），配响亮的电子打击和牛铃
+  sounds_like: 街头、跳、硬
+  seen_in: {phonk: 0.7, pop-rap-edm-switch: 0.1}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 160]}
+  suno: {text: [tamborzão percussion, a Brazilian funk tamborzão beat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/hip-hop.md L36、L102；creative/baselines.yaml pop-rap-edm-switch；AW phonk.md（社区说法）
+  status: assumption
+  notes: Brazilian phonk 140–160；B 档基线有“switches to Brazilian funk rap at 130 BPM”
+- id: R.kit.half-time-shuffle
+  name: 半速 shuffle
+  what: 踩镲走三连音 shuffle，军鼓在第三拍，鬼音很多
+  sounds_like: 摇晃、圆滑、老练
+  params: {grid_hat: x.xx.xx.xx.x, grid_snare: '......x.....', unit: 8th-triplet, bars: 1, grid_note: 每个三连音中间那格加军鼓鬼音}
+  seen_in: {rock: 0.4, funk: 0.4}
+  claims: {pulse_grid: triplet}
+  pairs_well: [R.accent.ghost-notes]
+  suno: {text: [a half-time shuffle with ghost notes], control: request, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 R.kit.half-time-shuffle
+  status: assumption
+- id: R.kit.shuffle
+  name: shuffle 长短拍
+  what: 每拍分成三连音的前长后短（约 2:1），踩镲或军鼓打出“嗒—哒”的摇晃
+  sounds_like: 松、晃、酒吧里的老乐队
+  params: {grid_hat: x.gX.gx.gX.g, grid_snare: '...X....gX..', grid_kick: x....xx.....|x.....x.x..x, unit: 8th-triplet, bars: 2, grid_note: 踩镲把长音放在拍上、短音放轻；底鼓和军鼓只补几下提拍, swing_pct: [62, 67], offset_ms: {snare: [5, 12]}}
+  seen_in: {blues: 0.9, country: 0.7, swamp-pop: 0.7, zydeco: 0.7, twee-pop: 0.4, rock: 0.4, rai: 0.4, pop-mandopop: 0.1}
+  claims: {pulse_grid: triplet}
+  suno: {text: [a swung shuffle groove, a brushed shuffle, simple shuffle drums, an easy shuffle that sits back], control: request, evidence: 社区无试听}
+  tension: 1
+  legacy: K04
+  source: style-vocab/country.md L34、L95；creative/strategy-deck.md K04；creative/descriptors-extra.md 第 1 节“释然”路线二；creative/genre-pool.yaml swamp-pop、zydeco、twee-pop；creative/baselines.yaml pop-mandopop；通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: site U 的 outlaw 例子是“two-beat shuffle”；pop-mandopop 的 B 档基线有一条 brushed shuffle 变体；可信度：网格按通行写法自拟，没有听过
+- id: R.kit.train-beat
+  name: 火车鼓
+  what: 军鼓用鼓刷连续打十六分，像火车轮压铁轨，2、4 拍加重
+  sounds_like: 赶路、一直往前
+  params: {grid_snare: xxxxXxxxxxxxXxxx, unit: 16th, bars: 1, legend: X 第 2、4 拍加重}
+  seen_in: {country: 0.7, americana: 0.4}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [T.artic.brushed-drums, R.bass.two-beat]
+  suno: {text: [a brushed train beat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/country.md L37
+  status: assumption
+- id: R.kit.motorik
+  name: 机械直拍推进
+  what: 一成不变的 4/4 八分直拍往前推，底鼓和踩镲几乎不加花
+  sounds_like: 公路、催眠、不回头
+  seen_in: {krautrock: 0.9, post-punk: 0.7, pop: 0.1, synthwave: 0.4}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a steady motorik drum pulse], control: request, evidence: 未验证}
+  tension: 2
+  source: creative/descriptors-extra.md 第 2 节“律动”motorik；CB genres/synthwave.md（社区说法）
+  status: assumption
+- id: R.kit.locked-groove
+  name: 一个律动锁到底
+  what: 一个律动型反复到底不变，靠叠加和抽减推进；这条管鼓型不变，能量照样可以靠叠加和抽减起伏；能量也平铺见 E.contour.constant，整首按 A/B 两段循环的曲式见 F.whole.loop-ab
+  sounds_like: 催眠、循环、越听越深
+  seen_in: {house: 0.7, techno: 0.7, lofi: 0.7, witch-house: 0.7, dongbei-shaman-orchestral-trap: 0.4, trot-edm-oneshot: 0.4}
+  claims: {pulse_grid: any}
+  see_also: [E.contour.constant, F.whole.loop-ab]
+  suno: {text: [a locked groove repeating to the end, one steady groove throughout], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 第 2 节 locked groove；style-vocab/lofi.md L95（one steady groove throughout）；creative/genre-pool.yaml witch-house
+  status: assumption
+  notes: 和 AI 默认 R5（每段同一套鼓）听起来相近；区别是这是有意的循环曲式，要配合织体进出
+- id: R.kit.blast-beat
+  name: blast beat
+  what: 底鼓、军鼓、镲以极快的十六分同时或交替猛打
+  sounds_like: 暴风、碾压、一面墙
+  seen_in: {metal: 0.9, black-metal: 0.9}
+  claims: {pulse_grid: straight-16, tempo_band: [180, 250]}
+  suno: {text: [blast beats], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/metal.md L31、L98
+  status: assumption
+- id: R.kit.double-kick
+  name: 双踩底鼓
+  what: 两个底鼓踏板连续打十六分或三连音，低频一直滚
+  sounds_like: 轰鸣、马队、压迫
+  seen_in: {metal: 0.9, metalcore: 0.9, visual-kei: 0.7, rock: 0.4, trot-dj-multigenre-remix: 0.4}
+  claims: {pulse_grid: straight-16, low_end: shares}
+  suno: {text: [rapid double-kick drums, double bass drumming], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/metal.md L29、L40；style-vocab/rock.md L48；creative/genre-pool.yaml visual-kei
+  status: assumption
+- id: R.kit.tom-driven
+  name: 嗵鼓带律动
+  what: 律动主力放在嗵鼓（落地嗵、中嗵），军鼓和镲退后
+  sounds_like: 部落感、滚动、远处的雷
+  seen_in: {post-rock: 0.9, rock: 0.7, anime: 0.4, gospel-worship: 0.4, classical-film-score: 0.4}
+  claims: {pulse_grid: straight-8, register: low}
+  suno: {text: [tom-driven drums, driving toms, a floor-tom build], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/rock.md L41；style-vocab/kpop-jpop.md L36；style-vocab/gospel-worship.md L34；style-vocab/classical-film-score.md L39
+  status: assumption
+- id: R.kit.heartbeat-kick
+  name: 只有一个底鼓
+  what: 只在每小节第一拍一个软底鼓，没有反拍
+  sounds_like: 心跳、悬念、空旷
+  params: {grid_kick: x......., unit: 8th, bars: 1}
+  seen_in: {film-score: 0.7, folk-acoustic: 0.4, ambient: 0.4}
+  claims: {pulse_grid: any, low_end: shares}
+  suno: {text: [a single soft kick on the downbeat like a heartbeat], control: request, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 R.kit.heartbeat-kick
+  status: assumption
+- id: R.kit.hybrid-orchestral-pulse
+  name: 管弦加电子的混合脉冲
+  what: 弦乐固定音型、合成器脉冲和电子打击一起打出均匀的八分或十六分
+  sounds_like: 倒计时、追逐、预告片
+  seen_in: {classical-film-score: 0.9, film-score: 0.9, dongbei-shaman-orchestral-trap: 0.4, trap-classical-jersey-club-rap: 0.4}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [T.artic.low-string-ostinato, R.perc.ticking-clock]
+  suno: {text: [a hybrid orchestral pulse, ostinato strings over pulsing synth bass and electronic percussion], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/_common.md L7；style-vocab/classical-film-score.md L34、L42、L46
+  status: assumption
+- id: R.kit.glitch-drums
+  name: 卡顿切碎的鼓
+  what: 鼓点被切碎、错位、重复卡顿，切分不规则
+  sounds_like: 数字故障、冷、神经质
+  seen_in: {electronic: 0.7, rnb-soul: 0.4}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [glitchy syncopated drums], control: request, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/rnb-soul.md L38（alt-R&B）；style-vocab/_common.md L11（glitchy textural）；style-vocab/electronic.md L27（IDM）
+  status: assumption
+- id: R.kit.same-kit-throughout
+  name: 每段同一套鼓
+  what: 主歌、副歌、桥段都是同一个鼓型和同一组音色
+  sounds_like: 平、没有段落感
+  seen_in: {pop: 0.9, electronic: 0.9, hip-hop: 0.9}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: R5
+  source: ai-defaults.md R5
+  status: assumption
+  notes: 这是模型默认。拉开手段：段落标签写鼓的变化（[Verse 2 - drums out]、half-time 切换）；audit 看编制变化
+- id: R.kit.four-floor-syncopated-snare
+  name: 四踩加切分军鼓
+  what: 底鼓四踩更重，军鼓不守 2、4 拍，而是落在切分位置，反拍踩镲或开镲往前推
+  sounds_like: 狂欢、街头游行、一直往前冲
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_snare: x..x..x.x..x..x., grid_clap: '....x.......x...', grid_hat: ..x...x...x...X., grid_note: 军鼓每半小节一个 3+3+2，压在四踩上，这是 soca 律动的定义；镲打反拍}
+  seen_in: {soca: 0.9, zouk: 0.4, dance-pop-house: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [108, 170], low_end: shares}
+  pairs_well: [T.inst.cowbell, T.inst.steel-pan]
+  suno: {text: [a bouncing four-on-the-floor beat with a syncopated snare], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml soca groove、modifier_example；通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: groovy soca 中快、偏摇；power soca 很快很冲；网格没有听过
+- id: R.kit.slow-swung-rim-groove
+  name: 慢速摇摆鼓边律动
+  what: 慢而贴身的四拍底鼓，十六分带摇摆，军鼓换成反复出现的鼓边轻击
+  sounds_like: 贴身慢舞、热带的夜
+  seen_in: {zouk: 0.9}
+  claims: {pulse_grid: swung-16, tempo_band: [80, 100], low_end: shares}
+  pairs_well: [T.artic.cross-stick, T.synth.warm-analog-pad]
+  suno: {text: [a slow swaying groove with soft rim clicks], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml zouk groove、modifier_example、文件头“用法”第 2 条
+  status: assumption
+  notes: genre-pool 的接法示例：Mandarin R&B ballad at 84 BPM in D minor over a slow zouk love groove with soft rim clicks（流派名算进流派词上限）
+- id: R.kit.clave-rock-beat
+  name: 嗵鼓和沙锤走 3-2 克拉维的摇滚鼓型
+  what: 鼓组不打常规反拍，嗵鼓和沙锤（吉他扫弦常同节奏）一起走 3-2 son 克拉维的两小节骨架：第 1 拍、2 拍后半、第 4 拍，第 2、3 拍；沙锤在底下铺八分。是 50 年代摇滚里一个有名的鼓型。
+  sounds_like: 砰、砰、砰，砰、砰，粗糙、原始、一直往前滚
+  params: {grid: x..x..x...x.x..., grid_shaker: xxxxxxxxxxxxxxxx, unit: 8th, bars: 2}
+  seen_in: {garage-rock: 0.7, rockabilly: 0.5, blues: 0.4, surf-rock: 0.4, rock: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [100, 150]}
+  pairs_well: [R.kit.tom-driven, T.proc.fuzz-guitar]
+  suno: {text: [a clave-based tom-tom and maracas beat, a 3-2 clave rock and roll rhythm on toms], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：克拉维骨架在摇滚鼓型里的用法（摇滚鼓组通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 通称以一位 50 年代吉他手命名，名字不进卡（艺人名规则）
+- id: R.kit.samba-drumset
+  name: 鼓组桑巴（底鼓附点型 + 十六分踩镲）
+  what: 鼓组模仿苏尔多：底鼓每拍“附点八分 + 十六分”（第 1 拍、1 拍最后一个十六分、第 2 拍、2 拍最后一个十六分），踩镲或镲铺十六分并在每拍第一个十六分上加重，鼓边打一条切分骨架。
+  sounds_like: 咚、哒咚、哒咚，滚着往前跑
+  params: {grid_kick: x..xX..x|x..xX..x, grid_hat: XxxxXxxx|XxxxXxxx, grid_rim: x.x..x.x|..x.x..x, unit: 16th, meter: 2/4, bars: 2, grid_note: 底鼓第二拍重，像大苏尔多；鼓边两小节一句，是自拟的切分骨架}
+  seen_in: {samba: 0.7, mpb: 0.7, bossa-nova: 0.4, jazz: 0.4, tropicalia: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [90, 150]}
+  pairs_well: [R.perc.surdo-two-beat, R.accent.bossa-clave]
+  suno: {text: [samba drum kit groove with a dotted bass drum and sixteenth hi-hats, an uptempo samba drum beat], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：鼓组桑巴的低音鼓型（巴西打击乐与鼓组通识）；通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过
+- id: R.kit.baiao
+  name: baião 低鼓型（第二拍前一个十六分的提拍）
+  what: 2/4 拍，大低音鼓在第 1 拍落一下，在第一拍最后一个十六分提一下、紧接第 2 拍重落（附点八分 + 十六分 + 四分）；三角铁铺十六分、开合交替。
+  sounds_like: 咚……哒咚，干燥的集市，手风琴在前面跑
+  params: {grid_kick: x..xx..., grid_triangle: xxxxxxxx, unit: 16th, meter: 2/4, bars: 1}
+  seen_in: {mpb: 0.7, folk-acoustic: 0.1, tropicalia: 0.7}
+  claims: {pulse_grid: straight-16, tempo_band: [80, 130], low_end: owner}
+  pairs_well: [T.inst.accordion]
+  suno: {text: [a baiao groove with zabumba bass drum, accordion and triangle], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：baião 节奏型（巴西打击乐通识）
+  status: assumption
+  notes: 各书记谱有出入（也有写成 x..x..x. 的 tresillo 型），共同点是第一拍最后一个十六分的提拍；需要新语境 id forro；同一个底鼓型、军鼓只在第 4 拍，就是 R.kit.boom-ba-boom-crack
+- id: R.kit.soca-drive
+  name: soca：四踩底鼓 + 反拍金属
+  what: 底鼓每拍一下，开镲或金属（铁片、牛铃）落每个后半拍，军鼓或拍手在 2、4 拍，再加几下切分的鼓边或嗵鼓落在后半拍上。有两档速度：慢一点的 groovy 和快的 power。
+  sounds_like: 狂欢节花车上的低音，停不下来
+  params: {grid_kick: x...x...x...x..., grid_hat: ..x...x...x...x., grid_snare: '....x.......x...', unit: 16th, bars: 1}
+  seen_in: {soca: 0.9, dancehall: 0.4, afrobeats: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [110, 165], low_end: shares}
+  pairs_well: [R.kit.four-on-the-floor, T.inst.steel-pan, T.inst.cowbell, R.accent.calypso-strum]
+  suno: {text: [a soca beat with a four-on-the-floor kick and offbeat iron percussion, power soca drums at 158 BPM], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：soca 鼓型（加勒比打击乐通识）
+  status: assumption
+  notes: groovy soca 约 110–125，power soca 约 150–165；切分鼓边的确切位置各家编程不同，网格只写骨架
+- id: R.kit.kuduro
+  name: kuduro 的硬切分电子鼓
+  what: 约 128–145 的电子鼓：底鼓和低嗵切分很重，拍手或军鼓守住 2、4 拍附近，上面一层很密的切片打击乐和短喊句循环。
+  sounds_like: 硬、躁、街头斗舞
+  seen_in: {afro-house: 0.5, latin-afrobeats: 0.4, electronic: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [128, 145]}
+  pairs_well: [X.relation.interlocking]
+  suno: {text: [an Angolan kuduro beat with chopped percussion and shouted chants], control: request, evidence: 未验证}
+  tension: 2
+  source: 乐理：kuduro 鼓型（非洲电子舞曲的民族音乐学通识）
+  status: assumption
+  notes: 具体底鼓落点各曲不同，没写网格；需要新语境 id kuduro
+- id: R.kit.gqom
+  name: gqom 的断裂低频鼓
+  what: 约 118–128 的极简舞曲鼓：不走四踩，底鼓和低嗵落在切分位，有的做成三下一组的走走停停；军鼓、拍手稀疏，留大片空白和长混响，没有旋律层也能撑全曲。
+  sounds_like: 黑、空、仓库里回荡的重击
+  seen_in: {afro-house: 0.5, electronic: 0.4, amapiano: 0.1}
+  claims: {pulse_grid: straight-16, tempo_band: [118, 128], low_end: owner}
+  conflicts: [R.kit.four-on-the-floor]
+  suno: {text: [a dark broken gqom beat with heavy syncopated toms and sparse claps], control: request, evidence: 未验证}
+  tension: 2
+  source: 乐理：gqom 鼓型（南非电子舞曲的民族音乐学通识）
+  status: assumption
+  notes: 具体落点各曲不同，没写网格；需要新语境 id gqom
+- id: R.kit.afrobeat-hat-drive
+  name: 70 年代 afrobeat 鼓：密十六分踩镲 + 稀疏切分底鼓
+  what: 踩镲不停走十六分，在部分后半拍开镲重音；军鼓 2、4 拍带很多鬼音，底鼓稀、落在切分位；四肢各打各的、长时间不变，一个律动能撑十分钟。
+  sounds_like: 一锅慢慢沸腾的汤，越来越热但从不变形
+  params: {grid_hat: xxxxxxxxxxxxxxxx, grid_snare: '....x.......x...', unit: 16th, bars: 1}
+  seen_in: {west-african: 0.5, funk: 0.5, afrobeats: 0.4, highlife: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [95, 130]}
+  pairs_well: [R.bass.afrobeat-ostinato, R.accent.funk-scratch, X.relation.interlocking, R.accent.ghost-notes]
+  suno: {text: [a 1970s afrobeat drum groove with busy sixteenth hi-hats, a long hypnotic afrobeat jam with a steady drummer], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：70 年代尼日利亚 afrobeat 的鼓组分工（鼓组与民族音乐学通识）
+  status: assumption
+  notes: 和现代 afrobeats（R.kit.afrobeats-syncopated）不是一回事，写 Style 时加年代词区分；需要新语境 id afrobeat（现在借 west-african、funk）
+- id: R.kit.one-drop
+  name: one drop（第一拍空，第三拍落）
+  what: 第 1 拍什么都不打，底鼓和鼓边一起只落在第 3 拍；踩镲走八分（常带三连音式摇摆），反拍交给吉他或风琴的短和弦。
+  sounds_like: 空一下，再“咚”地坐下去，懒、深、有呼吸
+  params: {grid_hat: xgxgXgxg|xgxgXgxo, grid_kick: '....X...|....X...', grid_rim: '....X...|....X..g', unit: 8th, bars: 2, variants: {rim_answer: '....X..x|....X.x.', kick_pickup: '....X...|....X..x'}, grid_note: 第一拍空、第三拍落是它的定义；第二小节最后半拍开一下镲收句, swing_pct: [55, 64], swing_unit: 8th, offset_ms: {rim: [6, 12], snare: [6, 12]}, humanize: {vel: 8, ms: 6}}
+  seen_in: {reggae: 0.9, dub: 0.7, rocksteady: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [60, 90]}
+  pairs_well: [R.accent.offbeat-skank, R.bass.one-drop-hole]
+  conflicts: [R.kit.four-on-the-floor]
+  suno: {text: [a one-drop reggae drum beat, kick and rimshot together on beat three], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：one drop 鼓型（雷鬼鼓组通识）；通行写法，网格为本项目自写（2026-12-23）；速度参考 S4 reggae（70–80 BPM）、roots-rockers-84（78–92）、dub-stepper-74（68–82），S4 数据为 CC-BY-4.0
+  status: assumption
+  notes: 和 steppers、rockers 是雷鬼鼓型三分法，三者主要差在底鼓；踩镲要摇摆时叠 R.micro.swing8-light；可信度：网格按通行写法自拟，没有听过；摇摆和偏移是自定的设计值
+- id: R.kit.steppers
+  name: steppers（底鼓四拍的雷鬼）
+  what: 底鼓四拍每拍一下，鼓边或军鼓落第 3 拍，踩镲走八分或十六分；比 one drop 更硬、更往前走。
+  sounds_like: 行军、坚定、低频一直压着
+  params: {grid_kick: x...x...x...x..., grid_rim: '........x.......', grid_hat: x.x.x.x.x.x.x.x., unit: 16th, bars: 1}
+  seen_in: {dub: 0.9, reggae: 0.7}
+  claims: {pulse_grid: straight-8, tempo_band: [65, 90], low_end: shares}
+  pairs_well: [R.bass.one-drop-hole, R.accent.offbeat-skank]
+  suno: {text: [a steppers reggae beat with a kick on every beat, militant dub drums], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：steppers 鼓型（雷鬼鼓组通识）
+  status: assumption
+  notes: 有资料把 steppers 写成每个八分都踩，多数教材和实践是四拍底鼓，按后者
+- id: R.kit.rockers
+  name: rockers（底鼓 1、3 拍的雷鬼）
+  what: 底鼓在第 1、3 拍，军鼓在 2、4 拍（也有把鼓边留在第 3 拍的），踩镲推着走、常带摇摆；介于 one drop 的空和 steppers 的满之间。
+  sounds_like: 结实、走路速度，比 one drop 更“在拍上”
+  params: {grid_kick: x.......x......., grid_snare: '....x.......x...', unit: 16th, bars: 1}
+  seen_in: {reggae: 0.7, dub: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [65, 95]}
+  pairs_well: [R.bass.one-drop-hole]
+  suno: {text: [a rockers reggae drum beat, driving rockers-style reggae drums], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：rockers 鼓型（雷鬼鼓组通识）
+  status: assumption
+  notes: rockers 和 steppers 的叫法各资料有出入（有的把四拍底鼓叫 rockers）；这里按“one drop 第 3 拍、rockers 1 与 3、steppers 四拍”的通行分法
+- id: R.kit.second-line
+  name: second line 游行鼓（军鼓压滚 + 大鼓切分）
+  what: 街头铜管乐队的两人鼓：军鼓手连续打压滚（press roll）和切分重音，大鼓手（鼓上装一片镲）打和克拉维相关的切分型，常把第 4 拍打重；八分带摇摆，两拍一个大摆动。
+  sounds_like: 边走边跳，雨伞在头顶转
+  seen_in: {jazz: 0.7, funk: 0.5, swamp-pop: 0.4}
+  claims: {pulse_grid: swung-8, tempo_band: [90, 125]}
+  pairs_well: [T.inst.tuba-bass, T.ensemble.horn-section, R.micro.swing-eighths]
+  suno: {text: [a New Orleans second line street beat with press-roll snare and bass drum, brass band parade drums], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：second line 鼓型（新奥尔良鼓组通识）
+  status: assumption
+  notes: 大鼓的具体花型各乐队不同，没写网格；需要新语境 id brass-band 或 new-orleans
+- id: R.kit.disco-open-hat
+  name: 反拍开镲（嚓—嘶）
+  what: 每个后半拍一下开镲（一声“嘶”），闭镲铺十六分，拍手或军鼓 2、4 拍，底下通常是四踩底鼓。开镲是这个律动最显眼的一层。
+  sounds_like: 嘶、嘶、嘶，闪光球下面往上飘
+  params: {grid_kick: x...x...x...x..., grid_hat: xxoxxxoxxxoxxxox, grid_clap: '....x.......x...', unit: 16th, bars: 1, legend: o 开镲 x 闭镲, swing_pct: [52, 53], offset_ms: {snare: [2, 4], clap: [2, 4], hat: [-2, -2]}, humanize: {vel: 6, ms: 3}}
+  seen_in: {disco: 0.9, house: 0.9, space-disco: 0.7, dance-pop-house: 0.7, city-pop: 0.5, k-pop: 0.4, trot-edm-oneshot: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [110, 130], low_end: shares}
+  pairs_well: [R.kit.four-on-the-floor, R.bass.octave-disco]
+  suno: {text: [open hi-hats on every offbeat, a disco beat with sizzling offbeat open hats], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：反拍开镲（舞曲鼓组通识）；S4 disco-four-floor-120（114–126 BPM，摇摆 52）、disco-octaves-116（摇摆 53，军鼓 +4）
+  status: assumption
+  notes: R.kit.four-on-the-floor 的说明里带了反拍镲；这条把开镲单独拿出来，可以叠在别的底鼓型上；读了原文；设计值
+- id: R.kit.broken-beat
+  name: broken beat（军鼓离开 2、4 拍的碎拍）
+  what: 中速十六分律动，军鼓不固定在 2、4 拍，常被挪到十六分的弱位或少打一下，底鼓切分，整体带一点十六分摇摆，像把放克和爵士的鼓拆开重排。
+  sounds_like: 走走停停、灵巧，地下俱乐部
+  seen_in: {neo-soul: 0.5, electronic: 0.5, jazz-fusion: 0.4, house: 0.4, uk-garage: 0.4}
+  claims: {pulse_grid: swung-16, tempo_band: [110, 130]}
+  pairs_well: [R.micro.swing16-58, T.inst.rhodes]
+  suno: {text: [a West London broken beat with displaced snares, syncopated broken-beat drums], control: request, evidence: 未验证}
+  tension: 2
+  source: 乐理：broken beat 鼓型（舞曲鼓组通识）
+  status: assumption
+  notes: 具体落点各曲不同，没写网格
+- id: R.kit.amen-style-break
+  name: 带鬼音的经典采样碎拍（两小节一句的断拍结构）
+  what: 一小节里底鼓在第 1 拍、1 拍后半、3 拍后半、3 拍最后一个十六分；军鼓在第 2 拍、2 拍最后一个十六分、3 拍第二个十六分、第 4 拍、4 拍最后一个十六分；叮叮镲走八分。前两小节同型，后两小节把军鼓提前、底鼓后移，做出“断一下”。加速到约 160–180 再切片重排，就是丛林、鼓打贝斯的骨架。
+  sounds_like: 碎、急，像一卷老唱片被剪开重拼
+  params: {grid_kick: x.x.......xx...., grid_snare: '....x..x.x..x..x', grid_ride: x.x.x.x.x.x.x.x., unit: 16th, bars: 1}
+  seen_in: {jungle: 0.9, drum-and-bass: 0.9, electronic: 0.5, hip-hop: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [160, 180]}
+  pairs_well: [R.kit.dnb-breakbeat, T.synth.reese]
+  suno: {text: [chopped rolling breakbeats with ghosted snares, a sampled funk drum break sped up and resliced], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：经典采样碎拍的结构（鼓组与采样制作通识）
+  status: assumption
+  notes: 出自一张 60 年代唱片里的四小节鼓独奏，曲名不进卡；后两小节的变化各家转录略有出入，网格只写前两小节。和 R.kit.dnb-breakbeat（两步式 DnB 鼓）不同
+- id: R.kit.afro-swing
+  name: afro-swing（摇摆的非洲加勒比律动垫说唱）
+  what: 约 98–112，鼓是 afrobeats 和 dancehall 式的 3+3+2 切分，十六分带摇摆，拍手、响指稀疏，把空间留给慵懒的旋律说唱。
+  sounds_like: 晃、松，夏天的城市
+  seen_in: {afro-swing: 0.9, afrobeats: 0.7, dancehall: 0.4, hip-hop: 0.4}
+  claims: {pulse_grid: swung-16, tempo_band: [98, 112]}
+  pairs_well: [R.kit.tresillo, R.micro.swing16-58]
+  suno: {text: [an afroswing groove with swung percussion and a 3-3-2 kick, laid-back UK afroswing drums], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：afro-swing 鼓型（舞曲鼓组通识）
+  status: assumption
+  notes: 3+3+2 放在哪件鼓上各曲不同，没写网格
+- id: R.kit.linear-pattern
+  name: 线性鼓型（任何两件都不同时响）
+  what: 底鼓、军鼓、踩镲（和嗵鼓）轮流出现，同一时刻只有一件在响，合起来是一条不断的十六分；重音靠哪一件落在哪一格来做。
+  sounds_like: 精密，像齿轮链条一节一节转
+  params: {grid_example: khhkshhkkhhkshhs, unit: 16th, bars: 1, legend: k 底鼓 s 军鼓 h 踩镲（示意之一）}
+  seen_in: {funk: 0.7, gospel: 0.7, jazz-fusion: 0.7, prog-rock: 0.4, rnb-soul: 0.4}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [intricate linear funk drumming, linear gospel drum chops], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：线性打法（鼓组技法通识）
+  status: assumption
+- id: R.kit.march-cadence
+  name: 进行曲军鼓（基本技法花型 + 每拍大鼓）
+  what: 2/4 或 6/8，大鼓每拍一下，军鼓用 flam、drag、五击或七击滚奏等基本技法（rudiments）打成花型，段尾一个长滚接重击；镲落在重拍。
+  sounds_like: 列队、正步、仪式感
+  params: {grid_bass: x...x..., unit: 16th, meter: 2/4, bars: 1}
+  seen_in: {classical-film-score: 0.7, film-score: 0.7, classical: 0.4, children: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [100, 130]}
+  pairs_well: [R.micro.flam-width, T.artic.brass-fanfare]
+  suno: {text: [a military snare drum cadence with rolls and flams, a marching band drum line], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：进行曲与军鼓基本技法（rudiments，军鼓通识）
+  status: assumption
+  notes: 行进速度约每分钟 110–120 步
+- id: R.kit.skank-beat
+  name: 快速“嘭嚓”反拍鼓（底鼓每拍、军鼓每个后半拍）
+  what: 底鼓每拍一下，军鼓落在每个后半拍，速度很快（约 160–230），像加速的两拍子“嘭嚓嘭嚓”；镲常和军鼓一起打。
+  sounds_like: 冲、乱，像要往台下跳
+  params: {grid_kick: x.x.x.x., grid_snare: .x.x.x.x, unit: 8th, bars: 1}
+  seen_in: {punk: 0.9, pop-punk: 0.7, ska: 0.7, balkan: 0.4, klezmer: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [160, 230]}
+  pairs_well: [R.accent.offbeat-skank]
+  suno: {text: [a fast punk skank beat, frantic polka-style drums with the snare on every offbeat], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：polka 与 skank 鼓型（鼓组通识）
+  status: assumption
+  notes: 和 R.meter.two-beat-feel 同骨架，这条是快速摇滚鼓组的打法
+- id: R.meter.straight-44
+  name: 4/4 中速直拍
+  what: 四拍子，八分音符平均不摇摆，速度居中
+  sounds_like: 平稳、规矩、哪里都对
+  seen_in: {pop: 0.9, rock: 0.9, kpop-jpop: 0.9, mandopop-guofeng: 0.9, electronic: 0.7, country: 0.7, pop-mandopop: 0.7}
+  claims: {pulse_grid: straight-8, tempo_band: [85, 125]}
+  gravity: 一切都会回到这里（jazz.md：Suno 默认直拍，不写 swing 会发僵）
+  suno: {text: [straight eighths on the hi-hat, a steady straight 4/4 beat], control: strong, evidence: 社区无试听}
+  tension: 0
+  ai_default: R1
+  source: ai-defaults.md R1；creative/theory-pocket.md 第 1 节；creative/descriptors-extra.md 第 2 节 straight eighths；style-vocab/jazz.md L120
+  status: assumption
+  notes: 拉开手段：拍子用感觉词（waltz、swaying 6/8 feel、shuffle），一个属于曲风的律动词。theory-pocket：straight 给流行、摇滚、多数电子，伤爵士、蓝调、shuffle 类
+- id: R.meter.half-time-feel
+  name: 半速感
+  what: 计数速度不变，军鼓只落在第 3 拍，整体体感减半；这条管拍感本身，只在某一段切过去、和别的段对比见 R.tempo.half-double-switch
+  sounds_like: 沉、点头、拖着走
+  params: {grid_snare: '........x.......', unit: 16th, bars: 1}
+  seen_in: {trap: 0.9, hip-hop: 0.9, dubstep: 0.9, phonk: 0.9, witch-house: 0.7, rnb-soul: 0.7, mandarin-deadpan-minimal-trap: 0.9, dongbei-shaman-orchestral-trap: 0.9, kr-rap-jersey-club-dj-remix: 0.7, latin-afrobeats: 0.4, pop-rap-edm-switch: 0.4, trot-edm-oneshot: 0.9}
+  claims: {pulse_grid: straight-16, tempo_band: [120, 160]}
+  see_also: [R.tempo.half-double-switch]
+  gravity: 通用 trap 节拍
+  suno: {text: [a half-time bounce, at 140 BPM with a half-time bounce, half-time drums], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/theory-pocket.md 第 1、2 节；style-vocab/hip-hop.md L102；style-vocab/electronic.md L39、L103；genre-templates/mandarin-deadpan-minimal-trap.yaml feel；genre-templates/dongbei-shaman-orchestral-trap.yaml feel
+  status: assumption
+  notes: theory-pocket：给桥段换感觉、trap 的体感；舞曲主段落写了会丢四拍底鼓。future bass 140–160 体感 70–80，latin trap 130–160 或按 60–90 半速计
+- id: R.meter.waltz-3-4
+  name: 三拍子（圆舞）
+  what: 每小节三拍，第一拍重，后两拍轻
+  sounds_like: 旋转、摇晃、老派的优雅
+  params: {grid_bass: x.., grid_chord: .xx, unit: quarter, meter: 3/4, bars: 1}
+  seen_in: {schlager: 0.4, folk-acoustic: 0.4, classical: 0.4, musical-theatre: 0.4, norteno-banda: 0.7, corridos-tumbados: 0.6}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [in waltz time, a gentle waltz], control: request, evidence: 社区有试听}
+  tension: 1
+  legacy: K03
+  source: creative/theory-pocket.md 第 1 节；creative/strategy-deck.md K03；creative/genre-pool.yaml schlager groove；设计稿 3.7.1
+  status: assumption
+  notes: 拍号数字不起作用，写 waltz、swaying 这类感觉词（woneway 有成品音频）；Studio 里设的拍号不传给生成模型（官方 help 10625089）。BPM 仍只写一个数字
+- id: R.meter.6-8-sway
+  name: 6/8 摇摆
+  what: 一小节两大拍、每拍三分，像摇篮或小船
+  sounds_like: 摇荡、温柔、带一点民谣味
+  params: {grid: x..x.., unit: 8th, meter: 6/8, bars: 1}
+  seen_in: {folk-acoustic: 0.7, celtic: 0.7, soul: 0.4, classical-film-score: 0.4, pop-mandopop: 0.1}
+  claims: {pulse_grid: compound-12-8}
+  suno: {text: [a slow swaying 6/8 feel, a lilting 6/8 sway, in 6/8 with a gentle lilt], control: request, evidence: 社区有试听}
+  tension: 1
+  legacy: K03
+  source: 设计稿 3.4 R.meter.6-8-sway；creative/descriptors-extra.md 第 2 节 6/8 lilt；creative/baselines.yaml pop-mandopop genre_groove；creative/theory-pocket.md 第 1 节
+  status: assumption
+  notes: BPM 按附点四分还是八分算，在 ① 写清；pop-mandopop 的 B 档基线有一条 6/8 变体
+- id: R.meter.12-8-slow-blues
+  name: 12/8 慢拍
+  what: 四大拍，每拍三个八分，慢速上一直滚着三连音
+  sounds_like: 沉、黏、深夜的酒馆
+  params: {grid: x..x..x..x.., unit: 8th, meter: 12/8, bars: 1}
+  seen_in: {blues: 0.9, soul: 0.7, gospel: 0.4, swamp-pop: 0.7}
+  claims: {pulse_grid: compound-12-8, tempo_band: [50, 80]}
+  suno: {text: [a 12/8 slow blues feel], control: request, evidence: 社区无试听}
+  tension: 1
+  source: creative/theory-pocket.md 第 1 节；creative/genre-pool.yaml swamp-pop（滚动的三连音钢琴）
+  status: assumption
+- id: R.meter.7-8-aksak
+  name: 7/8 = 2+2+3
+  what: 不等分的加法拍，最后一拍“长一点”，每小节都像绊一下
+  sounds_like: 跛行、急促、不安分
+  params: {grid: x.x.x.., unit: 8th, meter: 7/8, bars: 1}
+  seen_in: {balkan: 0.9, prog-rock: 0.7, classical-film-score: 0.4}
+  claims: {pulse_grid: additive}
+  suno: {text: [an uneven 7/8 groove], control: weak, evidence: 未验证}
+  tension: 3
+  source: 设计稿 3.4 R.meter.7-8-aksak；style-vocab/classical-film-score.md L105（meters 7/8）
+  status: assumption
+  notes: 拍号数字基本不起作用，只能写感觉词；要做实只能走 MIDI 或分轨后期
+- id: R.meter.9-8-aksak
+  name: 不等分 9/8
+  what: 九个八分不平均分组（例如 2+2+2+3），或慢而沉的 9/8 舞步
+  sounds_like: 一瘸一拐、内省、带土地味
+  params: {grid: x.x.x.x.., unit: 8th, meter: 9/8, bars: 1}
+  seen_in: {turkish-pop: 0.4, rebetiko: 0.7, balkan: 0.7, middle-eastern: 0.4}
+  claims: {pulse_grid: additive}
+  suno: {text: [a limping 9/8 rhythm], control: weak, evidence: 未验证}
+  tension: 3
+  source: creative/genre-pool.yaml turkish-pop（9/8 aksak）、rebetiko（zeibekiko 9/8）
+  status: assumption
+- id: R.meter.5-4
+  name: 5/4 拍
+  what: 每小节五拍，常分成 3+2 或 2+3
+  sounds_like: 悬着、不对称、紧张
+  params: {grid_3_2: x..x., grid_2_3: x.x.., unit: quarter, meter: 5/4, bars: 1}
+  seen_in: {classical-film-score: 0.4, film-score: 0.4}
+  claims: {pulse_grid: additive}
+  suno: {text: [an uneven 5/4 pulse], control: weak, evidence: 未验证}
+  tension: 3
+  source: style-vocab/classical-film-score.md L105（meters 6/8 7/8 5/4）
+  status: assumption
+- id: R.meter.two-beat-feel
+  name: 二拍子感（2/4、cut time）
+  what: 每小节只感到两个大拍，低音在一、二拍交替，节奏乐器打反拍
+  sounds_like: 一蹦一跳、往前赶
+  seen_in: {bluegrass: 0.9, country: 0.7, tango: 0.4, rebetiko: 0.4, trot-dj-multigenre-remix: 0.7}
+  claims: {pulse_grid: straight-8, tempo_band: [100, 180]}
+  suno: {text: [a driving 2/4 two-beat feel], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/country.md L95；creative/genre-pool.yaml tango（4/4 或 2/4）、rebetiko（hasapiko 2/4）
+  status: assumption
+  notes: site U v6 例子：outlaw 108（two-beat shuffle）、bluegrass 150（2/4 feel）
+- id: R.meter.compas-12
+  name: 12 拍 compás（重音在 3、6、8、10、12）
+  what: 一个循环 12 拍，重音落在第 3、6、8、10、12 拍：前半像两组 3（3+3），后半像三组 2（2+2+2），三拍子和二拍子在一个循环里换着来。
+  sounds_like: 先绕两圈、再跺三下，拍手和跺脚越来越急
+  params: {grid: ..X..X.X.X.X, unit: beat, meter: 12 拍循环（3+3+2+2+2）, bars: 1, legend: X 重音}
+  seen_in: {flamenco: 0.9}
+  claims: {pulse_grid: additive, tempo_band: [100, 240]}
+  pairs_well: [R.perc.palmas-contratiempo, H.prog.andalusian, R.poly.hemiola]
+  suno: {text: [a flamenco twelve-beat rhythm with palmas, a fast twelve-count flamenco groove], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：flamenco 的 12 拍 compás（flamenco 节奏通识）
+  status: assumption
+  notes: soleá、alegrías 从第 1 拍数，bulerías 常从第 12 拍起数；也能看成 6/8 和 3/4 两小节交替（见 R.poly.hemiola）
+- id: R.meter.9-8-compound
+  name: 9/8 复三拍（3+3+3）
+  what: 九个八分平均分成三组，每组一个附点四分大拍，三拍子的大骨架上每拍再三分。和 2+2+2+3 的不等分 9/8 不同，它是均匀的、转圈的。
+  sounds_like: 轻快地打转，舞步一圈接一圈
+  params: {grid: x..x..x.., unit: 8th, meter: 9/8, bars: 1}
+  seen_in: {celtic: 0.9, korean-traditional: 0.5, classical: 0.4, folk-acoustic: 0.4}
+  claims: {pulse_grid: compound-12-8, tempo_band: [80, 140]}
+  pairs_well: [R.meter.6-8-sway]
+  suno: {text: [a lilting 9/8 slip-jig rhythm, a rolling three-beat jig feel], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：复三拍子 9/8（西方节拍理论通识）
+  status: assumption
+  notes: 不等分 9/8 见 R.meter.9-8-aksak；韩国的세마치长短也是三大拍、每拍三分的同类拍子
+- id: R.meter.5-8
+  name: 5/8 快速加法拍（2+3 或 3+2）
+  what: 每小节五个八分，按 2+3 或 3+2 分成一短一长两拍；速度快，听上去是两拍子但有一拍长一点。2+3 和 3+2 听感不同，要写明。
+  sounds_like: 一瘸一拐地快跑，绊一下又接上
+  params: {grid_2_3: x.x.., grid_3_2: x..x., unit: 8th, meter: 5/8, bars: 1}
+  seen_in: {balkan: 0.7, prog-rock: 0.5, math-rock: 0.5}
+  claims: {pulse_grid: additive}
+  pairs_well: [R.meter.7-8-aksak]
+  suno: {text: [a fast lopsided 5/8 groove, an uneven five-count rhythm], control: weak, evidence: 未验证}
+  tension: 3
+  source: 乐理：加法拍 5/8（西方节拍理论与巴尔干民间节奏通识）
+  status: assumption
+  notes: Studio 里设的拍号不传给生成模型（help 10625089），Style 只写感觉词；做实走 MIDI 起歌
+- id: R.meter.11-8
+  name: 11/8 长循环（如 2+2+3+2+2）
+  what: 每小节十一个八分，常分成 2+2+3+2+2（中间一个长拍），或 3+3+3+2（像少了一个八分的 12/8）。一圈很长，听的人要过几圈才抓到“一”。
+  sounds_like: 绕远路、跑得急，中间踉跄一下
+  params: {grid_2_2_3_2_2: x.x.x..x.x., grid_3_3_3_2: x..x..x..x., unit: 8th, meter: 11/8, bars: 1}
+  seen_in: {balkan: 0.7, prog-rock: 0.5, math-rock: 0.4}
+  claims: {pulse_grid: additive}
+  suno: {text: [a dizzy 11/8 dance rhythm, a long asymmetric eleven-count groove], control: weak, evidence: 未验证}
+  tension: 3
+  source: 乐理：加法拍 11/8（西方节拍理论与巴尔干民间节奏通识）
+  status: assumption
+  notes: 2+2+3+2+2 是保加利亚 kopanica 一类舞曲的分法；3+3+3+2 在摇滚里也有人当作截短的 12/8 来用
+- id: R.meter.7-4
+  name: 7/4（4+3 的七拍循环）
+  what: 每小节七个四分拍，常按 4+3 分（也有 3+4）；军鼓仍落在第 2、4、6 拍，第七拍之后提前回到“一”，像 4/4 被剪掉一拍。4+3 和 3+4 听感不同。
+  sounds_like: 一直走，总在快到的时候拐弯
+  params: {grid: x...x.., grid_snare: .x.x.x., unit: quarter, meter: 7/4, bars: 1}
+  seen_in: {prog-rock: 0.7, math-rock: 0.5, art-pop: 0.4, film-score: 0.4, jazz-fusion: 0.4}
+  claims: {pulse_grid: additive, tempo_band: [80, 150]}
+  pairs_well: [R.meter.7-8-aksak]
+  suno: {text: [a rolling 7/4 groove counted four plus three, an odd seven-beat rock pulse], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：7/4 拍与分组（西方节拍理论通识）
+  status: assumption
+  notes: 逐小节交替 4/4 与 3/4，在鼓上就等于 4+3 的 7/4；7/8（R.meter.7-8-aksak）是八分级的快版本
+- id: R.meter.mixed-by-text
+  name: 跟着歌词句长换拍号（4/4、3/4、2/4 混用）
+  what: 不固定拍号，每小节的拍数跟着歌词的自然停顿走：说完一句多两拍就插一小节 2/4，少一拍就用 3/4。旋律和重音始终贴着说话的节奏。
+  sounds_like: 像在讲故事，不被拍子推着走
+  params: {example: 4/4 4/4 3/4 4/4 2/4}
+  seen_in: {folk-acoustic: 0.5, singer-songwriter: 0.5, musical-theatre: 0.5, hymn: 0.4, chant: 0.4}
+  claims: {pulse_grid: any}
+  pairs_well: [F.unit.odd-bar-section]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 2
+  source: 乐理：混合拍子与散文式节奏（西方节拍理论通识）
+  status: assumption
+  notes: 只在 brief 设计，不计照做率；歌词句长不齐会让 Suno 自己伸缩，是唯一的间接通道（L 维）。做实走 MIDI 起歌或本地剪辑
+- id: R.micro.swing16-58
+  name: 16 分 58% 摇摆，军鼓稍晚
+  what: 十六分音符成对演奏，前长后短约 58:42；军鼓比网格晚 10–25 毫秒，底鼓贴网格，整体往后坐
+  sounds_like: 懒、黏，像人在拍子后面踱步
+  params: {swing_pct: [54, 62], snare_late_ms: [10, 25]}
+  seen_in: {neo-soul: 0.9, rnb-soul: 0.9, lofi: 0.8, lofi-hip-hop: 0.8, boom-bap: 0.6, jazz-rnb-memphis-melodic-rap: 0.4, mandopop-ballad: 0.05}
+  claims: {pulse_grid: swung-16, tempo_band: [70, 98]}
+  pairs_well: [T.inst.rhodes-tremolo, R.kit.boom-bap]
+  gravity: lofi-hip-hop
+  suno: {text: [a lazy swung sixteenth groove with the snare landing late, an off-grid swing on the snare, soft swung drums], control: request, evidence: 社区无试听, midi: false, local_post: REAPER 里对鼓分轨做 groove 量化可补}
+  tension: 1
+  source: 设计稿 3.3、3.4；style-vocab/rnb-soul.md L36（swung drums）；style-vocab/lofi.md L30；creative/descriptors-extra.md 第 2 节 off-grid swing；creative/baselines.yaml jazz-rnb-memphis-melodic-rap
+  status: assumption
+  notes: 微时值写不进 Suno 的 MIDI 起歌
+- id: R.micro.swing-eighths
+  name: 摇摆八分
+  what: 八分音符按三连音分成长短（约 2:1），叮叮镲打“叮—叮嗒叮”，踩镲落 2、4 拍
+  sounds_like: 摇、弹、俱乐部里的爵士
+  params: {grid_ride: x..X.gx..X.g|x..X.gx.gX.g, grid_pedal: '...X.....X..', grid_kick: g..g..g..g.., grid_snare: '.....g......|........x..g', unit: 8th-triplet, bars: 2, grid_note: 底鼓轻点四拍，军鼓只在三连音的最后一格插话, swing_pct_by_bpm: {60-100: [66, 72], 100-160: [62, 67], 160-240: [54, 62]}, rule: 速度越快摇摆比越接近 1 比 1；慢速可以比三连音更长}
+  seen_in: {jazz: 0.9, big-band: 0.9, bebop: 0.9, blues: 0.7, country: 0.4}
+  claims: {pulse_grid: swung-8}
+  pairs_well: [R.bass.walking, T.artic.brushed-drums]
+  gravity: 不写时 Suno 默认直拍，节奏发僵
+  suno: {text: [swing feel on the ride cymbal with the hi-hat closing on two and four, a brushed swing groove, swung groove], control: request, evidence: 官方}
+  tension: 0
+  source: style-vocab/jazz.md L27、L40、L120；style-vocab/_common.md L7（swing feel、brushed swing groove）；creative/theory-pocket.md 第 1 节；S10（叮叮镲的摇摆比慢速到 3.5:1，快速到 1:1；2:1 只在某个速度出现）；通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 官方 swing 页提到 walking bass、叮叮镲和二四拍的踩镲（意思转述）。theory-pocket：swing 伤电子、trap、流行抒情；可信度：网格按通行写法自拟，没有听过；S10 只读到摘要，各速度段的摇摆值是按它的方向自定的
+- id: R.micro.behind-the-beat
+  name: 往后坐
+  what: 整个节奏组比网格稍晚，拍子往后靠
+  sounds_like: 松、慵懒、不着急
+  params: {offset_ms_by_style: {neo-soul: {snare: 14, clap: 15}, slow-rnb: {snare: [12, 13]}, slow-blues: {snare: [11, 12]}, dub: {snare: [10, 11]}, ballad: {snare: [8, 11]}, blues-shuffle: {snare: 8}, trap-soul: {snare: 8}, funk: {snare: [6, 7]}, halftime-bass: {snare: 6, clap: 10}, deep-house: {clap: 4}, disco: {snare: [2, 4]}}}
+  seen_in: {folk-acoustic: 0.7, jazz: 0.7, bossa-nova: 0.7, rnb-soul: 0.7, soul: 0.7, pop-mandopop: 0.7, mandarin-deadpan-minimal-trap: 0.7}
+  claims: {pulse_grid: any}
+  suno: {text: ['laid-back, playing behind the beat', a laid-back groove, a swaying groove that lingers behind the beat], control: request, evidence: 社区无试听}
+  tension: 0
+  source: 设计稿 3.4 R.micro.behind；creative/theory-pocket.md 第 1 节；creative/descriptors-extra.md 第 1 节“暧昧”路线二；genre-templates/pop-mandopop.yaml feel；vocal-tags.md 说唱演绎词；S4 各风格文件的 feel 字段（见 4.2）
+  status: assumption
+  notes: theory-pocket：给民谣、爵士、bossa、R&B，伤电子、说唱、朋克。人声的拍后唱法（behind-the-beat phrasing、laid-back flow）归 V 维；读了原文；设计值
+- id: R.micro.ahead-of-beat
+  name: 略微抢拍
+  what: 鼓或贝斯比网格稍早，拍子往前倾
+  sounds_like: 急、躁、带紧迫感
+  params: {offset_ms_by_style: {punk: {kick: -4, snare: -8, hat: -6}, thrash: {kick: -3, snare: -4}, texas-jump-blues: {all: [-3, -2]}, country-train: {all: [-3, -2]}, fast-bop: {ride: [-3, -2]}, disco: {hat: -2}}}
+  seen_in: {punk: 0.7, funk: 0.7, rock: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [live drums pushing ahead of the beat, bass pushing slightly ahead of the beat], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 第 2 节 ahead-of-the-beat；第 1 节“燃”路线一；vocal-tags.md 说唱演绎词；S4 punk、metal-thrash-gallop-200、blues-texas-jump-120、country-train-108、jazz-fast-bop-168、disco-four-floor-120 的 feel 字段
+  status: assumption
+  notes: 人声的抢拍（urgent, on-top-of-the-beat delivery）归 V 维；读了原文；设计值
+- id: R.micro.pocket-locked
+  name: 鼓和贝斯咬死
+  what: 鼓和贝斯咬在同一个微时值上，律动“在兜里”
+  sounds_like: 稳、厚、让人点头
+  seen_in: {funk: 0.9, rnb-soul: 0.9, soul: 0.7, hip-hop: 0.7, rock: 0.7}
+  claims: {pulse_grid: any}
+  suno: {text: [a pocketed bass-and-drums groove, slow pocket groove], control: request, evidence: 社区无试听}
+  tension: 0
+  source: creative/descriptors-extra.md 第 2 节 pocketed；style-vocab/_common.md L7（slow pocket groove）；style-vocab/rnb-soul.md L41、L120
+  status: assumption
+  notes: rnb-soul 使用要点：加 groove 或 pocket 推律动
+- id: R.micro.unquantized
+  name: 不对网格的手打律动
+  what: 鼓手现场打，不量化，有推有拉
+  sounds_like: 活、有人味、松
+  seen_in: {funk: 0.7, soul: 0.7, gospel-worship: 0.7, hip-hop: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [loose unquantized drums, a loose drum feel], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 第 2 节 unquantized；style-vocab/rnb-soul.md L120；style-vocab/gospel-worship.md L121
+  status: assumption
+  notes: rnb-soul 使用要点说量化太直是 AI 味的头号破绽；福音词库建议写 loose drum feel。它是 AI 默认 R4 的反面
+- id: R.micro.quantized-grid
+  name: 全贴网格
+  what: 每个音都对齐量化网格，没有推拉
+  sounds_like: 机械、干净、没有呼吸
+  seen_in: {pop: 0.9, electronic: 0.9, hip-hop: 0.7}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  ai_default: R4
+  source: ai-defaults.md R4
+  status: assumption
+  notes: 这是模型默认。拉开手段：behind the beat、swing 只给适用的曲风（theory-pocket）；audit 量网格偏移
+- id: R.micro.swing8-light
+  name: 轻摇摆八分（约 54–60%）
+  what: 每对八分前长后短，但远没到三连音的 2:1，长短比约 55:45 到 60:40。听上去仍像直拍，只是松了一点、往前滚。
+  sounds_like: 微微晃、轻松，不像爵士那么摇
+  params: {swing_pct: [54, 60], ratio: '约 1.2:1 到 1.5:1'}
+  seen_in: {jazz: 0.5, country: 0.5, singer-songwriter: 0.4, lofi-hip-hop: 0.4, pop: 0.4, folk-acoustic: 0.4}
+  claims: {pulse_grid: swung-8}
+  pairs_well: [R.micro.behind-the-beat, R.kit.slow-swung-rim-groove]
+  suno: {text: [lightly swung eighth notes, a gentle lilting swing], control: weak, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：摇摆比例（鼓机摇摆参数与演奏测量的通识）
+  status: assumption
+  notes: 测量研究说爵士的摇摆比随速度变：快速接近 1:1，慢速可到 3:1 以上，所以快歌的摇摆自然就轻
+- id: R.micro.swing8-dotted
+  name: 附点式重摇摆（约 70–75%）
+  what: 八分对的长短比超过三连音，接近附点八分加十六分（3:1），短音被挤得很短，像“哒—嘀”。约 75% 是鼓机摇摆的上限，再往上就不再像摇摆。
+  sounds_like: 一蹦一跳、夸张，带点卡通或老式舞会味
+  params: {swing_pct: [70, 75], ratio: '约 2.3:1 到 3:1'}
+  seen_in: {children: 0.5, musical-theatre: 0.4, blues: 0.4, rockabilly: 0.4, country: 0.4}
+  claims: {pulse_grid: swung-8}
+  pairs_well: [R.kit.shuffle]
+  suno: {text: [a bouncy dotted shuffle rhythm, a skipping dotted-eighth bounce], control: weak, evidence: 未验证}
+  tension: 1
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：附点节奏与摇摆比例（节奏通识；鼓机摇摆参数）
+  status: assumption
+  notes: 三连音 2:1（约 66%）已有 R.micro.swing-eighths、R.kit.shuffle；这条是比它更硬的一档
+- id: R.micro.swing16-hard
+  name: 十六分重摇摆（约 62–67%）
+  what: 十六分成对演奏、前长后短，接近十六分三连音的 2:1；踩镲和军鼓鬼音一起摇，底鼓、军鼓的正拍仍在网格上。比 58% 的“懒”更弹、更硬。
+  sounds_like: 弹、跳，像蹦床一样往上顶
+  params: {swing_pct: [62, 67]}
+  seen_in: {rnb-soul: 0.7, funk: 0.5, hip-hop: 0.5, uk-garage: 0.5, house: 0.4}
+  claims: {pulse_grid: swung-16, tempo_band: [90, 135]}
+  pairs_well: [R.accent.ghost-notes, R.kit.garage-2-step]
+  suno: {text: [hard-swung sixteenth-note hi-hats, a bouncy swung sixteenth groove], control: request, evidence: 未验证}
+  tension: 1
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：十六分摇摆（节奏通识；鼓机摇摆参数）
+  status: assumption
+  notes: 1960 年以后放克、灵魂、嘻哈的主脉冲从八分换成十六分；同一首里不同乐器可以用不同的摇摆量（例如踩镲轻、军鼓重）
+- id: R.micro.drunk-drift
+  name: 醉拍：几件鼓各走各的微时值
+  what: 不是整体前推或后坐，而是同一小节里几件鼓的偏移方向不同：例如军鼓或拍手提前约一个三十二分，踩镲在某些位置拖后，底鼓贴网格；或者直八分和摇摆十六分同时存在。偏移每小节重复，听得出是设计，不是手误。五连音（3:2）、七连音（4:3）式的摇摆比也会被听成“醉”。
+  sounds_like: 晕、拖，像走路有点踉跄却一直踩在拍子里
+  params: {snare_offset: 约提前一个三十二分音符, hat_offset: 部分位置拖后, kick: 贴网格, repeat: 每小节相同, unit_by_voice: {kick: 16th-quintuplet, hat: 16th-quintuplet, tambourine: 16th-sextuplet, rim: 16th-septuplet}, beat_pattern_hat: x..x., quintuplet_swing_pct: 60, bpm_example: 90, rule: 只有正拍对齐，其余每件鼓落在自己的细分网格上}
+  seen_in: {lofi-hip-hop: 0.7, neo-soul: 0.7, boom-bap: 0.5, hip-hop: 0.5}
+  claims: {pulse_grid: swung-16, tempo_band: [70, 98]}
+  pairs_well: [R.kit.boom-bap, T.gear.mpc-sampler]
+  suno: {text: [drunken off-grid drums with an early snare and dragging hi-hats, wobbly unquantized sampler drums], control: weak, evidence: 未验证, local_post: REAPER 里对鼓分轨逐件挪位（军鼓提前、踩镲拖后）可做实}
+  tension: 2
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：分件微时值（节奏与律动研究通识）；S6 “Drunk Drummer-Style Grooves”（90 BPM；底鼓和闭镲在五连音网格，闭镲打每拍第 1、4 个五连音，文章叫 quintuplet swing；手鼓六连音；鼓边和刷子七连音）
+  status: assumption
+  notes: 和 R.micro.unquantized 不同：那条是现场鼓手整体的松，这条是逐件、逐位置、每小节重复的偏移。这种做法常挂在一位制作人名下，名字不进卡；读了原文；文章没给毫秒数和力度
+- id: R.micro.flam-width
+  name: 军鼓 flam 的宽窄
+  what: flam 是一下装饰音紧贴在主击之前。窄 flam（两下几乎同时，约 10–20 毫秒）听成一下更胖的军鼓；宽 flam（约 30–60 毫秒）听得出两下，像“噗啦”，更松、更有手感。整首选一种宽度就是一个律动决定。
+  sounds_like: 窄的胖、实；宽的松、拖，像行进鼓
+  params: {flam_ms: {tight: [10, 20], wide: [30, 60]}}
+  seen_in: {classical-film-score: 0.5, rock: 0.4, funk: 0.4, jazz: 0.4}
+  claims: {pulse_grid: any}
+  pairs_well: [R.kit.march-cadence]
+  suno: {text: [wide loose flams on the snare, tight fat flammed snare hits], control: weak, evidence: 未验证, local_post: 鼓分轨上复制军鼓并提前 10–60 毫秒可做实}
+  tension: 1
+  source: 乐理：flam（军鼓基本技法通识）
+  status: assumption
+  notes: 毫秒数是经验值，待本机试听确认
+- id: R.micro.straight-swing-switch
+  name: 段落间直拍和摇摆切换
+  what: 一段用直八分（常是拉丁感或偶分律动），下一段换成摇摆八分，速度不变，切换点就是段落交界。最常见的是 A 段直、B 段或独奏段摇。
+  sounds_like: 一下子松开领带，或一下子坐直
+  params: {a: straight-8, b: swung-8, switch_at: 段落交界}
+  seen_in: {jazz: 0.7, bebop: 0.5, big-band: 0.4, musical-theatre: 0.4}
+  claims: {pulse_grid: any}
+  pairs_well: [R.micro.swing-eighths]
+  suno: {text: [straight Latin-feel verses that open into a swing chorus], tag: '[Chorus - swing feel]', tag_control: weak, control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：直拍与摇摆的段落对比（爵士编曲通识）
+  status: assumption
+  notes: Suno 段内换律动不稳；做实走分段生成再拼接（suno-prompting 第 6 节）
+- id: R.perc.drumless
+  name: 不用鼓组
+  what: 不用整套鼓，脉冲交给沙锤、拍手、手鼓或贝斯
+  sounds_like: 轻、近、像在客厅
+  seen_in: {folk-acoustic: 0.7, bluegrass: 0.7, chamber-pop: 0.4, gospel-worship: 0.4, jazz: 0.4, dongbei-shaman-orchestral-trap: 0.4, corridos-tumbados: 0.7}
+  claims: {pulse_grid: any, layers: 2}
+  suno: {text: [drumless, shaker and hand claps carry the pulse, hand drums and shaker carry the groove], control: request, evidence: 社区无试听, exclude_hint: drums 或 live drums；流派词本身暗示鼓组时不排}
+  tension: 1
+  legacy: K05
+  source: 设计稿 3.4 R.perc.drumless；style-vocab/_common.md L7；creative/strategy-deck.md K05；style-vocab/country.md L31；style-vocab/gospel-worship.md L32；style-vocab/jazz.md L34
+  status: assumption
+  notes: _common：LAB 原文是 no drums，否定在 Style 里不可靠，写 drumless 并把 drums 放进 Exclude
+- id: R.perc.beatless
+  name: 无节拍
+  what: 没有任何打击乐，也没有稳定脉冲，只有长音和质感在流动
+  sounds_like: 漂浮、无时间感
+  seen_in: {ambient-newage: 0.9, ambient: 0.9, drone: 0.9, new-age: 0.7}
+  claims: {pulse_grid: free, layers: 2}
+  gravity: 默认会加轻鼓
+  suno: {text: [beatless, floating and beatless], control: request, evidence: 社区无试听, exclude_hint: 'drums, kick, snare, hi-hats'}
+  tension: 0
+  source: style-vocab/ambient-newage.md L95、L119；style-vocab/_common.md L7（floating）
+  status: assumption
+- id: R.perc.sparse-percussion
+  name: 零星打击
+  what: 只有零星的手鼓或小打击，暗示脉冲但不打满
+  sounds_like: 留白、神秘、脚步声
+  seen_in: {folk-acoustic: 0.7, ambient: 0.4, rnb-soul: 0.4, ambient-newage: 0.7, dongbei-shaman-orchestral-trap: 0.4, kr-rap-jersey-club-dj-remix: 0.4, mandarin-deadpan-minimal-trap: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [sparse hand percussion in the verses, a winding melody over sparse hand percussion], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/descriptors-extra.md 第 2 节 sparse percussion；第 1 节“神秘”路线二；creative/descriptors-extra.md §2 sparse percussion
+  status: assumption
+  notes: P1a 查重：合并了 X.density.sparse-percussion（同一个决定，另一维也写过）
+- id: R.perc.shaker-sixteenths
+  name: 沙锤铺十六分
+  what: 沙锤或沙球持续打十六分，给律动一层细密的颗粒
+  sounds_like: 细、热、一直在动
+  params: {grid: xxxxxxxxxxxxxxxx, unit: 16th, bars: 1}
+  seen_in: {amapiano: 0.9, latin-afrobeats: 0.9, afrobeats: 0.7, son-cubano: 0.7, kids-jingle-ad: 0.4, afro-house: 0.8}
+  claims: {pulse_grid: straight-16, register: high, brightness: bright}
+  suno: {text: [shaker sixteenths, shaker loops, maracas], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/latin-afrobeats.md L34、L41；style-vocab/kids-jingle-ad.md L28；creative/genre-pool.yaml son-cubano
+  status: assumption
+- id: R.perc.handclaps-backbeat
+  name: 拍手叠在反拍
+  what: 拍手（真拍手或鼓机拍手）叠在 2、4 拍或反拍上，和军鼓一起或代替军鼓
+  sounds_like: 热闹、亮、一起来
+  params: {grid: ..x...x., unit: 8th, bars: 1}
+  seen_in: {pop: 0.7, kpop-jpop: 0.7, gospel-worship: 0.7, kids-jingle-ad: 0.7, soul: 0.7, folk-acoustic: 0.4}
+  claims: {pulse_grid: straight-8, register: mid, brightness: bright}
+  suno: {text: [hard handclaps on the backbeat, handclaps on every offbeat in the chorus, handclaps and tambourine], control: strong, evidence: 社区无试听}
+  tension: 0
+  legacy: K54
+  source: style-vocab/pop.md L42；style-vocab/kpop-jpop.md L28；style-vocab/gospel-worship.md L30、L33；style-vocab/kids-jingle-ad.md L27、L34；style-vocab/rnb-soul.md L30；creative/strategy-deck.md K54
+  status: assumption
+  notes: K54 把“只在副歌出现的拍手型”当 hook 用
+- id: R.perc.group-clapping
+  name: 众人现场拍手
+  what: 一群人一起拍手，略不齐，带房间声；常从慢脉冲变成急促的推进
+  sounds_like: 聚会、仪式、人越来越多
+  seen_in: {qawwali: 0.9, gospel: 0.7, sea-shanties: 0.7}
+  claims: {pulse_grid: any}
+  suno: {text: [group hand claps], control: request, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 当作 qawwali 的标志借用时慎用（宗教仪式音乐，只在题材相关、作为主体时用）
+  source: creative/genre-pool.yaml qawwali（group hand claps）、sea-shanties
+  status: assumption
+- id: R.perc.stomp-and-clap
+  name: 跺脚加拍手
+  what: 跺脚当底鼓、拍手当军鼓，身体打击撑起整首的律动
+  sounds_like: 木地板、篝火、合唱团
+  seen_in: {folk-acoustic: 0.9, indie-folk: 0.9, sea-shanties: 0.9, gospel-worship: 0.4, children: 0.4}
+  claims: {pulse_grid: straight-8, low_end: shares}
+  suno: {text: [stomp and clap, body percussion and stomps carrying the beat, foot stomps and hand claps], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/folk-acoustic.md L34、L44；style-vocab/gospel-worship.md L32；creative/descriptors-extra.md 第 2 节 body percussion；creative/genre-pool.yaml sea-shanties
+  status: assumption
+- id: R.perc.finger-snaps
+  name: 响指打拍
+  what: 响指落在 2、4 拍，代替或补充军鼓
+  sounds_like: 干、酷、深夜街角
+  params: {grid: ..x...x., unit: 8th, bars: 1}
+  seen_in: {rnb-soul: 0.7, mandarin-deadpan-minimal-trap: 0.9, pop: 0.4, jazz: 0.4, pop-rap-edm-switch: 0.7}
+  claims: {pulse_grid: any, register: mid}
+  suno: {text: [finger snaps on two and four, a finger-snap groove, dry finger snaps], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/rnb-soul.md L34、L41；style-vocab/pop.md L51；genre-templates/mandarin-deadpan-minimal-trap.yaml instruments；creative/baselines.yaml mandarin-deadpan-minimal-trap
+  status: assumption
+- id: R.perc.offbeat-cowbell
+  name: 反拍牛铃
+  what: 808 或金属牛铃在反拍上循环，失真后像警报
+  sounds_like: 漂移、躁、夜里的停车场
+  params: {grid: .x.x.x.x, unit: 8th, bars: 1}
+  seen_in: {phonk: 0.9, memphis-rap: 0.7, hip-hop: 0.4, jazz-rnb-memphis-melodic-rap: 0.9}
+  claims: {pulse_grid: straight-16, register: high, brightness: bright}
+  see_also: [R.perc.downbeat-cowbell]
+  gravity: phonk 不写牛铃或打击特征会塌成通用 trap
+  suno: {text: [distorted 808 cowbell on the offbeats, a metallic cowbell loop, Memphis cowbell], control: strong, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/hip-hop.md L34、L36、L43、L126；AW phonk.md（社区说法）
+  status: assumption
+  notes: phonk 低于 120 BPM 没有漂移感；反拍是 drift phonk 的写法；正拍牛铃见 R.perc.downbeat-cowbell
+- id: R.perc.ticking-clock
+  name: 钟表滴答
+  what: 一个干脆的高音打击稳稳打八分，像钟在走
+  sounds_like: 倒计时、悬疑
+  seen_in: {classical-film-score: 0.7, film-score: 0.7}
+  claims: {pulse_grid: straight-8, register: high}
+  suno: {text: [a ticking clock rhythm], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/classical-film-score.md L46
+  status: assumption
+- id: R.perc.soft-mallet-pulse
+  name: 软槌脉冲
+  what: 软槌敲击的轻柔规律脉冲，代替鼓给时间感
+  sounds_like: 柔、催眠、水滴
+  seen_in: {ambient-newage: 0.7}
+  claims: {pulse_grid: straight-8, brightness: dark}
+  suno: {text: [a soft mallet pulse], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md L37
+  status: assumption
+- id: R.perc.synth-pulse
+  name: 合成器脉冲代替鼓
+  what: 合成器的均匀八分或十六分脉冲给时间感，鼓很少或没有
+  sounds_like: 紧张、科技、潜行
+  seen_in: {ambient-newage: 0.7, classical-film-score: 0.7, synthwave: 0.4}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a subtle synth pulse, pulsing synth ostinato, distorted synth pulses], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/ambient-newage.md L34；style-vocab/classical-film-score.md L34、L48
+  status: assumption
+- id: R.perc.masmudi-darbuka
+  name: darbuka 的 masmudi 骨架
+  what: 重—轻—重—重的 masmudi 节奏型由 darbuka 打出，中间带滚奏
+  sounds_like: 热、躁动、街头婚礼
+  seen_in: {shaabi: 0.9, middle-eastern: 0.7}
+  claims: {pulse_grid: straight-16}
+  pairs_well: [T.inst.darbuka]
+  suno: {text: [a rattling darbuka groove], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/genre-pool.yaml shaabi groove、modifier_example
+  status: assumption
+- id: R.perc.bembe-bell
+  name: 12/8 标准铃型（西非、非洲古巴的七击铃）
+  what: 十二个八分为一循环，铃按 2+2+1+2+2+2+1 敲七下（第 1、3、5、6、8、10、12 个八分）。底下鼓和舞步走四个附点四分大拍，铃声有的落在大拍上、有的落在三分的弱位，形成持续的三对二张力。
+  sounds_like: 绕圈、不停转、身体被一圈圈往前带
+  params: {grid: x.x.xx.x.x.x, unit: 8th, meter: 12/8, bars: 1}
+  seen_in: {west-african: 0.9, latin-afrobeats: 0.5, salsa: 0.4, son-cubano: 0.4}
+  claims: {pulse_grid: compound-12-8, tempo_band: [80, 140]}
+  pairs_well: [R.poly.3-over-2, T.inst.cowbell, R.meter.6-8-sway]
+  suno: {text: [a West African 12/8 bell pattern over hand drums, a seven-stroke cowbell timeline in twelve-eight], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: 在部分西非与非洲古巴传统里属于仪式音乐（bembé 是宗教聚会）；当标志借用时说清来源
+  source: 乐理：12/8 标准铃型（民族音乐学通识；Toussaint 关于节奏型的研究）
+  status: assumption
+  notes: 常被看作 son 克拉维在三分拍里的对应型；有的乐队从第 1 拍以外的位置起敲，循环不变；七下型间隔是 2-2-1-2-2-2-1，E(7,12) 的旋转；抽掉两下是五下型 2-2-3-2-3，见 R.accent.son-clave-12-8
+- id: R.perc.conga-marcha
+  name: 康加 tumbao 基本型（第 4 拍两下开音）
+  what: 一只康加一小节八个八分：掌根、指尖交替垫底，第 2 拍一下拍击（slap），第 4 拍和 4 拍后半两下开音（open tone）。这两下开音是整层的“说话点”，和贝斯 tumbao 的落点咬在一起。
+  sounds_like: 噗嗒、啪、嘭嘭，热、往下一小节甩
+  params: {grid: htSthtOO, unit: 8th, bars: 1, legend: h 掌根 t 指尖 S 拍击 O 开音}
+  seen_in: {salsa: 0.9, son-cubano: 0.9, latin-afrobeats: 0.7, jazz: 0.4}
+  claims: {pulse_grid: straight-8, register: mid}
+  pairs_well: [R.bass.tumbao, R.accent.son-clave, T.inst.congas]
+  suno: {text: [congas playing a tumbao with open tones on four, a steady conga marcha pattern], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：康加 tumbao / marcha 基本型（拉丁打击乐通识）
+  status: assumption
+  notes: 两只鼓时开音移到低音鼓（tumba）上；和 R.bass.tumbao 同名不同件，那条是贝斯
+- id: R.perc.surdo-two-beat
+  name: 桑巴苏尔多：第二拍最重
+  what: 2/4 拍，两只大低音鼓一问一答：较高的一只第 1 拍开音、第 2 拍闷音；最低的一只（marcação）第 1 拍闷住、第 2 拍重重开音。整队的重心落在第二拍，不在第一拍。上面小鼓、铃和沙锤铺满十六分。
+  sounds_like: 咚、嗵！咚、嗵！游行队伍的心跳，越听越想往前走
+  params: {grid_a: x...X..., grid_b: X...x..., unit: 16th, meter: 2/4, bars: 1, legend: grid_a 最低的苏尔多 grid_b 较高的苏尔多 X 开音 x 闷音}
+  seen_in: {samba: 0.9, mpb: 0.4, latin-afrobeats: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [95, 150], low_end: owner, register: low}
+  pairs_well: [T.inst.cuica, R.perc.shaker-sixteenths]
+  suno: {text: [a samba batucada with booming surdos on the second beat, a street samba drum corps], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：苏尔多的第二拍重音（巴西打击乐通识）
+  status: assumption
+  notes: 第三只苏尔多（cortador）打切分花型填空，是各学校的“签名”
+- id: R.perc.maracatu
+  name: maracatu 鼓队（绳紧大木鼓齐打 + 军鼓连滚）
+  what: 一群绳紧大木鼓（alfaia）用鼓棒重打，几组声部交错出切分，段落之间整队齐奏一个“转身”花型；军鼓（caixa）不停地滚十六分，大铁铃（gonguê）敲一条循环骨架。4/4，中速偏慢。
+  sounds_like: 沉、齐、像游行队伍压着地面走
+  params: {grid_caixa: xxxxxxxxxxxxxxxx, unit: 16th, bars: 1}
+  seen_in: {mpb: 0.5, latin-afrobeats: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [80, 120], low_end: owner, register: low}
+  suno: {text: [a maracatu drum corps with heavy rope-tuned bass drums and rolling snares], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: maracatu nação 和非裔巴西宗教社群有关，借用时说清来源
+  source: 乐理：maracatu de baque virado 的鼓队编制（巴西打击乐与民族音乐学通识）
+  status: assumption
+  notes: alfaia 的具体花型各队（nação）不同，没写网格，只写军鼓底；需要新语境 id maracatu 或 brazil-northeast
+- id: R.perc.cumbia-scrape-offbeat
+  name: cumbia：刮瓜一长两短 + 反拍小鼓
+  what: 2/4（也常记成快速 4/4），刮瓜（guacharaca）每拍刮“一长两短”（八分 + 两个十六分），小手鼓（llamador）只敲每拍的后半拍，贝斯在根音和五音之间按拍子交替。
+  sounds_like: 嚓、嚓嚓，嚓、嚓嚓，摇摆、热天、广场上跳舞
+  params: {grid_scraper: x.xxx.xx, grid_llamador: ..x...x., grid_bass: x...x..., unit: 16th, meter: 2/4, bars: 1}
+  seen_in: {cumbia: 0.9, latin-afrobeats: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [80, 110]}
+  pairs_well: [T.inst.accordion, R.bass.two-beat]
+  suno: {text: [a cumbia groove with guacharaca scrapes and an offbeat hand drum, cumbia rhythm over a root-fifth bass], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：cumbia 的打击乐分工（拉丁打击乐与民族音乐学通识）
+  status: assumption
+  notes: 刮瓜的长短型各地写法有出入（哥伦比亚海岸、墨西哥、阿根廷的 cumbia 不同）；llamador 打反拍是共同点
+- id: R.perc.palmas-contratiempo
+  name: 拍手打反拍（palmas a contratiempo）
+  what: 几个人拍手只拍每拍的后半拍，另有人拍正拍或 compás 的重音；清脆的掌心拍（claras）和闷的空心拍（sordas）分开用，安静的段落用闷拍。
+  sounds_like: 啪、啪，后半拍一直顶着，越拍越热
+  params: {grid: .x.x.x.x, unit: 8th, bars: 1}
+  seen_in: {flamenco: 0.9}
+  claims: {pulse_grid: straight-8, register: mid, brightness: bright}
+  pairs_well: [R.meter.compas-12, R.perc.group-clapping]
+  suno: {text: [flamenco palmas clapping on the offbeats, crisp hand claps between the beats], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：palmas 的正拍与反拍分工（flamenco 节奏通识）
+  status: assumption
+- id: R.perc.maqsum
+  name: maqsum（咚 嗒 · 嗒 咚 · 嗒 ·）
+  what: 4/4 一小节八个八分：低音“咚”（doum）在第 1、5 个八分，高音“嗒”（tek）在第 2、4、7 个八分，其余是空或装饰滚奏。阿拉伯流行和舞曲里最常用的骨架。
+  sounds_like: 弹、俏，婚礼和舞池的热闹
+  params: {grid: DT.TD.T., unit: 8th, bars: 1, legend: D 咚（低） T 嗒（高）}
+  seen_in: {middle-eastern: 0.9, shaabi: 0.7, arabic-classical: 0.4, rai: 0.4, turkish-pop: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [80, 130]}
+  pairs_well: [T.inst.darbuka, T.inst.riqq]
+  suno: {text: [a maqsum rhythm on darbuka, a bouncing Arabic maqsum groove], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：maqsum 节奏型（阿拉伯节奏 iqa' 的民族音乐学通识）
+  status: assumption
+  notes: 和 baladi、saidi 同为八拍骨架，只差“咚”的位置；装饰滚奏填在空格里
+- id: R.perc.baladi
+  name: baladi（咚 咚 · 嗒 咚 · 嗒 ·）
+  what: 和 maqsum 一样长，但开头连着两下“咚”（第 1、2 个八分），“嗒”在第 4、7 个八分，第 5 个八分再一下“咚”；重心更低、更土。
+  sounds_like: 沉一点，街头，身体往下坐
+  params: {grid: DD.TD.T., unit: 8th, bars: 1, legend: D 咚（低） T 嗒（高）}
+  seen_in: {shaabi: 0.9, middle-eastern: 0.7}
+  claims: {pulse_grid: straight-8, tempo_band: [80, 130]}
+  pairs_well: [T.inst.darbuka]
+  suno: {text: [an earthy baladi rhythm on darbuka that opens with two low strokes], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：baladi 节奏型（阿拉伯节奏 iqa' 的民族音乐学通识）
+  status: assumption
+- id: R.perc.saidi
+  name: saidi（咚 嗒 · 咚 咚 · 嗒 ·）
+  what: 和 maqsum 一样长，“咚”在第 1、4、5 个八分，其中第 4、5 个连着两下，中段特别重；“嗒”在第 2、7 个八分。来自上埃及，常配杖舞和双簧管乐器 mizmar。
+  sounds_like: 跺脚、马队、乡野的力气
+  params: {grid: DT.DD.T., unit: 8th, bars: 1, legend: D 咚（低） T 嗒（高）}
+  seen_in: {middle-eastern: 0.7, shaabi: 0.7}
+  claims: {pulse_grid: straight-8, tempo_band: [80, 130]}
+  pairs_well: [T.inst.darbuka]
+  suno: {text: [a stomping saidi rhythm with doubled low strokes], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：saidi 节奏型（阿拉伯节奏 iqa' 的民族音乐学通识）
+  status: assumption
+- id: R.perc.teentaal
+  name: teentaal 十六拍循环（4+4+4+4，第 9 拍“空”）
+  what: 一个循环 16 拍分四组：第 1 拍是 sam（最重，循环的落点），第 5、13 拍拍手（tali），第 9 拍挥手（khali，空拍，低音鼓不响）。基本谱（theka）是 Dha Dhin Dhin Dha，Dha Dhin Dhin Dha，Dha Tin Tin Ta，Ta Dhin Dhin Dha；第三组没有低音，听的人靠它知道循环走到了哪里。
+  sounds_like: 长长一圈，又准准落回原点，越绕越过瘾
+  params: {grid: X...x...o...x..., unit: matra, meter: 16 拍（4+4+4+4）, theka: Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha, legend: X sam x tali o khali}
+  seen_in: {indian-classical: 0.9, bollywood: 0.4}
+  claims: {pulse_grid: any, tempo_band: [30, 240]}
+  pairs_well: [T.inst.tabla, T.inst.tanpura]
+  suno: {text: [tabla playing a sixteen-beat teental cycle, a classical tabla cycle that lands hard on the first beat], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: 印度斯坦古典音乐 tala 体系的一部分，当标志借用时说清来源，不把它当装饰音效
+  source: 乐理：teentaal（印度斯坦古典音乐 tala 的民族音乐学通识）
+  status: assumption
+  notes: 慢板（vilambit）可以慢到每拍一两秒，快板（drut）很快；同一个循环在不同速度下是不同的听感
+- id: R.perc.keherwa
+  name: keherwa 八拍循环（4+4）
+  what: 8 拍分两组，基本谱 Dha Ge Na Ti，Na Ka Dhi Na；第 1 拍 sam，第 5 拍 khali（低音退出）。轻快、直拍感，是印地语电影歌曲和轻古典里最常见的循环。
+  sounds_like: 轻快、像在走路，电影里的歌舞
+  params: {grid: X...o..., unit: matra, meter: 8 拍（4+4）, theka: Dha Ge Na Ti | Na Ka Dhi Na, legend: X sam o khali}
+  seen_in: {bollywood: 0.9, qawwali: 0.7, indian-classical: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [70, 160]}
+  pairs_well: [T.inst.tabla, T.inst.dholak]
+  suno: {text: [a lively keherwa groove on tabla and dholak, a light eight-beat Indian folk rhythm], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：keherwa（印度 tala 的民族音乐学通识）
+  status: assumption
+- id: R.perc.dadra
+  name: dadra 六拍循环（3+3）
+  what: 6 拍分两组，基本谱 Dha Dhi Na，Dha Ti Na；第 1 拍 sam，第 4 拍 khali。三拍子的摇晃感，常用于轻古典和情歌。
+  sounds_like: 摇、柔，像小船
+  params: {grid: X..o.., unit: matra, meter: 6 拍（3+3）, theka: Dha Dhi Na | Dha Ti Na, legend: X sam o khali}
+  seen_in: {bollywood: 0.7, indian-classical: 0.5, qawwali: 0.4}
+  claims: {pulse_grid: compound-12-8, tempo_band: [60, 140]}
+  pairs_well: [T.inst.tabla, R.meter.6-8-sway]
+  suno: {text: [a swaying dadra rhythm on tabla, a gentle six-beat Indian lilt], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：dadra（印度 tala 的民族音乐学通识）
+  status: assumption
+- id: R.perc.jangdan-gutgeori
+  name: 굿거리长短（12/8 四大拍，第一拍双面合击）
+  what: 12/8，四个附点四分大拍，每拍三分。杖鼓口诀大致是 덩 · 기덕 쿵 · 더러러러，쿵 · 기덕 쿵 · 더러러러：第 1 拍双面合击（덩），第 2、4 拍的后半是滚奏（더러러러）。中慢速，一摇一摆。
+  sounds_like: 摇摇摆摆、节庆，舞袖甩开
+  params: {grid: x.xx.rx.xx.r, unit: 8th, meter: 12/8, bars: 1, legend: x 击 r 滚奏}
+  seen_in: {korean-traditional: 0.9, k-trot: 0.1}
+  claims: {pulse_grid: compound-12-8, tempo_band: [50, 90]}
+  pairs_well: [T.inst.janggu]
+  suno: {text: [a Korean gutgeori rhythm on janggu in a swaying twelve-eight, a traditional Korean janggu dance rhythm], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：굿거리장단（韩国传统长短的民族音乐学通识）
+  status: assumption
+  notes: 口诀和落点各流派、各教材略有出入，网格是简化写法；要做实请本人对照传统谱再改
+- id: R.perc.luogu-jijifeng
+  name: 急急风（京剧锣鼓的一拍一击密打）
+  what: 有板无眼（1/4 拍）的快速锣鼓：板鼓领起，大锣、铙钹、小锣一拍一击连续不停，越打越紧；戏里用于开打、急行、紧张的场面。
+  sounds_like: 仓仓仓仓，急、乱，追兵到了
+  params: {grid: xxxxxxxx, unit: quarter, meter: 1/4, bars: 8, syllables: {仓: 大锣击（小锣或钹可同击）, 倾: 大锣轻击, 匡: 大锣、小锣、钹哑音, 台: 小锣击, 令: 钹弱击, 七: 钹击（小锣可同击）, 才: 钹击（小锣可同击）, 扑: 钹闷击, 大: 鼓单击, 八: 鼓双击, 嘟: 鼓左右快速分击, 拉: 鼓滚击, 扎: 板击, 衣: 板击}}
+  seen_in: {chinese-traditional: 0.7, mandopop-guofeng: 0.4, guofeng: 0.4, film-score: 0.1}
+  claims: {pulse_grid: straight-8, tempo_band: [150, 240]}
+  pairs_well: [T.inst.opera-percussion, T.inst.chinese-drum, T.inst.gong]
+  suno: {text: [fast Peking opera gongs and cymbals striking on every beat, frantic Chinese opera percussion], control: request, evidence: 未验证}
+  tension: 2
+  source: 乐理：锣鼓经“急急风”（京剧打击乐通识）；S7 中文维基“锣鼓经”
+  status: assumption
+  notes: 京剧锣鼓用锣鼓经（仓、才、台、七……）记谱；这条只取一拍一击、连续不停的节奏骨架；读了原文。该页没有列具体锣鼓点（四击头、长锤、抽头等），这些这次没读到出处，不提
+- id: R.poly.3-over-2
+  name: 三对二
+  what: 一件打击乐走三连音，主律动走二分或四分，两层同时进行
+  sounds_like: 滚动、浮动、身体两边各跳各的
+  params: {grid_a: x.x.x.x.x.x.x.x.x.x.x.x., grid_b: x..x..x..x..x..x..x..x.., unit: 16th-triplet, bars: 1, legend: grid_a 三连音八分 grid_b 直八分（每拍三对二）}
+  seen_in: {west-african: 0.9, afrobeats: 0.4, latin-afrobeats: 0.4, salsa: 0.4, electronic: 0.1}
+  claims: {pulse_grid: triplet, overlay: true}
+  suno: {text: [shaker in triplets over a straight beat, a polyrhythmic shaker layer against the kick], control: weak, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 R.poly.3-over-2；creative/descriptors-extra.md 第 2 节 polyrhythmic layer
+  status: assumption
+- id: R.poly.odd-group-riff
+  name: 奇数分组的错位重复
+  what: 吉他和底鼓按奇数个十六分一组循环，压在 4/4 的军鼓上，几小节后才重新对齐
+  sounds_like: 机械、错位、让人找不到一
+  seen_in: {metal: 0.7, math-rock: 0.7}
+  claims: {pulse_grid: straight-16, overlay: true}
+  suno: {text: [polyrhythmic syncopated riffs over a steady backbeat], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/metal.md L38（8-string guitar, polyrhythmic, syncopated, djent）；乐理常识
+  status: assumption
+- id: R.poly.4-over-3
+  name: 四对三
+  what: 一个循环里一层平均打四下、另一层平均打三下，只在起点重合。4/4 里就是四分音符对二分三连音；12/8 里就是四个附点四分对三个各占四个八分的长音。
+  sounds_like: 两个轮子不同速转，偶尔才对上齿
+  params: {grid_a: x..x..x..x.., grid_b: x...x...x..., unit: 8th-triplet, bars: 1, legend: grid_a 四下 grid_b 三下}
+  seen_in: {west-african: 0.7, jazz: 0.5, minimalism: 0.5, math-rock: 0.4, prog-rock: 0.4}
+  claims: {pulse_grid: triplet, overlay: true}
+  pairs_well: [R.perc.bembe-bell, R.poly.3-over-2]
+  suno: {text: [a four-against-three polyrhythm between hand drums and bass, layered cross-rhythms of four against three], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：复合节奏 4:3（节奏理论通识；民族音乐学通识）
+  status: assumption
+- id: R.poly.5-over-4
+  name: 五对四
+  what: 一小节里一层平均打五下（四分五连音），底下照常四拍，只在每小节第一拍对齐；五下那层像在拍子里漂。
+  sounds_like: 晕、漂浮，像时间在打滑
+  params: {grid_a: x...x...x...x...x..., grid_b: x....x....x....x...., unit: 16th-quintuplet, bars: 1, legend: grid_a 五下 grid_b 四拍}
+  seen_in: {jazz-fusion: 0.4, math-rock: 0.4, prog-rock: 0.4, minimalism: 0.4}
+  claims: {pulse_grid: straight-16, overlay: true}
+  suno: {text: [a floating five-against-four rhythmic layer over a steady beat], control: weak, evidence: 未验证}
+  tension: 3
+  source: 乐理：复合节奏 5:4（节奏理论通识）
+  status: assumption
+  notes: Suno 文字基本管不住；做实走 MIDI 起歌或本地叠一层
+- id: R.poly.hemiola
+  name: 赫米奥拉（6/8 里的 3/4）
+  what: 六个八分本来按 3+3 分（6/8，两大拍），临时改成 2+2+2（3/4，三拍），或反过来；常连着两小节做，听上去一下子换了拍子，速度没变。古典里多在终止前一两小节出现。
+  sounds_like: 脚下的拍子突然翻了个面，又翻回来
+  params: {grid_a: x..x.., grid_b: x.x.x., unit: 8th, meter: 6/8, bars: 1, legend: grid_a 6/8 两大拍 grid_b 3/4 三拍}
+  seen_in: {baroque: 0.9, classical: 0.7, flamenco: 0.7, west-african: 0.5, salsa: 0.4}
+  claims: {pulse_grid: compound-12-8, overlay: true}
+  pairs_well: [R.meter.6-8-sway, R.meter.waltz-3-4, R.meter.compas-12]
+  suno: {text: [hemiola shifts between six-eight and three-four, cross-accented phrases that turn the waltz into two], control: weak, evidence: 未验证}
+  tension: 2
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：赫米奥拉（西方节拍理论通识；巴洛克终止式通识）
+  status: assumption
+- id: R.poly.kotekan-interlock
+  name: kotekan：两个声部互补，拼成一条快速音流
+  what: 两件排琴分工：一件（polos）落在拍点及其附近，另一件（sangsih）填在空隙里，合起来是一条比任何一件都快一倍的连续音流；有的型两件严格轮流，有的型部分重叠。底下核心旋律走得很慢，kotekan 在上面飞。
+  sounds_like: 一片闪烁的金属雨，快到分不清是两个人
+  params: {grid_a: x.x.x.x.x.x.x.x., grid_b: .x.x.x.x.x.x.x.x, unit: 16th, bars: 1, legend: grid_a polos grid_b sangsih（严格轮流型）}
+  seen_in: {gamelan: 0.9, minimalism: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [70, 140]}
+  pairs_well: [T.inst.gamelan, X.relation.hocket, X.relation.interlocking]
+  suno: {text: [interlocking Balinese metallophone figuration, fast interlocking gamelan patterns], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: 巴厘甘美兰多用于寺庙仪式和仪式舞蹈，当标志借用时说清来源
+  source: 乐理：kotekan（巴厘甘美兰的民族音乐学通识）
+  status: assumption
+  notes: 两件各取哪些音（音高分工）归 X.relation.hocket；这条只管节奏互补
+- id: R.tempo.rubato-throughout
+  name: 全曲自由速度
+  what: 不设固定拍子，乐句随歌手伸缩，乐队跟着人声走；这条管全曲的拍子网格（没有固定拍），人声乐句自己伸缩见 V.timing.rubato
+  sounds_like: 像在讲话、在叹气，时间被拉长
+  seen_in: {folk-acoustic: 0.4, jazz: 0.4, sevdah: 0.9, fado: 0.4}
+  claims: {pulse_grid: free}
+  see_also: [V.timing.rubato]
+  suno: {text: [freely rubato, 'rubato, the band following the singer'], control: weak, evidence: 社区无试听}
+  tension: 2
+  source: style-vocab/folk-acoustic.md L100（ballads often rubato）；style-vocab/jazz.md L97（late-night ballad 64 rubato）；creative/genre-pool.yaml sevdah groove
+  status: assumption
+  notes: 段内变速 Suno 不稳；爵士深夜慢歌在 site U 的实测值里写成“64 rubato”，即一个 BPM 数字加 rubato
+- id: R.tempo.free-time-intro
+  name: 自由速度开头，再进拍
+  what: 开头一段不设拍子，自由伸缩，之后节奏组才进来定速；这条管开头整体不设拍（谁来奏都行），人声来一段无拍花腔开头见 V.timing.free-intro
+  sounds_like: 先吸一口气，再开始走
+  seen_in: {rai: 0.7, folk-acoustic: 0.4, film-score: 0.4}
+  claims: {pulse_grid: free}
+  see_also: [V.timing.free-intro]
+  suno: {text: [a free-time opening before the beat enters], tag: '[Intro - free time]', control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 第 2 节“时间与拍子”free time；creative/genre-pool.yaml rai groove（先无伴奏唱慢引子）
+  status: assumption
+- id: R.tempo.accelerando
+  name: 一路加速
+  what: 从慢脉冲开始，整首逐步加快到高潮，加速本身就是结构
+  sounds_like: 越来越急、越来越热，像被人群推着走
+  seen_in: {qawwali: 0.9}
+  claims: {pulse_grid: any, tempo_band: [60, 160]}
+  suno: {text: [a slow opening that keeps speeding up into a fast climax], control: weak, evidence: 未验证}
+  tension: 2
+  cultural_sensitivity: 当作 qawwali 的标志借用时慎用（宗教仪式音乐，只在题材相关、作为主体时用）
+  source: creative/genre-pool.yaml qawwali groove（60–80 加速到 120–160）
+  status: assumption
+  notes: 一次生成只写一个 BPM；Suno 段内变速不稳，要做实可分段生成或本地 stretch
+- id: R.tempo.ritardando-ending
+  name: 结尾渐慢
+  what: 最后一两句放慢收住
+  sounds_like: 放下、收尾，像脚步慢下来
+  seen_in: {folk-acoustic: 0.4, singer-songwriter: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [a ritardando into the last line], tag: '[Outro - slowing down]', control: weak, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md 第 2 节“时间与拍子”ritardando ending
+  status: assumption
+  notes: descriptors-extra 原注“段内变速不稳，未验证”；做实走本地 stretch
+- id: R.tempo.very-slow-40-62
+  name: 极慢速度带（约 40–62）
+  what: 每拍很长，脉冲稀到几乎感觉不到；常和持续音、长混响一起用
+  sounds_like: 停滞、冥想、沉重
+  seen_in: {ambient-newage: 0.9, ambient: 0.9, doom: 0.7, metal: 0.4, lullaby: 0.4, throat-singing: 0.7, mandopop-guofeng: 0.4}
+  claims: {pulse_grid: any, tempo_band: [40, 62]}
+  gravity: 被翻倍成中速（慢歌速度被翻倍的社区报告）
+  suno: {text: [glacial, slow and sparse at 55 BPM], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/_common.md L7（glacial, slow and sparse）；style-vocab/ambient-newage.md L95、L121；style-vocab/metal.md L98；style-vocab/mandopop-guofeng.md L105；style-vocab/kids-jingle-ad.md L96；creative/genre-pool.yaml throat-singing；creative/theory-pocket.md 第 5 节
+  status: assumption
+  notes: 速度数字只是近似引导；氛围乐 BPM 只被松散遵循。子流派：doom 40–80、氛围要脉冲时 50–70（冥想 58、助眠 45）、宫廷雅乐 60、禅意 65、催眠曲 60–70、图瓦喉音 40–80
+- id: R.tempo.ballad-60-80
+  name: 慢歌速度带（约 60–80）
+  what: 慢板，一拍约一秒；人声长音多，鼓常只在副歌加满
+  sounds_like: 抒情、私密、往心里走
+  seen_in: {pop: 0.7, rock: 0.7, country: 0.7, k-ballad: 0.9, kpop-jpop: 0.7, rnb-soul: 0.7, mandopop-guofeng: 0.9, mandopop-ballad: 0.9, gospel-worship: 0.7, kids-jingle-ad: 0.4, classical-film-score: 0.7, lofi: 0.4, thai-pop: 0.7}
+  claims: {pulse_grid: any, tempo_band: [60, 80]}
+  gravity: 被翻倍（60–75 BPM 有被翻倍的报告），所以同时写 slow 或 half-time
+  suno: {text: [slow ballad at 68 BPM, slow 72 BPM groove], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/pop.md L113；style-vocab/rock.md L107；style-vocab/country.md L95；style-vocab/kpop-jpop.md L99；style-vocab/rnb-soul.md L99、L120；style-vocab/mandopop-guofeng.md L105；style-vocab/gospel-worship.md L96；style-vocab/classical-film-score.md L105；creative/theory-pocket.md 第 2 节
+  status: assumption
+  notes: 写 72 BPM 比写 slow groove 有效（rnb-soul 使用要点）。子流派：流行与摇滚慢歌 60–80、K-ballad 65–85（76）、quiet storm 60–75、trap-soul 65–80（或 130–150 半速计）、抒情慢板 68、C-pop ballad 75、福音传统 66–88、配乐情绪段 60–90、催眠曲 65–80
+- id: R.tempo.relaxed-80-100
+  name: 松弛中慢速度带（约 80–100）
+  what: 走路速度偏慢，适合点头的律动；摇摆十六分、切分低音在这里最舒服
+  sounds_like: 放松、点头、夜里开车
+  seen_in: {lofi: 0.9, lofi-hip-hop: 0.9, boom-bap: 0.9, neo-soul: 0.9, reggaeton: 0.9, latin-afrobeats: 0.7, bossa-nova: 0.7, folk-acoustic: 0.7, city-pop: 0.7, mandopop-guofeng: 0.7, pop-mandopop: 0.9, cumbia: 0.7, smooth-jazz: 0.7, rocksteady: 0.7, hip-hop: 0.7, sophisti-pop: 0.7, taarab: 0.7}
+  claims: {pulse_grid: any, tempo_band: [80, 100]}
+  suno: {text: [at 92 BPM with a laid-back groove, mid-tempo], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/lofi.md L92；style-vocab/hip-hop.md L102；style-vocab/rnb-soul.md L99；style-vocab/latin-afrobeats.md L100、L123；style-vocab/kpop-jpop.md L99；style-vocab/mandopop-guofeng.md L105；style-vocab/folk-acoustic.md L100；genre-templates/pop-mandopop.yaml bpm_range；creative/genre-pool.yaml rocksteady
+  status: assumption
+  notes: 律动的有效区间：lo-fi 超过 85 就不像 lo-fi，reggaeton 出了 88–100 律动就散。子流派：lo-fi 65–90（75 典型）、boom bap 85–95、neo-soul 85–95（Suno 曲库 82–92）、reggaeton 88–100、bossa nova 85–120（实测提示 92–128）、jazz rap 80–100、city pop 96–112、华语 R&B 85、校园民谣 86、国风 R&B 88、cumbia 98、rocksteady 80–100
+- id: R.tempo.mid-100-118
+  name: 中速速度带（约 100–118）
+  what: 中速，脚会跟着打拍子但不急；直拍和切分舞曲都常落在这里
+  sounds_like: 轻快、往前走、不赶
+  seen_in: {afrobeats: 0.9, amapiano: 0.9, latin-afrobeats: 0.7, kids-jingle-ad: 0.9, advertising: 0.9, pop: 0.7, country: 0.7, americana: 0.7, synthwave: 0.7, rnb-soul: 0.4, sophisti-pop: 0.4, space-disco: 0.7, post-punk: 0.4, pop-rap-edm-switch: 0.4}
+  claims: {pulse_grid: any, tempo_band: [100, 118]}
+  suno: {text: [at 112 BPM, an easy mid-tempo stride], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/latin-afrobeats.md L24、L100；style-vocab/kids-jingle-ad.md L96；style-vocab/pop.md L113；style-vocab/country.md L95；style-vocab/electronic.md L103；style-vocab/folk-acoustic.md L100；style-vocab/rnb-soul.md L99
+  status: assumption
+  notes: 子流派：afrobeats 100–110、amapiano 112–118（“115 exactly”）、儿歌与广告 100–125、indie pop 105–120、乡村叙事 90–120、outrun 100–110、moombahton 108–112、经典灵魂快歌 100–125
+- id: R.tempo.dance-118-132
+  name: 舞曲速度带（约 118–132）
+  what: 俱乐部的标准速度，四踩底鼓最稳的区间
+  sounds_like: 一直跳得下去
+  seen_in: {house: 0.9, deep-house: 0.9, techno: 0.9, minimal-techno: 0.9, electronic: 0.7, dance-pop-house: 0.9, pop: 0.7, afro-house: 0.9, bachata: 0.7, disco: 0.7, space-disco: 0.7, schlager: 0.4, gospel-worship: 0.4, ska: 0.7, zydeco: 0.7}
+  claims: {pulse_grid: any, tempo_band: [118, 132]}
+  suno: {text: [at 124 BPM, at 128 BPM with a steady club pulse], control: request, evidence: 官方}
+  tension: 0
+  source: style-vocab/electronic.md L26、L103；style-vocab/pop.md L113；style-vocab/latin-afrobeats.md L100；genre-templates/dance-pop-house.yaml bpm_range；style-vocab/gospel-worship.md L96
+  status: assumption
+  notes: 官方流派页给的例子：techno 128 BPM、deep house 124 BPM。子流派：house 118–128（deep 118–125、tech 124–128）、minimal techno 125–128、dance-pop 与 electropop 120–128、synth-pop 经典 118–126、afro-house 120–124、bachata 120–124、big room 126–132
+- id: R.tempo.drive-130-150
+  name: 快拍速度带（约 130–150，常按半速感觉）
+  what: 计数快、体感常是一半；踩镲和切分底鼓在这里有最多的空间
+  sounds_like: 紧、冲，半速时又显得沉
+  seen_in: {trap: 0.9, drill: 0.9, jersey-club: 0.9, phonk: 0.9, trance: 0.9, dubstep: 0.9, hip-hop: 0.7, electronic: 0.7, kr-rap-jersey-club-dj-remix: 0.9, kr-rnb-trap-jersey-club: 0.9, dongbei-shaman-orchestral-trap: 0.9, trap-classical-jersey-club-rap: 0.9, mandarin-deadpan-minimal-trap: 0.9, trot-dj-multigenre-remix: 0.9, trot-edm-oneshot: 0.9, dark-edm-cover-remix: 0.9, rock: 0.4, gospel-worship: 0.4, pop-rap-edm-switch: 0.4}
+  claims: {pulse_grid: any, tempo_band: [130, 150]}
+  gravity: 本机账本里最拥挤的一档（多数流派模板都在 134–146）
+  suno: {text: [at 140 BPM, at 134 BPM], control: request, evidence: 本机实测}
+  tension: 0
+  source: creative/theory-pocket.md 第 2、5 节；style-vocab/hip-hop.md L102；style-vocab/electronic.md L103；style-vocab/kpop-jpop.md L99；style-vocab/rock.md L107；style-vocab/gospel-worship.md L96；各 genre-templates 的 bpm_range
+  status: assumption
+  notes: 本机 1 条命中（140 BPM，估计 140.0）。子流派：trap 130–150、drill 135–145（UK 140–145）、jersey club 132–138（135）、Baltimore 128–132、drift phonk 140 半速、trance 132–140、dubstep 140–150 半速、future bass 140–160 半速、K-hip-hop 140、体育场摇滚 130–150、福音 shout 128–150
+- id: R.tempo.fast-150-180
+  name: 快速速度带（约 150–180）
+  what: 每拍很短，鼓多打八分或十六分直拍，人声字密
+  sounds_like: 赶、冲、喘不过气
+  seen_in: {punk: 0.9, pop-punk: 0.9, anime: 0.9, kpop-jpop: 0.7, metal: 0.7, drum-and-bass: 0.9, jungle: 0.7, bluegrass: 0.7, salsa: 0.7, visual-kei: 0.7, soca: 0.7, country: 0.4, phonk: 0.4}
+  claims: {pulse_grid: any, tempo_band: [150, 180]}
+  gravity: 两个相距很远的速度被平均成约 120（coroboros 的社区观察）
+  suno: {text: [at 174 BPM, at 168 BPM], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/rock.md L107；style-vocab/metal.md L98；style-vocab/kpop-jpop.md L99；style-vocab/electronic.md L103、L127；style-vocab/country.md L95；style-vocab/hip-hop.md L102；style-vocab/latin-afrobeats.md L100；creative/fusion-and-signature.md 第 5b 节
+  status: assumption
+  notes: DnB 写 128 就不再是 DnB，174 是默认值。子流派：pop-punk 150–180、punk 160–200、thrash 150–220、power metal 140–180、anime OP 160–190、bluegrass 炫技 130–160 到 180+、speed phonk 150–160、DnB 170–176、salsa 180、乡村 honky-tonk 快歌 130–160
+- id: R.tempo.very-fast-180-250
+  name: 极快速度带（约 180–250）
+  what: 每拍极短，鼓用双踩或 blast，或者摇摆八分在高速上滚
+  sounds_like: 炸裂、炫技、眩晕
+  seen_in: {bebop: 0.9, jazz: 0.4, metal: 0.7, black-metal: 0.7, punk: 0.4}
+  claims: {pulse_grid: any, tempo_band: [180, 250]}
+  suno: {text: [at 240 BPM, a breakneck 220 BPM pace], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/jazz.md L97、L121；style-vocab/metal.md L98；style-vocab/rock.md L107
+  status: assumption
+  notes: bebop 要把速度明确写高（例如 240）。子流派：bebop 180–260（实测 168–240）、hardcore 180–220+、death metal 140–280、black metal 120–200、blast 段 200+、gypsy jazz 200
+- id: R.tempo.metric-switch-4-3
+  name: 曲中按 4:3 换速度
+  what: 前后两段速度成 4:3（例如约 105 换到约 140），拍子长度换算后仍能接上
+  sounds_like: 突然换挡
+  seen_in: {pop-rap-edm-switch: 0.9, visual-kei: 0.4}
+  claims: {pulse_grid: any, tempo_band: [100, 145]}
+  suno: {text: [a hard beat switch into a faster section], tag: '[Beat Switch]', control: weak, evidence: 未验证}
+  tension: 2
+  source: genre-templates/pop-rap-edm-switch.yaml bpm_range 注释（前半约 105，切换后约 140）；creative/genre-pool.yaml visual-kei groove
+  status: assumption
+  notes: 一个 Style 只写一个 BPM（suno-prompting 第 6 节、PROMPT-SOP 铁律二）：先考虑全曲同一速度、倍速切换；再考虑 Extend 换 Style、分段生成再拼接；单次生成是最后的赌法。模板注释说估计值可能落在任一侧
+- id: R.tempo.half-double-switch
+  name: 同一 BPM，段落间半速、倍速切换
+  what: 全曲一个速度数字，某一段把鼓改成半速感（段落一下子变重变慢）或倍速感（变急），用体感换速度；常放在副歌、桥段或末遍副歌；这条管段落之间的切换，整段或整首一直是半速感见 R.meter.half-time-feel
+  sounds_like: 副歌忽然沉下来，或桥段忽然加速
+  seen_in: {trot-edm-oneshot: 0.9, kr-rap-jersey-club-dj-remix: 0.9, visual-kei: 0.7, dubstep: 0.7, electronic: 0.4, trap: 0.7, kr-rnb-trap-jersey-club: 0.9, latin-afrobeats: 0.7, metal: 0.4, kpop-jpop: 0.4, jazz-rnb-memphis-melodic-rap: 0.7, trot-dj-multigenre-remix: 0.7}
+  claims: {pulse_grid: any}
+  see_also: [R.meter.half-time-feel]
+  suno: {text: [a driving beat that drops to half-time in the chorus], tag: '[Chorus - half-time]', control: request, evidence: 未验证}
+  tension: 1
+  legacy: K01、K02、F15
+  source: creative/strategy-deck.md K01、K02；genre-templates/trot-edm-oneshot.yaml feel；genre-templates/kr-rap-jersey-club-dj-remix.yaml feel；creative/genre-pool.yaml visual-kei；creative/form-catalog.md F15；style-vocab/latin-afrobeats.md STRUCTURE（reggaeton bridges drop to half-time）；模板 meter_feel
+  status: assumption
+  notes: 倍速写在段落标签里（[Bridge - double-time drums]），Style 里不写倍速：整首倍速会被读成更快的 BPM（vocal-tags.md 说唱演绎词）。Style 只写一个 BPM；60–75 BPM 的慢歌再半速会拖成一团。P2 合并了 F.transition.half-time-switch（曲式维那条，同一个决定）；那边的两条 Style 短语一条和本条重复，另一条 a double-time bridge 没并进来：按上面的说法，倍速只写段落标签
+- id: R.tempo.metric-mod-prepared
+  name: 有准备的节拍转换（拿一个时值当支点）
+  what: 先在旧速度里反复出现一个“别扭”的时值（例如每三个十六分一重音的附点八分，或四分三连音），再把它宣布为新的一拍：附点八分变新四分，速度乘 4/3（90 变 120）；四分三连音变新四分，速度乘 3/2（80 变 120）。新速度在旧段落里已经被听到过，所以接得上。
+  sounds_like: 先听见一条走错的暗线，突然它成了主路
+  params: {pivot_dotted_8th: 新速度 = 旧速度 × 4/3, pivot_quarter_triplet: 新速度 = 旧速度 × 3/2, grid_prep: x..x..x..x..x..x, unit: 16th, bars: 1}
+  seen_in: {prog-rock: 0.5, math-rock: 0.5, jazz-fusion: 0.4, classical: 0.4, film-score: 0.4}
+  claims: {pulse_grid: any, tempo_band: [60, 180]}
+  pairs_well: [R.tempo.metric-switch-4-3, R.accent.three-sixteenth-cycle]
+  suno: {text: [a metric modulation where the dotted-eighth pulse becomes the new beat], tag: '[Bridge - new tempo]', tag_control: weak, control: weak, evidence: 未验证}
+  tension: 3
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：节拍转换（metric modulation，20 世纪节奏理论通识）
+  status: assumption
+  notes: 和 R.tempo.metric-switch-4-3 的区别：那条是硬切，这条先在旧段落里铺好支点。Suno 一次只认一个 BPM，做实走分段生成或 Extend 换 Style
+- id: R.tempo.adagio
+  name: 慢板感（adagio，约 44–76）
+  what: 每拍很长，旋律按句呼吸；伴奏常把每拍细分成八分或十六分来维持流动，不让音乐停住。
+  sounds_like: 缓、深，像在回想
+  params: {terms: largo、lento、adagio 一带}
+  seen_in: {classical: 0.9, romantic: 0.7, baroque: 0.7, film-score: 0.7, classical-film-score: 0.7}
+  claims: {pulse_grid: any, tempo_band: [44, 76]}
+  pairs_well: [R.tempo.ballad-60-80]
+  suno: {text: [a slow adagio tempo, an unhurried adagio pace], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：速度术语与节拍器标记（西方古典通识；各家节拍器表数值不一）
+  status: assumption
+  notes: 和 R.tempo.very-slow-40-62、R.tempo.ballad-60-80 重叠；这条用于古典和电影语境，词用速度术语而不是 BPM
+- id: R.tempo.andante
+  name: 行板感（andante，约 72–108）
+  what: “走路的速度”：拍子平稳、不催，旋律能舒展，又一直往前走。
+  sounds_like: 散步，平静地讲一件事
+  seen_in: {classical: 0.9, romantic: 0.7, baroque: 0.7, film-score: 0.7, classical-film-score: 0.7, musical-theatre: 0.4}
+  claims: {pulse_grid: any, tempo_band: [72, 108]}
+  pairs_well: [R.tempo.relaxed-80-100]
+  suno: {text: [a flowing andante walking pace], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：速度术语与节拍器标记（西方古典通识；各家节拍器表数值不一）
+  status: assumption
+  notes: 有的表写 56–108，有的写 76–108；取中间
+- id: R.tempo.moderato
+  name: 中板感（moderato，约 100–120）
+  what: 不快不慢的中速，拍子稳定、清楚，旋律和伴奏都有余地。
+  sounds_like: 平稳、端正，像正常说话
+  seen_in: {classical: 0.9, romantic: 0.7, film-score: 0.5, classical-film-score: 0.5}
+  claims: {pulse_grid: any, tempo_band: [100, 120]}
+  pairs_well: [R.tempo.mid-100-118]
+  suno: {text: [a moderato tempo with a steady pulse], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：速度术语与节拍器标记（西方古典通识；各家节拍器表数值不一）
+  status: assumption
+- id: R.tempo.allegro
+  name: 快板感（allegro，约 120–160）
+  what: 轻快、有活力的快速，拍子明确往前推，乐句短、动机密。
+  sounds_like: 精神、明亮，往前跑
+  seen_in: {classical: 0.9, romantic: 0.7, baroque: 0.7, film-score: 0.7, classical-film-score: 0.7}
+  claims: {pulse_grid: any, tempo_band: [120, 160]}
+  pairs_well: [R.tempo.drive-130-150]
+  suno: {text: [a bright allegro tempo, a lively allegro pace], control: request, evidence: 未验证}
+  tension: 0
+  license: MIT（lewyk510/songwriting-suno）
+  source: 乐理：速度术语与节拍器标记（西方古典通识；各家节拍器表数值不一）
+  status: assumption
+  notes: 再快是 vivace、presto（约 156–200），和 R.tempo.fast-150-180 重叠
+- id: R.tempo.rit-a-tempo
+  name: 段尾渐慢，下一段回原速
+  what: 某段（常是桥段或预副歌）最后一两小节放慢，甚至停在一个延长音上，下一段第一拍立刻回到原速（a tempo）；拉长的那一下就是下一段的助跑。
+  sounds_like: 先吸一口长气，再一下子冲出去
+  params: {rit_bars: [1, 2], fermata: 可选}
+  seen_in: {musical-theatre: 0.7, classical: 0.7, k-ballad: 0.5, gospel: 0.5, mandopop-ballad: 0.4}
+  claims: {pulse_grid: any}
+  pairs_well: [F.unit.bridge, F.break.measured-silence]
+  suno: {text: [a ritardando at the end of the bridge before snapping back to tempo], tag: '[Bridge - slowing to a held note]', tag_control: weak, control: weak, evidence: 未验证, local_post: 本地分轨剪辑和变速可补}
+  tension: 1
+  source: 乐理：ritardando 与 a tempo（速度变化术语，西方古典通识）
+  status: assumption
+  notes: 和 R.tempo.ritardando-ending 不同：那条在全曲最后，这条在段落交界，之后回原速
+- id: R.bass.psy-rolling
+  name: psy 滚动低音（底鼓后跟三下贝斯）
+  what: 每拍第一个十六分给底鼓，后三个十六分给短促的单音贝斯，整小节是不停的“咚嗒嗒嗒”滚动；贝斯音高几乎不动，靠滤波开合做变化
+  sounds_like: 像机器在地底下滚、催眠、一路往前碾
+  params: {pattern: K-B-B-B, bass_notes_per_beat: 3}
+  seen_in: {psytrance: 0.9, trance: 0.4, electronic: 0.4, dark-edm-cover-remix: 0.7}
+  claims: {low_end: owner, pulse_grid: straight-16, tempo_band: [132, 150], register: low, brightness: dark, energy: 3}
+  pairs_well: [R.kit.four-on-the-floor, T.gear.tb-303]
+  gravity: psytrance
+  suno: {text: [a rolling psytrance bassline, rolling sixteenth-note psy bass under the kick], control: request, evidence: 未验证, local_post: 律动本地补不了，只能换 take}
+  tension: 1
+  source: genre-templates/dark-edm-cover-remix.yaml instrumentation（rolling psy bass）；creative/genre-identity/dark-edm-cover-remix.md 身份第 2 条；乐理常识（psytrance 的底鼓加三下贝斯型）
+  status: assumption
+
+# upgrade begin 2026-12-22 r16（乐理补充；全部没有在 Suno 上试听过，证据一律未验证）
+- id: R.accent.son-clave-12-8
+  name: 12/8 里的 son 克拉维
+  what: son 克拉维的三拍子版本：十二个八分里打第 1、3、5、8、10 下（2+2+3+2+3），是七下标准铃型抽掉两下；四大拍和三连分割同时存在
+  seen_in: {west-african: 0.7, salsa: 0.6, son-cubano: 0.6, latin-afrobeats: 0.5, jazz: 0.4}
+  params: {grid: x.x.x..x.x.., unit: 8th, meter: 12/8, bars: 1}
+  claims: {pulse_grid: compound-12-8}
+  suno: {text: [a six-eight Afro-Cuban clave on wooden sticks], control: request, evidence: 未验证}
+  tension: 1
+  notes: 维基 Clave 条目给的网格；维基 Bell pattern 称它是五下的标准型（2+2+3+2+3）。已有 R.accent.son-clave、rumba-clave 都是 4/4，R.perc.bembe-bell 是七下铃型
+  source: 乐理：en.wikipedia Clave (rhythm)；en.wikipedia Bell pattern；Toussaint 2005, The Euclidean Algorithm Generates Traditional Musical Rhythms（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.rumba-clave-12-8
+  name: 12/8 里的 rumba 克拉维
+  what: 十二个八分里打第 1、3、6、8、10 下；比 12/8 的 son 克拉维第三下晚一个八分，落在两个大拍之间
+  seen_in: {salsa: 0.6, west-african: 0.6, son-cubano: 0.5, jazz: 0.4, latin-afrobeats: 0.5}
+  params: {grid: x.x..x.x.x.., unit: 8th, meter: 12/8, bars: 1}
+  claims: {pulse_grid: compound-12-8}
+  suno: {text: [a six-eight rumba clave], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：en.wikipedia Clave (rhythm)（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.samba-timeline-seven
+  name: 桑巴七下时间线
+  what: 十六个十六分里打七下（2+3+2+2+3+2+2），tamborim、agogô 或吉他伴奏都按它切分；两小节（2/4）一圈，前半和后半不对称
+  seen_in: {samba: 0.9, mpb: 0.6, bossa-nova: 0.5, latin-afrobeats: 0.5}
+  params: {grid: x.x..x.x.x..x.x., unit: 16th, bars: 2, meter: 2/4}
+  claims: {pulse_grid: straight-16, tempo_band: [90, 140]}
+  suno: {text: [a syncopated samba tamborim pattern], control: request, evidence: 未验证}
+  tension: 1
+  notes: Toussaint 2005：E(7,16) 的项链是 x..x.x.x..x.x.x.，实际的桑巴型是它的一个旋转 x.x..x.x.x..x.x.（网格出自论文，由哪几件乐器打是通识）；已有 R.kit.samba-drumset、R.accent.batida
+  source: 乐理：Toussaint 2005, The Euclidean Algorithm Generates Traditional Musical Rhythms（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.double-tresillo
+  name: 双 tresillo（3+3+3+3+2+2）
+  what: 两小节十六个八分分成 3+3+3+3+2+2：四个附点四分连着走，把小节线盖住，最后两个四分才把拍子找回来
+  seen_in: {rock: 0.6, pop: 0.6, electronic: 0.5, latin-afrobeats: 0.5, post-punk: 0.5}
+  params: {grid: x..x..x..x..x.x., unit: 8th, bars: 2}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a double tresillo guitar rhythm, a double tresillo rhythm], control: weak, evidence: 未验证}
+  tension: 1
+  notes: OMT 7.01 引 Biamonte 2014；已有 R.accent.three-sixteenth-cycle 是 3+3+3+3+4（一小节十六分），结尾不同
+  source: 乐理：Open Music Theory 2e 7.01 Rhythm and Meter in Pop Music（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.tresillo-rotated
+  name: tresillo 的两种旋转（3+2+3、2+3+3）
+  what: 同样是八格里打三下，把短的那一组挪到中间（3+2+3）或最前（2+3+3）；重心比 3+3+2 更靠后或更靠前
+  seen_in: {pop: 0.5, afrobeats: 0.5, rock: 0.4, latin-afrobeats: 0.5, electronic: 0.4}
+  params: {grid_3_2_3: x..x.x.., grid_2_3_3: x.x..x.., unit: 8th, bars: 1}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a three-two-three syncopated kick pattern], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：Open Music Theory 2e 7.01 Rhythm and Meter in Pop Music（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.euclidean-spread
+  name: 欧几里得均分型（k 下尽量均匀撒在 n 格里）
+  what: 把 k 下重音尽量均匀地分到 n 格里，再选一个起点；很多传统时间线正是这种分法：E(3,8) tresillo、E(5,8) cinquillo、E(5,12)、E(7,12) 铃型、E(5,16) bossa、E(7,16) 桑巴、E(9,16)
+  seen_in: {electronic: 0.6, techno: 0.5, west-african: 0.6, minimalism: 0.5, latin-afrobeats: 0.5}
+  params: {E_5_12: x..x.x..x.x., E_7_12: x.xx.x.xx.x., E_5_16: x..x..x..x..x..., E_9_16: x.xx.x.x.xx.x.x., unit: 8th or 16th}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  notes: 网格取自 Toussaint 2005（E(5,16) 是 3+3+3+3+4 的项链，实际的 bossa 型是它的旋转 x..x..x...x..x..）。这条是造新节奏型的方法，不直接进 Style；写卡时先算出网格，再用具体乐器的英文描述；E(5,16) 的 3+3+3+3+4 就是已有的 R.accent.three-sixteenth-cycle
+  source: 乐理：Toussaint 2005, The Euclidean Algorithm Generates Traditional Musical Rhythms（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.dropping-bombs
+  name: 底鼓不规则地“扔炸弹”
+  what: 时间交给叮叮镲，底鼓不守拍，只在意想不到的弱位突然砸一下，回应独奏的句子
+  seen_in: {bebop: 0.9, jazz: 0.7, big-band: 0.5}
+  claims: {pulse_grid: swung-8, tempo_band: [160, 250]}
+  suno: {text: [bebop drums with sudden off-beat bass drum accents], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.accent.tango-arrastre
+  name: 探戈 arrastre（拖进正拍）
+  what: 正拍之前，低音提琴和班多钮从下方滑、渐强地拖进来，到正拍上突然收住；像吸一口气再踩下去
+  seen_in: {tango: 0.9, tango-nuevo: 0.8}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [bass and bandoneon dragging into each downbeat], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.accent.tihai
+  name: tihai（同一句打三遍，正好落在“一”上）
+  what: 一个短句连打三遍（中间可隔等长的空拍），算好长度，让第三遍的最后一下正好落在节拍循环的第一拍（sam）；用来收一段或接下一段
+  seen_in: {indian-classical: 0.9, bollywood: 0.6, jazz-fusion: 0.5, prog-rock: 0.3}
+  params: {example: 4+2+4+2+4 = 16, cycle: 16}
+  claims: {pulse_grid: any}
+  suno: {text: [a tabla phrase repeated three times landing on the downbeat], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 印度古典音乐的收束手法，和 tala 循环一起才有意义
+  notes: 维基：dumdaar 是三段之间有等长休止，bedum 是没有休止；落点多在 sam，也可以落在 gat 的开头
+  source: 乐理：en.wikipedia Tihai（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.accent.abanico
+  name: abanico（timbales 的甩鞭引入）
+  what: 段落交接处，timbales 在第四拍打一个边击、接一小串滚奏、下一小节第一拍再一个边击；乐队听到它就一起换段
+  seen_in: {salsa: 0.9, son-cubano: 0.6, latin-afrobeats: 0.5}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a timbales fill announcing each new section], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.accent.fill-every-four 是通用过门
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.accent.reel-drive
+  name: reel 的均匀八分推进
+  what: 2/2 拍，旋律是不停的均匀八分音符，每小节两个大拍，重音在每组四个八分的第一个；伴奏在反拍上顶
+  seen_in: {celtic: 0.9, bluegrass: 0.5, folk-acoustic: 0.5, americana: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [100, 126]}
+  suno: {text: [a driving Irish reel], control: request, evidence: 未验证}
+  tension: 1
+  notes: tempo_band 按二分音符为一拍计（每分钟 100–126 个大拍），本次未核对
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.meter.buleria-twelve
+  name: bulería 十二拍（从 12 数起）
+  what: 十二拍一圈，从第 12 拍起算，重音在 12、3、6、8、10（3+3+2+2+2），另一种打法是 12、3、7、8、10；很快，拍手和脚跟把重音之间填满
+  seen_in: {flamenco: 0.9, latin-afrobeats: 0.3, jazz-fusion: 0.3}
+  params: {grid: x..x..x.x.x., grid_alt: x..x...xx.x., unit: beat, cycle: 12, starts_on: 12}
+  claims: {pulse_grid: additive, tempo_band: [180, 250]}
+  suno: {text: [fast buleria compas with palmas], control: request, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 弗拉门戈各 palo 的 compás 不能互换
+  notes: 维基 Flamenco 条目的两种重音都抄自原文；已有 R.meter.compas-12 是 soleá 的数法（重音 3、6、8、10、12），R.perc.palmas-contratiempo 是拍手。tempo_band 是我估的
+  source: 乐理：en.wikipedia Flamenco（Compás 一节）（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.meter.seguiriya
+  name: seguiriya 五个不等长的拍（2+2+3+3+2）
+  what: 十二个小单位分成短–短–长–长–短五拍；等于把 soleá 的十二拍从第 8 拍数起。慢、沉，是弗拉门戈最重的一种
+  seen_in: {flamenco: 0.8}
+  params: {grid: x.x.x..x..x., unit: beat, cycle: 12}
+  claims: {pulse_grid: additive, tempo_band: [60, 110]}
+  suno: {text: [slow seguiriya compas], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 同上
+  notes: 维基 Flamenco 给的重音是 12、2、4、7、10（间距 2、2、3、3、2）；维基 Palo 说它等于 soleá 从第 8 拍起数
+  source: 乐理：en.wikipedia Flamenco（Compás 一节）；en.wikipedia Palo (flamenco)（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.meter.tangos-flamencos
+  name: 弗拉门戈 tangos（四拍，第一拍常空）
+  what: 四拍一圈的弗拉门戈节拍；拍手常把第 1 拍空掉，重在 2、3、4。tientos 是它放慢、更切分的版本，rumba 也属于这一族
+  seen_in: {flamenco: 0.8, latin-afrobeats: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [120, 180]}
+  suno: {text: [flamenco tangos rhythm with handclaps and cajon], control: request, evidence: 未验证}
+  tension: 1
+  notes: 维基 Palo 只确认 tangos、tientos、rumba 是 4/4 一族、tientos 更慢更切分；“第 1 拍空、重在 2、3、4”是通识，未核对
+  source: 乐理：en.wikipedia Palo (flamenco)；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.meter.sesquialtera-alternating
+  name: 6/8 和 3/4 一小节一换（3+3+2+2+2）
+  what: 十二个八分先分成两个三（6/8），再分成三个二（3/4），整首都这样交替；guajira、peteneras、huapango、joropo 一类的骨架
+  seen_in: {latin-afrobeats: 0.7, flamenco: 0.6, folk-acoustic: 0.4, musical-theatre: 0.4, son-cubano: 0.4}
+  params: {grid: x..x..x.x.x., unit: 8th, bars: 2, meter: 6/8 + 3/4}
+  claims: {pulse_grid: additive}
+  suno: {text: [alternating six-eight and three-four bars], control: weak, evidence: 未验证}
+  tension: 1
+  notes: 维基 Flamenco：peteneras、guajiras 用 soleá 的重音但从 12 起（12、3、6、8、10），正是这个网格；拉美各体裁的归属是通识。已有 R.poly.hemiola 是偶尔一次或叠在一起，这条是固定交替的拍子
+  source: 乐理：en.wikipedia Flamenco（Compás 一节）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.meter.7-8-long-first
+  name: 7/8 长拍在前（3+2+2）
+  what: 每小节七个八分，分成长–短–短；和 2+2+3 的走法相反，第一步最长，像先迈一大步再碎两步
+  seen_in: {balkan: 0.8, middle-eastern: 0.5, indian-classical: 0.5, prog-rock: 0.4, jazz-fusion: 0.4}
+  params: {grid: x..x.x., unit: 8th, meter: 7/8, bars: 1}
+  claims: {pulse_grid: additive}
+  suno: {text: [a seven-eight groove counted three-two-two], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.meter.7-8-aksak 是 2+2+3；阿拉伯的 Dawr Hindi（maqamworld 列为 7/8）和印度的 rupak tala 通常也数成 3+2+2（通识，未核对）
+  source: 乐理：乐理通识（本次没有逐条对原文）；maqamworld.com 的 iqa 列表（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.meter.10-8-jurjina
+  name: 10/8 的 jurjina / curcuna（3+2+2+3）
+  what: 每小节十个八分，分成长–短–短–长四拍；两头长、中间短，走起来一瘸一拐又对称
+  seen_in: {middle-eastern: 0.7, arabic-classical: 0.5, balkan: 0.5}
+  params: {grid: x..x.x.x.., unit: 8th, meter: 10/8, bars: 1}
+  claims: {pulse_grid: additive}
+  suno: {text: [a ten-eight Kurdish dance rhythm], control: weak, evidence: 未验证}
+  tension: 1
+  notes: maqamworld 确认 Jurjina 是 10/8，伊拉克、伊朗、土耳其、库尔德曲目里常用；3+2+2+3 的分组是通识，原页面没写。r07 的 R.perc.samai-thaqil 是另一种 10/8
+  source: 乐理：maqamworld.com 的 iqa 列表；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.meter.hora-limp-3-8
+  name: 跛脚的 hora（3/8 只打第 1、3 拍）
+  what: 慢三拍子，鼓和低音只打第 1 拍和第 3 拍，第 2 拍空着；一长一短，像拖着一条腿
+  seen_in: {klezmer: 0.9, balkan: 0.6}
+  params: {grid: x.x, unit: 8th, meter: 3/8, bars: 1}
+  claims: {pulse_grid: additive, tempo_band: [60, 110]}
+  suno: {text: [a slow limping klezmer hora], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.meter.colotomic-gong-cycle
+  name: 锣点循环（重音在一圈的最后）
+  what: 一圈拍子由大小不同的锣在固定位置标出：小的打得密，大的隔得远，最大的锣只在一圈的最后一拍响；重音在句尾而不是句首
+  seen_in: {gamelan: 0.9, minimalism: 0.4, ambient: 0.3, film-score: 0.3}
+  params: {lancaran: TWTN TPTN TPTN TPTG, cycle: 16, legend: T=kethuk W=wela N=kenong P=kempul G=gong}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a slow gong cycle marking the end of each phrase], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 甘美兰的结构原则，和调律、乐器分工一起才成立
+  notes: 维基 Colotomy：lancaran 十六拍、ladrang 三十二拍，gatra 的强拍在末尾。已有 R.poly.kotekan-interlock
+  source: 乐理：en.wikipedia Colotomy（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.perc.jangdan-jungmori
+  name: 中莫里长短（중모리，十二拍）
+  what: 十二拍一圈的中速长短，杖鼓在第 1 拍合击、第 9 拍用鞭手重击，把一圈分成 8+4
+  seen_in: {korean-traditional: 0.9}
+  params: {grid: x.......x..., unit: beat, cycle: 12}
+  claims: {pulse_grid: additive, tempo_band: [70, 100]}
+  suno: {text: [a Korean janggu drum in a twelve-beat jungmori cycle], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 韩国传统长短，和唱腔、舞步对应
+  notes: 维基只写了“12/4”；第 9 拍重击是通识，未核对。已有 R.perc.jangdan-gutgeori；r07 提了 jajinmori、semachi
+  source: 乐理：en.wikipedia Traditional Korean rhythm；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.jangdan-eotmori
+  name: 旕莫里长短（엇모리，10/8，3+2+3+2）
+  what: 十个八分按 3+2+3+2 分成四个长短不一的拍，速度很快；长拍和短拍交替，走起来踉跄
+  seen_in: {korean-traditional: 0.8}
+  params: {grid: x..x.x..x., unit: 8th, meter: 10/8, bars: 1}
+  claims: {pulse_grid: additive, tempo_band: [150, 220]}
+  suno: {text: [a fast ten-eight Korean janggu rhythm], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 同上
+  notes: 维基：ten-eight、3 拍与 2 拍轮换、very fast；tempo_band 是我估的
+  source: 乐理：en.wikipedia Traditional Korean rhythm（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.perc.jangdan-hwimori
+  name: 挥莫里长短（휘모리，最快）
+  what: 盘索里和散调里最快的长短，记成 4/4 或 12/8；一路往前赶，用在最紧张的段落
+  seen_in: {korean-traditional: 0.8}
+  claims: {pulse_grid: any, tempo_band: [180, 250]}
+  suno: {text: [a very fast Korean janggu rhythm], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 同上
+  notes: 维基只写了拍号和“最快”；鼓点的具体位置我没有核对，所以不给 grid，速度区间是估的
+  source: 乐理：en.wikipedia Traditional Korean rhythm（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.perc.jangdan-jinyangjo
+  name: 晋阳调长短（진양조，最慢，24 拍）
+  what: 盘索里和散调里最慢的长短：六拍一刻（gak），四刻一圈共二十四拍；四刻依次是推、挂、结、解（밀고、달고、맺고、풀고）
+  seen_in: {korean-traditional: 0.8}
+  params: {cycle: 24, grouping: 6+6+6+6}
+  claims: {pulse_grid: compound-12-8, tempo_band: [40, 60]}
+  suno: {text: [a very slow Korean janggu cycle with long silences], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 同上
+  notes: 二十四拍、四刻乘六拍、最慢，这三点出自维基；四刻的名称是通识，维基条目没写；tempo_band 是我估的
+  source: 乐理：en.wikipedia Traditional Korean rhythm（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.perc.rupak
+  name: rupak tala（七拍，3+2+2，从空拍起）
+  what: 七拍一圈，分成 3+2+2；特别之处是第一拍是空拍（khali），用高音的 tin 而不是低音的 dha 起
+  seen_in: {indian-classical: 0.9, bollywood: 0.5, jazz-fusion: 0.3}
+  params: {grid: x..x.x., unit: beat, cycle: 7, bols: Tin Tin Na | Dhin Na | Dhin Na}
+  claims: {pulse_grid: additive}
+  suno: {text: [tabla in a seven-beat cycle], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 印度斯坦古典音乐的 tala
+  notes: 通识，本次未核对原文；已有 teentaal、keherwa、dadra
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.jhaptal
+  name: jhaptal（十拍，2+3+2+3）
+  what: 十拍一圈，分成 2+3+2+3，第六拍是空拍；短–长–短–长，中速
+  seen_in: {indian-classical: 0.9, bollywood: 0.3}
+  params: {grid: x.x..x.x.., unit: beat, cycle: 10, bols: Dhi Na | Dhi Dhi Na | Ti Na | Dhi Dhi Na}
+  claims: {pulse_grid: additive}
+  suno: {text: [tabla in a ten-beat cycle], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 同上
+  notes: 通识，本次未核对原文
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.wahda
+  name: wahda（一小节只有一个 dum）
+  what: 4/4 的阿拉伯鼓型：只有第一拍一下低音 dum，后面是两下高音 tak（D..T..T.），留很多空给长的旋律句
+  seen_in: {arabic-classical: 0.8, middle-eastern: 0.7}
+  params: {grid: D..T..T., unit: 8th, bars: 1, legend: D=dum T=tak}
+  claims: {pulse_grid: straight-8, tempo_band: [60, 110]}
+  suno: {text: [a slow spacious darbuka rhythm with one deep stroke per bar], control: request, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 阿拉伯 iqa 体系里的一种，和 maqam、曲式对应
+  notes: maqamworld 确认 Wahda 是 4/4；dum、tak 的位置是通识，原页面没有文字谱
+  source: 乐理：maqamworld.com 的 iqa 列表；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.ciftetelli
+  name: çiftetelli（8/4 的慢型，托即兴）
+  what: 来自土耳其、在阿拉伯音乐里流行的慢鼓型，一圈拉长到两个 4/4 小节；很少用于写好的旋律，主要托人声和乐器的即兴（taqsim）
+  seen_in: {middle-eastern: 0.8, arabic-classical: 0.6, balkan: 0.4}
+  claims: {pulse_grid: straight-8, tempo_band: [50, 90]}
+  suno: {text: [a slow chiftetelli drum pattern under a free solo], control: request, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 同上
+  notes: 用途和 8/4 读了 maqamworld 原文；dum、tak 的具体排列原页面没写，我也记不准，所以不给 grid
+  source: 乐理：maqamworld.com 的 iqa 列表（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.bongo-martillo
+  name: bongó 的 martillo
+  what: 一小节八个八分不停：手指和拇指在小鼓上交替，第 4 拍落一下大鼓的开音；稳定得像钟摆
+  seen_in: {salsa: 0.8, son-cubano: 0.8, bachata: 0.8, latin-afrobeats: 0.5}
+  params: {grid: xxxxxxxx, accent: '......X.', unit: 8th, bars: 1}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [steady bongo martillo pattern], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 T.inst.bongos 只是乐器
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.guaguanco
+  name: guaguancó（三只康加加克拉维）
+  what: 古巴 rumba 的一种：木棒打 rumba 克拉维和 palitos，三只康加各有固定型，中、低两只的开音合起来像一句旋律，最高的一只即兴
+  seen_in: {salsa: 0.6, son-cubano: 0.6, latin-afrobeats: 0.5, jazz: 0.3}
+  claims: {pulse_grid: straight-8, tempo_band: [90, 130]}
+  suno: {text: [Cuban rumba guaguanco with three congas and clave], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.accent.rumba-clave、R.perc.conga-marcha
+  source: 乐理：乐理通识（本次没有逐条对原文）；en.wikipedia Bell pattern（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.pandeiro-sixteenths
+  name: pandeiro 十六分（拇指–指尖–掌根–指尖）
+  what: 巴西铃鼓一拍四下：拇指打鼓面出低音，指尖、掌根、指尖带出铃片；重音和闷音的位置一换就是不同的风格
+  seen_in: {samba: 0.8, mpb: 0.7, forro: 0.6, bossa-nova: 0.4}
+  params: {grid: xxxx, unit: 16th, bars: 1, strokes: thumb fingertips heel fingertips}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a pandeiro playing steady sixteenth notes], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.taiko-dondoko
+  name: 太鼓 don-doko 底
+  what: 一拍三下的固定型：一下重（don）加两下轻（do-ko），不停地铺在下面；大鼓的独奏和齐奏都压在它上面
+  seen_in: {japanese-traditional: 0.8, film-score: 0.5, game-music: 0.4, anime: 0.3}
+  params: {grid: x.xxx.xxx.xxx.xx, unit: 16th, bars: 1}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a taiko ensemble with a galloping base rhythm], control: request, evidence: 未验证}
+  tension: 1
+  notes: 口唱谱和网格是通识，未核对；和已有 R.accent.gallop 的吉他型同形
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.cajon-backbeat
+  name: cajón 当一套鼓
+  what: 坐着打的木箱鼓：手掌打箱面中间出低音当底鼓，指尖打上沿出脆响当军鼓，落 2、4 拍；不插电编制的鼓组
+  seen_in: {flamenco: 0.7, folk-acoustic: 0.6, singer-songwriter: 0.6, latin-afrobeats: 0.5, indie-folk: 0.5}
+  params: {grid_bass: x...x..., grid_slap: ..x...x., unit: 8th, bars: 1}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a cajon keeping the beat instead of a drum kit], control: request, evidence: 未验证}
+  tension: 1
+  notes: 库里 T 维没有 cajón 这件乐器，建议同时给 T.inst 补一条
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.perc.bodhran-reel
+  name: bodhrán 的上下刷击
+  what: 爱尔兰框鼓用双头鼓槌上下刷击，铺满八分或十六分，重音跟着舞曲的大拍；另一只手在鼓皮背面压出音高变化
+  seen_in: {celtic: 0.9, folk-acoustic: 0.4}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a bodhran driving the reel], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.boom-ba-boom-crack
+  name: 嘭—嘭嘭—啪（底鼓 1、2 后半、3，军鼓只在第 4 拍）
+  what: 底鼓打第 1 拍、第 2 拍后半、第 3 拍，军鼓整小节只在第 4 拍重击一下，常叠拍手和铃鼓；第 2 拍没有军鼓，所以第 4 拍那一下特别大
+  seen_in: {pop: 0.5, soul: 0.4, dream-pop: 0.5, shoegaze: 0.4, garage-rock: 0.4, indie-folk: 0.3}
+  params: {grid_kick: x..xx..., grid_snare: '......x.', unit: 8th, bars: 1}
+  claims: {pulse_grid: straight-8, tempo_band: [90, 135]}
+  suno: {text: [a sixties girl-group drum beat with one big snare hit on beat four], control: request, evidence: 未验证}
+  tension: 1
+  notes: 1963 年前后女子组合唱片的标志鼓型，英文常直接用一首歌的歌名叫它（Be My Baby beat）；底鼓型和 baião 同源。已有 R.kit.baiao 讲的是低鼓的提拍，没有“军鼓只在第 4 拍”；查重脚本确认它的底鼓网格和 R.kit.baiao 相同
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.merengue
+  name: merengue（tambora 加 güira 的快二拍）
+  what: 多米尼加的快速二拍舞曲：底鼓每拍一下，güira 不停地刮并在每拍重一下，tambora 一手槌一手掌打滚动的两小节型，句尾一串连击引回第一拍
+  seen_in: {latin-afrobeats: 0.6, salsa: 0.3, bachata: 0.3}
+  claims: {pulse_grid: straight-16, tempo_band: [120, 170]}
+  suno: {text: [a fast merengue beat with tambora and guira], control: request, evidence: 未验证}
+  tension: 1
+  notes: tambora 的具体手法没有核对，所以不给 grid；速度区间是我估的
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.bachata
+  name: bachata（bongó、güira，第四拍一顿）
+  what: 四拍一组：bongó 打 martillo，güira 刮八分，低音按二分加两个四分走，每组第四拍有一下重音，舞步在这里顿一下；主奏吉他一直分解和弦
+  seen_in: {bachata: 0.9, latin-afrobeats: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [110, 150]}
+  suno: {text: [a bachata rhythm with bongos, guira and a plucked lead guitar], control: request, evidence: 未验证}
+  tension: 1
+  notes: 段落里 derecho、majao、mambo 几种打法的区别没有核对。和本批的 R.perc.bongo-martillo、R.bass.bolero-half-quarter-quarter 配套
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.uk-funky
+  name: UK funky（house 速度上的非洲加勒比切分）
+  what: 约 130 BPM：底鼓不老实四踩，按 3+3+2 或更碎的型走，军鼓和拍手落在切分位置，加康加、木鱼一类的打击乐；像把 soca 和 afrobeats 放进 house
+  seen_in: {uk-garage: 0.6, house: 0.5, afro-house: 0.5, afrobeats: 0.4, soca: 0.3}
+  claims: {pulse_grid: straight-16, tempo_band: [124, 136]}
+  suno: {text: [a UK funky house beat with syncopated kicks and hand percussion], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.kit.four-floor-syncopated-snare（四踩加切分军鼓）；这条底鼓也离开正拍
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.go-go
+  name: go-go 口袋（摇摆十六分、康加、牛铃，歌与歌之间不停）
+  what: 华盛顿的 go-go：中慢速、十六分明显摇摆的放克鼓，底鼓切分、军鼓 2、4 拍，康加、牛铃、rototom 一直叠在上面；现场一首接一首，鼓不停
+  seen_in: {funk: 0.7, hip-hop: 0.4, rnb-soul: 0.4, soul: 0.3}
+  claims: {pulse_grid: swung-16, tempo_band: [80, 110]}
+  suno: {text: [a go-go funk groove with congas and cowbell over swung drums], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.nola-bounce
+  name: 新奥尔良 bounce 鼓
+  what: 约 100 BPM 的说唱鼓：一段老唱片的鼓和音高打击乐循环反复切，底下 808 底鼓按 3+3+2 弹，拍手很密；配一呼一应的喊麦
+  seen_in: {new-orleans: 0.7, hip-hop: 0.5, trap: 0.3, rnb-soul: 0.3}
+  claims: {pulse_grid: straight-16, tempo_band: [92, 108]}
+  suno: {text: [a New Orleans bounce beat with chopped drum loops and rapid claps], control: request, evidence: 未验证}
+  tension: 1
+  notes: 两个被反复采样的源头循环通常叫 Triggerman 和 Brown beat（通识，未核对）；已有 R.kit.second-line 是游行鼓
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.four-floor-plus-break
+  name: 四踩底鼓上叠一条碎拍
+  what: 底鼓每拍一下撑住舞池，上面再叠一条滤掉低频的 funk 碎拍循环；碎拍的鬼音和摇摆给四踩加上人味
+  seen_in: {house: 0.6, electronic: 0.6, uk-garage: 0.4, techno: 0.4, trip-hop: 0.3}
+  claims: {pulse_grid: straight-16, tempo_band: [120, 140]}
+  suno: {text: [a four-on-the-floor kick with a filtered breakbeat loop on top], control: request, evidence: 未验证}
+  tension: 1
+  notes: r07 提了八条 house 鼓型和 rolling-break，入库时对一下有没有同一条
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.jazz-waltz
+  name: 爵士华尔兹（3/4 摇摆）
+  what: 三拍子的摇摆：叮叮镲打“叮、叮嗒、叮”，踩镲踩第 2 拍（或 2、3 拍），底鼓轻点第 1 拍，贝斯每小节一个长音或走三拍
+  seen_in: {jazz: 0.7, cool-jazz: 0.6, modal-jazz: 0.6, musical-theatre: 0.3}
+  claims: {pulse_grid: swung-8, tempo_band: [110, 200]}
+  suno: {text: [a swinging jazz waltz with ride cymbal and brushes], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.meter.waltz-3-4 是直拍的三拍子
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.feathered-four
+  name: 底鼓轻点四拍（feathering）
+  what: 摇摆乐里底鼓每拍都踩，但轻到几乎只能感觉到，只给低音提琴的行进垫一层分量；和“扔炸弹”正相反
+  seen_in: {big-band: 0.8, jazz: 0.6, bebop: 0.3}
+  claims: {pulse_grid: swung-8, tempo_band: [100, 220]}
+  suno: {text: [swing drums with a soft bass drum on every beat], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.broken-time
+  name: 不明说拍子的爵士鼓（broken time）
+  what: 鼓不打固定的叮叮镲型，贝斯也不每拍一音；两人用零散的重音、长音和对话把拍子暗示出来。脉冲还在，但没有人直接打它
+  seen_in: {modal-jazz: 0.7, jazz: 0.6, jazz-fusion: 0.4, cool-jazz: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [loose conversational jazz drums implying the pulse without stating it], control: weak, evidence: 未验证}
+  tension: 2
+  notes: 已有 R.kit.broken-beat 是电子乐的 broken beat，不是一回事
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.kit.three-step
+  name: 3-step（一小节只踩三下底鼓）
+  what: 南非 2020 年代的 house 变体：4/4 一小节里只有三下底鼓，空出来的地方交给低音和打击乐；介于 amapiano、afro house、afro tech、deep house 之间
+  seen_in: {afro-house: 0.7, amapiano: 0.6, deep-house: 0.4, gqom: 0.3}
+  claims: {pulse_grid: straight-16, tempo_band: [110, 122]}
+  suno: {text: [a 3-step afro house groove with three kicks per bar], control: request, evidence: 未验证}
+  tension: 1
+  notes: beatportal 原文确认“4/4 一小节三下底鼓”和四种风格的交汇，并说 Thakzin 2022 年 12 月的一首歌带起了它；哪一拍空出来原文没写，速度 113–120 只见于搜索摘要（未核实），所以不给 grid
+  source: '乐理：Beatportal: Where Did That Kick Go? An Introduction to 3Step（r16 调研 2026-12-22，可信度 A）'
+  status: assumption
+- id: R.bass.melodic-counterline
+  name: 旋律化的贝斯（自己唱一条副旋律）
+  what: 贝斯不守根音：在人声的空隙里走经过音、跳到高把位唱一句，换和弦时用级进或半音连过去；人声一开口它就回到根音附近
+  seen_in: {soul: 0.7, city-pop: 0.6, pop: 0.5, rock: 0.5, funk: 0.5, disco: 0.5, baroque-pop: 0.5}
+  claims: {low_end: owner, mid_vocal: gaps-only}
+  suno: {text: [a melodic bass guitar answering the vocal between lines], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 X.relation.counterline 是泛指的副旋律，这条指定由贝斯来做
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.bass.bossa-dotted-root-fifth
+  name: bossa 低音（附点四分加八分，根音到五音）
+  what: 每小节两组“附点四分加八分”：根音落第 1 拍，第 2 拍后半一个八分提前引出第 3 拍的五音，第 4 拍后半再一个八分引回根音
+  seen_in: {bossa-nova: 0.9, mpb: 0.6, samba: 0.5, lounge: 0.5, jazz: 0.4}
+  params: {grid: x..xx..x, unit: 8th, bars: 1, pitches: root . . fifth fifth . . root}
+  claims: {low_end: owner, pulse_grid: straight-8, tempo_band: [100, 150]}
+  suno: {text: [a bossa nova bass alternating root and fifth in dotted rhythm], control: request, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.accent.bossa-clave 里提到附点低音鼓，R.accent.batida 是吉他；贝斯这一层没有单独的原子；节奏和 R.kit.samba-drumset 的底鼓型相同，这条加的是音高（根音、五音）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.bass.bolero-half-quarter-quarter
+  name: bolero 低音（二分、四分、四分）
+  what: 每小节三个音：根音占前两拍，第 3、4 拍各一个四分（五音，再回根音或走向下一个和弦）；bachata 和很多拉丁慢歌的低音都是它
+  seen_in: {bachata: 0.7, latin-afrobeats: 0.6, son-cubano: 0.5, salsa: 0.3}
+  params: {grid: x...x.x., unit: 8th, bars: 1}
+  claims: {low_end: owner, pulse_grid: straight-8, tempo_band: [70, 135]}
+  suno: {text: [a bolero bass line with one long note and two short ones per bar], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.bass.sustained-roots
+  name: 长根音（一个和弦一个长音）
+  what: 贝斯每个和弦只弹一个音，保持到换和弦，不参与律动；节奏全交给鼓和上面的乐器
+  seen_in: {pop: 0.6, worship: 0.6, k-ballad: 0.6, mandopop-ballad: 0.6, ambient: 0.6, post-rock: 0.5, film-score: 0.5}
+  claims: {low_end: owner, pulse_grid: any}
+  suno: {text: [long sustained bass notes holding each chord], control: request, evidence: 未验证}
+  tension: 0
+  notes: 已有 R.bass.pedal-pulse（同一个音的十六分脉冲）、R.bass.driving-eighths
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.bass.boogie-eight-to-the-bar
+  name: boogie-woogie 低音（一小节八个音）
+  what: 钢琴左手或贝斯每小节八个摇摆八分，沿和弦走 1–3–5–6–♭7–6–5–3（或根音和八度交替），十二小节布鲁斯上一直不停
+  seen_in: {blues: 0.8, rockabilly: 0.7, new-orleans: 0.6, big-band: 0.4, country: 0.3, rock: 0.3}
+  params: {grid: xxxxxxxx, unit: 8th, bars: 1, degrees: 1 3 5 6 b7 6 5 3}
+  claims: {low_end: owner, pulse_grid: swung-8, tempo_band: [120, 200]}
+  suno: {text: [a rolling boogie-woogie piano left hand], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.micro.jig-lilt
+  name: jig 的长–短–中
+  what: 6/8 的每组三个八分不等长：第一个拉长，第二个缩短，第三个居中，重音在第一个；打成机械的三等分就没有跳的感觉
+  seen_in: {celtic: 0.9, folk-acoustic: 0.4}
+  claims: {pulse_grid: compound-12-8, tempo_band: [100, 130]}
+  suno: {text: [a lilting Irish jig], control: request, evidence: 未验证}
+  tension: 1
+  notes: tempo_band 按附点四分为一拍计；比例没有核对
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.micro.viennese-early-two
+  name: 维也纳圆舞曲：第二拍抢，第三拍拖
+  what: 伴奏的“嘭—嚓—嚓”里第二拍稍微提前，第三拍稍微靠后；第一拍之后像被推了一把
+  seen_in: {classical: 0.7, romantic: 0.7, film-score: 0.3, musical-theatre: 0.3}
+  claims: {pulse_grid: any, tempo_band: [150, 200]}
+  suno: {text: [a Viennese waltz with an early second beat], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.micro.jembe-short-flexible-long
+  name: jembe 三分拍的短–活–长
+  what: 马里 jembe 音乐里，一拍三分的三个小单位不等长：有的曲目固定是短–活–长，有的是长–活–活；这是律动本身的比例，不是打得不准
+  seen_in: {west-african: 0.8, afrobeats: 0.2, jazz: 0.2}
+  claims: {pulse_grid: compound-12-8}
+  suno: {text: [West African djembe ensemble with elastic triplet feel], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 曼丁鼓乐的律动，和具体曲目、舞步对应
+  notes: Rainer Polak，MTO 16.4（2010）；本次只读到搜索摘要（SFL、LFF 两种三分型），没读到全文
+  source: 乐理：Polak, MTO 16.4 (2010)（只读到搜索摘要）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.micro.hat-velocity-wave
+  name: 踩镲力度的波浪
+  what: 踩镲的十六分全在网格上，但力度按固定的型起伏（重–轻–中–轻），或每拍开头重、往后越来越轻；律动来自力度而不是时值
+  seen_in: {funk: 0.6, house: 0.6, disco: 0.5, hip-hop: 0.5, trap: 0.5, electronic: 0.5}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [hi-hats with accented and ghosted sixteenth notes], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.poly.phasing
+  name: 相位错开（同一个型，一个声部慢慢挪位）
+  what: 两个声部打同一个短型，其中一个每隔几遍整体往后挪一个最小单位（或极慢地加速），直到重新对齐；中间每一步都是一个新的合成节奏
+  seen_in: {minimalism: 0.9, electronic: 0.4, math-rock: 0.4, techno: 0.3, ambient: 0.3}
+  params: {example: xxx.xx.x.xx., unit: 8th, cycle: 12, shift: one unit every few repeats}
+  claims: {pulse_grid: any}
+  suno: {text: [two identical patterns slowly drifting out of phase], control: weak, evidence: 未验证}
+  tension: 2
+  notes: 例子是 Steve Reich 1972 年拍手作品的十二格型（凭记忆，未核对）；已有 P.texture.modulation-fx、T.proc.phaser-swirl 是效果器，不是这个
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.poly.additive-process
+  name: 加法过程（循环每次长一个单位）
+  what: 一个短型反复，每隔几遍在末尾加一个音（1、1-2、1-2-3……），循环长度跟着变；也可以反过来逐个减掉。没有固定拍号，只有不断变长的循环
+  seen_in: {minimalism: 0.9, math-rock: 0.5, prog-rock: 0.4, art-pop: 0.3, film-score: 0.3}
+  params: {example: 1 | 1 2 | 1 2 3 | 1 2 3 4, unit: 8th}
+  claims: {pulse_grid: additive}
+  suno: {text: [a repeating figure that grows by one note each cycle], control: weak, evidence: 未验证}
+  tension: 2
+  notes: 本批的 M.motif.additive-growth 是小节长度不变、用休止补齐；这条是循环本身变长
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.poly.false-downbeat-intro
+  name: 假强拍开头（鼓进来才发现数错了）
+  what: 前奏的吉他或合成器型其实从弱位起，听的人会把它当成第一拍；鼓一进来，真正的第一拍落在别处，整个型一下子“翻”过来
+  seen_in: {rock: 0.5, pop: 0.5, post-punk: 0.5, new-wave: 0.5, math-rock: 0.5, funk: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [an intro riff that starts off the beat so the drums land unexpectedly, an intro riff that starts off the beat so the groove lands unexpectedly], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.poly.isorhythm
+  name: 等节奏（固定的节奏序列套不同长度的音高序列）
+  what: 一个固定的节奏序列（talea）和一个长度不同的音高序列（color）各自循环，两者错开，要很多遍才重合；每遍节奏相同，音高落点不同
+  seen_in: {minimalism: 0.5, classical: 0.4, choral: 0.4, art-pop: 0.3, math-rock: 0.3, electronic: 0.3}
+  params: {example: talea 5 notes against color 7 pitches, realign_after: 35 notes}
+  claims: {pulse_grid: any}
+  suno: {text: [a fixed rhythm cycling against a longer note sequence], control: weak, evidence: 未验证}
+  tension: 2
+  notes: 中世纪经文歌的手法；排序器里“音高轨和节奏轨长度不同”是同一件事
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.poly.subdivision-gearshift
+  name: 细分换挡（速度不变，一拍里的份数递增）
+  what: 拍子不变，同一件乐器的细分逐小节换：八分、三连音、十六分、六连音；听起来像在加速，实际 BPM 没动
+  seen_in: {trap: 0.6, metal: 0.5, djent: 0.5, k-pop: 0.4, film-score: 0.4, drum-and-bass: 0.3}
+  params: {sequence: 2 3 4 6 per beat}
+  claims: {pulse_grid: any}
+  suno: {text: [drum fills shifting from eighths to triplets to sixteenths at a constant tempo], control: weak, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.kit.hihat-rolls（踩镲滚奏）、R.tempo.metric-mod-prepared（真的换速度）；这条是不换速度的错觉
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.tempo.irama-shift
+  name: irama 换层（骨干放慢一半，填充加密一倍）
+  what: 甘美兰的速度层：骨干旋律放慢到一半时，装饰乐器在每个骨干音里打的下数加倍，表面密度不降反升；听到的是“放大”而不是“变慢”
+  seen_in: {gamelan: 0.9, minimalism: 0.3, ambient: 0.3, post-rock: 0.2}
+  params: {saron_panerus_per_balungan: lancar 1, tanggung 2: null, dadi 4: null, wilet 8: null, rangkep 16: null}
+  claims: {pulse_grid: any}
+  suno: {text: [the main melody slowing to half speed while the decoration doubles in density], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 爪哇甘美兰的结构原则
+  notes: 五层的名称和倍数抄自维基 Irama；和已有 R.tempo.half-double-switch 的区别是两层同时反向变化
+  source: 乐理：en.wikipedia Irama（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: R.tempo.jo-ha-kyu
+  name: 序破急（慢起、展开加快、急收）
+  what: 日本传统艺能的速度布局：开头慢而稀（序），中段打破规整、逐渐加快（破），最后急速推进后一下收住（急）
+  seen_in: {japanese-traditional: 0.9, film-score: 0.3, post-rock: 0.3, game-music: 0.2}
+  claims: {pulse_grid: any}
+  suno: {text: [a slow sparse opening that gradually accelerates to a sudden stop], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 雅乐、能乐的美学原则，不只是速度
+  notes: 已有 R.tempo.accelerando（一路加速）没有三段和急收
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.tempo.jinla-manchang
+  name: 紧拉慢唱（摇板）
+  what: 戏曲的摇板：伴奏按快速的有板无眼紧密地拉，唱腔却像散板一样自由拖长；外紧内松，表现内心焦急而表面克制
+  seen_in: {chinese-traditional: 0.8, guofeng: 0.3, mandopop-guofeng: 0.2}
+  claims: {pulse_grid: any}
+  suno: {text: [fast urgent accompaniment under a slow free vocal line], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: 京剧等戏曲的板式，和锣鼓、唱腔行当对应
+  notes: 搜索摘要确认“紧拉慢唱即摇板”；细节是通识。和 V.timing.rubato、R.tempo.rubato-throughout 的区别是伴奏有严格的快拍
+  source: 乐理：戏曲板式（搜索摘要：紧拉慢唱即摇板）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.tempo.san-man-zhong-kuai-san
+  name: 散、慢、中、快、散
+  what: 中国传统器乐和戏曲唱段常见的速度布局：自由的散板引子，入拍后慢板，逐步转中板、快板，到最快处突然放开，回到散板收尾
+  seen_in: {chinese-traditional: 0.8, guofeng: 0.4, mandopop-guofeng: 0.3, film-score: 0.2}
+  claims: {pulse_grid: any}
+  suno: {text: [a free-time opening then slow then medium then fast then a free ending], control: weak, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.tempo.free-time-intro、accelerando、rubato-throughout 各管一段，这条是整首的速度布局；也可以考虑放进 F 维
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: R.tempo.live-drift
+  name: 不跟节拍器：副歌自然快几拍
+  what: 乐队不带节拍器录：主歌稍慢，进副歌整体快两三个 BPM，段尾过门又略松；全曲速度在几个 BPM 的范围里呼吸
+  seen_in: {rock: 0.6, soul: 0.6, garage-rock: 0.6, funk: 0.5, folk-rock: 0.5, punk: 0.5, americana: 0.5}
+  claims: {pulse_grid: any}
+  suno: {text: [a live band recorded without a click with the tempo breathing between sections], control: weak, evidence: 未验证}
+  tension: 1
+  notes: 已有 R.micro.unquantized 是单个音不对网格，这条是整段速度的起伏
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+# upgrade end 2026-12-22 r16
+# upgrade begin 2026-12-22 r07
+- id: R.kit.deep-house-sparse-hats
+  name: deep house 的稀疏镲（四踩 + 反拍开镲 + 小打填缝）
+  what: 底鼓每拍，拍手落 2、4，开镲只在反拍；闭镲不铺满十六分，一小节只点三下，cabasa 和 claves 各两三下填缝。比 R.kit.disco-open-hat 稀，摇摆更明显
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_clap: '....x.......x...', grid_ohat: ..x...x...x...x., grid_hat: '...x......x..x..', grid_cabasa: '.......x.......x', grid_claves: '...x..x.........', swing_pct: [54, 58], swing_unit: 16th, offset_ms: {clap: [3, 7]}, humanize: {vel: 5, ms: 3}}
+  seen_in: {house: 0.6, deep-house: 0.5}
+  claims: {pulse_grid: swung-16, tempo_band: [118, 126], low_end: shares}
+  see_also: [R.kit.four-on-the-floor, R.kit.disco-open-hat]
+  suno: {text: [a deep house groove with offbeat open hats and sparse shaker ticks, a round four-on-the-floor kick with soft claps slightly behind the beat], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；摇摆、偏移、速度取自 S4 house-deep-pulse-122（摇摆 56、拍手 +4 ms、118–126 BPM，S4 数据为 CC-BY-4.0）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；摇摆和偏移是 S4 的设计值；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.jackin-house-skip-kick
+  name: jackin house（第二拍后半多一下底鼓）
+  what: 四踩之外在第二拍的后半拍多踩一下，闭镲只打反拍，开镲在第二、四拍后面各张一下，cabasa 走“哒·哒哒”的滚动型
+  params: {unit: 16th, bars: 1, grid_kick: x...x.x.x...x..., grid_clap: '....x.......x...', grid_hat: ..x...x...x...x., grid_ohat: '.......x......x.', grid_cabasa: x.xxx.xxx.xxx.xx}
+  seen_in: {house: 0.6}
+  claims: {pulse_grid: straight-16, tempo_band: [120, 128], low_end: shares}
+  suno: {text: [a jackin house beat with a skipping extra kick before beat three, bouncy drum machine house with a syncopated shaker], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.chicago-house-snare-fills
+  name: 早期 Chicago house（军鼓满小节加花）
+  what: 四踩底鼓在小节最后一格多踩一下，军鼓不只打 2、4，而是一小节七下的切分加花，拍手压在 2、4
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..x, grid_snare: ..x.x..x.x..x.xx, grid_clap: '....x.......x...', grid_hat: xxxxxxxxxxxxxxxx, swing_pct: [52, 56], swing_unit: 16th, humanize: {vel: 3, ms: 2}}
+  seen_in: {house: 0.6}
+  claims: {pulse_grid: straight-16, tempo_band: [118, 128], low_end: shares}
+  suno: {text: [an early Chicago house drum machine beat with busy snare fills, raw drum machine house with snare rolls around the claps], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；摇摆和随机量取自 S4 chicago-house-909（摇摆 54，随机量 3 / 2，S4 数据为 CC-BY-4.0）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.french-house-shaker
+  name: French house（十六分镲 + 忙碌沙锤，拍手军鼓叠打）
+  what: 四踩，2、4 拍拍手和军鼓叠在一起，闭镲十六分，反拍上再叠一下开镲，沙锤一小节十二下
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_snare: '....x.......x...', grid_clap: '....x.......x...', grid_hat: xxxxxxxxxxxxxxxx, grid_ohat: ..x...x...x...x., grid_shaker: xxx.xxx.xxx.xxx.}
+  seen_in: {house: 0.6, disco: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [120, 128], low_end: shares}
+  suno: {text: [a filtered French house beat with a busy shaker and layered clap and snare, driving disco house drums with sixteenth hats], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.bigroom-sparse-hats
+  name: big room house（底鼓独大，镲和军鼓只点几下）
+  what: 四踩底鼓占满低频，拍手 2、4，镲只守反拍，军鼓只在小节最后两格提一下
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_snare: '..............xx', grid_clap: '....x.......x...', grid_hat: ..x...x...x...x., swing_pct: [50, 50], humanize: {vel: 3, ms: 1}}
+  seen_in: {house: 0.6, electronic: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [124, 132], low_end: owner}
+  suno: {text: [a big room house beat with a pounding kick and sparse offbeat hats, festival house drums at 128 BPM], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；速度和摇摆取自 S4 edm-big-room-128（124–132 BPM，摇摆 50，S4 数据为 CC-BY-4.0）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.tech-house-two-bar
+  name: tech house 两小节型（镲躲着拍子走）
+  what: 底鼓四踩，第一小节同 jackin 型、第二小节把多出来的一下挪到句尾；闭镲避开正拍只打弱位，开镲守反拍，沙锤铺十六分；军鼓第一小节点一下鬼音，第二小节末尾多两下把句子收住
+  params: {unit: 16th, bars: 2, grid_kick: x...x.x.x...x...|x...x...x...x.x., grid_snare: '....x....x..x...|....x....x..x.xx', grid_clap: '....x.......x...|....x.......x...', grid_hat: '.x.x...x.x...x.x|...x.x.x.x...x.x', grid_ohat: ..x...x...x...x.|..x...x...x...x., grid_shaker: xxxxxxxxxxxxxxxx|xxxxxxxxxxxxxxxx}
+  seen_in: {house: 0.6, tech-house: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [122, 128], low_end: shares}
+  suno: {text: [a deep tech house groove with offbeat hats and ghosted snare skips, rolling tech house drums with a steady shaker], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.minimal-house-rim
+  name: minimal house（鼓边点两处，其余全空）
+  what: 四踩、2、4 拍手加军鼓、反拍开镲，之外只有鼓边在第二、四拍后面各答一句
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_snare: '....x.......x...', grid_clap: '....x.......x...', grid_ohat: ..x...x...x...x., grid_rim: '.......x......x.'}
+  seen_in: {house: 0.6, minimal-techno: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [120, 128], low_end: shares}
+  suno: {text: [a minimal house beat with dry rim clicks answering the clap, stripped house drums with a rimshot fill at the end of the bar], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.ghetto-house-ghost-kick
+  name: ghetto house（小节末尾一下轻底鼓）
+  what: 四踩，每小节最后一个后半拍加一下力度低的底鼓，拍手 2、4，踩镲只打反拍；第二小节放一下开镲
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x.g., grid_clap: '....x.......x...', grid_hat: ..x...x...x...x., swing_pct: [50, 55], swing_unit: 16th}
+  seen_in: {house: 0.6, ghetto-house: 0.5, baltimore-club: 0.3}
+  claims: {pulse_grid: straight-16, tempo_band: [130, 135], low_end: shares}
+  suno: {text: [a raw ghetto house beat with a ghost kick before the downbeat, fast jacking drum machine house with offbeat hats], control: request, evidence: 未验证}
+  tension: 1
+  source: S6 Beat Dissected “Maniac Ghetto House”（页头 Tempo 130-135、Swing 50-55%；位置出自正文文字）；许可：站点版权，只取事实
+  status: assumption
+  notes: 可信度：页头和文字读了原文；网格是按文字转写的，原图没读；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.techno-ride-offbeat-hat
+  name: techno 推进型（每拍叮叮镲 + 反拍开镲 + 切分拍手）
+  what: 四踩，闭镲十六分，开镲守反拍，叮叮镲每拍一下，拍手不在 2、4 而是走切分
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_clap: '...x..x....x..x.', grid_hat: xxxxxxxxxxxxxxxx, grid_ohat: ..x...x...x...x., grid_ride: x...x...x...x..., variants: {hat_accented: x.Xgx.Xgx.Xgx.Xg}, swing_pct: [50, 52], humanize: {vel: 2, ms: 1}}
+  seen_in: {techno: 0.6}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 140], low_end: owner}
+  suno: {text: [driving techno drums with a ride on every beat and offbeat open hats, a relentless four-on-the-floor techno kick with syncopated claps], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；镲的重音写法、摇摆和随机量取自 S4 techno、techno-909（摇摆 50–52，随机量 2 / 1，S4 数据为 CC-BY-4.0）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.techno-minimal-gap-hats
+  name: minimal techno（闭镲只填底鼓之间的三格）
+  what: 闭镲躲开每一拍的正拍，只打后面三格；开镲一小节只张两下；叮叮镲走一条六下的切分线，沙锤铺十六分
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_hat: .xxx.xxx.xxx.xxx, grid_ohat: '......x.......x.', grid_ride: x..x..x.x.x..x.., grid_shaker: xxxxxxxxxxxxxxxx, grid_conga: '......x..x......', grid_bongo: '..x.......x.....'}
+  seen_in: {techno: 0.6, minimal-techno: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 135], low_end: owner}
+  suno: {text: [minimal techno drums with hats filling the gaps between kicks, a hypnotic techno loop with a syncopated ride and a steady shaker], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.techno-dark-sparse
+  name: 暗黑 techno（拍手一小节只来一下）
+  what: 四踩加反拍开镲；拍手只在第四拍，第二小节末尾多一下；鼓边只在第二拍，第二小节多一下错位的；低 tom 守每小节两个弱位
+  params: {unit: 16th, bars: 2, grid_kick: x...x...x...x...|x...x...x...x..., grid_clap: '............x...|............x..x', grid_rim: '....x...........|....x..x........', grid_tom: '..x.......x.....|..x.......x.....', grid_ohat: ..x...x...x...x.|..x...x...x...x.}
+  seen_in: {techno: 0.6}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 140], low_end: owner}
+  suno: {text: [dark warehouse techno with sparse claps and a low tom on the weak beats, a stark four-on-the-floor techno pulse with offbeat open hats], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.techno-industrial-tom-rim
+  name: industrial techno（tom 和鼓边各走一条切分线）
+  what: 四踩、军鼓 2、4、反拍开镲之上，tom 一小节九下、鼓边五下，两条线互相错开
+  params: {unit: 16th, bars: 1, grid_kick: x...x...x...x..., grid_snare: '....x.......x...', grid_rim: x...x..x.x..x..., grid_tom: '..xx..x.x.xx..xx', grid_ohat: ..x...x...x...x.}
+  seen_in: {techno: 0.6, industrial: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 140], low_end: owner}
+  suno: {text: [industrial techno drums with a syncopated tom pattern under the kick, pounding industrial techno with metallic rim hits], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.dubstep-half-step
+  name: dubstep half-step（军鼓只在第三拍）
+  what: 底鼓稀疏切分、两小节一句，军鼓只落第三拍，镲也稀疏；听感是 70 的半速，实际按 140 写
+  params: {unit: 16th, bars: 2, grid_kick: x.............x.|..x...x........., grid_808: x...........x...|x.....x........., grid_snare: '........X.......|........X.....g.', grid_hat: x..x..x....x..x.|..x..x....x..x.., grid_ohat: '................|............x...', variants: {kick_busy: x..x.........x..|..x..x....x.....}, swing_pct: [50, 54], swing_unit: 16th, offset_ms: {snare: [3, 9]}, humanize: {vel: 5, ms: 3}}
+  seen_in: {dubstep: 0.6}
+  claims: {pulse_grid: straight-16, tempo_band: [136, 150], low_end: owner}
+  see_also: [R.kit.trap-half-time, R.meter.half-time-feel]
+  suno: {text: [a half-step dubstep beat with the snare on beat three, sparse half-time drums at 140 BPM with syncopated sub kicks], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；速度参考 S4 edm-halftime-bass-140（136–150 BPM，S4 数据为 CC-BY-4.0）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.footwork
+  name: footwork / juke（3+3+2 底鼓翻倍，拍手只在第四拍）
+  what: 底鼓每半小节一个 3+3+2，末尾常多补一下；鼓边十六分铺满，重音也跟着 3+3+2 走；拍手只在第四拍来一下
+  params: {unit: 16th, bars: 2, grid_kick: X..x..xxX..x..x.|X..x..x.X..x.xx., grid_clap: '............X...|............X..x', grid_rim: XggXggXgXggXggXg, grid_hat: '......x.......x.|......x...x...x.', grid_tom: '................|....xx.x..xx.x..', variants: {kick_breather: x..x..x.........|..x..x..x..x..x.}}
+  seen_in: {footwork: 0.6}
+  claims: {pulse_grid: straight-16, tempo_band: [155, 165], low_end: owner}
+  suno: {text: [a footwork beat with rapid three-three-two kicks and a clap on four, frantic juke drums at 160 BPM with ticking rimshots], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实。Suno 流派索引里没有 footwork、juke 页；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.jungle-break
+  name: jungle 碎拍（军鼓在 2 之后连滚三下）
+  what: 底鼓切分；军鼓第二拍之后接三下轻的滚动，第二小节把第四拍的重音推后半拍
+  params: {unit: 16th, bars: 2, grid_kick: x..x......xx....|x.x...x....x...., grid_snare: '....X..gg.g.X...|....X.gg.g....X.', grid_hat: x.x.xgx.x.xgx.x.|x.xgx.x...x.x.x., grid_ohat: '................|........x.......', variants: {snare_straight: '....X..gg.g.X..g|....X..gg.g.X.gg'}}
+  seen_in: {jungle: 0.6, drum-and-bass: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [155, 170], low_end: shares}
+  see_also: [R.kit.amen-style-break, R.kit.dnb-breakbeat]
+  suno: {text: [chopped jungle breakbeats with shuffling ghost snares, a rolling jungle drum break at 165 BPM], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.rolling-break
+  name: rolling break（底鼓抢在第三拍前一格）
+  what: 军鼓守 2、4，底鼓在第一拍和第二拍最后一格，两小节里再各补一两下；开镲张在抢拍底鼓的前一格
+  params: {unit: 16th, bars: 2, grid_kick: x......x......x.|x.x....x..x....., grid_snare: '....X.......X...|....X.......X.g.', grid_hat: x.x.x...x.x.x.x.|x.x.x...x.x.xxx., grid_ohat: '......x.........|......x.........', swing_pct: [52, 58], swing_unit: 16th, humanize: {vel: 6, ms: 4}}
+  seen_in: {breakbeat: 0.6, electro: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 140], low_end: shares}
+  suno: {text: [a rolling breakbeat with a kick pushed just before beat three, mid-tempo breaks with a syncopated kick and steady eighth hats], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.electro-808
+  name: electro（鼓机底鼓在 1、第二拍后半、第三拍后半）
+  what: 军鼓和拍手锁在 2、4，底鼓在背拍后面各推一下，两小节的补点不一样；八分闭镲很紧，偶尔塞一个十六分
+  params: {unit: 16th, bars: 2, grid_kick: x.....x...x....x|x.....x.x.x....., grid_snare: '....X.......X...|....X.......X.gg', grid_clap: '....x.......x...', grid_hat: x.x.x.x.x.x.xxx.|x.x.x.x.x.xxx..., grid_ohat: '................|..............x.', variants: {kick_sparse: x.....x.......x.|......x...x.....}, swing_pct: [50, 51], humanize: {vel: 2, ms: 1}}
+  seen_in: {electro: 0.6, funk: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [110, 132], low_end: shares}
+  suno: {text: [an electro beat on a drum machine with a syncopated kick and a crisp snare on two and four, robotic electro funk drums with tight eighth hats], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.miami-bass
+  name: Miami bass（长底鼓 + 奔马式十六分镲）
+  what: 底鼓又长又少，给低音留地方；军鼓 2、4；闭镲是“哒哒哒—”的奔马型；牛铃一小节点三下
+  params: {unit: 16th, bars: 2, grid_kick: x..x..x...x.....|x.....x....x...., grid_snare: '....X.......X...', grid_clap: '....x.......x..x|....x.......x...', grid_hat: Xxx.Xxx.Xxx.Xxx.|Xxx.Xxx.Xxx.Xxxx, grid_cowbell: '...x..x...x.....|...x..x......x..', variants: {kick_sparse: x.........x....x}, swing_pct: [50, 52], swing_unit: 16th}
+  seen_in: {miami-bass: 0.6, electro: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [125, 135], low_end: owner}
+  suno: {text: [a Miami bass beat with a long booming kick and galloping sixteenth hats, a booty bass drum machine groove with a cowbell-like rim], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.funk-pocket
+  name: funk 基本口袋（底鼓 1、1 后半、第三拍后半，小节末开镲）
+  what: 军鼓 2、4 加鬼音，底鼓三下，八分踩镲在最后一个八分上打开
+  params: {unit: 16th, bars: 1, grid_kick: x.x.......x....., grid_snare: '....x.......x...', grid_hat: x.x.x.x.x.x.x.o., legend: o 开镲, variants: {kick_syncopated: x......x..x.....}, swing_pct: [54, 56], swing_unit: 16th, offset_ms: {snare: [5, 8], hat: [-3, -2]}, vel: {ghost_snare: [70, 78]}, humanize: {vel: 10, ms: 4}}
+  seen_in: {funk: 0.6, soul: 0.5}
+  claims: {pulse_grid: straight-16, tempo_band: [95, 110], low_end: shares}
+  see_also: [R.accent.ghost-notes, R.accent.on-the-one]
+  suno: {text: [a tight funk drum groove with ghosted snares and an open hat at the end of the bar, syncopated funk drums with the snare sitting slightly behind the beat], control: request, evidence: 未验证}
+  tension: 1
+  source: S5 “7 drum patterns”（funk 100 BPM；底鼓在第 1、2、6 个八分，鬼音军鼓力度约 75）；S4 funk、funk-syncopated-pocket-102（摇摆、偏移、另一条底鼓）；许可：S5 站点版权，只取事实；S4 CC-BY-4.0
+  status: assumption
+  notes: 可信度：位置读了原文；鬼音的具体格子原文没写；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.funk-ghosted-break
+  name: 十六分 funk 鼓 break（军鼓满是鬼音，镲两处张开）
+  what: 十六分踩镲几乎铺满，只在两处换成开镲；军鼓除了 2、4 还有三下鬼音；底鼓五下，后三下全在弱位。被采样最多的那一类 funk 鼓点
+  params: {unit: 16th, bars: 1, grid_kick: x.x....x..x..x.., grid_snare: '....x.x..x..x.x.', grid_hat: xxxxxx.xxxxxxx.x, grid_ohat: '......x.......x.', grid_note: 军鼓第 5、13 格是背拍，其余几下是鬼音}
+  seen_in: {funk: 0.6, breakbeat: 0.5, hip-hop: 0.4}
+  claims: {pulse_grid: straight-16, tempo_band: [95, 105], low_end: shares}
+  suno: {text: [a busy sixteenth-note funk drum break with ghosted snares and open hat barks, a classic funk break with a syncopated kick], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.rnb-swung-bounce
+  name: 90 年代 R&B bounce（摇摆十六分 + 抢拍底鼓 + 叠拍手）
+  what: 底鼓同 rolling break 那一条，但整体摇摆到 59 上下，军鼓和叠起来的拍手拖在拍子后面，镲在上面往前带
+  params: {unit: 16th, bars: 1, grid_kick: x......x..x....., grid_snare: '....x.......x...', grid_clap: '....x.......x...', grid_hat: X.x.X.x.X.x.X.x., swing_pct: [57, 61], swing_unit: 16th, offset_ms: {snare: [8, 14], clap: [9, 15]}, humanize: {vel: 7, ms: 4}}
+  seen_in: {rnb-soul: 0.6, new-jack-swing: 0.5}
+  claims: {pulse_grid: swung-16, tempo_band: [86, 104], low_end: shares}
+  suno: {text: [a swung nineties R&B bounce with stacked claps behind the beat, a new jack swing drum machine groove with swung sixteenths], control: request, evidence: 未验证}
+  tension: 1
+  source: S4 rnb-bounce-96（90–104 BPM，摇摆 59，军鼓 +8 到 +9 ms）、rnb-neo-soul-86（摇摆 61，军鼓 +14 ms）；S7 New jack swing（“offbeat accented 16th note triplets”）；许可：S4 CC-BY-4.0；S7 CC BY-SA 4.0
+  status: assumption
+  notes: 可信度：网格读了原文；把它叫作 new jack swing 的鼓型是我的归类，维基没给网格；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.soul-four-on-snare
+  name: 六十年代 soul 的四拍军鼓
+  what: 军鼓四拍每拍都打，铃鼓似的镲在 2、4 上加重，底鼓 1、3 加小节末一下提拍
+  params: {unit: 16th, bars: 1, grid_kick: x.......x.....x., grid_snare: x...x...x...x..., grid_clap: '....x.......x...', grid_hat: x.x.X.x.x.x.X.x., variants: {snare_backbeat_only: '....x.......x...', kick_walking: x.....x.x..x....}, swing_pct: [52, 56], humanize: {vel: 5, ms: 2}}
+  seen_in: {soul: 0.6}
+  claims: {pulse_grid: straight-8, tempo_band: [104, 120], low_end: shares}
+  suno: {text: [a sixties soul beat with the snare on all four beats and tambourine on the backbeat, a stomping Detroit soul drum groove with handclaps], control: request, evidence: 未验证}
+  tension: 1
+  source: S4 soul-motown-four-snare-112（基础型是 2、4 军鼓；“四拍都打”出自风格说明里的文字，不是谱）、soul-motown-bass-drive-104（走动的底鼓）；许可：S4 CC-BY-4.0
+  status: assumption
+  notes: 可信度：底鼓、镲读了原文；四拍军鼓那一行按说明文字转写；速度区间未核实。“Motown”是厂牌名，进 Style 前先对 artist-blocklist；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.twist-double-snare
+  name: twist / 早期摇滚舞曲（第二拍军鼓连打两下）
+  what: 军鼓在第二拍和第二拍后半各一下，再到第四拍；底鼓 1、3，加后半拍的推；叮叮镲八分直着走
+  params: {unit: 8th, bars: 2, grid_kick: x...x..x|x..xx..., grid_snare: ..Xx..X.|..Xx..Xx, grid_ride: XxxxXxxx, grid_pedal: ..x...x., variants: {ride_quarter: x.x.x.x.}}
+  seen_in: {rockabilly: 0.6}
+  claims: {pulse_grid: straight-8, tempo_band: [140, 170], low_end: shares}
+  suno: {text: [an early sixties twist beat with a double snare hit on beat two, a rock and roll dance beat with snare hits on two and the and of two then four], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.double-shuffle
+  name: double shuffle（镲、军鼓、底鼓全打 shuffle）
+  what: 三件都走长短长短的 shuffle，军鼓在 2、4 上加重，比只有镲在 shuffle 的 R.kit.shuffle 厚得多
+  params: {unit: 8th-triplet, bars: 2, grid_ride: X.xX.xX.xX.x, grid_snare: g.gX.gg.gX.g, grid_kick: x.gx.gx.gx.g|x.gx.gx.xx.x, grid_note: 三件的落点都是长短长短，这是定义；差别在谁重谁轻, swing_pct: [62, 68], offset_ms: {snare: [5, 12]}}
+  seen_in: {blues: 0.6}
+  claims: {pulse_grid: triplet, tempo_band: [92, 132], low_end: shares}
+  see_also: [R.kit.shuffle, R.kit.half-time-shuffle]
+  suno: {text: [a Chicago-style double shuffle with snare and kick both playing the shuffle, a driving blues shuffle with heavy backbeat accents], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；“double shuffle”是通行叫法；速度参考 S4 blues-shuffle-100（92–112）、blues-texas-jump-120（114–132），S4 数据为 CC-BY-4.0
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.slow-blues-12-8-drums
+  name: 12/8 慢 blues 的鼓（三连镲 + 拖后的背拍）
+  what: 踩镲把每个大拍的三下都打满，第一下重；军鼓落第二、第四大拍，稍微拖后，前后带一两下鬼音；底鼓疏，守第一、第三大拍
+  params: {unit: 8th, meter: 12/8, bars: 2, grid_hat: XxxXxxXxxXxx, grid_snare: '...X....gX..|...X....gX.g', grid_kick: x.....x.x...|x....xx....., offset_ms: {snare: [8, 16]}, humanize: {vel: 8, ms: 7}}
+  seen_in: {blues: 0.6, soul: 0.5}
+  claims: {pulse_grid: compound-12-8, tempo_band: [50, 82], low_end: shares}
+  see_also: [R.meter.12-8-slow-blues]
+  suno: {text: [slow blues drums in twelve-eight with triplet hi-hats and a heavy late backbeat, a dragging twelve-eight drum groove with ghosted pickups], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）；速度参考 S4 blues-slow-12-8-feel-76（64–82 BPM，S4 数据为 CC-BY-4.0）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.ska-offbeat-hat
+  name: 传统 ska 鼓（镲只打反拍，句末一下开镲）
+  what: 底鼓 1、3，军鼓 2、4，踩镲只打每拍的后半拍，两小节末尾那一下换成开镲
+  params: {unit: 8th, bars: 2, grid_kick: x...x...|x...x..x, grid_snare: ..X...X., grid_hat: .x.x.x.x|.x.x.x.o, variants: {kick_backbeat: ..x...x., rim_backbeat: ..x...x.}, grid_note: 变体是更老的打法：底鼓和鼓边一起落在 2、4}
+  seen_in: {ska: 0.6, rocksteady: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [110, 150], low_end: shares}
+  see_also: [R.accent.offbeat-skank, R.kit.skank-beat]
+  suno: {text: [a traditional ska drum beat with the hi-hat on the offbeats, upbeat ska drums with a kick on one and three and an open hat pickup], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.cha-cha-drumset
+  name: cha-cha 鼓组型（牛铃每拍，第四拍两下 tom）
+  what: 牛铃四分音符，鼓边在第二拍顶替康加的一下 slap，第四拍和它的后半拍各一下 tom（顶替康加的两下开音），底鼓走 3+3+2，刮瓜打“长、短短”
+  params: {unit: 8th, bars: 2, grid_cowbell: X.x.X.x.|X.x.X.xx, grid_kick: x..x..x., grid_rim: ..x....., grid_tom: '......xx', grid_guiro: x.xxx.xx}
+  seen_in: {latin-afrobeats: 0.6, cha-cha: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [110, 130], low_end: shares}
+  see_also: [R.perc.conga-marcha, R.perc.offbeat-cowbell]
+  suno: {text: [a cha-cha-cha rhythm with a cowbell on every beat and two drum tones on four, a steady cha-cha groove with quarter-note cowbell], control: request, evidence: 未验证}
+  tension: 1
+  source: 通行写法，网格为本项目自写（2026-12-23）
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；速度区间未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.d-beat
+  name: d-beat（背拍底下的双踩底鼓）
+  what: 军鼓 2、4，底鼓在 1 和 3 上连踩两下、再到下一拍的后半，八分镲；硬核朋克的招牌鼓点，整体往前赶
+  params: {unit: 16th, bars: 1, grid_kick: x.x...x.x.x...x., grid_snare: '....x.......x...', grid_hat: X.x.x.x.X.x.x.x., swing_pct: [50, 50], offset_ms: {kick: [-4, -3], snare: [-8, -6], hat: [-6, -5]}, humanize: {vel: 6, ms: 3}}
+  seen_in: {punk: 0.6, hardcore-punk: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [170, 200], low_end: shares}
+  see_also: [R.micro.ahead-of-beat, R.kit.skank-beat]
+  suno: {text: [a hardcore punk d-beat with a doubled kick under a fast backbeat, raw galloping punk drums at 184 BPM], control: request, evidence: 未验证}
+  tension: 1
+  source: S4 punk-d-beat-run-184（网格）、punk（160–200 BPM，底鼓 −4、军鼓 −8、踩镲 −6 ms）；许可：S4 CC-BY-4.0
+  status: assumption
+  notes: 可信度：网格读了原文；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.kit.hardcore-two-step
+  name: 硬核 two-step（军鼓落在 1、3 的后半拍）
+  what: 底鼓 1、3，军鼓紧跟在它们后面的后半拍，2、4 拍反而空着
+  params: {unit: 16th, bars: 1, grid_kick: x.......x......., grid_snare: ..x.......x....., grid_hat: X.x.X.x.X.x.X.x., swing_pct: [50, 50], humanize: {vel: 6, ms: 3}}
+  seen_in: {hardcore-punk: 0.6, metalcore: 0.5}
+  claims: {pulse_grid: straight-8, tempo_band: [150, 170], low_end: shares}
+  suno: {text: [a hardcore two-step beat with the snare on the offbeat after one and three, mosh-pit two-step drums with crashes on the heavy hits], control: request, evidence: 未验证}
+  tension: 1
+  source: S4 punk-hardcore-two-step-160；许可：S4 CC-BY-4.0
+  status: assumption
+  notes: 可信度：网格读了原文；速度区间按风格名的 160 上下各放 10，未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.accent.gahu-bell
+  name: gahu 铃型（五下，第四下晚到）
+  what: 十六格里五下，前三下是 3+3，第四下落在第三拍后半，第五下落在第四拍后半
+  params: {unit: 16th, bars: 1, grid_bell: X..x..x...x...x., grid_shaker: x.xxx.xxx.xxx.xx, grid_rim: '....x..x....x..x', grid_kick: x.......x......., grid_note: 铃型是传统时间线，照传统写；另外三行是自拟的配件}
+  seen_in: {west-african: 0.6, afrobeat: 0.5}
+  claims: {pulse_grid: straight-16}
+  see_also: [R.perc.bembe-bell, R.accent.son-clave]
+  suno: {text: [a West African gahu bell pattern over a steady pulse, a five-stroke bell timeline with a late fourth stroke], control: weak, evidence: 未验证}
+  tension: 1
+  cultural_sensitivity: Ewe 族的舞蹈鼓乐，用名字时别把它当通用装饰
+  source: 传统时间线（和 S7 Euclidean rhythm 一文提到的一致，S7 为 CC BY-SA 4.0，只取事实）；通行写法，网格为本项目自写（2026-12-23），指铃型以外的几行
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.accent.shiko-bell
+  name: shiko 铃型（五下，第一下最长）
+  what: 十六格里五下，间隔 4+2+4+2+4
+  params: {unit: 16th, bars: 1, grid_bell: X...x.x...x.x..., grid_shaker: xgxgxgxgxgxgxgxg, grid_rim: ..x.....x.....x., grid_kick: x.....x.x......., grid_note: 铃型是传统时间线，照传统写；另外三行是自拟的配件}
+  seen_in: {west-african: 0.6, son-cubano: 0.5}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a five-stroke West African bell pattern with a long first note, a shiko bell timeline on cowbell], control: weak, evidence: 未验证}
+  tension: 1
+  source: 传统时间线（乐理通识）；通行写法，网格为本项目自写（2026-12-23），指铃型以外的几行
+  status: assumption
+  notes: 可信度：网格按通行写法自拟，没有听过；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.accent.standard-bell-duple
+  name: 七击铃型的四拍版
+  what: 把 12/8 的七击标准铃型（R.perc.bembe-bell）压进 4/4 的十六格，还是七下
+  params: {unit: 16th, bars: 1, grid_bell: x..x..xx..x.x..x}
+  seen_in: {west-african: 0.6, son-cubano: 0.5, afrobeat: 0.4}
+  claims: {pulse_grid: straight-16}
+  see_also: [R.perc.bembe-bell]
+  suno: {text: [a seven-stroke African bell pattern squared into four-four, a duple-time version of the twelve-eight bell timeline on cowbell], control: weak, evidence: 未验证}
+  tension: 1
+  source: S7 英文维基 “Bell pattern”；许可：CC BY-SA 4.0
+  status: assumption
+  notes: 可信度：读了原文；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.perc.malfuf
+  name: malfuf（2/4 的 3+3+2 手鼓型）
+  what: 一下低音两下高音，间隔 3+3+2，短而循环，常用在进场和转场
+  params: {unit: 16th, meter: 2/4, bars: 1, grid: D..T..T., legend: D 低音 dum T 高音 tek}
+  seen_in: {arabic-classical: 0.6, middle-eastern: 0.5}
+  claims: {pulse_grid: straight-16}
+  see_also: [R.perc.maqsum, R.kit.tresillo]
+  suno: {text: [a fast malfuf darbuka rhythm in two, a three-three-two hand drum pattern with a deep first stroke], control: weak, evidence: 未验证}
+  tension: 1
+  source: S11 maqamworld（2/4，又名 Laff，“short and cyclical”）；落点是通行写法；许可：站点版权，只取事实
+  status: assumption
+  notes: 可信度：拍号读了原文；落点未核实（原站的谱是图片）；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.perc.ayyub
+  name: ayyub（2/4，一小节两下低音）
+  what: 低音在第一拍和第二拍，中间和末尾各一下高音，循环起来像走路或催眠的脉冲
+  params: {unit: 16th, meter: 2/4, bars: 1, grid: D..TD.T., legend: D 低音 dum T 高音 tek}
+  seen_in: {arabic-classical: 0.6, middle-eastern: 0.5}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a driving ayyub darbuka rhythm in two, a trance-like hand drum pulse with two low strokes per bar], control: weak, evidence: 未验证}
+  tension: 1
+  source: S11 maqamworld（Ayyub 2/4）；落点是通行写法；许可：站点版权，只取事实
+  status: assumption
+  notes: 可信度：拍号读了原文；落点未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.perc.samai-thaqil
+  name: sama'i thaqil（10/8 的古典慢型）
+  what: 十个八分一循环，低音在第 1、6、7 格，高音在第 4、8 格
+  params: {unit: 8th, meter: 10/8, bars: 1, grid: D..T.DDT.., legend: D 低音 dum T 高音 tek}
+  seen_in: {arabic-classical: 0.6, ottoman-classical: 0.5}
+  claims: {pulse_grid: additive}
+  suno: {text: [a stately ten-eight samai rhythm on frame drum, a slow ten-beat Arabic classical pulse], control: weak, evidence: 未验证}
+  tension: 1
+  source: S11 maqamworld（Sama'i Thaqil 10/8）；落点是通行写法；许可：站点版权，只取事实
+  status: assumption
+  notes: 可信度：拍号读了原文；落点未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.perc.jangdan-jajinmori
+  name: 자진모리长短（12/8 快四大拍）
+  what: 口诀“덩 쿵 쿵덕쿵”，四个三连大拍，前两拍各一下，第三拍三下挤在一起
+  params: {unit: 8th, meter: 12/8, bars: 1, grid: D..k..k.tk.., legend: D 덩 双面合击 k 쿵 低音面 t 덕 高音面}
+  seen_in: {korean-traditional: 0.6}
+  claims: {pulse_grid: compound-12-8}
+  see_also: [R.perc.jangdan-gutgeori]
+  suno: {text: [a fast Korean jajinmori rhythm on janggu in twelve-eight, a driving Korean folk drum cycle of four triple beats], control: weak, evidence: 未验证}
+  tension: 1
+  source: S7 英文维基 “Korean Traditional Rhythm”（12/8、快、口诀）；每一下落在第几格是通行写法；许可：CC BY-SA 4.0
+  status: assumption
+  notes: 可信度：拍号和口诀读了原文；落点未核实；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.perc.jangdan-semachi
+  name: 세마치长短（9/8 三大拍）
+  what: 口诀“덩덩덕쿵덕”，三个三连大拍，民谣里最常见的三拍子长短
+  params: {unit: 8th, meter: 9/8, bars: 1, grid: D..D.tkt., legend: D 덩 双面合击 k 쿵 低音面 t 덕 高音面}
+  seen_in: {korean-traditional: 0.6}
+  claims: {pulse_grid: compound-12-8}
+  see_also: [R.perc.jangdan-gutgeori, R.meter.9-8-compound]
+  suno: {text: [a lilting Korean semachi rhythm in nine-eight on janggu, a three-beat Korean folk song drum pattern], control: weak, evidence: 未验证}
+  tension: 1
+  source: S7 英文维基 “Korean Traditional Rhythm”（9/8、口诀）；落点是通行写法；许可：CC BY-SA 4.0
+  status: assumption
+  notes: 可信度：拍号和口诀读了原文；落点未核实。pulse_grid 跟库里 R.meter.9-8-compound 一样写 compound-12-8；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+- id: R.micro.split-pocket
+  name: 分件口袋（军鼓拖后、踩镲靠前，各按毫秒走）
+  what: 不是整支乐队一起拖，而是军鼓和拍手落在拍子后面十几毫秒，踩镲提前两三毫秒，底鼓贴拍或略靠前；背拍显得沉，上面却不拖
+  params: {offset_ms: {snare: [8, 15], clap: [9, 16], hat: [-3, 0], kick: [-2, 0], ghost_snare: [8, 10]}, by_style: {boom-bap: {snare: 14, clap: 14, hat: -3}, lofi: {snare: [14, 15], clap: [15, 16], kick: [-1, 0], ghost_snare: 10}, neo-soul: {snare: 14, clap: 15, kick: [-2, -1]}, rnb-bounce: {snare: [8, 9]}, funk: {snare: [6, 7], hat: [-3, -2]}, reggae: {snare: [9, 11]}, disco: {snare: [2, 4], hat: -2}}}
+  seen_in: {hip-hop: 0.6, boom-bap: 0.5, rnb-soul: 0.4, neo-soul: 0.3, funk: 0.3, reggae: 0.3}
+  claims: {pulse_grid: any, tempo_band: [66, 126]}
+  see_also: [R.micro.behind-the-beat, R.micro.swing16-58, R.micro.drunk-drift]
+  suno: {text: [a snare that lands late against hi-hats that push ahead, a laid-back backbeat under crisp hats slightly ahead of the beat], control: weak, evidence: 未验证}
+  tension: 1
+  source: S4 boom-bap-808、hip-hop-lofi-dusty-76、rnb-neo-soul-86、rnb-bounce-96、funk、reggae 目录、disco-four-floor-120 的 feel 字段；S6 90s Boom Bap（拍手晚几毫秒）；许可：S4 CC-BY-4.0
+  status: assumption
+  notes: Suno 文字基本管不住毫秒级的事；主要给本地后期（分轨后挪军鼓）和 MIDI 渲染用；可信度：读了原文；数值是 S4 作者的设计值，不是实测。Roger Linn 在 Attack Magazine 的访谈里看法相反，他认为音落在准确的位置上律动最好，把军鼓拖后用处不大；seen_in 的数是合库时按“主语境 0.6、往后递减”填的，待校
+# upgrade end 2026-12-22 r07
+# upgrade begin 2026-12-22 r01
+- id: R.tempo.presto
+  name: 急板
+  what: 很快、停不下来的速度，官方注 168–200 BPM
+  seen_in: {classical: 0.6, bluegrass: 0.4, power-metal: 0.4, drum-and-bass: 0.4}
+  claims: {tempo_band: [168, 200], pulse_grid: any}
+  suno: {text: [a presto tempo racing ahead], control: request, evidence: 官方}
+  tension: 0
+  source: Suno 官方术语表 https://help.suno.com/en/articles/9010177（官方说这些词可以写进提示词，没给试听）
+  status: assumption
+# upgrade end 2026-12-22 r01
+# upgrade begin 2026-12-22 r02
+- id: R.kit.amapiano-three-step
+  name: amapiano 的三步底鼓
+  what: amapiano 的三步底鼓：一小节三下底鼓，和 log drum 一起出现。和库里的 R.kit.logdrum 是两个决定（一个管低音音色，一个管底鼓落点）
+  seen_in: {afro-house: 0.3, amapiano: 0.7}
+  claims: {low_end: owner, pulse_grid: straight-16, tempo_band: [105, 118]}
+  suno: {text: [a three-step amapiano kick under the log drum], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/afrobeats.md、README.md、packs/viral-tiktok-reels.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.perc.downbeat-cowbell
+  name: 牛铃敲每个正拍
+  what: 牛铃敲每个正拍，老 Memphis 的写法；库里只有反拍牛铃。来源的区分：反拍是 drift phonk，正拍是 classic Memphis
+  seen_in: {hip-hop: 0.3, memphis-rap: 0.7, phonk: 0.6}
+  claims: {mid_vocal: gaps-only, pulse_grid: any}
+  suno: {text: [a dry Memphis cowbell on every downbeat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/phonk.md、packs/gym-workout.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.kit.jersey-house-hybrid
+  name: 四拍底鼓加二、四拍的 Jersey 口吃底鼓
+  what: 四拍底鼓做底，Jersey 的口吃底鼓只加在二、四拍
+  seen_in: {house: 0.4, jersey-club: 0.6, k-pop: 0.4}
+  claims: {low_end: owner, pulse_grid: straight-16, tempo_band: [125, 150]}
+  suno: {text: [a four-on-the-floor house kick with Jersey stutter kicks on two and four], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/jersey-club.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.kit.afro-house
+  name: afro house（四拍底鼓配康加、邦戈和沙锤）
+  what: 120–124 的四拍底鼓配康加、邦戈、沙锤和切碎的人声循环
+  seen_in: {afro-house: 0.9, house: 0.4}
+  claims: {low_end: owner, pulse_grid: straight-16, tempo_band: [115, 125]}
+  suno: {text: [an afro-house four-on-the-floor with congas and shakers], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/afrobeats.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.perc.hats-only-acoustic
+  name: 原声小编制上只留很轻的踩镲
+  what: 原声小编制上只留很轻的 trap 踩镲，没有底鼓军鼓（modern sad sierreño）
+  seen_in: {alt-rnb: 0.3, latin-afrobeats: 0.5, singer-songwriter: 0.3}
+  claims: {low_end: none, mid_vocal: yields, pulse_grid: straight-16}
+  suno: {text: [faint trap hi-hats as the only percussion under fingerpicked guitars], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/regional-mexican.md、packs/heartbreak-emotional.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.accent.hat-subdivision-shift
+  name: 靠踩镲细分和 808 节奏推进段落
+  what: 段落推进靠踩镲细分和 808 节奏变化，不靠加新乐器
+  seen_in: {drill: 0.4, hip-hop: 0.5, trap: 0.7}
+  claims: {mid_vocal: yields, pulse_grid: straight-16}
+  suno: {text: [hi-hats moving from straight eighths to rolling triplets as each section builds], control: weak, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/genres/hip-hop-trap.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.tempo.bridge-tempo-drop
+  name: 桥段突然降到更慢的速度
+  what: 桥段突然降到更慢的速度，末副歌回原速
+  seen_in: {k-pop: 0.4, musical-theatre: 0.4, prog-rock: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.accent.choreo-accent-hits
+  name: 副歌节奏为定点舞蹈设计
+  what: 副歌节奏为定点舞蹈设计：几下全体齐奏的重音，中间留空。原文的行话不直接写
+  seen_in: {hip-hop: 0.3, k-pop: 0.7, pop: 0.3}
+  claims: {energy: 2, pulse_grid: any}
+  suno: {text: [a chorus groove built on a few hard unison hits with gaps between them], control: weak, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md、packs/cross-genre-fusion.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: R.bass.motorik-sixteenths
+  name: 十六分音符不停的机械贝斯
+  what: 十六分音符不停的机械贝斯（darkwave、coldwave）；库里的 R.bass.driving-eighths 是八分
+  seen_in: {electronic: 0.4, new-wave: 0.5, post-punk: 0.5, synthwave: 0.6, darkwave: 0.7}
+  claims: {low_end: owner, pulse_grid: straight-16, tempo_band: [110, 150]}
+  suno: {text: [a motorik sixteenth-note bassline], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW examples/viral-hits.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02
+# upgrade begin 2026-12-22 r11
+- id: R.accent.tom-fill-into-section
+  name: 嗵鼓过门推入下一段
+  what: 嗵鼓过门推入下一段
+  seen_in: {country: 0.5, pop: 0.5, rock: 0.7, synthwave: 0.5}
+  claims: {pulse_grid: any}
+  suno: {text: [a tumbling tom fill into each chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：通行的演奏和写作手法；r11 调研整理
+  status: assumption
+  notes: ''
+- id: R.bass.root-on-one
+  name: 贝斯只在第一拍给根音长音
+  what: 贝斯只在第一拍给根音长音
+  seen_in: {ambient: 0.4, k-ballad: 0.6, rock: 0.4, singer-songwriter: 0.6}
+  claims: {harm_rate: slow, low_end: owner, pulse_grid: any}
+  suno: {text: [bass holding long root notes on the downbeat], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：通行的演奏和写作手法；r11 调研整理
+  status: assumption
+  notes: ''
+- id: R.bass.anticipated
+  name: 贝斯提前半拍到下一个和弦
+  what: 贝斯提前半拍到下一个和弦
+  seen_in: {city-pop: 0.5, funk: 0.4, pop: 0.4, salsa: 0.7}
+  claims: {low_end: owner, pulse_grid: any}
+  suno: {text: [bass notes anticipating each chord change by an eighth], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：通行的演奏和写作手法；r11 调研整理
+  status: assumption
+  notes: ''
+- id: R.kit.open-hat-bark
+  name: 小节末反拍一下开镲
+  what: 小节末反拍一下开镲
+  seen_in: {disco: 0.4, funk: 0.6, hip-hop: 0.4, rnb-soul: 0.4}
+  claims: {mid_vocal: yields, pulse_grid: any}
+  suno: {text: [an open hi-hat bark on the and of four], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：通行的演奏和写作手法；r11 调研整理
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r11
+# upgrade begin 2026-12-22 r03
+- id: R.kit.road-march
+  name: 街头游行律动（soca 快速行进）
+  what: 四踩底鼓上军鼓切分不停，速度比平常的 soca 更快，人群能边走边跳
+  seen_in: {soca: 0.7, calypso: 0.3}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a fast soca road march groove, a driving carnival march beat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.accent.partido-alto
+  name: partido alto 切分型
+  what: 桑巴里休止多、跨小节的切分型，贝斯和吉他一起卡
+  seen_in: {samba: 0.7, mpb: 0.4, jazz-fusion: 0.3}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a syncopated partido alto samba groove], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.kit.freight-train-shuffle
+  name: 货运列车式乡村摇摆
+  what: 军鼓刷十六分、贝斯一五交替，像火车一直开
+  seen_in: {country: 0.6, americana: 0.4, rockabilly: 0.4}
+  claims: {pulse_grid: swung-8}
+  suno: {text: [a freight-train country shuffle with a snappy snare], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 相近的条目：R.kit.train-beat（直拍；这条带摇摆）
+- id: R.kit.cajun-two-step
+  name: 凯金两步舞
+  what: 两拍一循环，三角铁打满，手风琴和提琴齐奏旋律
+  seen_in: {zydeco: 0.6}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a brisk cajun two-step with a ringing triangle], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.kit.gravity-blast
+  name: 重力滚击 blast
+  what: 单手利用鼓边反弹打出双倍速军鼓，密成一片
+  seen_in: {death-metal: 0.5, black-metal: 0.3, deathcore: 0.4}
+  claims: {pulse_grid: straight-16, energy: 3}
+  suno: {text: [relentless gravity blast drumming], control: request, evidence: 社区无试听}
+  tension: 3
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 相近的条目：R.kit.blast-beat
+- id: R.kit.bubble-organ-groove
+  name: 雷鬼风琴冒泡
+  what: 风琴左右手交替填满每个八分和十六分的空当，底下是一拍重音
+  seen_in: {reggae: 0.6, rocksteady: 0.4}
+  claims: {pulse_grid: swung-8}
+  suno: {text: [a bubbling organ groove between the skanks], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.perc.nyabinghi-heartbeat
+  name: 奈亚宾吉心跳
+  what: 低音鼓一、二连着两下然后空，像心跳，速度很慢
+  seen_in: {reggae: 0.4, chant: 0.3}
+  claims: {pulse_grid: swung-8}
+  suno: {text: [a slow heartbeat hand-drum pulse], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 相近的条目：R.kit.heartbeat-kick（底鼓做的）
+- id: R.kit.metronomic-drums
+  name: 机器般死板的鼓
+  what: 力度、位置每拍都一样，不加鬼音和填充，用规整制造冷感
+  seen_in: {post-punk: 0.5, krautrock: 0.4, new-wave: 0.4, minimal-techno: 0.5}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [dry metronomic drums with every hit identical], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 相近的条目：R.kit.locked-groove
+- id: R.perc.mouth-drums
+  name: 嘴巴打的鼓
+  what: 人声直接模仿底鼓、军鼓、镲，一层一层叠起来
+  seen_in: {a-cappella: 0.6, hip-hop: 0.2}
+  claims: {pulse_grid: any}
+  suno: {text: [layered mouth drums in place of a kit], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 相近的条目：V.role.beatbox（那条是角色）
+- id: R.kit.polka-two-beat
+  name: 波尔卡两拍
+  what: 低音一、三拍，和弦或军鼓二、四拍，轻快弹跳
+  seen_in: {norteno-banda: 0.8, schlager: 0.5, klezmer: 0.3}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a bouncy polka oom-pah beat], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 相近的条目：R.meter.two-beat-feel
+- id: R.kit.stop-time
+  name: 停顿式伴奏
+  what: 整个乐队每小节只在第一拍齐敲一下，其余留给独奏或人声
+  seen_in: {blues: 0.5, jazz: 0.4, ragtime: 0.4, rockabilly: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [stop-time hits that leave the vocal alone between them], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.kit.chutney-groove
+  name: 印度裔加勒比舞曲律动
+  what: dholak 滚奏和 dhantal 铁棒叠在 soca 底鼓上
+  seen_in: {soca: 0.4}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [a chutney soca groove with dholak and steel rod], control: request, evidence: 社区无试听}
+  tension: 3
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.kit.bolero-slow
+  name: 慢波莱罗律动
+  what: 慢四拍，刮葫长短长，邦戈轻填，贝斯一、三、四
+  seen_in: {son-cubano: 0.4, latin-afrobeats: 0.4, lounge: 0.3}
+  claims: {pulse_grid: straight-8}
+  suno: {text: [a slow bolero rhythm with bongos and soft maracas], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: R.kit.highlife-interlock
+  name: highlife 吉他互锁
+  what: 两把吉他各弹一条不同的短句互相咬合，铃打时间线
+  seen_in: {highlife: 0.8, afrobeats: 0.4}
+  claims: {pulse_grid: straight-16}
+  suno: {text: [interlocking highlife guitar lines over a bell pattern], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r03

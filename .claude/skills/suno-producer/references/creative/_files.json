@@ -1,0 +1,86 @@
+{
+ "C2": [
+  "references/creative/switches.yaml",
+  "references/creative/README.md",
+  "references/creative/_files.json",
+  "references/creative/NOTICE.md",
+  "references/creative/LICENSE-Apache-2.0.txt",
+  "scripts/creative_switches.py",
+  "scripts/selftest_creative.py"
+ ],
+ "C3": [
+  "references/creative/form-catalog.md"
+ ],
+ "C4": [
+  "references/creative/fusion-and-signature.md"
+ ],
+ "C5": [
+  "references/creative/genre-pool.yaml"
+ ],
+ "C6": [
+  "references/creative/lyric-craft.md",
+  "references/creative/cliche-zh.txt",
+  "references/creative/cliche-ko.txt",
+  "references/creative/cliche-en.txt"
+ ],
+ "C7": [
+  "references/creative/vocal-archetypes.md"
+ ],
+ "C8": [
+  "references/creative/descriptors-extra.md",
+  "references/creative/exclude-extra.md"
+ ],
+ "C9": [
+  "scripts/ledger.py"
+ ],
+ "C10": [
+  "references/creative/divergence-playbook.md",
+  "templates/brief-creative.md"
+ ],
+ "C11": [
+  "references/creative/baselines.yaml"
+ ],
+ "C18": [
+  "references/creative/strategy-deck.md",
+  "scripts/creative_draw.py"
+ ],
+ "U2026-11-17": [
+  "references/sources-boundary.md",
+  "references/ai-defaults.md",
+  "references/model-routing.md",
+  "references/file-roles.yaml",
+  "references/theory/harmony-midi.md",
+  "references/creative/theory-pocket.md",
+  "references/creative/arrangement-roles.md",
+  "references/creative/genre-identity/README.md",
+  "references/creative/genre-identity/dance-pop-house.md",
+  "references/creative/genre-identity/dark-edm-cover-remix.md",
+  "references/creative/genre-identity/dongbei-shaman-orchestral-trap.md",
+  "references/creative/genre-identity/folk.md",
+  "references/creative/genre-identity/jazz-rnb-memphis-melodic-rap.md",
+  "references/creative/genre-identity/mandarin-deadpan-minimal-trap.md",
+  "references/creative/genre-identity/pop-mandopop.md",
+  "references/creative/genre-identity/pop-rap-edm-switch.md",
+  "references/creative/genre-identity/rock.md",
+  "references/creative/genre-identity/trap-classical-jersey-club-rap.md",
+  "references/creative/genre-identity/trot-dj-multigenre-remix.md",
+  "references/creative/genre-identity/trot-edm-oneshot.md",
+  "references/flow/flow-design.md",
+  "references/flow/rap-flow.md",
+  "references/flow/rhyme-en.md",
+  "references/flow/rhyme-ja.md",
+  "references/flow/rhyme-ko.md",
+  "references/flow/rhyme-vi.md",
+  "references/flow/rhyme-zh.md",
+  "scripts/lyric_lint.py",
+  "scripts/data/zh_finals_tones.tsv",
+  "scripts/form_audit.py",
+  "scripts/transcribe.py",
+  "scripts/midi_sketch.py",
+  "scripts/file_roles.py",
+  "scripts/selftest_flow.py",
+  "scripts/selftest_audio.py",
+  "scripts/selftest_upgrade.py",
+  "templates/harmony-plan.yaml"
+ ]
+}

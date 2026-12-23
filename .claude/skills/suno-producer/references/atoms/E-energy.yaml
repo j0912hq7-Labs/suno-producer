@@ -1,0 +1,614 @@
+# E 能量与动态（原子化升级 P1a，第 1 组迁移，2026-11-21）
+# 来源：creative/form-catalog.md“能量曲线”一节与段落对比六要素配套；style-vocab/_common.md 的 10 种动态走向；
+# ai-defaults.md A2、A3、A7；creative/arrangement-roles.md §4–§6；style-vocab/rock.md、gospel-worship.md STRUCTURE；设计稿 3.4 的 E 示例。
+# 能量数列（0–10 逐段）只写在 ① 和 brief，不进 Style、不进标签（form-catalog 能量曲线“怎么标”）。Style 里最多一个走向短语，写在情绪句。
+# 通道：段落进出、情绪句的一个短语（设计稿 3.7：中）；本地后期可做自动化。
+# ---------- contour 能量轮廓 ----------
+- id: E.contour.ramp
+  name: 能量一路上升
+  what: 每段都比上一段大，整首是一条不降的斜坡
+  sounds_like: 一直在加，最后耳朵累了
+  params: {profile: 2 · 3 · 5 · 7 · 8 · 9 · 10}
+  seen_in: {pop: 0.9, electronic: 0.7, dance-pop-house: 0.4, trot-edm-oneshot: 0.4, qawwali: 0.9}
+  conflicts: [E.contour.one-dip]
+  gravity: 生成模型的默认
+  suno: {text: [slow build, gradual tension], control: request, evidence: 社区无试听}
+  tension: 0
+  ai_default: A2
+  source: ai-defaults.md A2；style-vocab/_common.md 动态走向（slow build、gradual tension）；creative/form-catalog.md 能量曲线（只升不降就是一条斜坡）
+  status: assumption
+- id: E.contour.bridge-dip-final-peak
+  name: 桥段回落、末遍最大
+  what: 前奏低，主歌、预副歌、副歌逐级抬，第二轮略低再抬，桥段回落，末遍副歌最大，尾奏收；这条第一遍副歌就抬起来、靠桥段回落；前面一直收着、只在末遍打开的是 E.contour.late-bloom
+  sounds_like: 教科书式的流行起伏
+  params: {profile: Intro 2 · V1 3 · PC 5 · C 7 · V2 4 · PC 6 · C 7 · Bridge 3 · C 10 · Outro 2}
+  seen_in: {pop: 0.9, pop-mandopop: 0.9, gospel-worship: 0.7, rock: 0.7}
+  see_also: [E.contour.late-bloom]
+  gravity: 2026-11-17 之前输入卡预填的起伏；作者的旧卡里桥段全是减法，约一半末遍写 biggest
+  suno: {text: [quiet opening that opens up in the final chorus], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/form-catalog.md 能量曲线示意表（输入卡预填）、和默认骨架的对照；style-vocab/gospel-worship.md STRUCTURE（worship：bridge drops then builds）；style-vocab/rock.md STRUCTURE（arena：dramatic build to final chorus）
+  status: assumption
+  notes: evidence 指作者的旧卡都这样写过（设计稿 1.1），不是照做率；回落只放在桥段时，C14 会报“减法只在桥段”。P1a 复核：本机模板这样生成过，但没有做过“写了就照做”的听题对照，证据降为未验证。Style 短语和 E.contour.late-bloom 共用一句；只想要“末遍才打开”时用那条
+- id: E.contour.one-dip
+  name: 至少一处回落
+  what: 能量数列里至少有一处明显下降（跨度约 30% 以上），可以放在任何一段，不默认放在桥段
+  sounds_like: 有呼吸，回来时更有力
+  seen_in: {pop: 0.7, rock: 0.7, folk-acoustic: 0.7}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/form-catalog.md 能量曲线（62 首真实多轨都有能量下降，约七成有一处明显减法）；creative/arrangement-roles.md §5 硬约束 4
+  status: assumption
+  notes: 文字通道无短语；落地靠段落标签的进出（主歌去鼓、停拍、某遍副歌削薄、尾奏削薄）。dub、minimal techno 例外
+- id: E.contour.slow-burn
+  name: 单调慢燃，最后崩落
+  what: 每段只比上一段多一点，从头爬到尾，最后一下子掉到几乎为零
+  sounds_like: 越烧越旺，然后熄灭
+  params: {profile: 2 · 3 · 4 · 5 · 6 · 7 · 8 · 1}
+  seen_in: {post-rock: 0.7}
+  pairs_well: [F.whole.single-long-arc]
+  suno: {text: [builds to powerful release in the final third], control: request, evidence: 社区无试听}
+  tension: 1
+  source: 设计稿 3.4 E.contour.slow-burn；style-vocab/_common.md 动态走向（builds to powerful release in the final third）；style-vocab/rock.md STRUCTURE（post-rock long arc）
+  status: assumption
+- id: E.contour.terraced
+  name: 阶梯平台
+  what: 能量不是坡，是几级台阶：一级停一阵，跳到下一级再停
+  sounds_like: 一层一层上楼
+  params: {profile: 3 · 3 · 5 · 5 · 5 · 2}
+  seen_in: {classical: 0.4, electronic: 0.4, pop-rap-edm-switch: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 E.contour.terraced；乐理常识
+  status: assumption
+  notes: 文字通道无短语；落地靠段落标签的编制进出
+- id: E.contour.inverted
+  name: 反向起伏：主歌响、副歌静
+  what: 主歌密而响、推得紧，副歌反而动得少、静下来：鼓换半速、长音、铺底撑开，句子变少变长，静的是律动和句子；交替两轮
+  sounds_like: 喊完一段，副歌反而贴着耳朵说
+  params: {profile: 7 · 3 · 7 · 3 · 6 · 2}
+  seen_in: {emo-rap: 0.4, dream-pop: 0.4, rnb-soul: 0.4, art-pop: 0.4}
+  pairs_well: [E.contrast.vocal-band-offset, R.tempo.half-double-switch]
+  conflicts: [E.contour.ramp]
+  suno: {text: ['dense busy verses that settle into a slow, open half-time chorus'], control: weak, evidence: 未验证, tag: '[Chorus - half-time, held notes]'}
+  tension: 2
+  legacy: F10
+  source: 设计稿 3.4 E.contour.inverted；creative/form-catalog.md F10；creative/strategy-deck.md K24（2026-11-17 起副歌可以真的更轻）
+  status: assumption
+  notes: Suno 默认把副歌往“更大”拉，能不能扳过来未验证。想轻时写 held notes，不写 whisper（容易把整首带成气声）；体育场颂歌、节庆舞曲不用。P2 合并了 F.unit.calm-chorus（曲式维那条，同一个决定，legacy 同为 F10）
+- id: E.contour.sawtooth
+  name: 锯齿：反复积累再塌
+  what: 积累、塌掉、再积累得更高、再塌，几次之后彻底归零；这条管全曲的形状（几轮积累和塌落），相邻两段之间一次突然的跳变见 E.contrast.sudden
+  sounds_like: 浪一波波打上来又退
+  params: {profile: 2 · 6 · 1 · 3 · 7 · 1 · 4 · 8 · 0}
+  seen_in: {electronic: 0.4}
+  see_also: [E.contrast.sudden]
+  suno: {text: [sudden contrast], control: weak, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 E.contour.sawtooth；style-vocab/_common.md 动态走向（sudden contrast）
+  status: assumption
+- id: E.contour.peak-first
+  name: 开头就是最高点
+  what: 一开始就是全曲最强的一段，之后回落，中间有一次小的回升
+  sounds_like: 先把门撞开，再慢慢坐下
+  params: {profile: 8 · 4 · 5 · 3 · 6 · 2}
+  seen_in: {pop: 0.4, kpop-jpop: 0.4, classical-film-score: 0.4, mandopop-ballad: 0.1, rock: 0.1}
+  pairs_well: [F.open.hook-first]
+  suno: {text: [strong-to-tender], control: request, evidence: 社区无试听}
+  tension: 2
+  source: 设计稿 3.4 E.contour.peak-first；style-vocab/_common.md 动态走向（strong-to-tender）
+  status: assumption
+- id: E.contour.breathing
+  name: 每 8 小节一呼一吸
+  what: 能量在两个相邻的值之间规律地起伏，像呼吸，没有一个大高潮
+  sounds_like: 平稳地呼吸
+  params: {profile: 4 · 6 · 4 · 6 · 4 · 6}
+  seen_in: {ambient-newage: 0.4, lofi: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 E.contour.breathing；乐理常识
+  status: assumption
+  notes: 文字通道无短语；落地靠段落标签或本地自动化
+- id: E.contour.late-bloom
+  name: 前面收着，最后才打开
+  what: 前面几段都压着、空着，第一遍副歌也很空，只在最后一遍副歌全部打开；这条前面一直不打开（第一遍副歌也空），和 E.contour.bridge-dip-final-peak 的“第一遍副歌就抬、桥段回落”不同
+  sounds_like: 一直忍着，最后一下全说出来
+  seen_in: {pop: 0.4, gospel-worship: 0.4, thai-pop: 0.7}
+  see_also: [E.contour.bridge-dip-final-peak]
+  suno: {text: [quiet opening that opens up in the final chorus, 'first chorus sparse, final chorus full'], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/_common.md 动态走向（quiet opening that opens up in the final chorus）；creative/arrangement-roles.md §4（first chorus sparse, final chorus full）
+  status: assumption
+- id: E.contour.dip-before-peak
+  name: 最高潮之前先回落一下
+  what: 最高点那段的前一段故意压下去，让高点显得更高
+  sounds_like: 跳之前先蹲
+  seen_in: {pop: 0.4}
+  pairs_well: [F.unit.fall-then-return]
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/form-catalog.md 能量曲线（可以用，不是规则：上游两组数据矛盾，全量 22%，人工标注 7 首里 5 首）
+  status: assumption
+  notes: 文字通道无短语；落地见 F09 先落后起
+- id: E.contour.constant
+  name: 能量平铺到底
+  what: 整首能量基本不变，张力靠声音设计和细微变化，平就是风格本身；这条管能量不变，鼓型一个锁到底是另一个决定（R.kit.locked-groove）
+  sounds_like: 一直在同一个状态里
+  seen_in: {dub: 0.9, minimal-techno: 0.9, lofi: 0.7, techno: 0.7, trot-edm-oneshot: 0.4, k-pop: 0.3}
+  conflicts: [E.contour.one-dip]
+  see_also: [R.kit.locked-groove]
+  suno: {text: [constant intensity, one steady groove throughout, relentless from start to finish], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/_common.md 动态走向（constant intensity）；creative/form-catalog.md 能量曲线例外（dub、minimal techno）；creative/arrangement-roles.md §5 硬约束 4 例外；style-vocab/lofi.md STRUCTURE；AW packs/gym-workout.json；r15 调研 S33
+  status: assumption
+  notes: 走这条路时在 ① 写一句；持续高密度的舞曲和噪音向作品本来也少有减法
+- id: E.contrast.louder-only
+  name: 副歌只是更响
+  what: 副歌和主歌的区别只有响度和层数，音区、律动、和声节奏都没变
+  sounds_like: 同一段话喊得更大声
+  seen_in: {pop: 0.9}
+  gravity: 生成模型的默认
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: A3
+  source: ai-defaults.md A3；creative/arrangement-roles.md §6（不靠加响、加满）
+  status: assumption
+  notes: 拉开手段是短奏 hook、反音区应答、和声节奏加倍（X.register.high-hook-above、X.answer.opposite-register、H.rhythm.chorus-doubles）
+- id: E.contrast.quiet-loud
+  name: 安静主歌、爆炸副歌
+  what: 主歌安静收着，副歌一下子炸开，再回到安静（quiet-LOUD-quiet），段落交界可以夹一点回授噪声
+  sounds_like: 压着的火一下子窜起来
+  seen_in: {grunge: 0.9, rock: 0.7, alt-rock: 0.7, dongbei-shaman-orchestral-trap: 0.4}
+  suno: {text: [quiet-to-explosive], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/_common.md 动态走向（quiet-to-explosive）；style-vocab/rock.md STRUCTURE（quiet-verse/loud-chorus builds；grunge quiet-LOUD-quiet with feedback between sections）
+  status: assumption
+- id: E.contrast.timbre-only
+  name: 只靠音色明暗对比
+  what: 响度几乎不变，段落之间只换明暗：某段整体滤暗、变干，另一段再打开
+  sounds_like: 同样大声，灯光变了
+  seen_in: {electronic: 0.4, dream-pop: 0.4}
+  pairs_well: [X.register.filtered-band]
+  suno: {text: [], tag: '[Verse 1 - filtered, dry]', control: none, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 E.contrast.timbre-only；ai-defaults.md A7 拉开手段（段落提示写一处变暗或变亮：filtered、dry、opens up）；creative/descriptors-extra.md §2 filtered texture
+  status: assumption
+  notes: 文字通道无短语；走段落标签（filtered、dry、opens up），标签通道照做程度估计 request；Style 短语见 X.register.filtered-band
+- id: E.contrast.peak-by-register
+  name: 高潮靠音区和律动，不靠层数
+  what: 最高点那段不一定最满：靠音区上移、律动加倍或一条新的对位旋律让它变大
+  sounds_like: 不是更吵，是更高、更急
+  seen_in: {pop: 0.4, pop-mandopop: 0.7}
+  suno: {text: [the peak built through timbre and register while the drums stay out], control: none, evidence: 社区无试听}
+  tension: 1
+  source: creative/form-catalog.md 能量曲线（最高点不一定是最满的一段）、F09（编制最密的段落正好是最高潮的只有 42%）；CB genres/cinematic-ambient.md（社区说法）
+  status: assumption
+  notes: 文字通道无短语；落地靠人声音区（M.range.low-verse-high-chorus）或律动（R.tempo.half-double-switch）
+- id: E.contrast.vocal-band-offset
+  name: 人声和编曲的起伏错开
+  what: 人声收的时候编曲放，人声放的时候编曲收，两边不同时拉满
+  sounds_like: 一问一答，谁也不压谁
+  seen_in: {big-band: 0.7, jazz: 0.7, rnb-soul: 0.4, gospel-worship: 0.4, musical-theatre: 0.4, country: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 1
+  source: creative/form-catalog.md 段落对比六要素配套三条（两边同时拉满是生成模型的默认动作）、F10（mc-form reference §3）；编曲通识（乐理）：人声句间留空让乐器填、人声放时伴奏让位（fill 与让位）
+  status: assumption
+  notes: 文字通道无短语；落地靠段落标签写谁进谁出
+- id: E.contrast.sudden
+  name: 突然对比
+  what: 相邻两段的能量一下子跳很远，不铺垫；这条管相邻两段之间的一次跳变，全曲反复积累再塌的形状见 E.contour.sawtooth
+  sounds_like: 一下子换了场景
+  seen_in: {kpop-jpop: 0.4, electronic: 0.4, mandarin-deadpan-minimal-trap: 0.4}
+  pairs_well: [F.transition.hard-cut]
+  see_also: [E.contour.sawtooth]
+  suno: {text: [sudden contrast], control: request, evidence: 社区无试听}
+  tension: 1
+  source: style-vocab/_common.md 动态走向（sudden contrast）
+  status: assumption
+- id: E.dynamics.crescendo
+  name: 渐强进副歌
+  what: 一段之内响度逐渐加大，常用在进副歌之前
+  sounds_like: 一路推上去
+  seen_in: {classical-film-score: 0.7, pop: 0.4, dongbei-shaman-orchestral-trap: 0.4, pop-rap-edm-switch: 0.4}
+  suno: {text: [crescendo into the chorus, crescendo], control: request, evidence: 官方}
+  tension: 0
+  source: creative/arrangement-roles.md §4（力度用官方词汇表的写法：crescendo into the chorus，help 9010177）；style-vocab/_common.md 动态走向（crescendo）
+  status: assumption
+  notes: evidence 指这个写法出自官方词汇表，照做程度没有本机对照
+- id: E.dynamics.decrescendo
+  name: 渐弱收
+  what: 一段之内响度逐渐减小，常用在尾奏或桥段
+  sounds_like: 慢慢退远
+  seen_in: {classical-film-score: 0.4, folk-acoustic: 0.4}
+  suno: {text: [decrescendo], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/_common.md 动态走向（decrescendo）
+  status: assumption
+- id: E.dynamics.squashed
+  name: 动态压死、明暗不变
+  what: 从头到尾同样的响度和同样的音色明暗，没有一处变暗或变亮
+  sounds_like: 一堵平的墙
+  seen_in: {pop: 0.9, electronic: 0.7}
+  conflicts: [E.contrast.timbre-only]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: A7
+  source: ai-defaults.md A7
+  status: assumption
+  notes: 拉开手段是段落提示写一处变暗或变亮；母带不额外压
+# upgrade begin 2026-12-22 r01
+- id: E.dynamics.forte
+  name: 强奏
+  what: 整段放开力度，用力奏、用力唱；和压得很满不是一回事
+  seen_in: {classical: 0.8, musical-theatre: 0.6, rock: 0.5, k-ballad: 0.5}
+  see_also: [E.dynamics.squashed, E.dynamics.pianissimo]
+  suno: {text: [the final chorus played fortissimo], control: request, evidence: 官方}
+  tension: 0
+  source: Suno 官方术语表 https://help.suno.com/en/articles/9010177（官方说这些词可以写进提示词，没给试听）
+  status: assumption
+- id: E.dynamics.pianissimo
+  name: 极弱奏
+  what: 整段收到很轻，听得见指触和呼吸
+  seen_in: {classical: 0.7, k-ballad: 0.5, singer-songwriter: 0.5, ambient: 0.4}
+  see_also: [E.dynamics.subito-soft]
+  suno: {text: [the opening verse played pianissimo], control: request, evidence: 官方}
+  tension: 0
+  source: Suno 官方术语表 https://help.suno.com/en/articles/9010177（官方说这些词可以写进提示词，没给试听）
+  status: assumption
+  notes: 单写 piano（弱）会被当成钢琴，用 pianissimo 或 hushed
+# upgrade end 2026-12-22 r01
+# upgrade begin 2026-12-22 r15
+- id: E.tension.subdivision-climb
+  name: 细分越来越密
+  what: 不加音量，靠把音符切细来加张力：四分、八分、十六分一路往上。适用于鼓以外的任何层。
+  seen_in: {dance-pop-house: 0.5, electronic: 0.6, trance: 0.5}
+  see_also: [R.accent.snare-roll-build, R.tempo.accelerando]
+  suno: {text: [the synth pulse quickening from quarter notes to eighths to sixteenths through the pre-chorus, the pulse quickening from quarter notes to eighths to sixteenths through the pre-chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill；S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：R.accent.snare-roll-build（军鼓版）；R.tempo.accelerando（真的变速）
+- id: E.tension.register-climb
+  name: 音区一级一级往上
+  what: 同一个音型每两小节高一个音区，张力来自越来越高，不来自越来越响。
+  seen_in: {electronic: 0.5, film-score: 0.5, pop: 0.4}
+  see_also: [M.motif.sequence-up, E.contrast.peak-by-register]
+  suno: {text: [the same riff repeating a step higher every two bars through the build], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：M.motif.sequence-up（旋律动机的上行模进，没有文字写法）；E.contrast.peak-by-register
+- id: E.tension.held-suspension
+  name: 和声悬着不解决
+  what: 铺垫全程挂在一个没解决的和弦上，落点第一拍才解决。
+  seen_in: {electronic: 0.5, film-score: 0.4, trance: 0.5, worship: 0.4}
+  see_also: [H.cadence.unresolved-sus, F.close.unresolved]
+  suno: {text: [the build hanging on one unresolved suspended chord that resolves on the drop], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：H.cadence.unresolved-sus、F.close.unresolved（都是停在挂留上收尾）；本条在落点解决
+- id: E.tension.space-narrowing
+  name: 空间越收越小
+  what: 铺垫里混响越来越短、声像越来越窄，像墙在往里合。
+  seen_in: {alt-rnb: 0.4, electronic: 0.4, k-pop: 0.4}
+  see_also: [P.stereo.mono-to-wide]
+  suno: {text: ['the room closing in, reverb shortening and the mix narrowing through the pre-chorus'], control: weak, evidence: 未验证, local_post: 宽度按时间变（配方 L7） 加逐步收窄（REAPER 宽度包络）}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill；S07 Splice https://splice.com/blog/6-tips-for-effective-build-ups/（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：P.stereo.mono-to-wide（全曲由窄到宽）
+- id: E.tension.kickless-pulse
+  name: 没有底鼓的脉冲
+  what: breakdown 拿掉底鼓和低音，只让镲或拍手继续数拍；张力来自“少了什么”。实验里 drop 回来时听众的生理唤醒明显更高（只读到摘要）。
+  seen_in: {dance-pop-house: 0.5, house: 0.6, techno: 0.6}
+  see_also: [F.unit.breakdown-electronic, R.perc.drumless]
+  suno: {text: [hi-hats and claps keeping time alone while the kick and bass stay out, the beat thinned to a light ticking pulse], control: request, evidence: 未验证, tag: '[Breakdown - kick and bass out]', tag_control: weak, local_post: 时间窗静音（配方 L1） 静音底鼓与低音分轨}
+  tension: 1
+  source: r15 调研：S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)；S23 Orphiq https://orphiq.com/resources/what-is-afro-house；S43 只读到搜索结果摘要的一组（读了原文、社区说法、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：F.unit.breakdown-electronic；R.perc.drumless
+- id: E.tension.darkening-before-open
+  name: 先暗下去再打开
+  what: 副歌前把高频一点点拿掉，副歌第一拍全部还回来。
+  seen_in: {house: 0.4, pop: 0.4, synthwave: 0.4}
+  see_also: [P.edit.filter-sweep, E.contrast.timbre-only]
+  suno: {text: ['the mix growing darker and duller through the pre-chorus, then snapping bright at the chorus'], control: weak, evidence: 未验证, local_post: 预副歌时间窗低通从 16 kHz 扫到 2 kHz（numpy 分块），副歌回满}
+  tension: 1
+  source: r15 调研：S08 Soundfly Flypaper https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/；S02 iZotope https://www.izotope.com/en/learn/how-to-create-better-transitions-in-your-mix.html（读了原文）
+  status: assumption
+  notes: 相近的条目：P.edit.filter-sweep；E.contrast.timbre-only
+- id: E.tension.hats-opening
+  name: 踩镲越开越大
+  what: 踩镲从闭到半开到全开，沙沙声越来越多。
+  seen_in: {disco: 0.6, house: 0.6, rock: 0.5}
+  see_also: [R.kit.disco-open-hat]
+  suno: {text: [hi-hats opening wider bar by bar into the chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：R.kit.disco-open-hat
+- id: E.tension.shrinking-exchanges
+  name: 对答越换越短
+  what: 两方对答从各四小节缩到各两小节、一小节、半小节。
+  seen_in: {electronic: 0.3, jazz: 0.5, samba: 0.4}
+  see_also: [M.phrase.prechorus-shrink, V.role.call-response]
+  suno: {text: ['the call and response trading four bars, then two, then one, then single beats'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：M.phrase.prechorus-shrink（预副歌逐句截短）；V.role.call-response
+- id: E.release.lead-spotlight
+  name: 落点瞬间主奏抬一点
+  what: 落点第一小节主奏抬约 1 dB、其余压约 2 dB，随后回原位；听感是更响，电平没怎么变。
+  seen_in: {electronic: 0.4, pop: 0.4}
+  see_also: [P.space.vocal-forward]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 段落电平台阶（配方 L14） 分轨电平台阶：主奏 +1 dB、其余 −2 dB，持续一小节}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.vocal-forward（常态）
+- id: E.release.impact-duck
+  name: 冲击瞬间其余让开
+  what: 冲击落下的 40–100 毫秒里其余声部闪避，利用耳朵的声反射时间让冲击显得更大。
+  seen_in: {electronic: 0.5, film-score: 0.5}
+  pairs_well: [X.answer.downbeat-impacts]
+  see_also: [P.dyn.sidechain-pump]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 侧链闪避（配方 L11） 以冲击轨为键控，attack 1 ms、release 80 ms}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：P.dyn.sidechain-pump（持续的抽吸）
+- id: E.release.exhale-bar
+  name: 副歌后空一小节换气
+  what: 副歌结束后留一小节只有尾巴或一件乐器，再进第二主歌。
+  seen_in: {k-ballad: 0.5, pop: 0.4, singer-songwriter: 0.4}
+  see_also: [F.break.measured-silence]
+  suno: {text: [one near-empty bar after each chorus before the next verse begins], control: weak, evidence: 未验证, tag: '[Break - one bar, guitar alone]', tag_control: weak}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence（在副歌之前）
+- id: E.contour.freytag-arc
+  name: 五段戏剧弧
+  what: 铺陈、上升、高潮（密度突然变厚）、回落、收束（重述开头或溶解）。高潮不在最后，后面留出回落。
+  seen_in: {classical: 0.4, film-score: 0.5, post-rock: 0.5}
+  see_also: [E.contour.bridge-dip-final-peak, F.whole.single-long-arc]
+  suno: {text: ['rising action into one dense climax two thirds through, then a long falling tail that restates the opening'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：E.contour.bridge-dip-final-peak；F.whole.single-long-arc
+- id: E.contour.double-peak
+  name: 两座峰，第二座更高
+  what: 两个 drop 两座峰，中间一个谷，第二座比第一座高一档。
+  seen_in: {dubstep: 0.6, electronic: 0.8, house: 0.6}
+  see_also: [E.contour.sawtooth, X.entry.drop-repeat]
+  suno: {text: ['two drops, the second one bigger and brighter than the first'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)；S39 仓库 bitwize-music-studio/claude-ai-music-（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：E.contour.sawtooth（反复积累再塌，不规定谁高）；X.entry.drop-repeat
+- id: E.contour.long-swells
+  name: 三十二小节的长浪
+  what: 能量按 32 小节一个慢浪起落，没有急落点；afro house 的走法。
+  seen_in: {afro-house: 0.7, deep-house: 0.6, techno: 0.5}
+  conflicts: [T.sfx.sub-boom-impacts]
+  see_also: [E.contour.breathing, E.contour.slow-burn]
+  suno: {text: [energy rising and falling in slow thirty-two-bar waves], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S23 Orphiq https://orphiq.com/resources/what-is-afro-house；S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：E.contour.breathing（8 小节一呼吸）；E.contour.slow-burn；长涌入的歌不配冲击类音效
+- id: E.contour.two-step-descent
+  name: 两级台阶走下来
+  what: 高潮之后不直接收，先退一级（拿掉鼓），再退一级（只剩一件），然后结束。
+  seen_in: {k-ballad: 0.4, post-rock: 0.4, singer-songwriter: 0.3}
+  see_also: [F.close.strip-per-pass, E.dynamics.decrescendo]
+  suno: {text: ['after the last chorus the energy steps down twice, drums leaving first, then everything but the piano', after the last chorus the energy steps down twice before the end], control: weak, evidence: 未验证, tag: '[Outro - drums out]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.close.strip-per-pass；E.dynamics.decrescendo
+- id: E.contour.postchorus-above-chorus
+  name: 后副歌比副歌还高
+  what: 副歌是第一级，紧跟的后副歌 hook 才是这一轮的最高点。
+  seen_in: {dance-pop-house: 0.6, k-pop: 0.6}
+  see_also: [F.unit.post-chorus]
+  suno: {text: [each chorus lifting again into a bigger post-chorus hook], control: weak, evidence: 未验证, tag: '[Post-Chorus - bigger, full band]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S21 Hit Songs Deconstructed https://www.hitsongsdeconstructed.com/hsd_wire/the-state-of-the-hot-100-top-10-2025-year-in-review/；S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.post-chorus
+- id: E.contour.arch
+  name: 拱形
+  what: 从小到大，在正中间到顶，再对称地退回去。
+  seen_in: {classical: 0.5, minimalism: 0.4, post-rock: 0.4}
+  see_also: [F.whole.mirror, E.contour.one-dip]
+  suno: {text: [building to the loudest point at the middle of the song and receding the same way], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.whole.mirror（段落镜像）；E.contour.one-dip（相反）
+- id: E.contour.burst-and-void
+  name: 整块的满与空交替
+  what: 八小节全力、一两小节几乎全空，交替着走，没有过渡。
+  seen_in: {drill: 0.3, plugg: 0.5}
+  see_also: [E.contour.sawtooth, E.contrast.sudden]
+  suno: {text: [eight-bar bursts at full intensity separated by near-empty bars], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1）}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats；S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：E.contour.sawtooth；E.contrast.sudden
+- id: E.contour.instrumental-peak
+  name: 最高点是器乐段
+  what: 全曲能量最高的地方是桥段后的器乐舞蹈段，比哪一遍副歌都高。
+  seen_in: {anime: 0.4, k-pop: 0.5, rock: 0.4}
+  see_also: [F.break.dance-break]
+  suno: {text: ['the highest-energy passage is an instrumental break after the bridge, above every chorus'], control: weak, evidence: 未验证, tag: '[Dance Break - full power]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：F.break.dance-break（段落本身）；本条规定它是全曲峰值
+- id: E.contrast.narrow-wide
+  name: 只靠宽窄对比
+  what: 主歌居中偏单声道，副歌左右撑开，电平不变。
+  seen_in: {k-pop: 0.6, pop: 0.7, rock: 0.6}
+  see_also: [P.stereo.mono-to-wide, P.stereo.doubled-wide-chorus]
+  suno: {text: ['verses held narrow in the center, choruses opening wide'], control: request, evidence: 未验证, local_post: 宽度按时间变（配方 L7） 主歌时间窗 slev=0.4，副歌 1.0（或 1.2）}
+  tension: 1
+  source: r15 调研：S02 iZotope https://www.izotope.com/en/learn/how-to-create-better-transitions-in-your-mix.html；S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S43 只读到搜索结果摘要的一组（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：P.stereo.mono-to-wide（全曲只变一次）；P.stereo.doubled-wide-chorus
+- id: E.contrast.dry-wet
+  name: 干主歌、湿副歌
+  what: 主歌人声和鼓干而近，副歌混响打开；也可以反过来。
+  seen_in: {alt-rnb: 0.5, pop: 0.5, synthwave: 0.4}
+  see_also: [P.space.near-far-split]
+  suno: {text: [dry close verses opening into reverb-soaked choruses], control: request, evidence: 未验证, local_post: 副歌时间窗加大混响发送（REAPER 发送包络）}
+  tension: 1
+  source: r15 调研：S02 iZotope https://www.izotope.com/en/learn/how-to-create-better-transitions-in-your-mix.html（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.near-far-split（主唱干、合唱远）
+- id: E.contrast.cymbal-swap
+  name: 主歌踩镲、副歌叮叮镲
+  what: 鼓手到副歌把右手从踩镲换到叮叮镲或吊镲边，高频铺开。
+  seen_in: {country: 0.5, pop: 0.5, rock: 0.8}
+  see_also: [T.artic.ride-cymbal]
+  suno: {text: ['tight closed hi-hats in the verses, a washy ride cymbal in the choruses'], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：T.artic.ride-cymbal
+- id: E.contrast.kit-swap
+  name: 主歌鼓机、副歌真鼓
+  what: 主歌用鼓机，副歌换成真鼓。2025 年 Hot 100 前十里用原声质感鼓的占 42%，自 2014 年以来第一次多过电子鼓。
+  seen_in: {alt-rock: 0.4, indie-folk: 0.3, pop: 0.4}
+  see_also: [T.inst.live-drums, T.inst.programmed-drums, R.kit.same-kit-throughout]
+  suno: {text: ['programmed drums in the verses, a live kit taking over at the chorus'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S21 Hit Songs Deconstructed https://www.hitsongsdeconstructed.com/hsd_wire/the-state-of-the-hot-100-top-10-2025-year-in-review/（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：T.inst.live-drums；T.inst.programmed-drums；R.kit.same-kit-throughout
+- id: E.contrast.fidelity-jump
+  name: 保真度跳变
+  what: 主歌是低保真小喇叭，副歌忽然全频高保真；或者反过来。
+  seen_in: {hip-hop: 0.3, indie-folk: 0.3, k-pop: 0.3}
+  see_also: [E.contrast.timbre-only, X.register.filtered-band]
+  suno: {text: [a lo-fi small-speaker verse snapping into a full-range hi-fi chorus], control: weak, evidence: 未验证, local_post: 时间窗滤波（配方 L2）（主歌时间窗 300–3400 Hz）+ 降位深降采样（配方 L9）}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S18 Dazed https://www.dazeddigital.com/music/article/71515/1/the-music-trends-that-defined-2026-pop-rap-electronic（读了原文）
+  status: assumption
+  notes: 相近的条目：E.contrast.timbre-only；X.register.filtered-band
+- id: E.contrast.subdivision-step
+  name: 只换细分的对比
+  what: 主歌伴奏走八分，副歌走十六分，电平和层数都不变。
+  seen_in: {funk: 0.4, pop: 0.5, rock: 0.4}
+  see_also: [R.tempo.half-double-switch]
+  suno: {text: [eighth-note motion in the verses stepping up to sixteenths in the choruses], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：R.tempo.half-double-switch（整体倍速感）
+- id: E.contrast.squeezed-to-open
+  name: 压扁的铺垫、放开的落点
+  what: 铺垫压得又平又密，落点动态放开、鼓头冒出来。
+  seen_in: {electronic: 0.4, future-bass: 0.4}
+  see_also: [P.dyn.wide-range, E.dynamics.squashed]
+  suno: {text: [a flat squeezed build opening into a punchy wide-range drop], control: weak, evidence: 未验证, local_post: 铺垫时间窗过 alimiter（limit 0.5）再补回电平；落点不处理}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：P.dyn.wide-range；E.dynamics.squashed
+- id: E.contrast.attack-shape
+  name: 起音形状对比
+  what: 主歌全用慢起音的声音（弓弦、铺底），副歌换成硬起音（拨弦、短和弦）。由“音色对比”原则引申，没有逐字出处。
+  seen_in: {art-pop: 0.3, film-score: 0.3}
+  see_also: [P.dyn.soft-transients, P.dyn.crisp-transients]
+  suno: {text: ['slow-swelling bowed sounds in the verses, hard plucked attacks in the choruses'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.dyn.soft-transients、P.dyn.crisp-transients（全曲一种）
+- id: E.dynamics.pre-drop-pullback
+  name: 落点前悄悄收一点
+  what: 铺垫最后一两小节整体往下自动化 1–2 dB，落点回原位，耳朵会把落点听得更响。
+  seen_in: {electronic: 0.6, pop: 0.4}
+  see_also: [E.contour.dip-before-peak]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 段落电平台阶（配方 L14）}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S07 Splice https://splice.com/blog/6-tips-for-effective-build-ups/（读了原文）
+  status: assumption
+  notes: 相近的条目：E.contour.dip-before-peak（段落级的回落）；本条是一两小节的电平手势
+- id: E.dynamics.saturated-quiet-build
+  name: 更脏但更小声的铺垫
+  what: 铺垫把总线推得更饱和，同时把电平拉低；落点回到干净和满电平。
+  seen_in: {electronic: 0.4}
+  see_also: [P.texture.saturated-edge]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 铺垫时间窗 削波饱和（配方 L8）（type=tanh）后 volume=-2dB}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.saturated-edge
+- id: E.dynamics.subito-soft
+  name: 突然弱
+  what: 满编正响的时候，某一句忽然掉到很小，下一句回来。
+  seen_in: {classical: 0.6, gospel: 0.4, k-ballad: 0.4, musical-theatre: 0.6}
+  see_also: [E.contrast.sudden]
+  suno: {text: ['the full band suddenly dropping to a whisper for one line, then back'], control: weak, evidence: 未验证, tag: '[Chorus - one hushed line]', tag_control: weak, local_post: 段落电平台阶（配方 L14） 该句时间窗 volume=-8dB，前后各 30 ms 淡变}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：E.contrast.sudden（泛指突然对比）
+- id: E.dynamics.crescendo-to-cut
+  name: 渐强到最响处切断
+  what: 一个渐强推到最响的地方直接切成静默。
+  seen_in: {film-score: 0.6, k-pop: 0.3, metal: 0.3}
+  see_also: [E.dynamics.crescendo, F.break.measured-silence]
+  suno: {text: [a swell that cuts to silence at its loudest point], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1），切点前不做淡出}
+  tension: 1
+  source: r15 调研：S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks；S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop（读了原文）
+  status: assumption
+  notes: 相近的条目：E.dynamics.crescendo；F.break.measured-silence
+- id: E.dynamics.section-level-steps
+  name: 段落电平台阶
+  what: 按段落给总线定电平差：主歌 −1.5 dB、预副歌 −1 dB、副歌 0。数值是起点，要听。
+  seen_in: {pop: 0.6, rock: 0.5}
+  see_also: [E.contrast.louder-only]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 段落电平台阶（配方 L14）；做完重新过 sp.py qc}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S07 Splice https://splice.com/blog/6-tips-for-effective-build-ups/（读了原文）
+  status: assumption
+  notes: 相近的条目：E.contrast.louder-only（旗标：副歌只是更响）——这条正是它的做法，用时要有别的对比配着
+- id: E.tension.modulation-rate-rise
+  name: 抖动越来越快
+  what: 一件带 LFO 抖动（音高或滤波）的声音，铺垫里抖动速度一路加快，落点之后慢回来。
+  seen_in: {dubstep: 0.6, electronic: 0.4}
+  see_also: [T.synth.wobble-bass, E.tension.subdivision-climb]
+  suno: {text: [a wobbling synth whose wobble speeds up through the build and slows again after the drop], control: weak, evidence: 未验证, local_post: '铺垫时间窗分四格，合成器分轨串四个 vibrato=f=F:d=0.3:enable=''between(t,a,b)''，F 依次取 2、4、8、16（阶梯近似，格与格的接缝要听有没有爆音）'}
+  tension: 1
+  source: r15 调研：S60 MusicRadar https://www.musicradar.com/how-to/10-ways-for-electronic-music-producers-to-create-better-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：T.synth.wobble-bass（音色）；E.tension.subdivision-climb（第一轮候选，音符细分变密）
+- id: E.contour.saturation-ramp
+  name: 越往后越脏
+  what: 整首歌的饱和度随时间往上推，后段比前段更毛、更密，电平不必更高。
+  seen_in: {noise: 0.4, post-rock: 0.4, techno: 0.3}
+  see_also: [P.texture.tape-wow-rising, E.dynamics.saturated-quiet-build, E.contour.ramp]
+  suno: {text: [the mix growing gradually grittier and more saturated toward the end of the song], control: weak, evidence: 未验证, local_post: '母带之前分三个时间窗对总线做 asoftclip=type=tanh:threshold=H:enable=''between(t,a,b)''，H 依次取 0.9、0.7、0.5，再照常做母带；做完重跑 sp.py qc'}
+  tension: 1
+  default_off: true
+  source: r15 调研：S47 MusicRadar https://www.musicradar.com/how-to/9-creative-strategies-thatll-improve-your-track-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.tape-wow-rising（磁带越来越抖）；E.dynamics.saturated-quiet-build（第一轮候选，只在铺垫里）；E.contour.ramp；会抬高后段的响度和真峰值，做完重跑 sp.py qc
+- id: E.dynamics.top-percussion-ease
+  name: 只撤顶层打击来降一档
+  what: 想把能量降一档又不动底鼓和低音：只把沙锤和鼓边拿掉。
+  seen_in: {house: 0.5, techno: 0.5}
+  see_also: [X.entry.early-exit, E.dynamics.decrescendo]
+  suno: {text: [the energy easing as the shaker and rim clicks drop away while kick and bass keep going], control: weak, evidence: 未验证, tag: '[Verse 2 - shaker out]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S49 Native Instruments https://www.native-instruments.com/blogs/blog/melodic-techno（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.early-exit（一件乐器提前退场，没说是哪一层）；E.dynamics.decrescendo
+# upgrade end 2026-12-22 r15

@@ -1,0 +1,141 @@
+# 情绪 -> 决定（2026-12-22）。一种情绪可以从十个维度去做，这张表给每一族情绪几条走法，免得每次只会加混响和小调。
+# 用法：sp.py atoms mood <情绪族或词表里的词>。它是找原子的入口，不是配方；挑两三条就够，其余交给段落矩阵。
+# core：最直接、听众一听就懂的做法。twist：不那么常见但说得通的做法，想拉开就从这里挑。avoid：会把这种情绪冲掉的做法。
+# 依据：通用乐理与编曲常识，加 r15、r16、r17 调研；没有在 Suno 上做过对照，全部是待确认假设。
+version: 1
+families:
+  忧伤:
+    core: [M.nct.sigh-pairs, H.color.borrowed-iv, H.bass.stepwise-bass-descent, V.breath.long-gaps, T.inst.felt-piano, X.density.two-layer]
+    twist: [H.mode.major, M.range.high-verse-low-chorus, L.device.weather-indifferent, L.image.absence-trace, E.contour.two-step-descent, R.kit.slow-swung-rim-groove]
+    avoid: [X.density.steady-background, L.density.emotion-pileup, V.ornament.oversung]
+  孤独:
+    core: [X.density.two-layer, P.space.dry-small, V.projection.close-mic, V.breath.long-gaps, T.inst.felt-piano, L.addressee.absent]
+    twist: [P.medium.next-room-muffled, X.register.polar, M.range.narrow-fourth, F.event.environment-sound, H.voicing.open-fifths, L.pov.object-narrator]
+    avoid: [V.stack.gang-vocals, P.stereo.doubled-wide-chorus]
+  绝望:
+    core: [H.bass.lament-chromatic, M.contour.descending, H.mode.minor, V.phonation.sob, E.contour.two-step-descent, H.cadence.minor-final-after-major]
+    twist: [H.static.one-chord, V.delivery.deadpan, F.break.measured-silence, M.interval.semitone-oscillation, F.close.dead-stop, L.device.understatement]
+    avoid: [H.mod.half-step-up-final, F.close.big-finish]
+  压抑:
+    core: [M.range.narrow-fourth, H.pedal.tonic, P.tone.rolled-off-highs, V.delivery.restrained, P.space.dry-small, R.kit.heartbeat-kick]
+    twist: [F.whole.chorus-withheld, E.tension.space-narrowing, V.register.low-tessitura, H.static.phrygian-vamp, X.register.filtered-band, L.device.surface-vs-subtext]
+    avoid: [E.dynamics.crescendo, P.space.cinematic-wide]
+  愤怒:
+    core: [H.color.power-fifth, R.accent.downbeat-slams, V.phonation.controlled-rasp, P.dyn.compressed-close, M.hook.repeated-note, R.kit.double-kick]
+    twist: [V.delivery.whisper-to-scream, H.nonfunc.tritone-root-riff, E.contrast.sudden, V.delivery.deadpan, F.break.measured-silence, L.device.imperative-hook]
+    avoid: [P.space.reverb-drenched, V.timbre.velvety]
+  燃:
+    core: [E.contour.dip-before-peak, M.interval.leap-octave, X.entry.full-band-arrival, V.stack.chorus-goes-group, R.kit.tom-driven, H.cadence.aeolian-rise]
+    twist: [F.drop.breath-in-gap, H.mod.minor-third-up, X.relation.tutti-unison, R.poly.hemiola, F.transition.held-note-over-boundary, M.motif.augmentation]
+    avoid: [E.contour.constant, E.dynamics.squashed]
+  希望:
+    core: [H.bass.stepwise-ascent, M.contour.ascending, H.color.add9-open, E.contour.ramp, P.stereo.mono-to-wide, L.time.future]
+    twist: [H.cadence.major-final, H.color.lydian-two, X.entry.saved-for-climax, M.range.progressive-expansion, F.build.reverb-wash-to-dry, L.function.bridge-new-truth]
+    avoid: [L.image.motivational-cliche, H.mode.phrygian]
+  释然:
+    core: [H.cadence.plagal, E.release.exhale-bar, M.nct.suspension, V.projection.conversational, F.close.strip-per-pass, H.color.major-sixth]
+    twist: [H.prog.minor-start-major-land, F.motif-layout.subtractive-return, L.function.final-chorus-line-change, E.contour.inverted, R.kit.shuffle, M.phrase.weak-beat-ending]
+    avoid: [E.contrast.louder-only, F.close.big-finish]
+  温暖:
+    core: [T.inst.rhodes, H.color.major-seventh, P.tone.warm-round, V.timbre.warm, R.kit.half-time-shuffle, X.relation.parallel-thirds]
+    twist: [V.stack.sixth-below, T.inst.pump-organ, L.image.hands-doing, H.voicing.tenths, P.space.wooden-room, T.inst.nylon-guitar]
+    avoid: [P.texture.hyper-clean-plastic, P.tone.bright-top]
+  平静:
+    core: [H.rhythm.glacial-changes, E.contour.constant, V.projection.soft-sung, R.perc.beatless, T.synth.evolving-pad, M.phrase.end-long]
+    twist: [R.meter.waltz-3-4, H.nonfunc.pandiatonic, X.relation.broken-chord-accomp, F.whole.process-form, M.scale.major-hexatonic-no7, L.image.one-scene]
+    avoid: [R.kit.hihat-rolls, F.build.halving-roll]
+  怀旧:
+    core: [H.prog.doo-wop, P.era.1970s-tape, P.texture.tape-wobble, T.gear.mellotron-flute, L.time.ko-retrospect, L.image.era-marker]
+    twist: [E.contrast.fidelity-jump, P.medium.small-radio-speaker, L.time.split-screen, H.color.sixth-diminished, T.inst.cornet, L.title.number-date]
+    avoid: [P.texture.hyper-clean-plastic, T.synth.supersaw]
+  浪漫:
+    core: [H.prog.royal-road, V.delivery.crooning, T.inst.string-section, V.timing.backphrased, H.color.six-nine, R.kit.feathered-four]
+    twist: [R.meter.6-8-sway, H.prog.montgomery-ward-bridge, X.relation.counterline, L.image.body-sense, T.inst.nylon-guitar, V.role.duet-overlap-finale]
+    avoid: [P.dyn.loud-dense, V.phonation.belt-shouty]
+  暧昧:
+    core: [V.projection.close-mic, V.timing.behind-beat, H.color.min9-stack, R.kit.rnb-swung-bounce, T.synth.sub-bass, P.space.dry-small]
+    twist: [H.static.two-five-vamp, V.phonation.whispered, L.device.unsaid, X.answer.panned-asides, H.color.lydian-dominant, V.breath.audible]
+    avoid: [V.projection.stadium, H.color.plain-triads]
+  欢快:
+    core: [H.prog.three-chord, R.kit.disco-open-hat, M.interval.sol-mi-call, R.perc.handclaps-backbeat, T.inst.ukulele, H.mode.major]
+    twist: [R.kit.polka-two-beat, L.device.mood-against-groove, H.prog.ragtime-circle, T.inst.trombone-slides, F.unit.half-chorus-first, R.accent.charleston]
+    avoid: [H.rhythm.glacial-changes, P.tone.rolled-off-highs]
+  俏皮:
+    core: [M.phrase.end-clipped, T.inst.woodblock, V.delivery.staccato, X.relation.stop-time, H.bass.chromatic-approach, T.synth.pluck]
+    twist: [T.inst.bassoon, F.break.fake-ending, V.delivery.patter, M.interval.leap-seventh, T.sfx.bubble-blip, L.type.novelty-comic]
+    avoid: [P.space.cathedral, V.vibrato.wide-slow]
+  律动:
+    core: [X.relation.bass-kick-interlock, R.accent.ghost-notes, R.kit.funk-pocket, M.hook.rhythm-carrier, X.density.three-element, P.space.dry-close-drums]
+    twist: [R.accent.three-sixteenth-cycle, X.density.bar-mutes, R.kit.broken-beat, F.unit.percussion-breakdown, X.answer.percussion-pairs, H.static.mixo-vamp]
+    avoid: [P.space.reverb-drenched, H.rhythm.every-beat]
+  神秘:
+    core: [H.mode.phrygian, H.nonfunc.common-tone-drift, X.relation.drone-bed, V.phonation.whispered, T.inst.bass-clarinet, P.space.dark-reverb-return]
+    twist: [H.nonfunc.hexatonic-pole, M.scale.octatonic, R.meter.7-8-aksak, T.inst.theremin, F.transition.elided-phrase, L.function.last-verse-reveal]
+    avoid: [H.cadence.perfect-authentic, R.kit.disco-open-hat]
+  梦幻:
+    core: [P.space.shimmer, H.static.maj7-whole-step-sway, V.register.light-head-mix, H.mode.lydian, T.synth.evolving-pad, V.timing.floating]
+    twist: [H.nonfunc.planing-sevenths, P.texture.granular-smear, T.inst.celesta, X.relation.micropolyphony, P.texture.tape-wow-rising, E.contour.long-swells]
+    avoid: [P.space.dry-close-drums, R.accent.downbeat-slams]
+  神圣:
+    core: [V.stack.massed-choir, P.space.cathedral, H.cadence.plagal, X.relation.four-part-homorhythm, T.inst.pipe-organ, V.vibrato.straight-tone]
+    twist: [V.stack.descant, H.pedal.tonic, V.role.lining-out, T.inst.singing-bowls, V.delivery.plainchant, X.density.a-cappella]
+    avoid: [P.dyn.sidechain-pump, V.delivery.sneer]
+  庄严:
+    core: [H.voicing.root-block, T.inst.low-brass, R.kit.march-cadence, X.relation.homophony, V.projection.choral-blend, H.rhythm.one-per-bar]
+    twist: [T.ensemble.brass-quintet, X.relation.ground-bass, H.prog.passamezzo-antico, T.inst.timpani, V.stack.male-chant-choir, L.addressee.ancestors]
+    avoid: [R.accent.offbeat-skank, V.ornament.runs]
+  史诗:
+    core: [X.entry.pyramid, T.ensemble.full-orchestra, T.inst.taiko, H.color.flat-six, P.space.cinematic-wide, E.contour.ramp]
+    twist: [H.nonfunc.mediant-six-major, X.density.outer-voices-only, F.break.measured-silence, M.motif.augmentation, V.role.single-phrase, X.register.extremes-saved]
+    avoid: [E.contour.constant, X.entry.identical-choruses]
+  冷峻:
+    core: [R.kit.metronomic-drums, V.delivery.deadpan, T.synth.icy-pad, H.voicing.open-fifths, V.vibrato.straight-tone, P.space.minimal-reverb]
+    twist: [T.synth.metallic-fm-hits, H.nonfunc.nr-leading-tone, L.pov.camera-eye, X.density.pointillist, M.range.narrow-fourth, T.proc.chorus-bass]
+    avoid: [P.tone.warm-round, V.ornament.runs]
+  粗粝:
+    core: [P.texture.raw-unpolished, V.phonation.grit-on-accents, T.gear.small-tube-amp, P.edit.one-take, P.space.live-bleed, R.kit.d-beat]
+    twist: [T.inst.washtub-bass, P.medium.voice-memo-demo, V.delivery.field-holler, T.proc.fuzzed-drum-kit, L.device.receipt-detail, T.inst.resonator-guitar]
+    avoid: [P.texture.radio-polish, V.fx.autotune-hard]
+  夜:
+    core: [T.inst.muted-trumpet, H.color.minor-noir, R.kit.slow-swung-rim-groove, P.space.dry-small, T.inst.rhodes-tremolo, V.timing.laid-back]
+    twist: [T.synth.sine-lead, H.prog.passing-minor-sevenths, L.time.verse-head-timestamp, F.open.radio-dial-intro, L.image.field-light, P.depth.two-reverb]
+    avoid: [P.tone.bright-top, V.projection.stadium]
+  童趣:
+    core: [T.inst.toy-piano, M.hook.nursery-rhyme, T.inst.glockenspiel, V.stack.children-choir, H.prog.three-chord, L.type.list-song]
+    twist: [T.inst.recorder, L.pov.object-narrator, L.type.cumulative, R.meter.waltz-3-4, T.inst.kalimba, V.delivery.character-voice]
+    avoid: [P.tone.sub-heavy, V.phonation.controlled-rasp]
+  古风:
+    core: [M.scale.zh-yu, T.inst.guzheng, T.inst.dizi, M.phrase.qi-cheng-zhuan-he, V.ornament.shuaiqiang, P.space.temple-distant]
+    twist: [X.relation.heterophony, T.inst.xun, M.scale.zh-pianyin-passing, V.delivery.pingtan, T.inst.guqin, L.device.zh-qixing]
+    avoid: [H.prog.blues-twelve-bar, L.image.literal-cliche]
+  场景:
+    core: [F.event.environment-sound, L.image.one-scene, L.time.anchor-instant, T.proc.field-recording, P.space.distant-source, L.image.proper-nouns]
+    twist: [F.open.radio-dial-intro, L.pov.camera-eye, P.depth.front-back-planes, L.device.scene-cut, F.event.crowd-sound, L.device.receipt-detail]
+    avoid: [L.image.abstract-nouns]
+aliases:   # 口语说法 → 族；用户很少会说族名本身。整句里含这些词就算
+  忧伤: [难过, 伤感, 悲伤, 心碎, 失恋, 分手, 想哭, sad, sorrow, heartbreak, heartbroken, breakup, melancholy, grief, crying]
+  孤独: [寂寞, 一个人, 没人, lonely, loneliness, alone, isolated]
+  绝望: [崩溃, 走投无路, 心死, despair, hopeless, broken]
+  压抑: [窒息, 喘不过气, 焦虑, 不安, 紧张, anxious, anxiety, tense, suffocating, claustrophobic, paranoid]
+  愤怒: [生气, 火大, 怒, 恨, 不服, rage, anger, angry, furious, hate]
+  燃: [热血, 炸, 打鸡血, 战斗, hype, fired up, adrenaline, battle]
+  希望: [打气, 振作, 重新开始, 黎明, hope, hopeful, uplifting, new beginning]
+  释然: [放下, 看开, 告别, 接受, letting go, acceptance, relief, farewell]
+  温暖: [想家, 家, 家人, 妈妈, 陪伴, 治愈, warm, home, comfort, healing, family]
+  平静: [安静, 放松, 睡前, 冥想, calm, peaceful, relax, relaxing, sleep, serene]
+  怀旧: [回忆, 小时候, 旧时光, 从前, 老照片, nostalgia, nostalgic, memories, childhood, retro]
+  浪漫: [恋爱, 告白, 心动, 婚礼, love, romance, romantic, wedding]
+  暧昧: [撩, 性感, 诱惑, 勾引, sexy, seductive, sultry, flirty, flirting]
+  欢快: [开心, 快乐, 高兴, 派对, 庆祝, happy, joy, joyful, party, celebration, fun]
+  俏皮: [可爱, 调皮, 搞怪, 古灵精怪, cute, playful, quirky, cheeky, silly]
+  律动: [蹦迪, 跳舞, 摇摆, 上头, dance, dancing, groove, groovy, bouncy, club]
+  神秘: [悬疑, 诡异, 阴森, 恐怖, mystery, mysterious, eerie, creepy, horror, spooky]
+  梦幻: [飘, 迷离, 做梦, 云里, dreamy, dream, floating, hazy, ethereal]
+  神圣: [教堂, 圣洁, 祈祷, sacred, holy, prayer, church]
+  庄严: [肃穆, 仪式, 致敬, 悼念, solemn, ceremony, ceremonial, tribute]
+  史诗: [宏大, 壮阔, 电影感, epic, cinematic, grand, heroic]
+  冷峻: [冷酷, 高冷, 机械, 疏离, cold, icy, detached, robotic]
+  粗粝: [脏, 糙, 地下室, 粗犷, gritty, raw, dirty, grimy]
+  夜: [凌晨, 失眠, 开车, 霓虹, midnight, late night, night, insomnia, neon, 3am, 2am]
+  童趣: [小孩, 儿歌, 玩具, 幼儿园, kids, children, toy, lullaby]
+  古风: [国风, 江湖, 武侠, 仙侠, 戏腔, ancient china, wuxia]

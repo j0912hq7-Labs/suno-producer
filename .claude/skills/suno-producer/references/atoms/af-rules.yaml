@@ -1,0 +1,102 @@
+# 防公式化规则 AF01–AF15 的阈值和原子集合（原子化升级 P4，2026-11-21）。check-input 在开关 atoms 打开时读它（scripts/atoms_checks.py），
+# lyric_lint 和 sp.py compile 也读这里的集合。方案：设计稿 第 5.2、5.3 节。
+# 数值都是【设计】假设，P7 试点后校准；改阈值、改集合直接改这份文件，不用动脚本。集合里写不存在的 id，sp.py selftest-atoms 会报。
+
+version: 2026-11-21
+
+thresholds:
+  AF01_last: 8            # 和账本最近几首比
+  AF01_jaccard: 0.35      # 原子集合 Jaccard 到这个值就提醒
+  AF02_last: 8
+  AF02_top: 6             # 听感权重前几个原子组三元组
+  AF02_max_songs: 1       # 一个三元组在最近几首里最多出现几首（超过就提醒）
+  AF03_min_dims: 4        # 锚点以外，至少几个维度选了不典型的原子
+  AF03_typical: 0.5       # 典型度低于这个值算“不典型”
+  AF04_min_contexts: 3    # 原子的主语境至少来自几个不同的语境
+  AF04_max_share: 0.6     # 单一语境覆盖本首原子的比例上限
+  AF05_min_dims: 8        # 10 维里至少几维做了显式选择（H、M 另外必须有）
+  AF06_last: 10
+  AF06_max_uses: 2        # 同一个对策型原子最近几首用过几次以上（不含本首）就提醒：用过 2 次、本首再用就是第 3 次
+  AF07_last: 5            # 换维模式和最近几首比
+  AF07_same: 0.8          # 换维模式相似度（记号集合的 Jaccard）到这个值算“一样”
+  AF07_arc_last: 10
+  AF07_arc_max: 2         # “主歌静、预副歌升、副歌最大、桥段减”这条弧最近几首最多出现几次
+  AF08_last: 8
+  AF08_3gram: 0.25        # Style 词三元组重合率上限
+  AF09_last: 10
+  AF09_max_overlap: 2     # Style 里和最近几首高频短语重合的个数上限
+  AF09_min_count: 3       # 高频短语的门槛：最近几首里出现几次算高频（同 ledger show --overused）
+
+# 原子集合。写法：ids（逐个列出）、prefixes（这个前缀下的全部原子）、legacy_codes: true（legacy 字段是策略卡 K 号或曲式目录 F 号的原子）、
+# contexts + min（seen_in 里这些语境的典型度不低于 min 的原子）、pulse_grid（claims.pulse_grid 是这个值的原子）。几种写法取并集。
+sets:
+  # AF06：对策型原子（反套路手法本身）。来自策略卡、曲式目录的原子，加上设计稿 5.2 点名的三类：桥段减法、动机早出现、副歌和声节奏加倍
+  countermeasures:
+    legacy_codes: true
+    ids: [F.unit.stripped-bridge, X.entry.subtractive, X.entry.early-exit, X.entry.chorus-pass-variant, X.entry.mid-song-entry,
+          H.rhythm.chorus-doubles, H.rhythm.chorus-halves, M.hook.instrument-motif, F.open.intro-previews-hook, F.open.hook-first,
+          E.contour.bridge-dip-final-peak, E.contour.one-dip, F.close.strip-per-pass, L.function.final-chorus-line-change]
+  # CB-26：配方选了减法类原子时，才查卡里有没有写退场提示
+  subtract:
+    ids: [X.entry.subtractive, X.entry.early-exit, F.close.strip-per-pass, F.close.mirror-unwind, F.unit.stripped-bridge,
+          F.unit.breakdown-electronic, F.unit.breakdown-heavy, F.break.measured-silence, E.contour.one-dip, E.contour.dip-before-peak,
+          E.contour.bridge-dip-final-peak, R.perc.drumless]
+  # CB-27：配方选了副歌变化类原子时，才查每遍副歌的段落提示是否不同
+  chorus_variation:
+    ids: [X.entry.chorus-pass-variant, X.entry.pyramid, F.whole.cumulative, L.function.chorus-recolored, E.contour.late-bloom]
+  # CB-28：选了这些“全奏、加满”的原子时，段落提示里的 biggest、full band、wall of sound 是设计，不提醒
+  full_climax:
+    ids: [P.texture.wall-of-sound, F.close.big-finish, X.entry.full-band-arrival, T.ensemble.full-orchestra, V.stack.massed-choir,
+          E.contour.ramp]
+  # CB-18：配方选了“末遍改一行”（Q9，默认关），末遍副歌可以和前几遍不同
+  final_chorus_change:
+    ids: [L.function.final-chorus-line-change]
+  # CB-18：累积式曲式每遍副歌多一句，副歌文字本来就不同
+  chorus_text_grows:
+    ids: [F.whole.cumulative]
+  # CB-07：自由速度的原子，不要求写数字 BPM
+  free_tempo:
+    ids: [R.tempo.rubato-throughout, R.perc.beatless]
+    pulse_grid: free
+  # LL-08：只在配方选了“规整句长”类原子时，才报相邻两行字数差超过 2
+  uniform_lines:
+    ids: [L.meter.uniform-lines, L.meter.narrow-range, L.meter.three-feet, L.meter.zh-same-caesura]
+  # LL-02：这些原子在的段落，句长错落是设计（代替按 rap / jazz / pop 三分）
+  loose_lines:
+    ids: [L.meter.staggered-lines, L.meter.zh-duoju, L.meter.en-throttle, L.meter.en-enjambment, L.meter.short-line-in-section,
+          L.meter.ja-jitarazu, L.meter.ja-jiamari-head, V.delivery.spoken-word, V.delivery.sprechgesang, V.delivery.chanting,
+          V.delivery.plainchant, V.delivery.scat, F.unit.spoken-insert, F.unit.verse2-rap]
+    prefixes: [V.flow.]
+  # LL-06、LL-12：复沓类原子（同字、同韵对反复出现是设计）
+  repetition:
+    ids: [L.device.litany, L.device.couplet-parallel, L.device.en-triplet-parallel, F.whole.strophic, F.whole.cumulative,
+          M.motif.triple-repeat, M.motif.repeat-immediate, L.rhyme.monorhyme, L.rhyme.whole-section]
+  # LL-03：一韵到底类原子（宽辙指纹是设计）
+  monorhyme:
+    ids: [L.rhyme.monorhyme, L.rhyme.zh-wide-zhe-only, L.rhyme.whole-section]
+  # LL-13：trot 类原子（同语尾过半是这类曲风的惯例）
+  trot:
+    contexts: [k-trot, trot-dj-multigenre-remix, trot-edm-oneshot, enka]
+    min: 0.5
+  # ---- 下面是 sp.py audit 原子层的三项“校准中”核对用的集合（P7 暂定，2026-11-22，待试点校准；scripts/atoms_audit.py 读）。
+  # 阈值在 atoms_audit.py 顶部；这三项只作信息，不算照做率、不当原子证据。
+  # 明暗：集合里 claims.brightness 是 dark / bright 的原子，按它所在的段比整曲混音的高频占比。只收管整首混音音色的原子：
+  # 乐器、演奏法原子（T、R 维）的 brightness 说的是那件乐器自己的音色，整曲上测不出来，不收。
+  audit_brightness:
+    prefixes: [P.]
+    ids: [X.register.filtered-band]
+  # 宽度：侧/中能量比。wide 要宽、narrow 要窄（全曲或所在的段），chorus_wider 副歌比别的段宽，widening 后半首比前半首宽，
+  # percussion 看打击乐分轨的宽度。别的“单声道”“宽混音”原子（例如 P.era.1950s-mono、P.space.cinematic-wide）要核对就加进来。
+  audit_width_wide:
+    ids: [P.stereo.wide]
+  audit_width_narrow:
+    ids: [P.stereo.mono-leaning]
+  audit_width_chorus_wider:
+    ids: [P.stereo.doubled-wide-chorus]
+  audit_width_widening:
+    ids: [P.stereo.mono-to-wide]
+  audit_width_percussion:
+    ids: [P.stereo.panned-percussion]
+  # 人声频带：集合里 claims.mid_vocal 是 occupies / yields / gaps-only 的伴奏原子，只看有人声在唱的段。人声维（V）的原子说的是人声自己，不收。
+  audit_mid_vocal:
+    prefixes: [T., R., X.]

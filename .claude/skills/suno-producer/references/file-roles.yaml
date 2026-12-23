@@ -1,0 +1,629 @@
+# 仓库里每个文件的角色。sp.py roles --check 用它核对：每个文件都有角色，每个登记都指向真实文件。
+# 角色：R 运行时执行；W 每首必读；S 按条件读（trigger）；L 参考库；D 部署件；M 维护件；C 合规件。
+# path 相对仓库根目录；以 / 结尾的是文件夹，覆盖其下所有文件；最具体的一条生效。新加文件先在这里登记。
+# optional: true 的文件可以没有（sp.py roles --check --root . 核对整个仓库时不算空登记）。
+entries:
+- path: .claude/settings.json
+  role: D
+  stage: Claude Code 的 hook 设置：会话开始和每条消息注入 SOP
+- path: .claude/hooks/prompt_sop.py
+  role: R
+  stage: hook：每次会话注入 PROMPT-SOP
+- path: SOP.md
+  role: R
+  stage: hook 注入的制作流程
+- path: PROMPT-SOP.md
+  role: R
+  stage: hook 注入的提示词约束
+- path: CLAUDE.md
+  role: R
+  stage: 工作区说明，Claude Code 每次会话加载
+- path: install.cmd
+  role: D
+  stage: 双击安装，只负责启动 install.ps1
+- path: install.ps1
+  role: D
+  stage: 安装：找 Python、建 .venv、装依赖、找 ffmpeg、自测
+- path: INSTALL.md
+  role: D
+  stage: 安装说明，可选工具各是干什么的
+- path: INSTALL.en.md
+  role: D
+  stage: 安装说明的英文版
+- path: INSTALL.ko.md
+  role: D
+  stage: 安装说明的韩文版
+- path: NOTICE.md
+  role: C
+  stage: 第三方来源和许可
+- path: CONTRIBUTING.md
+  role: M
+  stage: 怎么参与
+- path: .gitignore
+  role: M
+  stage: 不进仓库的文件
+- path: .gitattributes
+  role: M
+  stage: 换行规则
+- path: .github/
+  role: M
+  stage: issue 模板和仓库设置
+- path: README.md
+  role: M
+  stage: 项目介绍（中文，仓库首页）
+- path: README.ko.md
+  role: M
+  stage: 项目介绍（韩文）
+- path: README.en.md
+  role: M
+  stage: 项目介绍（英文）
+- path: docs/
+  role: M
+  stage: 官网（GitHub Pages）和 README 的配图
+- path: LICENSE
+  role: C
+  stage: 许可证，作者选定后加
+  optional: true
+- path: .claude/skills/suno-producer/scripts/sp.py
+  role: R
+  stage: 所有命令的入口
+- path: .claude/skills/suno-producer/scripts/common.py
+  role: R
+  stage: 各脚本共用的路径、读写、工具查找
+- path: .claude/skills/suno-producer/scripts/sac_compat.py
+  role: R
+  stage: 节拍、色度等自写算法（替代被拦截的库）
+- path: .claude/skills/suno-producer/scripts/probe_env.py
+  role: R
+  stage: 步骤 1 sp.py env
+- path: .claude/skills/suno-producer/scripts/new_project.py
+  role: R
+  stage: 步骤 2 sp.py new
+- path: .claude/skills/suno-producer/scripts/char_budget.py
+  role: R
+  stage: 步骤 3 sp.py check-input
+- path: .claude/skills/suno-producer/scripts/lyric_lint.py
+  role: R
+  stage: 步骤 3 check-input 自动调用；sp.py lint-lyrics
+- path: .claude/skills/suno-producer/scripts/creative_switches.py
+  role: R
+  stage: 读发散层开关（各脚本调用）
+- path: .claude/skills/suno-producer/scripts/compose.py
+  role: R
+  stage: sp.py compose 原子组合生成器（原子化升级 P3；开关 atoms 打开后进写卡流程）
+- path: .claude/skills/suno-producer/scripts/atoms_matrix.py
+  role: R
+  stage: 段落矩阵的读取、换维模式、按段兼容检查（sp.py compile 和 check-input 的原子层共用；原子化升级 P4）
+- path: .claude/skills/suno-producer/scripts/compile_card.py
+  role: R
+  stage: sp.py compile 把原子配方和段落矩阵编译成输入卡、和声计划、本地后期单（原子化升级 P4）
+- path: .claude/skills/suno-producer/scripts/atoms_checks.py
+  role: R
+  stage: 步骤 3 check-input 的原子层：AF01–AF15 与旧规则降级（只在开关 atoms 打开时生效；原子化升级 P4）
+- path: .claude/skills/suno-producer/scripts/atoms_audit.py
+  role: R
+  stage: sp.py audit 的原子层：配方里能自动核对的原子逐个核对，A1/A2/A4 只在配方要求时判（开关 atoms 打开时；原子化升级 P5）
+- path: .claude/skills/suno-producer/scripts/atoms_evidence.py
+  role: R
+  stage: sp.py atoms evidence：听题单、记录听题和审计结果、按设计稿 4.8 回写原子的照做证据（原子化升级 P5）
+- path: .claude/skills/suno-producer/scripts/atoms.py
+  role: R
+  stage: sp.py atoms 校验、查询原子库（原子化升级 P1a）
+- path: .claude/skills/suno-producer/scripts/selftest_atoms.py
+  role: M
+  stage: sp.py selftest-atoms
+- path: .claude/skills/suno-producer/scripts/creative_draw.py
+  role: R
+  stage: 步骤 2 sp.py draw 抽策略卡
+- path: .claude/skills/suno-producer/scripts/ledger.py
+  role: R
+  stage: 步骤 2 compare / 步骤 7 add 写回
+- path: .claude/skills/suno-producer/scripts/sop_gate.py
+  role: R
+  stage: hook：会话开始与每条消息注入 SOP；sp.py preflight
+- path: .claude/skills/suno-producer/scripts/chrome_device_guard.py
+  role: R
+  stage: 步骤 4 sp.py device（只报告；走 Claude in Chrome 时用）
+- path: .claude/skills/suno-producer/scripts/ego_bridge.py
+  role: R
+  stage: Python 和 ego lite 之间的桥，供 ego_suno.py、studio_export.py 调用
+- path: .claude/skills/suno-producer/scripts/ego_suno.py
+  role: R
+  stage: 步骤 4 sp.py ego（doctor / fill / create / collect）
+- path: .claude/skills/suno-producer/scripts/selftest_ego.py
+  role: M
+  stage: 维护 sp.py selftest-ego
+- path: .claude/skills/suno-producer/scripts/midi_sketch.py
+  role: R
+  stage: 步骤 3–4 硬控制通道 sp.py midi
+- path: .claude/skills/suno-producer/scripts/ingest_audio.py
+  role: R
+  stage: 步骤 5 sp.py ingest
+- path: .claude/skills/suno-producer/scripts/transcribe.py
+  role: R
+  stage: 步骤 5 sp.py transcribe 定位段落
+- path: .claude/skills/suno-producer/scripts/form_audit.py
+  role: R
+  stage: 步骤 5 sp.py audit；finish 母带前调用
+- path: .claude/skills/suno-producer/scripts/analyze_audio.py
+  role: R
+  stage: 步骤 1、5 sp.py analyze；audit 与 qc 复用
+- path: .claude/skills/suno-producer/scripts/qc_gate.py
+  role: R
+  stage: 步骤 5 sp.py qc
+- path: .claude/skills/suno-producer/scripts/stems_build.py
+  role: R
+  stage: 步骤 5b finish 内部
+- path: .claude/skills/suno-producer/scripts/master.py
+  role: R
+  stage: 步骤 5b finish 内部
+- path: .claude/skills/suno-producer/scripts/pack_project.py
+  role: R
+  stage: 步骤 7 sp.py pack
+- path: .claude/skills/suno-producer/scripts/finish.py
+  role: R
+  stage: 步骤 5b sp.py finish
+- path: .claude/skills/suno-producer/scripts/file_roles.py
+  role: R
+  stage: 发布前 sp.py roles --check
+- path: .claude/skills/suno-producer/scripts/scorecard_fill.py
+  role: R
+  stage: 步骤 5–6 sp.py scorecard：把审计和 QC 的自动项预填进评分卡
+- path: .claude/skills/suno-producer/scripts/calibrate.py
+  role: R
+  stage: 攒够 3–5 首后 sp.py calibrate：统计旗标与 KEEP / CUT 的关系
+- path: .claude/skills/suno-producer/scripts/selftest.py
+  role: M
+  stage: 装好或改过脚本以后自测（sp.py selftest / selftest-creative / selftest-upgrade；install.ps1 会跑 selftest）
+- path: .claude/skills/suno-producer/scripts/selftest_creative.py
+  role: M
+  stage: 装好或改过脚本以后自测（sp.py selftest / selftest-creative / selftest-upgrade；install.ps1 会跑 selftest）
+- path: .claude/skills/suno-producer/scripts/selftest_flow.py
+  role: M
+  stage: 装好或改过脚本以后自测（sp.py selftest / selftest-creative / selftest-upgrade；install.ps1 会跑 selftest）
+- path: .claude/skills/suno-producer/scripts/selftest_audio.py
+  role: M
+  stage: 装好或改过脚本以后自测（sp.py selftest / selftest-creative / selftest-upgrade；install.ps1 会跑 selftest）
+- path: .claude/skills/suno-producer/scripts/selftest_upgrade.py
+  role: M
+  stage: 装好或改过脚本以后自测（sp.py selftest / selftest-creative / selftest-upgrade；install.ps1 会跑 selftest）
+- path: .claude/skills/suno-producer/scripts/selftest_tools.py
+  role: M
+  stage: 装好或改过脚本以后自测（sp.py selftest / selftest-creative / selftest-upgrade；install.ps1 会跑 selftest）
+- path: .claude/skills/suno-producer/scripts/data/
+  role: R
+  stage: lyric_lint 的中文字表
+- path: .claude/skills/suno-producer/requirements.txt
+  role: D
+  stage: install.ps1 安装依赖的清单
+- path: .claude/skills/suno-producer/requirements.lock.txt
+  role: D
+  stage: 锁定版本并带哈希的依赖清单，install.ps1 照它安装
+- path: .claude/skills/suno-producer/SKILL.md
+  role: W
+  stage: 每次调用 skill 先读
+- path: .claude/skills/suno-producer/references/suno-prompting.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/vocal-tags.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/structure-tags.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/exclude-catalog.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/ai-defaults.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/model-routing.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/workflow.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/taste-rubric.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/ego-operator.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）；走官方 MCP 时只读第 7 节
+- path: .claude/skills/suno-producer/references/chrome-operator.md
+  role: S
+  stage: 步骤 4
+  trigger: ego lite 用不了、改走 Claude in Chrome，或要写一次性授权时
+- path: .claude/skills/suno-producer/references/suno-mcp.md
+  role: S
+  trigger: 会话里有 Suno MCP 工具，或要查曲库、逐字歌词时间、节拍分析时
+- path: .claude/skills/suno-producer/references/sources-boundary.md
+  role: W
+  stage: 每首都读（写卡、生成、选优）
+- path: .claude/skills/suno-producer/references/artist-blocklist.txt
+  role: R
+  stage: check-input 读取的艺人名单
+- path: .claude/skills/suno-producer/references/pronunciation-zh.md
+  role: S
+  stage: 步骤 3
+  trigger: 中文或中英混排歌词
+- path: .claude/skills/suno-producer/references/producer-playbook.md
+  role: S
+  stage: 步骤 1、6
+  trigger: 有参考曲、要选站内工具或走硬通道
+- path: .claude/skills/suno-producer/references/failure-playbook.md
+  role: S
+  stage: 步骤 6
+  trigger: take 出问题
+- path: .claude/skills/suno-producer/references/suno-capabilities.md
+  role: S
+  stage: 步骤 2–4
+  trigger: 判断 Suno 能做什么、选控制通道
+- path: .claude/skills/suno-producer/references/rights-and-tos.md
+  role: S
+  stage: 步骤 1、7
+  trigger: 权利核对、发行前复核
+- path: .claude/skills/suno-producer/references/release-spec.md
+  role: S
+  stage: 步骤 5、7
+  trigger: 验收与交付规格
+- path: .claude/skills/suno-producer/references/software-stack.md
+  role: S
+  stage: 步骤 5、维护
+  trigger: 排查脚本或升级软件
+- path: .claude/skills/suno-producer/references/modes.md
+  role: S
+  stage: 步骤 2
+  trigger: 选 A / B 模式
+- path: .claude/skills/suno-producer/references/browser-tools.md
+  role: S
+  stage: 步骤 4
+  trigger: 选浏览器工具
+- path: .claude/skills/suno-producer/references/file-roles.yaml
+  role: R
+  stage: sp.py roles 读取的登记表
+- path: .claude/skills/suno-producer/references/style-vocab/
+  role: S
+  stage: 步骤 3
+  trigger: 本首流派用到的那一份（例如这首就是福音、儿童广告、R&B 时才读对应文件）
+- path: .claude/skills/suno-producer/references/style-vocab/_common.md
+  role: W
+  stage: 步骤 3：每首都读的通用词与滑块区间
+- path: .claude/skills/suno-producer/references/genre-templates/
+  role: W
+  stage: 步骤 2–3：本首选的那一个模板（_template.yaml 是新建模板的格式）
+- path: .claude/skills/suno-producer/references/flow/
+  role: S
+  stage: 步骤 3
+  trigger: 本首语言的 rhyme-*.md；说唱才读 rap-flow.md；越南语页是占位
+- path: .claude/skills/suno-producer/references/flow/flow-design.md
+  role: W
+  stage: 步骤 3：每首写歌词都读
+- path: .claude/skills/suno-producer/references/theory/
+  role: S
+  stage: 步骤 2–4
+  trigger: 走 MIDI 或 Cover 渲染通道
+- path: .claude/skills/suno-producer/references/genre-views/
+  role: S
+  trigger: 原子化升级 P2（2026-11-21）。流派视图：身份、滑坡、Exclude 禁区、速度带；用 sp.py atoms view <id> 看，不整夹读；这首不走原子流程时（老项目、旧流程、Voice 和翻唱、别的 skill 开的项目）写卡流程不读
+- path: .claude/skills/suno-producer/references/atoms/
+  role: S
+  trigger: 原子化升级（2026-11-21）。只用 sp.py atoms query / show 取切片，不整库读；这首不走原子流程时（老项目、旧流程、Voice 和翻唱、别的 skill 开的项目）写卡流程不读
+- path: .claude/skills/suno-producer/references/atoms-flow.md
+  role: S
+  trigger: 开关 atoms 打开时先读（原子化升级 P6，2026-11-21）：开歌到交付的流程、新旧规则对照、check-input 口径、要读的文件；关着时不读
+- path: .claude/skills/suno-producer/references/creative/theory-pocket.md
+  role: W
+  stage: 每首写卡
+- path: .claude/skills/suno-producer/references/creative/arrangement-roles.md
+  role: W
+  stage: 每首写卡
+- path: .claude/skills/suno-producer/references/creative/lyric-craft.md
+  role: W
+  stage: 每首写歌词
+- path: .claude/skills/suno-producer/references/creative/divergence-playbook.md
+  role: W
+  stage: 每首定方案（发散层 on）
+- path: .claude/skills/suno-producer/references/creative/switches.yaml
+  role: R
+  stage: creative_switches.py 读取
+- path: .claude/skills/suno-producer/references/creative/README.md
+  role: W
+  stage: 发散层入口
+- path: .claude/skills/suno-producer/references/creative/baselines.yaml
+  role: S
+  stage: 写 B 档时
+- path: .claude/skills/suno-producer/references/creative/form-catalog.md
+  role: S
+  stage: 定骨架和段落提示时
+- path: .claude/skills/suno-producer/references/creative/fusion-and-signature.md
+  role: S
+  stage: 定融合、签名、和声色彩时
+- path: .claude/skills/suno-producer/references/creative/genre-pool.yaml
+  role: S
+  stage: 要冷门修饰或 wild 的 C 档时
+- path: .claude/skills/suno-producer/references/creative/vocal-archetypes.md
+  role: S
+  stage: 定人声时
+- path: .claude/skills/suno-producer/references/creative/descriptors-extra.md
+  role: S
+  stage: 写情绪句和制作句时
+- path: .claude/skills/suno-producer/references/creative/exclude-extra.md
+  role: S
+  stage: 写 Exclude 时
+- path: .claude/skills/suno-producer/references/creative/strategy-deck.md
+  role: S
+  stage: 抽到策略卡时读牌面
+- path: .claude/skills/suno-producer/references/creative/cliche-zh.txt
+  role: R
+  stage: lyric_lint 新鲜度检查读取
+- path: .claude/skills/suno-producer/references/creative/cliche-ko.txt
+  role: R
+  stage: lyric_lint 新鲜度检查读取
+- path: .claude/skills/suno-producer/references/creative/cliche-en.txt
+  role: R
+  stage: lyric_lint 新鲜度检查读取
+- path: .claude/skills/suno-producer/references/creative/NOTICE.md
+  role: C
+  stage: 发包与发行前核对出处
+- path: .claude/skills/suno-producer/references/creative/LICENSE-Apache-2.0.txt
+  role: C
+  stage: 许可原文
+- path: .claude/skills/suno-producer/references/creative/_files.json
+  role: M
+  stage: 回滚某个改动编号时用
+- path: .claude/skills/suno-producer/references/creative/genre-identity/
+  role: S
+  stage: 步骤 2–5
+  trigger: 只读这一首的那一份
+- path: .claude/skills/suno-producer/references/creative/genre-identity/README.md
+  role: W
+  stage: 步骤 2：格式与“一次只读一份”的规则
+- path: .claude/skills/suno-producer/templates/brief.md
+  role: W
+  stage: 步骤 2 sp.py new 复制
+- path: .claude/skills/suno-producer/templates/brief-atoms.md
+  role: S
+  trigger: 开关 atoms 打开时 sp.py new 复制进项目（原子配方 brief，P3）
+- path: .claude/skills/suno-producer/templates/scorecard-atoms.md
+  role: S
+  trigger: 开关 atoms 打开时 sp.py scorecard 用它（评分卡 v2：速度、时长、段落对比按本首设计判，A1/A2/A4 只在配方要求时评；P5）
+- path: .claude/skills/suno-producer/templates/atoms-matrix.yaml
+  role: S
+  trigger: 开关 atoms 打开时 sp.py new 复制进项目；sp.py compile 和 check-input 的原子层读它（段落矩阵，P4）
+- path: .claude/skills/suno-producer/templates/compose-spec.yaml
+  role: S
+  trigger: 开关 atoms 打开时 sp.py new 复制进项目；sp.py compose 的输入
+- path: .claude/skills/suno-producer/templates/brief-creative.md
+  role: W
+  stage: 步骤 2 sp.py new 复制（发散层 on）
+- path: .claude/skills/suno-producer/templates/scorecard.md
+  role: W
+  stage: 步骤 5–6 评分
+- path: .claude/skills/suno-producer/templates/suno-input.md
+  role: W
+  stage: 步骤 3 sp.py new 复制
+- path: .claude/skills/suno-producer/templates/takes.csv
+  role: W
+  stage: 步骤 4 sp.py new 复制
+- path: .claude/skills/suno-producer/templates/harmony-plan.yaml
+  role: S
+  stage: 步骤 3
+  trigger: 走 MIDI 通道时复制到 02_brief 再填
+- path: .claude/skills/suno-producer/scripts/studio_tools.py
+  role: R
+  stage: 本地工作室 sp.py tools；各本地命令找工具、跑子进程
+- path: .claude/skills/suno-producer/scripts/separate.py
+  role: R
+  stage: 本地工作室 sp.py separate（整曲拆成人声和各乐器）
+- path: .claude/skills/suno-producer/scripts/chords.py
+  role: R
+  stage: 本地工作室 sp.py chords（和弦时间轴、MIDI、和声计划草稿）
+- path: .claude/skills/suno-producer/scripts/cut_audio.py
+  role: R
+  stage: 本地工作室 sp.py cut（截取片段、切采样、循环）
+- path: .claude/skills/suno-producer/scripts/stretch.py
+  role: R
+  stage: 本地工作室 sp.py stretch（保音高变速、变调）
+- path: .claude/skills/suno-producer/scripts/session_build.py
+  role: R
+  stage: 本地工作室 sp.py session（任意分轨组装 REAPER 工程、命令行渲染）
+- path: .claude/skills/suno-producer/scripts/suno_prep.py
+  role: R
+  stage: 本地工作室 sp.py suno-prep（有权利的素材整理成上传文件，G0）
+- path: .claude/skills/suno-producer/scripts/audio_to_midi.py
+  role: R
+  stage: 本地工作室 sp.py audio2midi / render-midi
+- path: .claude/skills/suno-producer/scripts/selftest_studio.py
+  role: M
+  stage: 本地工作室新命令自测 sp.py selftest-studio
+- path: .claude/skills/suno-producer/references/local-studio.md
+  role: S
+  stage: 本地拆歌、和弦、切片、变速、多轨工程、上传 Suno 前（trigger：用户要本地改编或调用本地音乐软件）
+- path: .claude/skills/suno-producer/scripts/mcp_io.py
+  role: R
+  stage: 官方 Suno MCP 上传（预签名 PUT/MIDI POST）、流式保真下载、载荷编译与曲库同步（sp.py mcp-upload / mcp-fetch / mcp-payload / library-sync）
+- path: .claude/skills/suno-producer/scripts/ear2.py
+  role: R
+  stage: 第二耳朵 sp.py ear2：本地 MOSS-Music 逐项短问、并入 listen 投票、描述任意音频
+- path: .claude/skills/suno-producer/scripts/ear2_runner.py
+  role: R
+  stage: 在 .venv-moss 独立环境里加载 MOSS-Music（bitsandbytes 4/8-bit）逐个回答问题，由 ear2.py 经 run_external 调用
+- path: .claude/skills/suno-producer/scripts/ear3_runner.py
+  role: R
+  stage: 在 .venv-mf 独立环境里加载 Music Flamingo 2601（bitsandbytes 4/8-bit）逐个回答问题，由 ear2.py --ear mf 调用
+- path: .claude/skills/suno-producer/scripts/listen.py
+  role: R
+  stage: 听歌检查 sp.py listen：从段落矩阵出盲问、解析 Suno MCP audio-listen 回答并投票、对照卡和口味出报告
+- path: .claude/skills/suno-producer/scripts/studio_export.py
+  role: R
+  stage: 从 Suno Studio 单轨导出整曲 WAV+MP3，供试听和内部处理，再清理 STUDIO 副本（sp.py studio-export）
+- path: .claude/skills/suno-producer/scripts/studio_selectors.json
+  role: R
+  stage: Suno Studio 与导出共用 DOM 选择器及禁点词表（供 studio_export.py、ego_suno.py 读取）
+- path: .claude/skills/suno-producer/scripts/lyric_tools.py
+  role: R
+  stage: 100% 离线歌词辅助工具（粤拼、普通话注音、多音字同音替字建议、输入卡规范化 sp.py lyrics）
+- path: .claude/skills/suno-producer/scripts/temp_cleanup.py
+  role: R
+  stage: 项目白名单两阶段安全清理（sp.py cleanup）
+- path: .claude/skills/suno-producer/scripts/selftest_mcp_studio.py
+  role: M
+  stage: MCP 传输闭环、离线歌词、智能分段、双套分轨与安全清理自测（sp.py selftest-mcp）
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/__init__.py
+  role: R
+  stage: 离线粤拼转换内置库入口
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/CustomList.py
+  role: R
+  stage: 离线粤拼自定义词表
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/Jyutping.py
+  role: R
+  stage: 离线粤拼转换实现
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/PhonemesList.py
+  role: R
+  stage: 离线粤拼音素表
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/ToJyutping.py
+  role: R
+  stage: 离线粤拼主模块
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/Trie.py
+  role: R
+  stage: 离线粤拼前缀树查询
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/trie.txt
+  role: R
+  stage: 离线粤拼词汇树数据
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/utils.py
+  role: R
+  stage: 离线粤拼辅助函数
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/version.py
+  role: R
+  stage: 离线粤拼版本标识
+- path: .claude/skills/suno-producer/scripts/vendor/ToJyutping/LICENSE-BSD-2-Clause.txt
+  role: C
+  stage: 内置 ToJyutping 开源许可证（BSD-2-Clause）
+- path: .claude/skills/suno-producer/scripts/fx_base.py
+  role: R
+  stage: 后期层：效果器适配器的公共约定（Param、Adapter、参数核对）
+- path: .claude/skills/suno-producer/scripts/fx_registry.py
+  role: R
+  stage: 后期层 sp.py fx（适配器总表；对一个文件跑一个效果器或一条链）
+- path: .claude/skills/suno-producer/scripts/fx_core.py
+  role: R
+  stage: 后期层：工具、EQ、动态、饱和、限幅、抖动共 33 个适配器；limit_true_peak、split_bands 等函数给 master.py 等直接调用
+- path: .claude/skills/suno-producer/scripts/fx_space.py
+  role: R
+  stage: 后期层：空间、调制、立体声、频谱修复、音高的 28 个适配器和 track_f0
+- path: .claude/skills/suno-producer/scripts/post_measure.py
+  role: R
+  stage: 后期层 sp.py measure；后期原子的 when / verify 引用它的指标名
+- path: .claude/skills/suno-producer/scripts/selftest_post.py
+  role: M
+  stage: sp.py selftest-post（后期层自测总入口）
+- path: .claude/skills/suno-producer/scripts/selftest_fx_core.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 fx_core.py 后跑
+- path: .claude/skills/suno-producer/scripts/selftest_fx_space.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 fx_space.py 后跑
+- path: .claude/skills/suno-producer/scripts/selftest_measure.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 post_measure.py 或 targets 后跑
+- path: .claude/skills/suno-producer/references/post/
+  role: S
+  stage: 后期层的说明和数据：测量目标与阈值（targets/），第 2 轮起加后期原子和链预设
+  trigger: 做后期（混音、修音、母带、伴奏升级）或要改阈值时读 README
+- path: .claude/skills/suno-producer/scripts/moves.py
+  role: R
+  stage: 后期层 sp.py moves（时间轴手法；配方对照 references/post/local-moves.md）
+- path: .claude/skills/suno-producer/scripts/post_atoms.py
+  role: R
+  stage: 后期层 sp.py post-atoms（后期原子、链预设、音乐原子的本地补法）
+- path: .claude/skills/suno-producer/scripts/post_gates.py
+  role: R
+  stage: 后期层 sp.py gates（母带后检查，只报告）；deliver.py 用它找母带文件
+- path: .claude/skills/suno-producer/scripts/deliver.py
+  role: R
+  stage: 后期层 sp.py deliver（标签、歌词时间轴、TV 版、剪辑、交付清单）；最后一次 finish 之后跑
+- path: .claude/skills/suno-producer/scripts/session_fx.py
+  role: R
+  stage: 后期层 sp.py session-mix（带效果器链的 REAPER 工程）
+- path: .claude/skills/suno-producer/scripts/midi_arrange.py
+  role: R
+  stage: midi_sketch.py 调用：和弦声位、伴奏型、贝斯、鼓、填充、人性化
+- path: .claude/skills/suno-producer/scripts/selftest_moves.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 moves.py 后跑
+- path: .claude/skills/suno-producer/scripts/selftest_midi.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 midi_sketch.py 或 midi_arrange.py 后跑
+- path: .claude/skills/suno-producer/scripts/selftest_master2.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 master.py、post_gates.py、deliver.py 后跑
+- path: .claude/skills/suno-producer/scripts/data/reaper/
+  role: S
+  stage: session_fx.py 读：REAPER 插件参数标定、默认计划、渲染任务脚本
+- path: .claude/skills/suno-producer/references/atoms/local-post.yaml
+  role: S
+  stage: post_atoms.py 读：音乐原子没做到时本地怎么补
+- path: .claude/skills/suno-producer/templates/arrange-plan.yaml
+  role: S
+  stage: sp.py midi 的编配计划示例
+  trigger: 要写带声位、伴奏型、鼓型的 MIDI 时照它改
+- path: .claude/skills/suno-producer/scripts/selftest_post_atoms.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 post_atoms.py 或后期原子后跑
+- path: .claude/skills/suno-producer/scripts/selftest_session_fx.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 session_fx.py 后跑
+- path: .claude/skills/suno-producer/scripts/atoms_mood.py
+  role: R
+  stage: sp.py atoms mood（情绪到十维原子的对照）；atoms check 也用它核对对照表
+- path: .claude/skills/suno-producer/references/atoms/mood-map.yaml
+  role: S
+  stage: sp.py atoms mood 读：每族情绪的 core、twist、avoid 三栏
+  trigger: 定概念主轴、想知道一种情绪除了小调和混响还能怎么做时
+- path: .claude/skills/suno-producer/references/tech-profiles.yaml
+  role: S
+  stage: common.load_genre 读：没有配方模板的流派用哪组 qc、master 区间，后期测量用哪个流派族
+  trigger: sp.py new --genre 写技术档案 id 或视图 id 时
+- path: .claude/skills/suno-producer/scripts/atoms_draft.py
+  role: R
+  stage: sp.py atoms draft（按选定的配方起草段落矩阵）
+- path: .claude/skills/suno-producer/scripts/vocal_chain.py
+  role: R
+  stage: 后期层 sp.py vocal；post_run.py 也调用
+- path: .claude/skills/suno-producer/scripts/mix_engine.py
+  role: R
+  stage: 后期层 sp.py mix；post_run.py 也调用
+- path: .claude/skills/suno-producer/scripts/post_run.py
+  role: R
+  stage: 后期层 sp.py post；finish.py --post 也调用
+- path: .claude/skills/suno-producer/scripts/notes.py
+  role: R
+  stage: 后期层 sp.py notes（扒带）
+- path: .claude/skills/suno-producer/scripts/notes_worker.py
+  role: R
+  stage: notes.py 用 studio_tools 在 .venv-notes 里启动
+- path: .claude/skills/suno-producer/scripts/notes_bp_worker.py
+  role: R
+  stage: notes.py 用 studio_tools 在 .venv-bp 里启动
+- path: .claude/skills/suno-producer/scripts/score_build.py
+  role: R
+  stage: 后期层 sp.py score（扒谱）
+- path: .claude/skills/suno-producer/scripts/instrument_upgrade.py
+  role: R
+  stage: 后期层 sp.py upgrade（伴奏升级）
+- path: .claude/skills/suno-producer/scripts/sampler_render.py
+  role: R
+  stage: instrument_upgrade.py 调用：sfizz、fluidsynth 渲染
+- path: .claude/skills/suno-producer/scripts/selftest_mix.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 vocal_chain.py、mix_engine.py、post_run.py 后跑
+- path: .claude/skills/suno-producer/scripts/selftest_notes.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 notes.py、score_build.py 后跑
+- path: .claude/skills/suno-producer/scripts/selftest_upgrade_instr.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 instrument_upgrade.py 后跑
+- path: .claude/skills/suno-producer/references/glossary.md
+  role: S
+  stage: 文档里的几个说法
+  trigger: 看到“设计稿”“r01–r18 调研”“本机实测”不知道指什么时

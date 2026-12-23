@@ -1,0 +1,168 @@
+# Artist-name blocklist for Suno style prompts.
+# Format: one entry per line; aliases separated by "|"; a leading "~" marks a name that is also an ordinary word
+# (reported as WARN instead of ERROR). A leading "!" is NOT a name: it is an ordinary Chinese phrase that merely contains
+# an artist name, and is hidden before substring matching.
+# Matching is case-insensitive and accent/width-insensitive. Names with ASCII letters/digits use ASCII word boundaries and
+# tolerate separators (Jay Z, Blink 182); initials stay separated (G.E.M, S.H.E never match gem, she). CJK names match as substrings.
+# Seeded from third-party community reference 'claude-ai-music-skills 0.103.0' (reference/suno/artist-blocklist.md),
+# plus Mandopop / C-pop names added 2026-11-05 after the review found none were covered. Not an official Suno list.
+(G)I-DLE
+2NE1
+AC/DC|ACDC
+aespa
+Aphex Twin
+Aretha Franklin
+ATEEZ
+Bad Religion
+BB King|B.B. King
+Beethoven
+Beyonce
+~Big Bang
+Billie Holiday
+Bjork
+Black Sabbath
+BLACKPINK
+Blink-182
+Bob Dylan
+Bob Marley
+Bobby McFerrin
+BTS
+Buena Vista Social Club
+Calvin Harris
+~Crush
+D'Angelo
+Daft Punk
+Danny Elfman
+Dead Kennedys
+Deadmau5
+Dolly Parton
+~Drake
+~Dreamcatcher
+Dua Lipa
+Eminem
+ENHYPEN
+Ennio Morricone
+Epik High
+Erykah Badu
+EXO
+Fela Kuti
+Frank Ocean
+Girls' Generation|SNSD
+~Green Day
+Hank Williams
+Hans Zimmer
+Herbie Hancock
+ITZY
+~IU
+~IVE
+Jay-Z
+John Coltrane
+John Williams
+Johnny Cash
+Joni Mitchell
+Kanye West
+Kendrick Lamar
+KMFDM
+Koji Kondo
+Kraftwerk
+Lady Gaga
+LE SSERAFIM
+Led Zeppelin
+~Madonna
+Marvin Gaye
+Metallica
+MF DOOM
+Michael Jackson
+Miles Davis
+~Ministry
+Mozart
+~Nas
+NewJeans|New Jeans
+Nine Inch Nails
+~Nirvana
+Nobuo Uematsu
+NOFX
+Pennywise
+Pentatonix
+Pink Floyd
+~Prince
+Radiohead
+Ramones
+Ravi Shankar
+~Red Velvet
+Robert Johnson
+~SEVENTEEN
+Sex Pistols
+SHINee
+Skrillex
+Stray Kids
+Sweet Honey in the Rock
+SZA
+Taylor Swift
+The Beatles|Beatles
+The King's Singers|King's Singers
+The Prodigy
+~Prodigy
+The Weeknd|Weeknd
+Throbbing Gristle
+Tiesto
+Travis Scott
+~TWICE
+~TXT
+Vangelis
+Willie Nelson
+Zion.T
+# --- Mandopop / C-pop / Cantopop (simplified | traditional | pinyin or English forms)
+周杰伦|周杰倫|Jay Chou
+邓紫棋|鄧紫棋|G.E.M.
+林俊杰|林俊傑|JJ Lin
+陈奕迅|陳奕迅|Eason Chan
+五月天
+~Mayday
+薛之谦|薛之謙|Joker Xue
+王力宏|Wang Leehom
+蔡依林|Jolin Tsai
+张学友|張學友|Jacky Cheung
+王菲|Faye Wong
+邓丽君|鄧麗君|Teresa Teng
+李荣浩|李榮浩|Ronghao Li
+田馥甄|Hebe Tien
+张惠妹|張惠妹|A-Mei
+孙燕姿|孫燕姿|Stefanie Sun
+梁静茹|梁靜茹|Fish Leong
+周深|Zhou Shen
+毛不易|Mao Buyi
+华晨宇|華晨宇|Hua Chenyu
+陶喆|David Tao
+罗大佑|羅大佑
+刘德华|劉德華|Andy Lau
+张国荣|張國榮|Leslie Cheung
+莫文蔚|Karen Mok
+那英
+汪峰
+许嵩|許嵩
+告五人|Accusefive
+张杰|張杰
+李宇春
+杨宗纬|楊宗緯
+陈绮贞|陳綺貞|Cheer Chen
+S.H.E
+# --- ordinary phrases that contain a name above: hidden before matching, so they are not artist hits
+!五月天气
+!五月天空
+!四周深
+!每周深
+!本周深
+!一周深
+!羽毛不易
+!皮毛不易
+!国王菲
+!女王菲
+!那英雄
+!那英文
+!那英语
+!那英俊
+!那英勇
+!夸张杰
+!报告五人
+!也许嵩

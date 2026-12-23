@@ -1,0 +1,3521 @@
+# H 和声（原子化升级 P1a，第 1 组迁移，2026-11-21）
+# 只迁 skill 里已有的内容：creative/theory-pocket.md、theory/harmony-midi.md、creative/fusion-and-signature.md §5、
+# ai-defaults.md H1–H5、scripts/midi_sketch.py L64–83、templates/harmony-plan.yaml、genre-templates 的 harmony_hint、设计稿 3.4 的 H 示例。
+# 通道：和声在 Style 里基本听不到（theory-pocket §5、设计稿 3.7），核心和声原子走 MIDI（suno.midi: true）；级数和字母和弦不进 Style。
+# P1b（2026-11-21，第 1 组）：每条都补了 midi_example（sp.py atoms render 可渲染）；按乐理补写的新原子 source 以“乐理：”开头，Suno 证据一律未验证。
+- id: H.bass.stepwise-bass-descent
+  name: 低音级进下行
+  what: 和弦照常换，低音一级一级往下走，上方和弦用转位跟着
+  sounds_like: 叹气、往回看
+  seen_in: {pop: 0.4, folk-acoustic: 0.4, rnb-soul: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  conflicts: [H.pedal.tonic]
+  suno: {text: [over a stepwise descending bass line], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [I, V/B, vi, iii/G, IV, I/E, ii, V], bass: root}]}
+  tension: 0
+  legacy: descending-bass
+  source: creative/fusion-and-signature.md §5 descending-bass；theory/harmony-midi.md §2 计划表（低音线 级进下行）
+  status: assumption
+  notes: 低频已经是固定音型时不用（两条线打架）；占 C4 的那一种和声色彩名额
+- id: H.bass.slash-bass
+  name: 分数和弦
+  what: 上方和弦不变，低音换成和弦里或和弦外的另一个音（C/G、C/E）
+  sounds_like: 同一个和弦换了地基，更流动
+  seen_in: {pop: 0.4, gospel-worship: 0.4, jazz: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.bass.stepwise-bass-descent]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, I/E, IV, IV/G], bass: root}]}
+  tension: 0
+  source: theory/harmony-midi.md §5 第 7 步（分数和弦）；scripts/midi_sketch.py 文件头（/E 指定低音）
+  status: assumption
+- id: H.bass.chromatic-descent
+  name: 低音半音下行（大调）
+  what: 主和弦保持，低音从主音半音一路下行（C–C/B–C/B♭–F/A–Fm/A♭–C/G），上方和弦几乎不动，变化全在低音线
+  sounds_like: 一声叹息、慢慢松开
+  seen_in: {pop: 0.7, rock: 0.7, singer-songwriter: 0.7, baroque-pop: 0.7, folk-rock: 0.7, musical-theatre: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.borrowed-iv]
+  conflicts: [H.pedal.tonic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [I, I/B, I/Bb, IV/A, iv/Ab, I/G, ii7, V7]}]}
+  tension: 1
+  source: 乐理：半音下行低音线（chromatic descending bass；乐理通识）
+  status: assumption
+- id: H.bass.stepwise-ascent
+  name: 低音级进上行
+  what: 低音一级一级往上走（1–2–3–4–5），上方和弦用转位跟着（I–ii7–I6–IV–V），推着乐句往上，常放在预副歌或段落末尾
+  sounds_like: 推门、往上走、攒劲
+  seen_in: {pop: 0.7, gospel-worship: 0.7, hymn: 0.7, k-ballad: 0.7, rock: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.pedal.dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 6, chords: [I, ii7, I/B, IV, Vsus4, V]}]}
+  tension: 0
+  source: 乐理：级进上行低音线（转位和弦连接；Piston《和声学》）
+  status: assumption
+- id: H.bass.lament-chromatic
+  name: 小调半音下行四音列（悲叹低音）
+  what: 小调低音从主音半音下行到属音（1–7–♭7–6–♭6–5），上方配 i–V6–v6–IV6–iv6–V；可以循环当固定低音
+  sounds_like: 哀叹、宿命、慢慢坠落
+  seen_in: {baroque: 0.9, classical: 0.7, film-score: 0.7, rock: 0.4, prog-rock: 0.4, trip-hop: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.prog.andalusian]
+  conflicts: [H.pedal.tonic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: D, mode: minor, sections: [{name: demo, bars: 8, chords: [i, V/C#, v/C, IV/B, iv/Bb, V, V, i]}]}
+  tension: 1
+  source: 乐理：悲叹低音（lament bass，半音下行四音列；乐理通识）
+  status: assumption
+- id: H.cadence.half
+  name: 半终止
+  what: 乐句停在属和弦（V 或 v）上，不回主和弦
+  sounds_like: 问句、没说完、等下一句
+  seen_in: {pop: 0.4, classical-film-score: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, vi, IV, V], melody: 'E4:2 G4:2 A4:2 C5:2 A4:2 F4:2 D4:4'}]}
+  tension: 0
+  source: theory/harmony-midi.md §2 计划表（Verse 半终止停在 v）、§6 YAML 示例（cadence half）
+  status: assumption
+- id: H.cadence.flat-seven-to-one
+  name: ♭VII–i 收束
+  what: 不用属和弦，用降七级大三和弦直接回主和弦收束
+  sounds_like: 开阔、带调式味的回家
+  seen_in: {rock: 0.4, celtic: 0.4}
+  claims: {tonal: 'modal:dorian', harm_rate: medium}
+  pairs_well: [H.mode.dorian, H.mode.mixolydian]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: dorian, sections: [{name: demo, bars: 4, chords: [i, IV, bVII, i], melody: 'E4:2 C5:2 D5:2 A4:2 B4:2 D5:2 A4:4'}]}
+  tension: 1
+  source: theory/harmony-midi.md §2 计划表（Chorus 终止 ♭VII–i）、§3（Dorian 副歌收束用 ♭VII–i 或停在 IV）
+  status: assumption
+- id: H.cadence.chorus-only-full
+  name: 只有副歌完全终止
+  what: 主歌、预副歌都停在半终止或不终止，完全终止（V–I）只留给副歌
+  sounds_like: 副歌一到才“落地”
+  seen_in: {pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.half]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: G, mode: major, sections: [{name: verse, bars: 4, chords: [I, vi, IV, V], melody: 'B4:2 D5:2 E5:2 B4:2 C5:2 A4:2 A4:4'}, {name: chorus, bars: 4, chords: [IV, V7, I, I], melody: 'C5:2 E5:2 D5:2 C5:2 B4:4 G4:4'}]}
+  tension: 0
+  source: theory/harmony-midi.md §2 四条段落判据（只有副歌出现完全终止）；creative/theory-pocket.md §3
+  status: assumption
+- id: H.cadence.unresolved-sus
+  name: 停在挂留和弦上收尾
+  what: 全曲最后一个和弦是挂留和弦，不解决到三和弦
+  sounds_like: 悬着、没说完
+  seen_in: {dream-pop: 0.4, art-pop: 0.4, ambient-newage: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [H.color.suspended, F.close.unresolved]
+  suno: {text: [ending on an unresolved suspended chord], control: weak, evidence: 未验证, midi: true, exclude_hint: 不和 exclude-catalog 过早淡出配方里的 resolved final chord 同用}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: major, sections: [{name: ending, bars: 4, chords: [I, vi, IV, Isus4], melody: 'E4:2 G4:2 C5:2 A4:2 F4:2 A4:2 F4:4'}]}
+  tension: 1
+  legacy: unresolved-sus
+  source: creative/fusion-and-signature.md §5 unresolved-sus；creative/form-catalog.md F18
+  status: assumption
+- id: H.cadence.major-final
+  name: 小调歌停在大三和弦上
+  what: 小调歌的最后一个主和弦换成大三和弦（皮卡第三度）
+  sounds_like: 最后一刻转亮
+  seen_in: {classical-film-score: 0.4, gospel-worship: 0.4}
+  claims: {tonal: minor, harm_rate: slow}
+  suno: {text: [major final chord], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: A, mode: harmonic_minor, sections: [{name: ending, bars: 4, chords: [i, iv, V7, I], melody: 'E4:2 A4:2 F4:2 D4:2 E4:2 G#4:2 A4:2 C#5:2'}]}
+  tension: 1
+  source: creative/theory-pocket.md §3 五个和声动作之一（major final chord）
+  status: assumption
+- id: H.cadence.deceptive
+  name: 假终止
+  what: 属和弦之后不回主和弦，落到 vi 或 ♭VI 等别的和弦
+  sounds_like: 以为要到了，又拐开
+  seen_in: {pop: 0.4, gospel-worship: 0.4, classical-film-score: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: to-vi, bars: 4, chords: [I, IV, V7, vi], melody: 'E4:2 G4:2 F4:2 A4:2 D4:2 B3:2 C4:4'}, {name: to-bVI, bars: 4, chords: [ii, IV, V7, bVI], melody: 'D4:2 F4:2 A4:2 F4:2 G4:2 B4:2 C5:4'}]}
+  tension: 1
+  source: creative/fusion-and-signature.md §5“只能靠 MIDI”（各种假终止）
+  status: assumption
+- id: H.cadence.perfect-authentic
+  name: 完全正格终止
+  what: 属和弦（V 或 V7）原位进主和弦原位，最高声部落在主音上（常是导音 7 级上行到 1 级）；乐句在这里彻底收住
+  sounds_like: 句号、落地、话说完了
+  seen_in: {classical: 0.9, hymn: 0.9, pop: 0.7, gospel-worship: 0.7, kids-jingle-ad: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.half, H.cadence.chorus-only-full]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, V7, I], melody: 'E4:2 G4:2 F4:2 A4:2 D4:2 B3:2 C4:4'}]}
+  tension: 0
+  source: 乐理：完全正格终止（功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.cadence.imperfect-authentic
+  name: 不完全正格终止
+  what: 还是 V–I，但最高声部落在主和弦的三音或五音上，或者属和弦用转位（V6/5–I）；收住了，门没有完全关上，常用在乐段前半句的结尾
+  sounds_like: 逗号式的落地、还有下文
+  seen_in: {classical: 0.7, hymn: 0.7, pop: 0.7, folk-acoustic: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.perfect-authentic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: third-on-top, bars: 4, chords: [I, IV, V7, I], melody: 'G4:2 C5:2 A4:2 F4:2 B4:2 D5:2 E5:4'}, {name: inverted-V, bars: 4, chords: [I, ii, V7/B, I], melody: 'E5:2 C5:2 D5:2 F5:2 D5:2 B4:2 C5:4'}]}
+  tension: 0
+  source: 乐理：不完全正格终止（功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.cadence.plagal
+  name: 变格终止
+  what: 下属和弦（IV）直接进主和弦（I），不经过属和弦；常接在完全终止之后当补充，最高声部常是 4 级落到 3 级、主音在内声部保持
+  sounds_like: 阿门、温和地点头
+  seen_in: {hymn: 0.9, gospel: 0.9, gospel-worship: 0.9, rock: 0.7, country: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.perfect-authentic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [I, V7 I, IV, I], melody: 'B4:2 D5:2 C5:2 B4:2 C5:4 B4:4'}]}
+  tension: 0
+  source: 乐理：变格终止（功能和声通识；Piston《和声学》）
+  status: assumption
+- id: H.cadence.phrygian-half
+  name: 弗里几亚半终止
+  what: 小调里下属和弦第一转位（iv6）进属和弦，低音从 ♭6 级半音下行到 5 级，上声部同时上行到属和弦；停在 V 上，像一个带古意的问号
+  sounds_like: 古旧的问句、悬在门口
+  seen_in: {baroque: 0.9, classical: 0.7, classical-film-score: 0.4, flamenco: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.mode.harmonic-minor, H.cadence.half]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: D, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, VI, iv/Bb, V], melody: 'A4:2 F4:2 F4:2 D4:2 G4:4 A4:4'}]}
+  tension: 1
+  source: 乐理：弗里几亚半终止（功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.cadence.evaded
+  name: 规避终止
+  what: V7 眼看要进 I，低音却从 5 级下行到 4 级，属七变成第三转位（V4/2，七音在低音），再进主和弦第一转位（I6）；终止被躲开，乐句接着往下走，真正的终止推迟到后面
+  sounds_like: 话到嘴边又咽回去、往后拖一句
+  seen_in: {classical: 0.7, baroque: 0.4, hymn: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.perfect-authentic, H.cadence.deceptive]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 6, chords: [I, ii V7, V7/F I/E, IV ii, V7, I], melody: 'E5:4 F5:2 D5:2 D5:2 C5:2 C5:2 D5:2 B4:4 C5:4'}]}
+  tension: 1
+  source: 乐理：规避终止（evaded cadence；功能和声通识）
+  status: assumption
+  notes: 和假终止不同，规避终止不离开主和弦，只是把它放进转位、推迟收句
+- id: H.cadence.tritone-resolution
+  name: 属七三全音解决
+  what: 属七里的导音（7 级）上行半音到主音，七音（4 级）下行半音到 3 级；这个三全音（C 大调里的 B–F）向内收成三度，是 V7–I “非解决不可”的拉力来源
+  sounds_like: 拧紧的弹簧一松
+  seen_in: {classical: 0.9, hymn: 0.9, jazz: 0.7, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.perfect-authentic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: four-to-three, bars: 4, chords: [IV, V7, I, I], melody: 'A4:2 C5:2 D4:2 F4:2 E4:4 r:4'}, {name: seven-to-one, bars: 4, chords: [IV, V7, I, I], melody: 'C5:2 A4:2 D5:2 B4:2 C5:4 r:4'}]}
+  tension: 0
+  source: 乐理：属七和弦的三全音解决（功能和声通识；Piston《和声学》）
+  status: assumption
+- id: H.cadence.leading-tone-seventh
+  name: 导七和弦进主和弦
+  what: 用导音上的七和弦代替属和弦：大调是半减七（vii ø7，B D F A），小调是减七（vii°7，B D F A♭）；四个音全部级进解决到主和弦，比 V7 更紧、更滑
+  sounds_like: 绷紧后滑进去、带一点戏剧性
+  seen_in: {classical: 0.9, baroque: 0.7, musical-theatre: 0.4, gospel-worship: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.mode.harmonic-minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: major-half-dim, bars: 4, chords: [I, ii, viiø7, I], melody: 'E4:2 G4:2 F4:2 A4:2 F4:2 B3:2 C4:4'}, {name: minor-full-dim, bars: 4, mode: harmonic_minor, chords: [i, iv, vii°7, i], melody: 'Eb4:2 G4:2 F4:2 Ab4:2 Ab4:2 B3:2 C4:4'}]}
+  tension: 1
+  source: 乐理：导七和弦（vii ø7、vii°7）的解决（功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.cadence.cadential-six-four
+  name: 终止四六和弦
+  what: 终止前先放主和弦第二转位（I6/4，低音已经是属音），再进 V 和 I；这个四六和弦其实是属和弦上方的两个倚音（6–5、4–3），低音不动、上方两声部级进下行解决
+  sounds_like: 深吸一口气、准备收尾
+  seen_in: {classical: 0.9, hymn: 0.7, musical-theatre: 0.7, gospel-worship: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.perfect-authentic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, I/C V7, I], melody: 'C5:2 A4:2 Bb4:2 D5:2 F5:2 E5:2 F5:4'}]}
+  tension: 0
+  source: 乐理：终止四六和弦（cadential 6/4；功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.cadence.flat-six-flat-seven-one
+  name: ♭VI–♭VII–I 终止
+  what: 大调里借同主音小调的 ♭VI、♭VII 两个大三和弦，全音上行接回大调主和弦，低音 ♭6–♭7–1 级进上行；不用属和弦也有强烈的到达感
+  sounds_like: 冲线、凯旋、通关
+  seen_in: {game-music: 0.9, rock: 0.7, power-metal: 0.7, film-score: 0.7, pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.flat-seven]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, bVI bVII, I], melody: 'E4:2 G4:2 F4:2 A4:2 C5:2 D5:2 E5:4'}]}
+  tension: 1
+  notes: 英文社区常叫 Mario cadence（社区叫法，未核实）
+  source: 乐理：调式交替（借用和弦）构成的 ♭VI–♭VII–I 终止（乐理通识）
+  status: assumption
+- id: H.cadence.four-three-suspension
+  name: 属和弦上的 4–3 挂留
+  what: 终止时属和弦先把三音换成四音（Vsus4），这个四音从前一个和弦保留过来（预备），在强拍上形成不协和，再级进下行到三音（4–3），然后进主和弦
+  sounds_like: 一口气悬着、慢慢放下
+  seen_in: {classical: 0.9, baroque: 0.9, hymn: 0.7, choral: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.color.suspended, H.cadence.perfect-authentic]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, Vsus4 V, I], melody: 'F#4:2 A4:2 B4:2 D5:2 D5:2 C#5:2 D5:4'}]}
+  tension: 0
+  source: 乐理：挂留（预备—挂留—解决，4–3 挂留；对位与和声通识）
+  status: assumption
+  notes: 和 H.color.suspended 的区别：这里挂留音有预备、在强拍、必解决，是终止式的一部分
+- id: H.cadence.aeolian-rise
+  name: 小调 ♭VI–♭VII–i 上行收束
+  what: 自然小调里 ♭VI、♭VII 两个大三和弦级进上行回到小调主和弦（Am 里 F–G–Am），不用带导音的属和弦，终止感来自低音 ♭6–♭7–1 的上行
+  sounds_like: 宿命感的抬头、史诗式收句
+  seen_in: {film-score: 0.7, power-metal: 0.7, rock: 0.7, game-music: 0.7, metal: 0.7, pop: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.mode.minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, iv, VI VII, i], melody: 'E4:2 A4:2 F4:2 A4:2 C5:2 D5:2 E5:4'}]}
+  tension: 0
+  source: 乐理：自然小调的 VI–VII–i 终止（aeolian cadence；乐理通识）
+  status: assumption
+- id: H.cadence.flat-two-maj7
+  name: ♭IImaj7 滑进 Imaj7
+  what: 属和弦的位置换成主和弦上方半音的大七和弦（C 大调里 D♭maj7→Cmaj7），四个声部一起半音下行平移进主和弦；没有导音，像整块滑进来
+  sounds_like: 丝滑、慵懒地落地
+  seen_in: {neo-soul: 0.7, jazz: 0.7, bossa-nova: 0.7, smooth-jazz: 0.7, city-pop: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.prog.tritone-sub, H.color.major-seventh]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, ii7, bIImaj7, Imaj7], melody: 'E4:4 F4:4 F4:4 E4:4'}]}
+  tension: 1
+  source: 乐理：降二级大七和弦代替属和弦（三全音代替的变体；Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.color.borrowed-iv
+  name: 借小调 iv
+  what: 大调里借同主音小调的 iv（小三和弦），通常放在副歌或回主和弦之前
+  sounds_like: 明亮里一阵阴影、怅惘
+  seen_in: {pop: 0.4, city-pop: 0.7, folk-acoustic: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  conflicts: [H.mode.minor]
+  suno: {text: [with a borrowed minor iv in the chorus, minor-four color], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, iv, I], melody: 'G4:2 E4:2 A4:2 C5:2 Ab4:2 C5:2 G4:4'}]}
+  tension: 1
+  legacy: borrowed-iv
+  source: creative/fusion-and-signature.md §5 borrowed-iv；creative/theory-pocket.md §3（minor-four color）；theory/harmony-midi.md §5 第 6 步
+  status: assumption
+  notes: 小调歌不用（iv 本来就在调内）；占 C4 的那一种和声色彩名额，卡里注 harmony_color；IV–iv–I 也叫 plagal sigh（OMT 7.08）
+- id: H.color.flat-seven
+  name: 借降七级大三和弦
+  what: 大调里借 ♭VII 大三和弦，常在进副歌前出现
+  sounds_like: 开阔、粗粝、民谣摇滚式的抬起
+  seen_in: {rock: 0.7, folk-acoustic: 0.4, pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  conflicts: [H.mode.minor]
+  suno: {text: [with a flat-seven chord lifting into each chorus], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 104, meter: 4/4, key: D, mode: major, sections: [{name: verse-end, bars: 4, chords: [I, vi, IV, bVII]}, {name: chorus, bars: 4, chords: [I, IV, V, I]}]}
+  tension: 1
+  legacy: flat-seven
+  source: creative/fusion-and-signature.md §5 flat-seven
+  status: assumption
+- id: H.color.maj7-sharp11
+  name: 大七升十一
+  what: 大七和弦上加升十一音，单个和弦就有利底亚色彩，悬浮、不落地
+  sounds_like: 飘、梦、没着地
+  seen_in: {classical-film-score: 0.4, ambient-newage: 0.4, neo-soul: 0.4}
+  claims: {tonal: 'modal:lydian', harm_rate: slow}
+  pairs_well: [H.mode.lydian]
+  suno: {text: [floating lydian-colored chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 70, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cmaj7#11, Am9, Fmaj9, Cmaj7#11], melody: 'F#5:4 E5:4 A5:4 F#5:4'}]}
+  tension: 2
+  source: 设计稿 3.4 H.color.maj7s11
+  status: assumption
+- id: H.color.quartal
+  name: 四度叠置
+  what: 和弦用纯四度叠起来，没有三度，大小调性模糊
+  sounds_like: 空、现代、悬着
+  seen_in: {modal-jazz: 0.7, prog-rock: 0.4, ambient-newage: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: D, mode: dorian, sections: [{name: demo, bars: 4, chords: [Dq4, Eq4, Aq4, Dq4], bass: root}]}
+  tension: 2
+  source: 设计稿 3.4 H.color.quartal
+  status: assumption
+  notes: 方案提到笙的和音天然接近四度叠置（音色在 T 维）
+- id: H.color.plain-triads
+  name: 只用三和弦
+  what: 全曲只用大、小三和弦，不加七音、九音（midi_sketch 后缀 空、maj、m、min、-）
+  sounds_like: 直接、朴素、干净
+  seen_in: {folk-acoustic: 0.7, punk: 0.7, k-trot: 0.7, country: 0.7, kids-jingle-ad: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 8, chords: [I, IV, V, I, vi, IV, V, I], bass: root}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83 QUAL；theory/harmony-midi.md §5 退回条件 4（民谣、朋克、trot 的曲风身份是“和声简单”）
+  status: assumption
+- id: H.color.power-fifth
+  name: 强力和弦（只有根音和五度）
+  what: 和弦只有根音和五度，没有三度，大小调由旋律决定；常配失真吉他
+  sounds_like: 硬、厚、中性
+  seen_in: {rock: 0.9, metal: 0.9, punk: 0.9}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [bare open-fifth chords], control: weak, evidence: 社区无试听, midi: true}
+  midi_example: {bpm: 132, meter: 4/4, key: E, mode: minor, sections: [{name: demo, bars: 4, chords: [E5, G5, A5, C5 D5], bass: eighths, melody: 'G4:1 G4:1 E4:2 B4:2 G4:2 A4:2 C5:2 G4:2 A4:2'}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83（后缀 5）；style-vocab/rock.md（distorted guitar, power chords；palm-muted power chords）
+  status: assumption
+  notes: 写在 Style 里是一个演奏法加乐器短语，Suno 多半照做；作为“和弦里没有三度”这个和声决定，只能 MIDI 锁。P1a 查重：吉他上的写法（power chords、palm-muted power chords）归 T.artic.power-chords、T.artic.palm-mute；这一条是和声决定（只用五度、不要三度），笙、弦乐空五度也能用
+- id: H.color.dominant-seventh
+  name: 属七、属九色彩
+  what: 大三和弦加小七度（再加九音），不急着解决，可以停在上面当主和弦用
+  sounds_like: 布鲁斯、放克的“脏一点”的大调
+  seen_in: {blues: 0.9, funk: 0.7, rock: 0.4}
+  claims: {tonal: blues, harm_rate: medium}
+  pairs_well: [H.static.one-chord]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: major, sections: [{name: demo, bars: 4, chords: [I7, I7, IV9, I7], bass: fifths, melody: 'C#5:1 E5:1 G5:2 E5:2 C5:1 C#5:1 F#5:2 E5:2 C#5:4'}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83（后缀 7、9）；设计稿 3.4 H.static.one-chord（I7 撑全段）
+  status: assumption
+- id: H.color.major-seventh
+  name: 大七、大九色彩
+  what: 大三和弦加大七度（再加九音），柔和、不推进
+  sounds_like: 暖、松、城市夜晚
+  seen_in: {kpop-jpop: 0.7, lofi: 0.7, city-pop: 0.7, rnb-soul: 0.7, amapiano: 0.6}
+  claims: {tonal: major, harm_rate: medium}
+  suno: {text: [maj7 and 9th chords, mellow jazz chords, jazzy piano chords with extended harmonies], control: weak, evidence: 社区无试听, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [Fmaj9, Bbmaj7, Am7, Dm9], bass: root}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83（maj7、M7、maj9）；style-vocab/kpop-jpop.md（maj7 and 9th chords）；style-vocab/lofi.md（mellow jazz chords）；AW afrobeats.md（社区说法）
+  status: assumption
+- id: H.color.min9-stack
+  name: 小七、小九叠置
+  what: 小三和弦叠小七度、九音（m7、m9），和弦厚而柔，没有明显的紧张
+  sounds_like: 慵懒、潮湿、往后靠
+  seen_in: {rnb-soul: 0.9, neo-soul: 0.9, lofi: 0.7, jazz: 0.7, jazz-rnb-memphis-melodic-rap: 0.9}
+  claims: {tonal: minor, harm_rate: medium}
+  suno: {text: [jazzy extended chords, Rhodes seventh and ninth chords], control: weak, evidence: 社区无试听, midi: true}
+  midi_example: {bpm: 78, meter: 4/4, key: D, mode: minor, sections: [{name: demo, bars: 4, chords: [i9, iv9, i9, v7], bass: root}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83（m7、min7、m9）；style-vocab/rnb-soul.md（jazzy extended chords 7ths/9ths）；style-vocab/jazz.md（extended chords）；设计稿 3.3 示例 pairs_well
+  status: assumption
+- id: H.color.add9-open
+  name: 加九开放和弦
+  what: 三和弦上只加九音，不加七音（add9、madd9），保留三度，声音更亮更开
+  sounds_like: 敞亮、清新、有空气
+  seen_in: {pop: 0.4, gospel-worship: 0.4, folk-acoustic: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [Iadd9, Vadd9, viadd9, IVadd9]}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83（add9、madd9）
+  status: assumption
+- id: H.color.suspended
+  name: 挂留和弦
+  what: 三度换成二度或四度（sus2、sus4、7sus4），不大不小，常延后再解决到三和弦
+  sounds_like: 悬着、等一下
+  seen_in: {pop: 0.4, rock: 0.4, ambient-newage: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.unresolved-sus]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 90, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Isus4 I, IVsus2 IV, Vsus4 V, I]}]}
+  tension: 0
+  source: scripts/midi_sketch.py L76–83（sus2、sus4、sus、7sus4）；theory/harmony-midi.md §5 第 7 步（挂留）
+  status: assumption
+- id: H.color.major-sixth
+  name: 大六和弦
+  what: 大三和弦加大六度（6），代替大七做主和弦，收尾不紧张
+  sounds_like: 复古、甜、老式摇摆乐的最后一个和弦
+  seen_in: {big-band: 0.7, jazz: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [I6, vi7, ii7 V7, I6], bass: pulse}]}
+  tension: 1
+  source: scripts/midi_sketch.py L76–83（后缀 6）
+  status: assumption
+- id: H.color.minor-noir
+  name: 小六与小大七
+  what: 小三和弦加大六度（m6）或大七度（mmaj7），小调主和弦带一个刺
+  sounds_like: 黑色电影、谍战、阴而不哭
+  seen_in: {jazz: 0.7, classical-film-score: 0.4}
+  claims: {tonal: minor, harm_rate: slow}
+  pairs_well: [H.prog.line-cliche]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [imaj7, i6, iv6, imaj7], melody: 'G#4:4 F#4:4 F4:4 G#4:4'}]}
+  tension: 1
+  source: scripts/midi_sketch.py L76–83（m6、mmaj7）；设计稿 3.4 H.prog.line-cliche（i(maj7)、i6）
+  status: assumption
+- id: H.color.half-diminished
+  name: 半减七
+  what: 减三和弦加小七度（m7♭5、ø），小调二级的标准形态，引向属和弦
+  sounds_like: 暗、不安、要往下走
+  seen_in: {jazz: 0.7, bossa-nova: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [iiø7, V7, i, i], melody: 'Ab4:2 F4:2 B4:2 D5:2 C5:4 Eb5:4'}]}
+  tension: 1
+  source: scripts/midi_sketch.py L76–83（m7b5、ø、ø7）
+  status: assumption
+- id: H.color.diminished-passing
+  name: 经过减和弦
+  what: 两个和弦之间插一个减三或减七和弦（dim、dim7），低音半音连接
+  sounds_like: 一下子绷紧再松开
+  seen_in: {jazz: 0.7, gospel-worship: 0.4, musical-theatre: 0.4}
+  claims: {tonal: chromatic, harm_rate: fast}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: ['I #i°7', 'ii7 #ii°7', iii7 vi7, ii7 V7], bass: root}]}
+  tension: 1
+  source: scripts/midi_sketch.py L76–83（dim、°、o、dim7、°7、o7）；creative/fusion-and-signature.md §5“只能靠 MIDI”（经过减和弦）；theory/harmony-midi.md §5 第 7 步
+  status: assumption
+- id: H.color.augmented
+  name: 增三和弦
+  what: 两个大三度叠成的和弦（aug、+），五音升高，常作半音上行的经过
+  sounds_like: 浮起来、不安定、梦境入口
+  seen_in: {musical-theatre: 0.4, classical-film-score: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 6, chords: [I, I+, IV, iv, V+, I], melody: 'G4:4 G#4:4 A4:4 Ab4:4 D#5:4 E5:4'}]}
+  tension: 2
+  source: scripts/midi_sketch.py L76–83（aug、+）
+  status: assumption
+- id: H.color.altered-dominant
+  name: 变化属和弦
+  what: 属七上加升九等变化音（V7(♯9)），解决前最紧的一下
+  sounds_like: 刺、脏、带蓝调的劲
+  seen_in: {jazz-rnb-memphis-melodic-rap: 0.7, jazz: 0.7, funk: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [Dm7b5, G7#9, Cm9, Cm9], melody: 'F4:2 Ab4:2 Bb4:2 B4:2 C5:4 D5:2 Eb5:2'}]}
+  tension: 2
+  source: genre-templates/jazz-rnb-memphis-melodic-rap.yaml harmony_hint（V7(♯9)）；theory/harmony-midi.md §5 第 8 步（张力音）
+  status: assumption
+- id: H.color.no-outside-chord
+  name: 全曲没有一个调外和弦
+  what: 只用调内和弦，没有借用、副属、半音和弦
+  sounds_like: 安全、平、像练习曲
+  seen_in: {pop: 0.9}
+  claims: {tonal: any, harm_rate: medium}
+  gravity: 生成模型的默认
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [I, V, vi, IV]}, {name: chorus, bars: 4, chords: [IV, V, iii, vi]}]}
+  tension: 0
+  ai_default: H4
+  source: ai-defaults.md H4
+  status: assumption
+  notes: 拉开手段是全曲最多一个和声动作（borrowed-iv 等），只在它是新鲜点时写
+- id: H.color.flat-six
+  name: 借 ♭VI
+  what: 大调里借同主音小调的 ♭VI 大三和弦（C 大调里的 A♭），带进 ♭3、♭6 两个调外音；常接 ♭VII、V 或直接回 I，♭VI–V 时低音半音下行
+  sounds_like: 阴天里透出一束暖光、回头望
+  seen_in: {pop: 0.7, rock: 0.7, film-score: 0.7, classical-film-score: 0.7, game-music: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.cadence.flat-six-flat-seven-one, H.color.borrowed-iv]
+  conflicts: [H.mode.minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, bVI, V], melody: 'E4:2 G4:2 F4:2 A4:2 Eb4:2 C4:2 D4:2 B3:2'}]}
+  tension: 1
+  source: 乐理：调式交替借用和弦 ♭VI（modal mixture；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+  notes: 小调歌不用（♭VI 本来就在调内）
+- id: H.color.flat-three-to-four
+  name: ♭III–IV 上行（借 ♭III）
+  what: 大调里借同主音小调的 ♭III 大三和弦（C 大调里的 E♭），全音上行接 IV；♭3 级音（E♭）和主和弦的大三度（E）先后出现，形成交错关系
+  sounds_like: 粗粝、带一点叛逆的明亮
+  seen_in: {rock: 0.7, grunge: 0.7, alt-rock: 0.7, punk: 0.4, pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.flat-seven]
+  conflicts: [H.mode.minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 116, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, bIII, IV, I], melody: 'E4:2 G4:2 Eb4:2 G4:2 F4:2 A4:2 G4:4'}]}
+  tension: 1
+  source: 乐理：调式交替借用和弦 ♭III（modal mixture；乐理通识）
+  status: assumption
+- id: H.color.neapolitan
+  name: 那不勒斯六和弦（♭II6）
+  what: 降二级大三和弦（♭II），通常用第一转位（♭II6，低音是 4 级），作下属功能进 V；♭2 级音常在旋律里减三度下行到导音（C 小调里 D♭→B）
+  sounds_like: 一道深色的褶皱、哀而不伤
+  seen_in: {classical: 0.9, romantic: 0.9, baroque: 0.7, film-score: 0.7, classical-film-score: 0.7}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.mode.harmonic-minor, H.cadence.cadential-six-four]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, bII/F, V7, i], melody: 'Eb5:2 C5:2 Ab4:2 Db5:2 B4:2 D5:2 C5:4'}]}
+  tension: 1
+  source: 乐理：那不勒斯六和弦（Neapolitan sixth；Kostka–Payne《Tonal Harmony》、Piston《和声学》）
+  status: assumption
+  notes: 例子写成 bII/F（降二级大三加 F 低音），解析器里的 bII6 是加六度和弦，不是第一转位
+- id: H.color.borrowed-ii-half-dim
+  name: 大调里借 iiø7
+  what: 大调的 ii7（C 大调里 Dm7）把五音降半音换成 iiø7（D F A♭ C），借自同主音小调；还是下属功能进 V，但带着小调的阴影
+  sounds_like: 熟悉的进行里蒙上一层薄雾
+  seen_in: {jazz: 0.7, bossa-nova: 0.7, musical-theatre: 0.4, pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.half-diminished, H.prog.two-five-one-major]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [Imaj7, vi7, iiø7, V7, Imaj7], melody: 'E4:2 G4:2 A4:2 C5:2 Ab4:2 F4:2 G4:2 B4:2 C5:4'}]}
+  tension: 1
+  source: 乐理：调式交替借用和弦 iiø7（modal mixture；乐理通识）
+  status: assumption
+- id: H.color.minor-five
+  name: 大调里借小 v
+  what: 大调把属和弦换成小三和弦（C 大调里的 Gm，借自混合利底亚或同主音小调），7 级变成 ♭7，没有导音，不再急着回 I；常走 v–IV 或 v7–I 当柔和的过渡
+  sounds_like: 松、慵懒、傍晚
+  seen_in: {soul: 0.7, rock: 0.4, pop: 0.4, folk-acoustic: 0.4, americana: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.mode.mixolydian]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, v7, IV, I], melody: 'E4:2 G4:2 Bb4:2 D5:2 C5:2 A4:2 G4:4'}]}
+  tension: 1
+  source: 乐理：调式交替借用和弦 v（modal mixture；乐理通识）
+  status: assumption
+- id: H.color.dorian-four
+  name: 小调里的大 IV
+  what: 小调把四级小三和弦换成大三和弦（A 小调里的 D 大三），带进还原 6 级（F♯），即多利亚的特征音；放在 ♭VI 之后时，F 到 F♯ 的半音交错最明显
+  sounds_like: 小调里透进光、往上看
+  seen_in: {funk: 0.7, soul: 0.7, rock: 0.4, celtic: 0.4, jazz: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.mode.dorian]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, VI, IV, i], melody: 'E4:2 C5:2 C5:2 A4:2 F#4:2 A4:2 E4:4'}]}
+  tension: 1
+  source: 乐理：小调中的多利亚借用（大 IV；modal mixture；乐理通识）
+  status: assumption
+- id: H.color.lydian-two
+  name: 大调里的大 II（不进 V）
+  what: 大调的 ii 换成大三和弦（C 大调里的 D 大三），升 4 级（F♯）是利底亚特征音；不接 V、直接回 I 或走到 IV，它就不是副属，而是利底亚色彩
+  sounds_like: 惊奇、腾空、镜头拉远
+  seen_in: {film-score: 0.7, classical-film-score: 0.7, game-music: 0.7, pop: 0.4, prog-rock: 0.4}
+  claims: {tonal: 'modal:lydian', harm_rate: medium}
+  pairs_well: [H.mode.lydian, H.static.lydian-vamp]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, II, IV, I], melody: 'G4:2 E4:2 F#4:2 A4:2 A4:2 F4:2 E4:4'}]}
+  tension: 1
+  source: 乐理：利底亚借用和弦（大 II；modal mixture；乐理通识）
+  status: assumption
+  notes: 后面接 V 时就成了 V/V（H.prog.v-of-v），听感是推进而不是漂浮；II–IV–I 也叫 lydian cadence（OMT 7.12）
+- id: H.color.italian-sixth
+  name: 意大利增六和弦
+  what: 小调 ♭6 级上的三音增六和弦（C 小调里 A♭–C–F♯）：低音 ♭6 和上方升 4 级成增六度，两音向外扩张到八度属音 G，C 是唯一的共同音；三个增六和弦里最薄、最透明的一种
+  sounds_like: 窄门忽然推开，直接落到属
+  seen_in: {classical: 0.7, romantic: 0.7, film-score: 0.4, classical-film-score: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.color.german-sixth]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, Ab7no5, V, i], melody: 'Eb5:4 F#5:4 G5:4 G5:2 Eb5:2'}]}
+  tension: 2
+  source: 乐理：增六和弦（意大利式；Kostka–Payne《Tonal Harmony》、Piston《和声学》）
+  status: assumption
+  notes: 例子写成 Ab7no5（A♭–C–G♭），MIDI 音高和意大利增六相同（G♭=F♯）；低音 A♭→G、旋律 F♯→G 是向外解决。P1b 合并时补写（midi_sketch 同时加了 7no5 后缀）
+- id: H.color.french-sixth
+  name: 法兰西增六和弦
+  what: 小调 ♭6 级上的四音增六和弦（C 小调里 A♭–C–D–F♯）：在意大利增六上加属音上方的大二度 D，内含两个三全音（A♭–D、C–F♯），带全音阶色彩，解决到 V
+  sounds_like: 雾一样的不稳，带一点全音阶的朦胧
+  seen_in: {romantic: 0.7, impressionist: 0.7, classical: 0.4, film-score: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.color.italian-sixth, H.color.german-sixth]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, Ab7b5, V, i], melody: 'C5:2 Eb5:2 D5:2 F#5:2 G5:4 G5:2 Eb5:2'}]}
+  tension: 2
+  source: 乐理：增六和弦（法兰西式；Kostka–Payne《Tonal Harmony》、Piston《和声学》）
+  status: assumption
+  notes: 例子写成 Ab7b5（A♭–C–D–G♭），MIDI 音高和法兰西增六相同（G♭=F♯）。P1b 合并时补写（midi_sketch 同时加了 7b5 后缀）
+- id: H.color.german-sixth
+  name: 德意志增六和弦
+  what: 小调 ♭6 级上的增六和弦（C 小调里 A♭–C–E♭–F♯），低音 ♭6 和上方升 4 级成增六度，两音向外扩张到八度属音（G）；听起来和 A♭7 一样，去向不同，常先进 i6/4 避开平行五度再到 V
+  sounds_like: 浓、厚、把门撑开
+  seen_in: {classical: 0.9, romantic: 0.9, film-score: 0.7, classical-film-score: 0.7, musical-theatre: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.cadence.cadential-six-four, H.mod.enharmonic-german]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, Ab7, i/G V, i], melody: 'Eb5:2 C5:2 C5:2 F#4:2 G4:2 B4:2 C5:4'}]}
+  tension: 2
+  source: 乐理：增六和弦（德意志式；Kostka–Payne《Tonal Harmony》、Piston《和声学》）
+  status: assumption
+  notes: 例子里写成 Ab7，MIDI 音高和德意志增六完全相同（G♭=F♯）
+- id: H.color.common-tone-dim
+  name: 共同音减七
+  what: 主和弦中间插一个减七，它和前后两个和弦共用一个音（C 大调里 C–D♯°7–C，共同音是 C），其余音做半音辅助后原路收回；不进新的和弦，只给主和弦镶一道边
+  sounds_like: 一阵眩晕、老式舞台的闪光
+  seen_in: {romantic: 0.7, musical-theatre: 0.7, ragtime: 0.7, big-band: 0.4, gospel-worship: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.color.diminished-passing]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, '#ii°7/C', I, I], melody: 'E4:2 G4:2 D#4:2 F#4:2 E4:2 G4:2 C5:4'}]}
+  tension: 1
+  source: 乐理：共同音减七和弦（common-tone diminished seventh；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.color.dominant-sus
+  name: 属七挂四当属和弦（IV/V）
+  what: 属和弦用 V7sus4 或 IV/V（E♭ 大调里 B♭7sus4、A♭/B♭：低音属音上放下属三和弦），三音（导音）一直不出现就进 I；属的功能还在，导音的拉力被拿掉
+  sounds_like: 柔软的推动、松弛的悬念
+  seen_in: {gospel: 0.7, gospel-worship: 0.7, neo-soul: 0.7, smooth-jazz: 0.7, pop: 0.7, city-pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.suspended]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: Eb, mode: major, sections: [{name: demo, bars: 5, chords: [Imaj7, ii7, Bb7sus4, IV/Bb, Imaj7], melody: 'G4:4 F4:4 Eb4:4 C5:4 Bb4:4'}]}
+  tension: 0
+  source: 乐理：挂四属和弦（dominant sus；Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.color.six-nine
+  name: 六九和弦
+  what: 大三和弦加六度和九度（C6/9：C E G A D），不带七音，五个音大多相隔全音和四度，稳定又开阔；常当主和弦收尾
+  sounds_like: 开阔、晴朗、余音不散
+  seen_in: {jazz: 0.7, bossa-nova: 0.7, smooth-jazz: 0.7, city-pop: 0.7, gospel-worship: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.major-sixth, H.color.add9-open]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [F69, Dm9, Gm7 C9, F69]}]}
+  tension: 0
+  source: 乐理：加音和弦 6/9（Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.color.add11
+  name: 加十一和弦
+  what: 三和弦上加 11 度音而保留三音（Cadd11：C E G F；Emadd11：E G B A）；大三和弦里三音和 11 音相隔小九度，摩擦明显，小三和弦里只差全音，摩擦柔和
+  sounds_like: 有棱角的亮（大）、湿润的空（小）
+  seen_in: {indie-folk: 0.7, post-rock: 0.7, math-rock: 0.7, rock: 0.4, singer-songwriter: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.color.add9-open]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: E, mode: minor, sections: [{name: demo, bars: 4, chords: [Emadd11, Cadd9, Gadd11, Dadd11]}]}
+  tension: 1
+  source: 乐理：加音和弦 add11（乐理通识）
+  status: assumption
+- id: H.mod.half-step-up-final
+  name: 末段上行半音
+  what: 最后一遍副歌整体升高半音
+  sounds_like: 情绪硬抬一下，俗但直接
+  seen_in: {pop: 0.7, gospel-worship: 0.7, kpop-jpop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  gravity: 生成模型的默认动作
+  suno: {text: [], control: none, evidence: 社区无试听, midi: true, exclude_hint: Style 里不写 key change up；它是 epic、final chorus 这类提示下模型自己会做的动作}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: chorus, bars: 4, chords: [I, V, vi, IV]}, {name: final-chorus, bars: 4, key: Db, chords: [I, V, vi, IV]}]}
+  tension: 0
+  ai_default: H3
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；style-vocab 各文件把 key change up 列为不写的词
+  source: ai-defaults.md H3；theory/harmony-midi.md §4 上行半音行；creative/form-catalog.md F22；style-vocab/_common.md 首段
+  status: assumption
+  notes: 仍要升半音时，让它和一个编制事件同时发生，并在 brief 写一句为什么在这里转
+- id: H.mod.half-step-down
+  name: 下行半音
+  what: 新段落整体降低半音，不需要特殊过渡
+  sounds_like: 远关系的冲击、一沉
+  seen_in: {}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 90, meter: 4/4, key: C, mode: major, sections: [{name: A, bars: 4, chords: [I, IV, V, I]}, {name: B, bars: 4, key: B, chords: [I, IV, V, I]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: theory/harmony-midi.md §4 下行半音行；乐理常识
+  status: assumption
+- id: H.mod.whole-step-up
+  name: 上行全音
+  what: 新段落整体升高一个全音
+  sounds_like: 汹涌、往上冲
+  seen_in: {gospel-worship: 0.4, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: chorus, bars: 4, chords: [I, vi, IV, V]}, {name: lifted-chorus, bars: 4, key: D, chords: [I, vi, IV, V]}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §4 上行全音行
+  status: assumption
+- id: H.mod.whole-step-down
+  name: 下行全音
+  what: 末段或尾声整体降低一个全音
+  sounds_like: 自然的终曲感、有分量
+  seen_in: {}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: D, mode: major, sections: [{name: chorus, bars: 4, chords: [I, IV, V, I]}, {name: coda, bars: 4, key: C, chords: [I, IV, V, I]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §4 下行全音行、末段替代之一；creative/form-catalog.md F22 替代；乐理常识
+  status: assumption
+- id: H.mod.minor-third-up
+  name: 上行小三度
+  what: 新段落升高小三度；大调里显得华丽壮大，小调里只是微妙换色
+  sounds_like: 一下子打开、换了一个更大的房间
+  seen_in: {musical-theatre: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [modulating up a minor third into the last chorus], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: chorus, bars: 4, chords: [I, vi, IV, V]}, {name: last-chorus, bars: 4, key: Eb, chords: [I, vi, IV, I]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；form-catalog F22 只作强提示
+  source: theory/harmony-midi.md §4 上行小三度行；creative/form-catalog.md F22 Suno 写法
+  status: assumption
+- id: H.mod.minor-third-down
+  name: 下行小三度
+  what: 大调新段落降低小三度
+  sounds_like: 明亮、安定下来
+  seen_in: {}
+  claims: {tonal: major, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: A, bars: 4, chords: [I, IV, V, I]}, {name: B, bars: 4, key: A, chords: [I, IV, V, I]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §4 下行小三度行；乐理常识
+  status: assumption
+- id: H.mod.parallel-swap
+  name: 同主音大小调互换
+  what: 主音不变，大调换成同主音小调或反过来（C 大调换 c 小调），不是转调，是色彩翻面
+  sounds_like: 直接的明暗切换
+  seen_in: {classical-film-score: 0.7, classical: 0.7, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [with the final chorus brightening to the parallel major], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: major, bars: 4, chords: [I, IV, V, I]}, {name: minor, bars: 4, mode: minor, chords: [i, iv, V, i]}]}
+  tension: 1
+  legacy: mode-switch
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；mode-switch 作为和声色彩时占 C4 名额
+  source: theory/harmony-midi.md §4 同主音大小调行；creative/fusion-and-signature.md §5 mode-switch；设计稿 3.4 H.mod.parallel-swap；templates/harmony-plan.yaml Bridge（同主音换色）
+  status: assumption
+  notes: Suno 可能把它做成整体转调或者忽略；和末段升调不同用
+- id: H.mod.relative-swap
+  name: 关系大小调切换
+  what: 换到共用同一组音的关系大调或小调（E♭ 大调换 C 小调），音不变，中心换了
+  sounds_like: 最平滑的明暗切换
+  seen_in: {pop-rap-edm-switch: 0.9, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: Eb, mode: major, sections: [{name: major, bars: 4, chords: [I, IV, V, I]}, {name: relative-minor, bars: 4, key: C, mode: minor, chords: [i, iv, V, i]}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §4 关系大小调行；genre-templates/pop-rap-edm-switch.yaml harmony_hint（前半 E♭ 大调，切换后 C 小调，便于拼接）
+  status: assumption
+- id: H.mod.fifth-related
+  name: 转到属调或下属调
+  what: 转到上方或下方五度的调，两调共同和弦最多
+  sounds_like: 平滑、像换了一个视角
+  seen_in: {classical: 0.7, folk-acoustic: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: home-key, bars: 4, chords: [I, IV, V, I]}, {name: dominant-key, bars: 4, key: G, chords: [I, IV, V, I]}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §4 属调、下属调行
+  status: assumption
+- id: H.mod.tritone
+  name: 三全音转调
+  what: 转到相距三全音的调，最远的关系，要架好过渡
+  sounds_like: 最有戏剧性的断裂
+  seen_in: {}
+  claims: {tonal: chromatic, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: A, bars: 4, chords: [I, IV, V, C#7]}, {name: B, bars: 4, key: F#, chords: [I, IV, V, I]}]}
+  tension: 3
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §4 三全音行；乐理常识
+  status: assumption
+- id: H.mod.pentatonic-shift
+  name: 五声调式近关系转调
+  what: 五声旋律换到近关系的另一宫，旋律上几乎看不出，转调感全靠和弦承担（新调的那个音要落进和弦）
+  sounds_like: 景色悄悄换了，说不清哪里变了
+  seen_in: {mandopop-guofeng: 0.4, chinese-traditional: 0.4}
+  claims: {tonal: pentatonic, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: C-gong, bars: 4, chords: [I, vi, ii, I], melody: 'E4:1 D4:1 C4:2 A3:2 C4:2 D4:2 E4:1 D4:1 C4:4'}, {name: G-gong, bars: 4, key: G, chords: [I, vi, ii, I], melody: 'D4:1 E4:1 G4:2 E4:2 G4:2 A4:2 G4:1 E4:1 D4:4'}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）
+  source: theory/harmony-midi.md §3 末条（中国风五声调式，mc-modulation §2.2）
+  status: assumption
+- id: H.mod.pivot-chord
+  name: 共同和弦转调
+  what: 选一个两个调里都有的和弦当枢纽（C 大调的 Am 同时是 G 大调的 ii），先按旧调的功能进来，再按新调的功能走出去，接着用新调的 V7–I 确认；转得最平滑，听众常常察觉不到
+  sounds_like: 不知不觉换了房间
+  seen_in: {classical: 0.9, hymn: 0.7, musical-theatre: 0.7, pop: 0.4, jazz: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.mod.fifth-related]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: C-major, bars: 3, chords: [I, IV, vi]}, {name: G-major, bars: 3, key: G, chords: [V7, I, I]}]}
+  tension: 0
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：共同和弦转调（pivot-chord modulation；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.mod.common-tone
+  name: 共同音转调
+  what: 两个调没有共同和弦，只靠一个音连起来：旧和弦的某个音保持（常在旋律或最高声部），下面直接换成新调的和弦（C 大调的 G 保持，进到 E♭ 大调）；常用于三度关系的远调
+  sounds_like: 一根线牵过去、换了天色
+  seen_in: {romantic: 0.9, film-score: 0.7, musical-theatre: 0.7, classical: 0.7}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.nonfunc.mediant-flat-three, H.mod.major-third]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: C-major, bars: 4, chords: [I, IV, V, I], melody: 'E4:4 F4:4 D4:4 G4:4'}, {name: Eb-major, bars: 4, key: Eb, chords: [I, IV, V7, I], melody: 'G4:4 Ab4:4 F4:4 Eb4:4'}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：共同音转调（common-tone modulation；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.mod.direct
+  name: 直接转调（乐句转调）
+  what: 上一句在旧调完整收住，下一句直接从新调的主和弦开始，没有枢纽和弦、没有属和弦铺垫；突兀感就是效果本身，乐句边界越清楚越不显得错
+  sounds_like: 翻开新的一页
+  seen_in: {pop: 0.7, musical-theatre: 0.7, rock: 0.4, hymn: 0.4, classical: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.mod.whole-step-up]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: C-major, bars: 4, chords: [I, IV, V7, I]}, {name: A-major, bars: 4, key: A, chords: [I, IV, V7, I]}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：直接转调（phrase modulation；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.mod.chromatic
+  name: 半音化转调
+  what: 一个声部半音移动，把旧调的和弦改成新调的属和弦（C 大调里 C 和弦的 C 升成 C♯，变成 A7，进入 D 大调），没有共同和弦，靠一条半音线连接
+  sounds_like: 一步跨进隔壁、顺着半音滑过去
+  seen_in: {romantic: 0.9, classical: 0.7, musical-theatre: 0.7, film-score: 0.7, jazz: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.prog.v-of-ii]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: C-major, bars: 4, chords: [I, IV, I, A7], melody: 'E4:4 F4:4 C5:4 C#5:4'}, {name: D-major, bars: 4, key: D, chords: [I, IV, V7, I], melody: 'D5:4 B4:4 A4:4 F#4:4'}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：半音化转调（chromatic modulation；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.mod.enharmonic-dim7
+  name: 减七和弦等音转调
+  what: 减七和弦四个音等距（小三度），任何一个音都能重新当作导音：B°7（B D F A♭）重写成 D°7、F°7、G♯°7，就能解决到 C、E♭、G♭、A 四个调；一个和弦通向四个调
+  sounds_like: 一扇门开向四个方向、突然换了视角
+  seen_in: {romantic: 0.9, classical: 0.7, film-score: 0.7, musical-theatre: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.cadence.leading-tone-seventh]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: C-major, bars: 4, chords: [I, Bdim7, I, Bdim7]}, {name: A-minor, bars: 4, key: A, mode: harmonic_minor, chords: [i, iv, V7, i]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：减七和弦的等音转调（enharmonic modulation；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+  notes: 例子里同一个 B°7 第一次回 C，第二次当作 G♯°7 进 A 小调；MIDI 音高相同，写法只在乐谱上不同
+- id: H.mod.enharmonic-german
+  name: 德意志增六等音转调
+  what: 德意志增六和弦和属七和弦听起来一样（C 小调的 A♭–C–E♭–F♯ 等于 A♭7），把它重新当成新调的 V7 来解决（A♭7 → D♭），或者把旧调的 V7 当成增六进新调；转到相距半音的调最常见
+  sounds_like: 一个和弦换了身份、地面整体挪了半步
+  seen_in: {romantic: 0.9, classical: 0.7, film-score: 0.4, musical-theatre: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.color.german-sixth]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: minor, sections: [{name: C-minor, bars: 4, chords: [i, iv, i, Ab7]}, {name: Db-major, bars: 4, key: Db, mode: major, chords: [I, IV, V7, I]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：增六和弦的等音转调（Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.mod.sequential
+  name: 模进转调
+  what: 一个和声单元（常是 ii–V–I）整体移到另一个音高上重复（C 大调的 Dm7–G7–C 移成 Em7–A7–D），重复两三次就进到新调；转调靠“同一句话往上搬”的模式感完成
+  sounds_like: 一级级上台阶、越说越激动
+  seen_in: {baroque: 0.9, classical: 0.7, jazz: 0.7, musical-theatre: 0.4, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.two-five-one-major]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 104, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 6, chords: [Dm7 G7, Cmaj7, Em7 A7, Dmaj7, F#m7 B7, Emaj7]}]}
+  tension: 1
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：模进转调（sequential modulation；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.mod.major-third
+  name: 大三度关系转调
+  what: 转到相距大三度的调（C→E 或 C→A♭），两个主和弦只共用一个音；比属调远、比三全音近，色彩跳变明显，常用共同音连接
+  sounds_like: 景色骤变、换了一种光
+  seen_in: {film-score: 0.7, romantic: 0.7, musical-theatre: 0.4, classical: 0.4, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.mod.common-tone]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: C-major, bars: 4, chords: [I, vi, IV, V]}, {name: E-major, bars: 4, key: E, chords: [I, vi, IV, I]}]}
+  tension: 2
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：三度关系转调（乐理通识）
+  status: assumption
+  notes: 小三度关系见 H.mod.minor-third-up、H.mod.minor-third-down
+- id: H.mod.dominant-prep-lift
+  name: 插新调属七的升调
+  what: 最后一遍副歌升调前，先放一个新调的属七当跳板（C 大调升半音到 D♭，先插 A♭7），让耳朵提前听到新调的导音；比直接硬升更顺，也更“有意为之”
+  sounds_like: 助跑一步再起跳
+  seen_in: {pop: 0.7, gospel: 0.7, gospel-worship: 0.7, musical-theatre: 0.7, k-ballad: 0.7, mandopop-ballad: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.mod.whole-step-up]
+  gravity: 末段升调本身是生成模型的默认动作（见 H.mod.half-step-up-final）
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: chorus, bars: 4, chords: [I, vi, IV, Ab7]}, {name: lifted-chorus, bars: 4, key: Db, chords: [I, vi, IV, V]}]}
+  tension: 0
+  default_off: Style 默认不写转调（PROMPT-SOP 铁律五）；走 MIDI 或 Extend
+  source: 乐理：属和弦预备的转调（乐理通识）
+  status: assumption
+- id: H.mode.major
+  name: 大调
+  what: 自然大调，七级有导音，主和弦大三
+  sounds_like: 明、正、稳
+  seen_in: {pop: 0.7, kids-jingle-ad: 0.9, country: 0.7, pop-rap-edm-switch: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  conflicts: [H.mode.minor]
+  suno: {text: [in D major, major key], control: request, evidence: 社区无试听, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, V, I], melody: 'F#4:2 A4:2 G4:2 B4:2 A4:2 C#5:2 D5:4'}]}
+  tension: 0
+  source: creative/theory-pocket.md §2、§5（大小调：社区称提高命中概率，不保证）；scripts/midi_sketch.py L64–68（major、ionian）；style-vocab/kids-jingle-ad.md（major key）
+  status: assumption
+  notes: 写成自然短语并进流派句（at 96 BPM in D major），不写冒号标签
+- id: H.mode.minor
+  name: 自然小调
+  what: 自然小调（aeolian），没有导音，主和弦小三；作为调式对照的“默认小调”
+  sounds_like: 暗、内收
+  seen_in: {electronic: 0.7, mandopop-guofeng: 0.7, trap: 0.7, dark-edm-cover-remix: 0.9, trot-edm-oneshot: 0.9, jazz-rnb-memphis-melodic-rap: 0.4, kr-rap-jersey-club-dj-remix: 0.4, mandarin-deadpan-minimal-trap: 0.4, pop-rap-edm-switch: 0.7}
+  claims: {tonal: minor, harm_rate: medium}
+  suno: {text: [in G minor, minor key], control: request, evidence: 社区无试听, midi: true}
+  midi_example: {bpm: 90, meter: 4/4, key: G, mode: minor, sections: [{name: demo, bars: 4, chords: [i, VI, VII, i], melody: 'Bb4:2 D5:2 Eb5:2 G4:2 F4:2 C5:2 G4:4'}]}
+  tension: 0
+  source: creative/theory-pocket.md §2、§5；theory/harmony-midi.md §3 Aeolian 行；scripts/midi_sketch.py L64–68（minor、aeolian）；style-vocab/electronic.md、mandopop-guofeng.md（minor key）；多个模板 harmony_hint（E 小调、F 小调、C 小调）
+  status: assumption
+- id: H.mode.dorian
+  name: 多利亚调式
+  what: 小调把第六级还原（升高半音），特征音落在 IV 大三和弦上（Am–D）；没有完全终止
+  sounds_like: 有希望的小调、爵士、凯尔特
+  seen_in: {modal-jazz: 0.7, celtic: 0.7, funk: 0.4}
+  claims: {tonal: 'modal:dorian', harm_rate: medium}
+  pairs_well: [H.cadence.flat-seven-to-one]
+  suno: {text: [in A dorian], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: dorian, sections: [{name: demo, bars: 4, chords: [i7, ii7, bIIImaj7, IV7], melody: 'E4:2 C5:2 D5:2 F#4:2 E4:2 G4:2 F#4:2 A4:2'}]}
+  tension: 1
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五、theory-pocket §2 的 D1）；用户要求时才写，原话抄进 user_requests；要做实走 MIDI
+  source: theory/harmony-midi.md §3 Dorian 行、§2 计划表；scripts/midi_sketch.py L64–68；templates/harmony-plan.yaml Bridge
+  status: assumption
+- id: H.mode.phrygian
+  name: 弗里几亚调式
+  what: 小调把第二级降低，特征音落在 ♭II 大三和弦上（Am–B♭）
+  sounds_like: 暗、异域、压迫
+  seen_in: {flamenco: 0.7, metal: 0.4}
+  claims: {tonal: 'modal:phrygian', harm_rate: medium}
+  suno: {text: [in E phrygian], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: E, mode: phrygian, sections: [{name: demo, bars: 4, chords: [i, bII, bIII, bII], melody: 'E4:2 G4:2 F4:2 A4:2 G4:2 B4:2 A4:2 F4:2'}]}
+  tension: 2
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五、D1）；用户要求时才写
+  source: theory/harmony-midi.md §3 Phrygian 行；scripts/midi_sketch.py L64–68
+  status: assumption
+- id: H.mode.lydian
+  name: 利底亚调式
+  what: 大调把第四级升高，特征音落在 II 大三和弦上（A–B）
+  sounds_like: 飘、梦、不着地
+  seen_in: {classical-film-score: 0.4, ambient-newage: 0.4}
+  claims: {tonal: 'modal:lydian', harm_rate: medium}
+  pairs_well: [H.color.maj7-sharp11]
+  suno: {text: [in F lydian], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: lydian, sections: [{name: demo, bars: 4, chords: [I, II, vii, I], melody: 'A4:2 C5:2 B4:2 A4:2 G4:2 B4:2 A4:4'}]}
+  tension: 2
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五、D1）；用户要求时才写
+  source: theory/harmony-midi.md §3 Lydian 行；scripts/midi_sketch.py L64–68
+  status: assumption
+- id: H.mode.mixolydian
+  name: 混合利底亚调式
+  what: 大调把第七级降低，特征音落在 ♭VII 大三和弦上（A–G）
+  sounds_like: 布鲁斯味的大调、摇滚
+  seen_in: {rock: 0.7, celtic: 0.4, blues: 0.4}
+  claims: {tonal: 'modal:mixolydian', harm_rate: medium}
+  pairs_well: [H.prog.mixo-plagal]
+  suno: {text: [in G mixolydian], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 104, meter: 4/4, key: G, mode: mixolydian, sections: [{name: demo, bars: 4, chords: [I, bVII, v, I], melody: 'B4:2 D5:2 F4:2 A4:2 F4:2 A4:2 G4:4'}]}
+  tension: 1
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五、D1）；用户要求时才写
+  source: theory/harmony-midi.md §3 Mixolydian 行；scripts/midi_sketch.py L64–68
+  status: assumption
+- id: H.mode.locrian
+  name: 洛克里亚调式
+  what: 主和弦是减三和弦（第五级降低），极不稳定，只作短暂色彩
+  sounds_like: 站不住、恐惧
+  seen_in: {metal: 0.1}
+  claims: {tonal: 'modal:locrian', harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: B, mode: locrian, sections: [{name: demo, bars: 4, chords: [i°, bII, bV, i°], melody: 'B4:2 D5:2 C5:2 E5:2 F4:2 A4:2 B4:4'}]}
+  tension: 3
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五、D1）
+  source: theory/harmony-midi.md §3 Locrian 行；scripts/midi_sketch.py L64–68
+  status: assumption
+- id: H.mode.harmonic-minor
+  name: 和声小调
+  what: 自然小调把第七级升高，属和弦变成大三或属七（E G♯ B D），有导音拉回主和弦
+  sounds_like: 古典、戏剧、带一点东方味
+  seen_in: {classical-film-score: 0.7, trap-classical-jersey-club-rap: 0.7, middle-eastern: 0.4}
+  claims: {tonal: 'modal:harmonic-minor', harm_rate: medium}
+  pairs_well: [H.prog.baroque-descent]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: A, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, VI, V7, i], melody: 'E4:2 A4:2 C5:2 F4:2 G#4:2 B4:2 A4:4'}]}
+  tension: 1
+  source: scripts/midi_sketch.py L64–68（harmonic_minor）；templates/harmony-plan.yaml Pre-Chorus（V7 在小调里就是和声小调的属七）
+  status: assumption
+- id: H.mode.melodic-minor
+  name: 旋律小调
+  what: 小调把第六、七级都升高，小调主和弦上带大调的上半截
+  sounds_like: 暗里透亮、爵士感的小调
+  seen_in: {jazz: 0.4}
+  claims: {tonal: 'modal:melodic-minor', harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: melodic_minor, sections: [{name: demo, bars: 4, chords: [i6, IV7, imaj7, V7], melody: 'Eb4:2 A4:2 A4:2 C5:2 B4:2 G4:2 D5:2 B4:2'}]}
+  tension: 2
+  source: scripts/midi_sketch.py L64–68（melodic_minor）
+  status: assumption
+- id: H.mode.char-cadence
+  name: 调式特征和弦终止
+  what: 用调式的特征和弦直接进主和弦来收句（多利亚 IV–i、弗里几亚 ♭II–i、利底亚 II–I、混合利底亚 ♭VII–I），代替 V–I；收住了，但收在调式的颜色上
+  sounds_like: 收得住，又不像大小调那样“回家”
+  seen_in: {modal-jazz: 0.7, celtic: 0.7, flamenco: 0.7, film-score: 0.7, rock: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.cadence.flat-seven-to-one, H.mode.avoid-tritone]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: D, mode: dorian, sections: [{name: dorian, bars: 2, chords: [IV, i]}, {name: phrygian, bars: 2, mode: phrygian, chords: [bII, i]}, {name: lydian, bars: 2, mode: lydian, chords: [II, I]}, {name: mixolydian, bars: 2, mode: mixolydian, chords: [bVII, I]}]}
+  tension: 1
+  source: 乐理：调式终止（特征音与特征和弦；调式和声通识）
+  status: assumption
+- id: H.mode.avoid-tritone
+  name: 避开含三全音的和弦守住调式中心
+  what: 每个调式的七个音里都藏着一个三全音（D 多利亚里的 F–B）；含它的和弦（B°、G7）一出现，耳朵就把它听成关系大调的 V7–I，中心被拉回 C 大调。vamp 和终止里避开它们，或只放在弱拍、不解决
+  sounds_like: 守住的调式稳稳地转，破了就滑回大调
+  seen_in: {modal-jazz: 0.7, funk: 0.7, celtic: 0.4, rock: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [H.static.dorian-vamp, H.mode.char-cadence]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: D, mode: dorian, sections: [{name: center-held, bars: 4, chords: [i7, IV, i7, ii7]}, {name: pulled-to-relative-major, bars: 4, chords: [IV7, bVII, IV7, bVII]}]}
+  tension: 0
+  source: 乐理：调式中心的建立（避用含三全音的和弦；调式和声通识）
+  status: assumption
+  notes: 例子后一段的 G7–C 就是被拉走的样子，用来对照
+- id: H.mode.phrygian-dominant
+  name: 弗里几亚属调式
+  what: 和声小调从第五级起的调式：主和弦是大三（E–G♯–B），上方半音是 ♭II（F），♭6、♭7 都在；大三主和弦配 ♭2 和增二度（F–G♯），是增二度色彩最集中的调式
+  sounds_like: 热、浓、带增二度的转折
+  seen_in: {flamenco: 0.9, middle-eastern: 0.9, klezmer: 0.9, rai: 0.7, shaabi: 0.7, balkan: 0.7, metal: 0.4}
+  claims: {tonal: 'modal:phrygian-dominant', harm_rate: medium}
+  pairs_well: [H.mode.harmonic-minor, H.static.phrygian-vamp]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [E, F, E, Dm E], melody: 'E4:1 F4:1 G#4:2 A4:2 F4:2 G#4:1 F4:1 E4:2 D4:2 E4:2'}]}
+  tension: 2
+  cultural_sensitivity: 这个音阶在西班牙、中东、犹太、巴尔干等传统里各有名字和用法；当色彩用时写清是哪一种传统的语境，不当成泛化的“异域”标签
+  source: 乐理：弗里几亚属调式（和声小调第五调式；调式和声通识）
+  status: assumption
+  notes: 解析器没有这个调式名，例子用 A 和声小调的调号、以 E 为中心
+- id: H.mode.pentatonic-harmony
+  name: 五声音阶里叠出的和弦
+  what: 和弦只用五声音阶的五个音来叠（C D E G A 里叠出 C6/9、Am7、Dsus4、Gsus2），没有半音和三全音，也就没有导音和属七；和声柔和、开阔、不急着解决
+  sounds_like: 山水般的开阔、柔和不紧
+  seen_in: {mandopop-guofeng: 0.9, guofeng: 0.9, chinese-traditional: 0.7, c-pop: 0.7, new-age: 0.7, japanese-traditional: 0.4, folk-acoustic: 0.4}
+  claims: {tonal: pentatonic, harm_rate: medium}
+  pairs_well: [H.mod.pentatonic-shift, H.color.six-nine]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C69, Am7, Dsus4, Gsus2], melody: 'E5:1 D5:1 C5:2 A4:2 G4:2 A4:1 C5:1 D5:2 G4:4'}]}
+  tension: 0
+  source: 乐理：五声音阶和声（以五声音叠置的挂留、四度与六九和弦；民族音乐学通识）
+  status: assumption
+- id: H.neg.mirror
+  name: 负和声镜像
+  what: 以主音和属音的中轴为镜，把和弦镜像过去，V 变 iv 一类的暗色替换
+  sounds_like: 同一句话的阴面
+  seen_in: {jazz: 0.4, classical-film-score: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: original, bars: 4, chords: [I, vi, IV, V]}, {name: mirrored, bars: 4, chords: [i, bIII, v, iv]}]}
+  tension: 2
+  source: 设计稿 3.4 H.neg.mirror
+  status: assumption
+- id: H.neg.v7-to-iv6
+  name: V7 换成 iv6（负和声替换）
+  what: 以主音和属音之间的中轴镜像，属七 G–B–D–F 映成 C–A♭–F–D，即 iv6（Fm6）；它不靠导音，而靠 ♭6→5、4→3 两个下行半音回到主和弦
+  sounds_like: 同一句话的阴面、从背后回家
+  seen_in: {jazz: 0.4, neo-soul: 0.4, film-score: 0.4, classical-film-score: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.neg.mirror, H.color.borrowed-iv]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: original, bars: 4, chords: [ii7, V7, Imaj7, Imaj7], melody: 'F4:4 F4:4 E4:8'}, {name: mirrored, bars: 4, chords: [ii7, iv6, Imaj7, Imaj7], melody: 'F4:4 Ab4:4 G4:8'}]}
+  tension: 2
+  source: 乐理：负和声（negative harmony，主属中轴镜像；乐理通识）
+  status: assumption
+- id: H.neg.ii-v-mirror
+  name: ii–V 整体镜像（v7–iv6–I）
+  what: 把 ii7–V7 一起镜像：Dm7 映成 Gm7（也可以看成 B♭6），G7 映成 Fm6；ii–V–I 变成 v7–iv6–I，回主和弦时像从降号那一侧的后门进来
+  sounds_like: 熟悉的回家路换成小巷
+  seen_in: {jazz: 0.4, neo-soul: 0.4, film-score: 0.4, jazz-fusion: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.neg.v7-to-iv6, H.prog.backdoor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, v7, iv6, Imaj7], melody: 'E4:4 F4:4 Ab4:4 G4:4'}]}
+  tension: 2
+  source: 乐理：负和声（negative harmony，ii–V 的镜像；乐理通识）
+  status: assumption
+- id: H.nonfunc.planing
+  name: 平行和弦平移
+  what: 同一种和弦形状整体上下平移，不按功能走
+  sounds_like: 一块色板在滑动、印象派的光
+  seen_in: {impressionist: 0.9, neo-soul: 0.7, house: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  suno: {text: [parallel stacked chord stabs], control: request, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C D, Eb F, Eb D, C]}]}
+  tension: 2
+  source: 设计稿 3.4 H.nonfunc.planing
+  status: assumption
+- id: H.nonfunc.atonal
+  name: 无调性写法
+  what: 不设调中心，十二个音平等使用
+  sounds_like: 失重、刺耳、没有落脚点
+  seen_in: {}
+  claims: {tonal: chromatic, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 社区有试听}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: major, sections: [{name: row, bars: 4, chords: [Bcl, Ebq4, Faug, Dbcl], melody: 'C4:1 B3:1 G3:2 Ab3:1 Eb4:1 D4:2 F#4:1 F4:1 A4:2 Bb4:1 E4:1 C#4:2'}]}
+  tension: 3
+  source: creative/theory-pocket.md §5（danlex v130 十二音写法四条 0:19–0:48，有音频证据）；exclude-catalog.md（不排 tonal、key）；乐理常识
+  status: assumption
+  notes: Suno 上用这种写法成品极短；所以 Exclude 不排 tonal、key
+- id: H.nonfunc.mediant-flat-three
+  name: I–♭III 半音三度
+  what: 主和弦直接换到小三度之上的大三和弦（C–E♭），两个和弦只共用一个音（G），另外两个声部半音、全音移动；不按功能走，靠共同音把两种明暗缝在一起
+  sounds_like: 镜头一转、光线拧了一下
+  seen_in: {film-score: 0.9, classical-film-score: 0.7, romantic: 0.7, game-music: 0.7, rock: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.prog.chrom-mediant, H.mod.common-tone]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, bIII, I, bIII], melody: 'G4:16'}]}
+  tension: 2
+  source: 乐理：半音三度关系（chromatic mediant；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+  notes: I–♭VI、I–III 两种见 H.prog.chrom-mediant；旋律轨保持的 G 就是共同音
+- id: H.nonfunc.mediant-six-major
+  name: I–VI 大三半音三度
+  what: 主和弦换到大六度之上的大三和弦（C–A），共用一个音（E），C→C♯ 半音上行；把调内的 vi 换成大三，不接 ii 时它不是副属，而是突然被照亮
+  sounds_like: 天一下子放晴、意外的温暖
+  seen_in: {film-score: 0.9, classical-film-score: 0.7, romantic: 0.7, game-music: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.prog.chrom-mediant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, VI, I, VI], melody: 'E4:16'}]}
+  tension: 2
+  source: 乐理：半音三度关系（chromatic mediant；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.nonfunc.double-chromatic-mediant
+  name: 双重半音三度（零共同音）
+  what: 主和弦换到小三度之上、性质相反的三和弦（C 大三–E♭ 小三），两个和弦没有共同音，三个声部都半音或全音移动；最远的一种三度关系
+  sounds_like: 一脚踩空、梦里换了场景
+  seen_in: {film-score: 0.7, classical-film-score: 0.7, romantic: 0.4, game-music: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.nonfunc.hexatonic-pole]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Ebm, C, Ebm], melody: 'G4:4 Gb4:4 G4:4 Gb4:4'}]}
+  tension: 3
+  source: 乐理：双重半音三度关系（doubly chromatic mediant；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.nonfunc.nr-parallel
+  name: P 变换（同根大小三和弦互换）
+  what: 根音和五音不动，只把三音移半音（C 大三 ↔ C 小三）；和弦到和弦的一步，色彩整个翻面。段落级的同主音换色见 H.mod.parallel-swap
+  sounds_like: 同一张脸忽明忽暗
+  seen_in: {film-score: 0.9, classical-film-score: 0.7, romantic: 0.7, game-music: 0.7, synthwave: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.nonfunc.hexatonic-cycle, H.nonfunc.octatonic-cycle]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, i, I, i], melody: 'E4:4 Eb4:4 E4:4 Eb4:4'}]}
+  tension: 1
+  source: 乐理：新黎曼变换 P（Parallel；新黎曼理论通识）
+  status: assumption
+- id: H.nonfunc.nr-leading-tone
+  name: L 变换（导音交换）
+  what: 大三和弦的根音下行半音，变成大三度之上的小三和弦（C–E–G → B–E–G = E 小三），保留两个共同音；反过来小三和弦的五音上行半音变回大三
+  sounds_like: 轻轻一偏、往暗处挪半步
+  seen_in: {film-score: 0.7, classical-film-score: 0.7, romantic: 0.4, synthwave: 0.4, game-music: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [H.nonfunc.hexatonic-cycle]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Em, C, Em], melody: 'C5:4 B4:4 C5:4 B4:4'}]}
+  tension: 0
+  source: 乐理：新黎曼变换 L（Leittonwechsel；新黎曼理论通识）
+  status: assumption
+- id: H.nonfunc.nr-relative
+  name: R 变换（关系大小三和弦互换）
+  what: 小三和弦的根音下行全音变成关系大三和弦（C–E♭–G → B♭–E♭–G = E♭ 大三），大三和弦的五音上行全音变成关系小三和弦；保留两个共同音，单用时就是 i–III 或 I–vi，和 P、L 连起来才走远
+  sounds_like: 同一组音换了重心
+  seen_in: {film-score: 0.7, classical: 0.7, pop: 0.4, romantic: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [H.nonfunc.octatonic-cycle, H.mod.relative-swap]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [Cm, Eb, Cm, Eb], melody: 'C5:4 Bb4:4 C5:4 Bb4:4'}]}
+  tension: 0
+  source: 乐理：新黎曼变换 R（Relative；新黎曼理论通识）
+  status: assumption
+- id: H.nonfunc.hexatonic-cycle
+  name: 六音循环（P、L 交替）
+  what: P、L 两个变换交替（C–Cm–A♭–A♭m–E–Em–C），六个三和弦的根音按大三度走一圈，每步只有一个声部移半音；用到的音只有六音音阶（C E♭ E G A♭ B）的六个音
+  sounds_like: 缓慢旋转的幻境、越转越陌生
+  seen_in: {film-score: 0.7, classical-film-score: 0.7, romantic: 0.7, game-music: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.nonfunc.nr-parallel, H.nonfunc.nr-leading-tone]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C Cm, Ab Abm, E Em, C]}]}
+  tension: 2
+  source: 乐理：六音循环（hexatonic cycle；新黎曼理论通识）
+  status: assumption
+- id: H.nonfunc.octatonic-cycle
+  name: 八音循环（P、R 交替）
+  what: P、R 两个变换交替（C–Cm–E♭–E♭m–G♭–G♭m–A–Am–C），八个三和弦的根音按小三度走一圈，所有音都来自八音音阶（半全音阶）
+  sounds_like: 阴影一层层压过来、悬疑升级
+  seen_in: {film-score: 0.7, classical-film-score: 0.7, romantic: 0.4, game-music: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.nonfunc.nr-parallel, H.nonfunc.nr-relative]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [C Cm, Eb Ebm, Gb Gbm, A Am, C]}]}
+  tension: 2
+  source: 乐理：八音循环（octatonic cycle；新黎曼理论通识）
+  status: assumption
+- id: H.nonfunc.hexatonic-pole
+  name: 六音两极（C 大三–A♭ 小三）
+  what: 大三和弦和大三度之下的小三和弦（C 大三–A♭ 小三，即连做 P、L、P），三个音全部移半音，没有共同音；在六音循环里相距最远
+  sounds_like: 阴森、超自然、不可名状
+  seen_in: {film-score: 0.9, classical-film-score: 0.7, romantic: 0.4, game-music: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.nonfunc.hexatonic-cycle]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 56, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, Abm, I, Abm], melody: 'E4:4 Eb4:4 E4:4 Eb4:4'}]}
+  tension: 3
+  source: 乐理：六音两极（hexatonic pole；新黎曼理论通识）
+  status: assumption
+- id: H.nonfunc.slide
+  name: S 变换（滑移）
+  what: 三音不动，根音和五音同时移半音（C 大三 → C♯ 小三：C–E–G → C♯–E–G♯），两个和弦只共用三音；像整块往上滑了半格
+  sounds_like: 地板悄悄滑动、轻微眩晕
+  seen_in: {film-score: 0.7, classical-film-score: 0.4, game-music: 0.4, romantic: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.nonfunc.nr-parallel]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, C#m, C, C#m], melody: 'E4:16'}]}
+  tension: 2
+  source: 乐理：新黎曼变换 S（Slide；新黎曼理论通识）
+  status: assumption
+  notes: 旋律轨保持的 E 是两个和弦唯一的共同音
+- id: H.nonfunc.planing-diatonic
+  name: 调内三和弦平移
+  what: 同一个三和弦形状沿调内音阶平行上下（C–Dm–Em–F），大小三和弦随音阶自动变化，每个声部和旋律完全平行
+  sounds_like: 一整排声音齐步走、古朴
+  seen_in: {impressionist: 0.9, folk-acoustic: 0.4, rock: 0.4, ambient: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.nonfunc.planing]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I ii, iii IV, iii ii, I], melody: 'G4:2 A4:2 B4:2 C5:2 B4:2 A4:2 G4:4'}]}
+  tension: 1
+  source: 乐理：调内平移（diatonic planing；Persichetti《Twentieth-Century Harmony》）
+  status: assumption
+  notes: 和 H.nonfunc.planing（和弦形状完全不变的半音平移）不同，这里形状跟着调内音阶变
+- id: H.nonfunc.planing-sevenths
+  name: 七和弦整体平移
+  what: 同一种七和弦或九和弦（常是小七、小九）保持形状整体半音或全音平移（Fm9–Gm9–A♭m9），每个和弦的性质都一样，不服从调内功能
+  sounds_like: 一块色板在滑、夜店里的和弦切片
+  seen_in: {house: 0.9, deep-house: 0.9, neo-soul: 0.7, jazz-fusion: 0.7, uk-garage: 0.7, impressionist: 0.7}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.color.min9-stack, H.nonfunc.planing]
+  suno: {text: [sliding parallel minor-seventh stabs], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 122, meter: 4/4, key: F, mode: minor, sections: [{name: demo, bars: 4, chords: [Fm9, Fm9 Gm9, Abm9 Gm9, Fm9]}]}
+  tension: 1
+  source: 乐理：真平移（real planing，固定和弦结构；Persichetti《Twentieth-Century Harmony》）
+  status: assumption
+- id: H.nonfunc.planing-quartal
+  name: 四度和弦平移
+  what: 四度叠置的和弦保持形状整体平移（D–G–C–F 移成 E–A–D–G），没有三度，平移时不暴露大小调；可以按调内音平移，也可以半音平移
+  sounds_like: 冷色块平行滑动、悬浮的现代感
+  seen_in: {modal-jazz: 0.9, jazz-fusion: 0.7, prog-rock: 0.4, neo-soul: 0.4, film-score: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.color.quartal, H.voicing.fourths-plus-third]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 112, meter: 4/4, key: D, mode: dorian, sections: [{name: demo, bars: 4, chords: [Dq4 Eq4, Fq4 Eq4, Dq4 Cq4, Dq4]}]}
+  tension: 2
+  source: 乐理：四度和弦的平移（quartal planing；Persichetti《Twentieth-Century Harmony》）
+  status: assumption
+- id: H.nonfunc.common-tone-drift
+  name: 共同音漂移
+  what: 上方保持一个共同音不动，下面的和弦根音自由移动，每个和弦只要含这个音就行（G 同时在 C、E♭maj7、Em、A♭maj7 里）；和弦关系不按功能走，靠那个不动的音缝在一起
+  sounds_like: 一盏灯不动、周围的景色在换
+  seen_in: {film-score: 0.7, ambient: 0.7, dream-pop: 0.7, post-rock: 0.4, neo-soul: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  pairs_well: [H.pedal.inverted]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 64, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Ebmaj7, Em, Abmaj7], melody: 'G4:16'}]}
+  tension: 2
+  source: 乐理：共同音连接（common-tone voice leading；乐理通识）
+  status: assumption
+- id: H.nonfunc.whole-tone
+  name: 全音和弦与增三和弦
+  what: 和弦只取自全音音阶（增三和弦、全音叠置 C–D–E–F♯），没有纯五度、没有半音，听不出主音；增三和弦按全音平移时整块漂浮；这条管和弦，旋律只用全音音阶见 M.scale.whole-tone
+  sounds_like: 梦境、失重、回忆的入口
+  seen_in: {impressionist: 0.9, film-score: 0.7, classical-film-score: 0.4, jazz: 0.4, game-music: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.color.augmented]
+  see_also: [M.scale.whole-tone]
+  suno: {text: [whole-tone harmony], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Caug, Daug, Cwt, Dwt], melody: 'E4:1 F#4:1 G#4:2 A#4:2 G#4:2 F#4:1 E4:1 D4:2 E4:4'}]}
+  tension: 2
+  source: 乐理：全音音阶和声（whole-tone harmony；Persichetti《Twentieth-Century Harmony》）
+  status: assumption
+- id: H.pedal.tonic
+  name: 主音持续低音
+  what: 低音钉在主音上不动，上方和弦照常换
+  sounds_like: 又紧又稳、地面不动天在转
+  seen_in: {dongbei-shaman-orchestral-trap: 0.9, classical-film-score: 0.7, ambient-newage: 0.7, rock: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [X.relation.drone-bed]
+  suno: {text: [over a pedal-tone bass, a pedal-tone bass under shifting chords, tonic pedal], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [I, C/D, G/D, A/D], bass: root}]}
+  tension: 1
+  legacy: pedal
+  source: creative/fusion-and-signature.md §5 pedal；creative/theory-pocket.md §3（tonic pedal）；creative/descriptors-extra.md §2 pedal tone；genre-templates/dongbei-shaman-orchestral-trap.yaml harmony_hint（低音 E 持续音承托呼麦）
+  status: assumption
+  notes: 占 C4 的那一种和声色彩名额；模板已写持续音、或乐器句里已有 tanpura、didgeridoo、drone 时不再选
+- id: H.pedal.dominant
+  name: 属持续音
+  what: 低音停在属音上，上方和弦照换，悬着等落到主和弦
+  sounds_like: 悬着要落、张力往上堆
+  seen_in: {classical: 0.7, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [a held bass note building tension], control: request, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: pre-chorus, bars: 4, chords: [F/G, C/G, Dm7/G, G7]}, {name: arrival, bars: 1, chords: [I]}]}
+  tension: 1
+  source: 设计稿 3.4 H.pedal.dominant
+  status: assumption
+  notes: 常放在预副歌；古典展开部的惯例
+- id: H.pedal.inverted
+  name: 上方持续音
+  what: 持续音放在最高声部（常保持主音或属音），下面的和弦照常换；持续音和下方和弦时而协和、时而成为九音、七音；这条管伴奏的最高声部（不一定是主旋律），主旋律自己停在一个音上见 M.harm.common-tone-pedal
+  sounds_like: 一根细线悬在头顶、钟声不散
+  seen_in: {classical: 0.7, film-score: 0.7, post-rock: 0.7, worship: 0.7, shoegaze: 0.4, gospel-worship: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.pedal.tonic]
+  see_also: [M.harm.common-tone-pedal]
+  suno: {text: [a high sustained note held over changing chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: E, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, vi, V], melody: 'B4:16'}]}
+  tension: 1
+  source: 乐理：倒置持续音（inverted pedal；和声通识）
+  status: assumption
+- id: H.pedal.double
+  name: 双持续音（主音加属音）
+  what: 低音同时持续主音和属音（空五度），上面的旋律和和声在这块地面上走；比单一主音持续更厚，像风笛或手摇琴的嗡鸣底
+  sounds_like: 风笛般的嗡鸣、土地感
+  seen_in: {celtic: 0.9, folk-acoustic: 0.7, nordic-folk: 0.7, drone: 0.7, balkan: 0.4, classical: 0.4}
+  claims: {tonal: any, harm_rate: static}
+  pairs_well: [H.pedal.tonic, H.voicing.open-fifths]
+  suno: {text: [a droning open-fifth bass under the melody], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 104, meter: 4/4, key: D, mode: mixolydian, sections: [{name: demo, bars: 4, chords: [D5, D5, D5, D5], melody: 'D4:1 E4:1 F#4:1 A4:1 B4:2 A4:2 C5:1 B4:1 A4:1 G4:1 E4:2 D4:2'}]}
+  tension: 0
+  source: 乐理：双持续音（double pedal，主属持续；和声通识）
+  status: assumption
+  notes: 例子里五度持续由钢琴的 D5 和贝斯担任，上方的和声变化由旋律暗示
+- id: H.prog.axis-loop
+  name: 四和弦轴心循环
+  what: I–V–vi–IV 及其轮换 vi–IV–I–V（小调写法 i–VI–III–VII 是同一组和弦），四小节一圈循环到底
+  sounds_like: 熟、顺、一听就是流行
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.9, mandopop-guofeng: 0.7, kpop-jpop: 0.7, pop-mandopop: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  conflicts: [H.static.one-chord]
+  gravity: 就是流行和声的中心，任何没写和声的歌都会滑到这里
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: I-V-vi-IV, bars: 4, chords: [I, V, vi, IV]}, {name: vi-IV-I-V, bars: 4, chords: [vi, IV, I, V]}]}
+  tension: 0
+  ai_default: H1
+  source: ai-defaults.md H1；theory/harmony-midi.md §2 套路警戒；templates/harmony-plan.yaml Verse 1（i–VI–III–VII）
+  status: assumption
+  notes: 计划表命中时在 brief 写一句为什么仍然选它，或保留进行改和声节奏（H.rhythm.chorus-doubles）
+- id: H.prog.doo-wop
+  name: I–vi–IV–V 循环
+  what: 主和弦落到关系小调，再经下属到属，四个和弦一圈，属和弦把每圈拉回主和弦
+  sounds_like: 老派、甜、带一点五六十年代的舞会感
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {pop: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 12/8, key: Bb, mode: major, sections: [{name: demo, bars: 4, chords: [I, vi, IV, V], bass: pulse}]}
+  tension: 0
+  ai_default: H1
+  source: ai-defaults.md H1（四种套路进行之一）
+  status: assumption
+- id: H.prog.royal-road
+  name: 王道进行
+  what: IV–V–iii–vi，从下属起，停在小调主和弦上，明亮里带失落
+  sounds_like: 明亮又发酸，像动画片尾
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {kpop-jpop: 0.9, j-pop: 0.9, anime: 0.9}
+  claims: {tonal: major, harm_rate: medium}
+  gravity: 日系流行中心
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj7, V7, iii7, vi]}]}
+  tension: 0
+  ai_default: H1
+  notes: 变体：iii7 换成 III7 是 H.prog.royal-road-dominant-three；IVmaj7 也可换 ii9（ja.wikipedia 王道進行）
+  source: 设计稿 3.4 H.prog.royal-road；ai-defaults.md H1
+  status: assumption
+- id: H.prog.andalusian
+  name: 安达卢西亚下行
+  what: i–♭VII–♭VI–V，低音四个音级进下行到属，V 带弗里几亚色彩
+  sounds_like: 宿命、热、往下坠
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {flamenco: 0.9, rock: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.bass.stepwise-bass-descent, H.mode.phrygian]
+  gravity: 容易被平均成普通小调循环 i–VI–III–VII
+  suno: {text: [a descending minor cadence], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, bVII, bVI, V], melody: 'A4:2 C5:2 B4:2 D5:2 A4:2 C5:2 G#4:2 B4:2'}]}
+  tension: 1
+  source: 设计稿 3.4 H.prog.andalusian
+  status: assumption
+- id: H.prog.mixo-plagal
+  name: 混合利底亚变格
+  what: I–♭VII–IV–I，全曲不用 V，没有导音，终止靠 IV–I
+  sounds_like: 开阔、粗粝、没有“回家”的拉力
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {rock: 0.7, celtic: 0.7, gospel-worship: 0.4}
+  claims: {tonal: 'modal:mixolydian', harm_rate: medium}
+  pairs_well: [H.color.flat-seven, H.mode.mixolydian]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 108, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [I, bVII, IV, I], bass: eighths}]}
+  tension: 1
+  notes: ♭VII–IV–I 也叫 double plagal（OMT 7.08）；往前再接 ♭VI–♭III 是 H.prog.plagal-cascade
+  source: 设计稿 3.4 H.prog.mixo-plagal；theory/harmony-midi.md §3 Mixolydian 行
+  status: assumption
+- id: H.prog.line-cliche
+  name: 半音内声部
+  what: i–i(maj7)–i7–i6，和弦根音不变，内声部从主音半音下行
+  sounds_like: 悬疑、谍战、慢慢收紧
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {jazz: 0.7, musical-theatre: 0.7, classical-film-score: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.color.minor-noir]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, imaj7, i7, i6], melody: 'A4:4 G#4:4 G4:4 F#4:4'}]}
+  tension: 1
+  source: 设计稿 3.4 H.prog.line-cliche；creative/fusion-and-signature.md §5“只能靠 MIDI”（内声部半音线）
+  status: assumption
+- id: H.prog.chrom-mediant
+  name: 半音三度关系
+  what: I–♭VI、I–III 都用大三和弦，两个和弦只有一个共同音，跳出调外却不突兀
+  sounds_like: 天色突变、镜头一转
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {classical-film-score: 0.7, synthwave: 0.7}
+  claims: {tonal: chromatic, harm_rate: slow}
+  suno: {text: [a sudden bright chord shift], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 70, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, bVI, I, III]}]}
+  tension: 2
+  source: 设计稿 3.4 H.prog.chrom-mediant
+  status: assumption
+- id: H.prog.backdoor
+  name: 后门终止
+  what: iv–♭VII–I，绕开属和弦回到主和弦
+  sounds_like: 温柔地回家，不用力
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {rnb-soul: 0.7, gospel-worship: 0.7, jazz: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.borrowed-iv]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, iv7, bVII7, Imaj7], melody: 'E4:4 Ab4:2 C5:2 D5:2 Ab4:2 G4:4'}]}
+  tension: 1
+  source: 设计稿 3.4 H.prog.backdoor
+  status: assumption
+- id: H.prog.baroque-descent
+  name: 巴洛克式小调下行
+  what: i–♭VI–♭III–V，小调里绕到关系大调再用和声小调的属和弦拉回
+  sounds_like: 庄重、古典、带戏剧性
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {trap-classical-jersey-club-rap: 0.9, classical-film-score: 0.4}
+  claims: {tonal: 'modal:harmonic-minor', harm_rate: medium}
+  pairs_well: [H.mode.harmonic-minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: A, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, VI, III, V]}]}
+  tension: 1
+  source: genre-templates/trap-classical-jersey-club-rap.yaml harmony_hint
+  status: assumption
+- id: H.prog.minor-extended-loop
+  name: 小调扩展和弦循环
+  what: i9–iv9–♭VImaj7–V7(♯9)，每个和弦都带九音或七音，属和弦带变化音收紧
+  sounds_like: 夜里、烟、带爵士味的伤感
+  seen_in: {jazz-rnb-memphis-melodic-rap: 0.9, rnb-soul: 0.4, jazz: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.color.min9-stack, H.color.altered-dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [i9, iv9, bVImaj7, G7#9]}]}
+  tension: 1
+  source: genre-templates/jazz-rnb-memphis-melodic-rap.yaml harmony_hint
+  status: assumption
+- id: H.prog.one-loop-throughout
+  name: 一个和声循环用到底
+  what: 全曲只有一条短进行反复，段落之间不换和声；长歌 60 秒后模型容易自己循环和弦
+  sounds_like: 稳、催眠，久了发平
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {dance-pop-house: 0.7, electronic: 0.7, lofi: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  gravity: 舞曲和低保真的默认；别的流派用它就显得像循环素材
+  suno: {text: [], control: none, evidence: 社区无试听, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: A, mode: minor, sections: [{name: verse, bars: 4, chords: [i, VI, III, VII]}, {name: chorus, bars: 4, chords: [i, VI, III, VII]}]}
+  tension: 0
+  ai_default: H5
+  source: ai-defaults.md H5；genre-templates/dance-pop-house.yaml harmony_hint（循环短进行）；creative/theory-pocket.md §5（60 秒后循环，mttkllr）
+  status: assumption
+  notes: 拉开手段是段落换和声节奏，长歌用 Extend 续写或拼接
+- id: H.prog.diatonic-sub
+  name: 代理和弦替换
+  what: 用功能相同的调内和弦替换原和弦，例如 iii 或 vi 代 I、ii 代 IV
+  sounds_like: 同一句话换了个更软的词
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.4, jazz: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: original, bars: 4, chords: [I, IV, V, I]}, {name: substituted, bars: 4, chords: [iii, ii, V, vi]}]}
+  tension: 0
+  source: theory/harmony-midi.md §5 九步重配和声第 2 步
+  status: assumption
+  notes: 重配和声的退回条件见 harmony-midi §5：说不出好在哪就退回
+- id: H.prog.secondary-dominant
+  name: 插副属
+  what: 在目标和弦前插一个它的属和弦（如 V/V、V/vi），短暂离调再落回
+  sounds_like: 往前推一步、更有方向
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {jazz: 0.7, pop: 0.4, gospel-worship: 0.4}
+  claims: {tonal: any, harm_rate: fast}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I V7/vi, vi V7/IV, IV V7/V, V]}]}
+  tension: 1
+  source: theory/harmony-midi.md §4 末条（离调不算转调）、§5 第 3 步；creative/fusion-and-signature.md §5“只能靠 MIDI”；scripts/midi_sketch.py（支持 V/V 写法）
+  status: assumption
+- id: H.prog.ii-v-expansion
+  name: 属和弦二五化
+  what: 把一个属和弦拆成 ii–V 两个和弦，各占一半时值
+  sounds_like: 爵士味的推进，和弦更密
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {jazz: 0.9, big-band: 0.7}
+  claims: {tonal: any, harm_rate: fast}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: C, mode: major, sections: [{name: plain, bars: 4, chords: [I, IV, V7, I]}, {name: expanded, bars: 4, chords: [I, IV, ii7 V7, I]}]}
+  tension: 1
+  notes: 福音钢琴教学里对 vi 做 ii–V 叫 7–3–6（社区说法）
+  source: theory/harmony-midi.md §5 第 4 步
+  status: assumption
+- id: H.prog.tritone-sub
+  name: 三全音代换
+  what: 属和弦换成相距三全音的另一个属七（G7 换 D♭7），低音半音下行进主和弦
+  sounds_like: 滑进去、带一点歪
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {jazz: 0.9, bossa-nova: 0.4}
+  claims: {tonal: chromatic, harm_rate: fast}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: ii-V-I, bars: 4, chords: [ii7, V7, Imaj7, Imaj7]}, {name: tritone-sub, bars: 4, chords: [ii7, bII7, Imaj7, Imaj7]}]}
+  tension: 2
+  source: theory/harmony-midi.md §5 第 5 步；creative/fusion-and-signature.md §5“只能靠 MIDI”
+  status: assumption
+- id: H.prog.v-of-ii
+  name: V7/ii（二级的副属）
+  what: 在 ii 前插它的属七（C 大调里 A7→Dm），带进一个调外的升 5 级音（C♯）当 ii 的临时导音，把 ii 临时当成主和弦
+  sounds_like: 往下属方向拐一下、带一点老派的俏皮
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {jazz: 0.7, musical-theatre: 0.7, ragtime: 0.7, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.secondary-dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I, V7/ii, ii7, V7, I], melody: 'E5:2 C5:2 C#5:2 E5:2 D5:2 F5:2 D5:2 B4:2 C5:4'}]}
+  tension: 1
+  source: 乐理：副属和弦 V7/ii（功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.prog.v-of-iii
+  name: V7/iii（三级的副属）
+  what: 在 iii 前插它的属七（C 大调里 B7→Em），带进升 2 级（D♯）和升 4 级（F♯）两个调外音；目标离主调最远，听感是“走远了一步”
+  sounds_like: 一下子走远、带一点异乡感
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {jazz: 0.4, pop: 0.4, classical: 0.4, bossa-nova: 0.4, j-pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.secondary-dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [Imaj7, V7/iii, iii7, vi7, ii7, V7, Imaj7, Imaj7], melody: 'E4:4 D#4:2 F#4:2 G4:2 B4:2 A4:2 C5:2 F4:2 A4:2 F4:2 B4:2 E4:4 r:4'}]}
+  tension: 1
+  source: 乐理：副属和弦 V7/iii（功能和声通识）
+  status: assumption
+- id: H.prog.v-of-iv
+  name: V7/IV（主和弦加小七）
+  what: 主和弦加小七度（C 大调里 C7），立刻变成 IV 的属和弦，把听感推向下属方向；三和弦本身不算离调，加上的 ♭7 级音（B♭）才让它成为副属
+  sounds_like: 往下沉一步、松下来
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {blues: 0.7, gospel: 0.7, gospel-worship: 0.7, rock: 0.4, pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.secondary-dominant, H.color.dominant-seventh]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, V7/IV, IV, I], melody: 'E4:2 G4:2 Bb4:2 G4:2 A4:2 F4:2 E4:4'}]}
+  tension: 0
+  source: 乐理：副属和弦 V7/IV（功能和声通识）
+  status: assumption
+- id: H.prog.v-of-v
+  name: V7/V（属的属）
+  what: 在属和弦前插它的属七（C 大调里 D7→G），带进升 4 级（F♯）作为属和弦的临时导音；最常见的副属，常放在半终止或终止四六之前
+  sounds_like: 一下子提亮、往上抬一步
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {classical: 0.9, pop: 0.7, country: 0.7, musical-theatre: 0.7, jazz: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.secondary-dominant, H.cadence.half]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I, IV, V7/V, V7, I], melody: 'G4:2 E4:2 A4:2 C5:2 F#4:2 A4:2 G4:2 B4:2 C5:4'}]}
+  tension: 0
+  source: 乐理：副属和弦 V7/V（功能和声通识；Piston《和声学》）
+  status: assumption
+- id: H.prog.v-of-vi
+  name: V7/vi（六级的副属）
+  what: 在 vi 前插它的属七（C 大调里 E7→Am），带进升 5 级（G♯）当 vi 的导音；关系小调被导音强化，听感一下子变认真、变酸
+  sounds_like: 鼻子一酸、情绪往里收
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.7, kpop-jpop: 0.7, j-pop: 0.7, mandopop-ballad: 0.7, classical: 0.7}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.secondary-dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, V7/vi, vi, IV], melody: 'E4:2 G4:2 G#4:2 B4:2 A4:2 C5:2 A4:4'}]}
+  tension: 1
+  source: 乐理：副属和弦 V7/vi（功能和声通识）
+  status: assumption
+- id: H.prog.viio7-of-v
+  name: vii°7/V（属的导七）
+  what: 在属和弦前插它的导七（C 大调里 F♯°7→G），减七和弦四个音都级进收到属和弦上；比 V7/V 更紧、更半音化，低音常走 4–♯4–5 上行
+  sounds_like: 半音一挤、往前顶
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {classical: 0.9, gospel: 0.7, gospel-worship: 0.7, musical-theatre: 0.7, jazz: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.v-of-v, H.color.diminished-passing]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I, IV, viio7/V, V7, I], melody: 'E4:2 G4:2 A4:2 F4:2 A4:2 C5:2 B4:2 D5:2 C5:4'}]}
+  tension: 1
+  source: 乐理：副导和弦 vii°7/V（功能和声通识；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.prog.secondary-relay
+  name: 副属接力
+  what: 每个副属先解决到自己的目标，目标再被下一个副属接走（I–V7/vi–vi–V7/ii–ii–V7–I）；调外音一个接一个出现，和声一路被推着走，但每一站都落了地
+  sounds_like: 一路小跑、步步有着落
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {jazz: 0.7, big-band: 0.7, musical-theatre: 0.7, classical: 0.4, pop: 0.4}
+  claims: {tonal: any, harm_rate: fast}
+  pairs_well: [H.prog.secondary-dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I V7/vi, vi V7/ii, ii V7, I], melody: 'E4:2 G#4:2 A4:2 C#5:2 D5:2 B4:2 C5:4'}]}
+  tension: 1
+  source: 乐理：连续副属和弦（tonicization 链；功能和声通识）
+  status: assumption
+- id: H.prog.extended-dominants
+  name: 延伸属和弦（不落地的属七链）
+  what: 一串属七和弦沿五度圈下行（A7–D7–G7–C7–F7…），每个都只走到下一个属七、不落到调内和弦；调中心一路漂移，直到链条被打断或拐进新的调
+  sounds_like: 停不下来的下坡、越走越远
+  seen_in: {jazz: 0.7, bebop: 0.7, ragtime: 0.4, gypsy-jazz: 0.4}
+  claims: {tonal: chromatic, harm_rate: fast}
+  pairs_well: [H.prog.ragtime-circle]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: chain, bars: 5, chords: [A7 D7, G7 C7, F7 Bb7, Eb7 Ab7, Dbmaj7]}]}
+  tension: 2
+  source: 乐理：延伸属和弦（extended dominants；Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.prog.ragtime-circle
+  name: III7–VI7–II7–V7–I 属七五度链
+  what: 从三级的属七开始，每个属七都下行五度进下一个属七（C 大调里 E7–A7–D7–G7–C），前三个是副属、第四个是正属，最后才落到主和弦；根音走完半个五度圈
+  sounds_like: 老式的轻快回旋、一路转回家
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {ragtime: 0.9, gypsy-jazz: 0.7, big-band: 0.7, jazz: 0.7, musical-theatre: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.extended-dominants]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 2/4, key: C, mode: major, sections: [{name: demo, bars: 12, chords: [I, I, III7, III7, VI7, VI7, II7, II7, V7, V7, I, I], bass: pulse}]}
+  tension: 1
+  source: 乐理：五度圈属七链（ragtime progression；乐理通识）
+  status: assumption
+- id: H.prog.chromatic-dominant-chain
+  name: 半音下行属七链
+  what: 把五度属七链里每隔一个和弦换成三全音代替，根音变成半音下行（E7–E♭7–D7–D♭7–C）；和弦性质全是属七，低音一路滑下来
+  sounds_like: 顺着扶手滑下楼梯
+  seen_in: {jazz: 0.7, bebop: 0.7, bossa-nova: 0.4, neo-soul: 0.4}
+  claims: {tonal: chromatic, harm_rate: fast}
+  pairs_well: [H.prog.tritone-sub]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [E7 Eb7, D7 Db7, Cmaj7, Cmaj7]}]}
+  tension: 2
+  source: 乐理：三全音代替连成的半音属七链（Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.prog.line-cliche-major-up
+  name: 大调半音上行内声部
+  what: 主和弦根音不动，五音一路半音上行（I–I+–I6–I7，C 大调里内声部 G–G♯–A–B♭），常引向 IV
+  sounds_like: 一步步往上爬、幕布拉开前的期待
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {musical-theatre: 0.9, jazz: 0.4, pop: 0.4, rock: 0.4, big-band: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.augmented, H.prog.v-of-iv]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I, I+, I6, I7, IV], melody: 'G4:4 G#4:4 A4:4 Bb4:4 A4:4'}]}
+  tension: 1
+  source: 乐理：半音线条套路（line cliché，大调上行形；乐理通识）
+  status: assumption
+- id: H.prog.line-cliche-fifth-climb
+  name: 小调五音半音爬升
+  what: 小调主和弦根音不动，五音半音上行再退回（i–i(♯5)–i6–i(♯5)，E 小调里内声部 B–C–C♯–C），反复时像在原地打转
+  sounds_like: 谍影、悬疑、绕圈
+  seen_in: {film-score: 0.7, surf-rock: 0.7, jazz: 0.4, classical-film-score: 0.4, trip-hop: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.prog.line-cliche, H.color.minor-noir]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: E, mode: minor, sections: [{name: demo, bars: 4, chords: [i, C/E, i6, C/E], melody: 'B4:4 C5:4 C#5:4 C5:4'}]}
+  tension: 1
+  source: 乐理：半音线条套路（line cliché，小调五音上行形；乐理通识）
+  status: assumption
+  notes: Em(♯5) 和 C/E 是同一组音，例子写成 C/E
+- id: H.prog.axis-from-v
+  name: V–vi–IV–I 轮换
+  what: 四和弦轴心循环从属和弦起（V–vi–IV–I），一开头就是悬着的属，每圈在主和弦上落一下又被拉起
+  sounds_like: 一开口就往前冲、落地即起跳
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.7, rock: 0.4, pop-punk: 0.4, kpop-jpop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.axis-loop]
+  gravity: 写多了会被平均成原形 I–V–vi–IV
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 104, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [V, vi, IV, I]}]}
+  tension: 0
+  source: 乐理：四和弦循环的轮换（I–V–vi–IV 的旋转；乐理通识）
+  status: assumption
+- id: H.prog.axis-from-iv
+  name: IV–I–V–vi 轮换
+  what: 从下属起（IV–I–V–vi），每圈停在小调的 vi 上，结尾总带一点悬而未决，再被 IV 接回去
+  sounds_like: 敞亮里带一点没说完
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.7, rock: 0.4, country: 0.4, emo-rap: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.axis-loop]
+  gravity: 写多了会被平均成原形 I–V–vi–IV
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [IV, I, V, vi]}]}
+  tension: 0
+  source: 乐理：四和弦循环的轮换（I–V–vi–IV 的旋转；乐理通识）
+  status: assumption
+- id: H.prog.canon-loop
+  name: I–V–vi–iii–IV–I–IV–V 下行低音循环
+  what: 八个和弦两两成对，根音下行四度再上行二度（I–V、vi–iii、IV–I、IV–V）；用转位时低音是一条级进下行线（1–7–6–5–4–3–4–5），能无限循环，也能在上方叠模进旋律
+  sounds_like: 庄重、温暖、一圈圈铺开
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {baroque: 0.9, pop: 0.7, classical: 0.7, kpop-jpop: 0.7, j-pop: 0.7, mandopop-ballad: 0.7}
+  claims: {tonal: major, harm_rate: fast}
+  pairs_well: [H.bass.stepwise-bass-descent]
+  gravity: 抒情流行的常用骨架，容易和四和弦轴心循环一起把整首拉成同一种顺
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [I V/C#, vi iii/A, IV I/F#, IV V]}]}
+  tension: 0
+  notes: 配级进低音 C–G/B–Am–Em/G–F–C/E–Dm–G 时，日文叫純情コード進行（ja.wikipedia）
+  source: 乐理：巴洛克固定低音进行（俗称卡农进行；乐理通识）
+  status: assumption
+- id: H.prog.two-five-one-major
+  name: 大调 ii–V–I
+  what: ii7–V7–Imaj7，根音连续下行五度，上方的三音、七音两两半音或共同音连接（导音线 C–B–B、F–F–E）；是二五化、副属链的基本单位
+  sounds_like: 顺滑地回家、一口气说完
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {jazz: 0.9, bebop: 0.9, bossa-nova: 0.9, big-band: 0.9, smooth-jazz: 0.7, city-pop: 0.7, neo-soul: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.ii-v-expansion, H.voicing.shell, H.voicing.rootless]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: Bb, mode: major, sections: [{name: demo, bars: 4, chords: [ii7, V7, Imaj7, Imaj7], melody: 'Bb4:4 A4:4 A4:8'}]}
+  tension: 0
+  source: 乐理：ii–V–I 进行与导音线（guide tones；Levine《The Jazz Theory Book》）
+  status: assumption
+  notes: 例子的旋律就是导音线：Cm7 的七音 B♭ → F7 的三音 A → B♭maj7 的七音 A
+- id: H.prog.two-five-one-minor
+  name: 小调 ii–V–i
+  what: iiø7–V7(♭9)–i：二级是半减七，属和弦带 ♭9（来自和声小调），主和弦常用 m6 或 m(maj7)；比大调二五一更暗、更紧
+  sounds_like: 夜色里的回家、带一点悲
+  seen_in: {jazz: 0.9, bossa-nova: 0.9, bebop: 0.9, gypsy-jazz: 0.9, tango: 0.7}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.color.half-diminished, H.color.altered-dominant, H.color.minor-noir]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 112, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [Dm7b5, G7b9, Cm6, Cm6], melody: 'C5:4 B4:4 C5:8'}]}
+  tension: 1
+  source: 乐理：小调 ii–V–i（Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.prog.blues-twelve-bar
+  name: 十二小节属七框架
+  what: 十二小节分三句：I7 四小节；IV7 两小节回 I7 两小节；V7–IV7–I7–V7（最后一小节是回转）。三个和弦都是属七，没有一个是稳定的大三和弦
+  sounds_like: 熟悉的问答、一句一句往前推
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {blues: 0.9, rockabilly: 0.9, rock: 0.7, jazz: 0.7, soul: 0.7, country: 0.4, funk: 0.4}
+  claims: {tonal: blues, harm_rate: slow}
+  pairs_well: [H.color.dominant-seventh]
+  suno: {text: [a twelve-bar progression, a shuffled twelve-bar blues], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 12/8, key: A, mode: major, sections: [{name: demo, bars: 12, chords: [I7, I7, I7, I7, IV7, IV7, I7, I7, V7, IV7, I7, V7], bass: pulse}]}
+  tension: 0
+  source: 乐理：十二小节布鲁斯和声框架（乐理通识）；AW jazz-blues.md（社区说法）
+  status: assumption
+- id: H.prog.blues-quick-four
+  name: 十二小节快四
+  what: 十二小节框架里第 2 小节先去 IV7 再回 I7（I7–IV7–I7–I7），第一句里就有和声运动，不等到第 5 小节
+  sounds_like: 一开口就晃起来
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {blues: 0.9, rockabilly: 0.7, jazz: 0.7, rock: 0.4}
+  claims: {tonal: blues, harm_rate: slow}
+  pairs_well: [H.color.dominant-seventh]
+  conflicts: [H.prog.blues-twelve-bar]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 12/8, key: E, mode: major, sections: [{name: demo, bars: 12, chords: [I7, IV7, I7, I7, IV7, IV7, I7, I7, V7, IV7, I7, V7], bass: pulse}]}
+  tension: 0
+  source: 乐理：十二小节布鲁斯的快四变体（quick change；乐理通识）
+  status: assumption
+- id: H.prog.blues-minor
+  name: 小调十二小节
+  what: 十二小节框架换成小调：i7 四小节、iv7 两小节、i7 两小节，接 ♭VI7–V7–i7–V7；属和弦是大三或属七（和声小调），其余是小七和弦
+  sounds_like: 沉、苦、慢慢磨
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {blues: 0.9, jazz: 0.7, soul: 0.4, rock: 0.4}
+  claims: {tonal: minor, harm_rate: slow}
+  pairs_well: [H.prog.blues-twelve-bar]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 108, meter: 12/8, key: C, mode: minor, sections: [{name: demo, bars: 12, chords: [i7, i7, i7, i7, iv7, iv7, i7, i7, bVI7, V7, i7, V7], bass: pulse}]}
+  tension: 1
+  source: 乐理：小调十二小节布鲁斯（乐理通识）
+  status: assumption
+- id: H.prog.blues-jazz
+  name: 重配和声的十二小节
+  what: 骨架还是 I–IV–V 的十二小节，中间塞进二五与副属：第 2 小节快四，第 4 小节 ii–V 到 IV，第 6 小节 ♯iv°7，第 8 小节 V7/ii，第 9–10 小节 ii7–V7，最后两小节 I–VI7–ii–V 回转；和声节奏密了一倍
+  sounds_like: 熟悉的框架里步步有新色彩
+  seen_in: {jazz: 0.9, bebop: 0.9, big-band: 0.7, blues: 0.4}
+  claims: {tonal: blues, harm_rate: medium}
+  pairs_well: [H.prog.blues-twelve-bar, H.prog.ii-v-expansion, H.prog.turnaround]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 132, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 12, chords: [F7, Bb7, F7, Cm7 F7, Bb7, Bdim7, F7, D7, Gm7, C7, F7 D7, Gm7 C7], bass: pulse}]}
+  tension: 1
+  source: 乐理：爵士化的十二小节布鲁斯（Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.prog.major-third-cycle
+  name: 大三度三分八度的属和弦循环
+  what: 主音按大三度把八度三等分（C–A♭–E），每个新主和弦前都插它的属七（Cmaj7–E♭7–A♭maj7–B7–Emaj7–G7–Cmaj7）；三个调轮流出现，和弦两拍一换
+  sounds_like: 旋转楼梯、晕眩的高速换景
+  seen_in: {bebop: 0.7, jazz: 0.7, jazz-fusion: 0.4}
+  claims: {tonal: chromatic, harm_rate: fast}
+  pairs_well: [H.mod.major-third]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 132, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cmaj7 Eb7, Abmaj7 B7, Emaj7 G7, Cmaj7]}]}
+  tension: 3
+  source: 乐理：大三度循环（三主音体系，major-third cycle；Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.prog.four-three-six-loop
+  name: IVmaj7–III7–vi7–v7–I7 循环
+  what: 从 IVmaj7 起，III7 是 vi 的副属，落到 vi7 后用 v7–I7（指向 IV 的二五）把听感拉回 IVmaj7；四小节一圈，低音 4–3 半音下行加副属的导音，循环又甜又酸
+  sounds_like: 都市夜色、甜里带酸
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {j-pop: 0.9, city-pop: 0.9, kpop-jpop: 0.7, anime: 0.7, neo-soul: 0.7, rnb-soul: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.v-of-vi, H.color.major-seventh]
+  gravity: 日系流行与城市流行的高频骨架
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj7, III7, vi7, v7 I7]}]}
+  tension: 1
+  source: 乐理：副属与下属方向的二五组成的四小节循环（功能和声通识）
+  status: assumption
+- id: H.prog.aeolian-shuttle
+  name: 小调 i–♭VII–♭VI–♭VII
+  what: 小调主和弦下行到 ♭VII、♭VI 再回到 ♭VII，低音 1–♭7–♭6–♭7 来回摆，不用属和弦；循环点落在 ♭VII 上，听感是摇晃而不是终止
+  sounds_like: 摇晃、宿命、不肯停
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {rock: 0.7, metal: 0.7, power-metal: 0.7, folk-rock: 0.4, film-score: 0.4, pop: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.mode.minor, H.cadence.aeolian-rise]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, VII, VI, VII], bass: eighths}]}
+  tension: 0
+  source: 乐理：自然小调的下行四音列循环（乐理通识）
+  status: assumption
+- id: H.prog.minor-natural-iv-v
+  name: 小调 i–iv–v（自然小调属和弦）
+  what: 自然小调的三个主要和弦全是小三和弦（Am–Dm–Em），属和弦没有导音，终止很弱；比和声小调的 i–iv–V 更古老、更平
+  sounds_like: 古旧、平静、像民谣的叙述
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {folk-acoustic: 0.7, celtic: 0.7, nordic-folk: 0.7, balkan: 0.4, rock: 0.4}
+  claims: {tonal: minor, harm_rate: medium}
+  pairs_well: [H.mode.minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, iv, v, i], melody: 'E4:2 A4:2 F4:2 A4:2 G4:2 E4:2 A4:4'}]}
+  tension: 0
+  source: 乐理：自然小调的属和弦（无导音的小 v；乐理通识）
+  status: assumption
+- id: H.prog.vi-iv-i-iii
+  name: vi–IV–I–III（把 V 换成 vi 的副属）
+  what: vi–IV–I–V 的变体，最后一个和弦用 III 大三（V/vi）代替 V，升 5 级（C 大调里的 G♯）当导音把每一圈都拉回 vi；小调重心更重
+  sounds_like: 一圈比一圈更揪心
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {kpop-jpop: 0.7, mandopop-ballad: 0.7, k-ballad: 0.7, j-pop: 0.7, pop: 0.4, rock: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.v-of-vi]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [vi, IV, I, III], melody: 'C5:2 A4:2 A4:2 F4:2 G4:2 E4:2 G#4:2 B4:2'}]}
+  tension: 1
+  source: 乐理：用副属 V/vi 代替属和弦的循环变体（功能和声通识）
+  status: assumption
+- id: H.prog.harmonic-minor-loop
+  name: 和声小调 i–iv–V7–i
+  what: 小调里属和弦用和声小调的大三或属七（A 小调里 E7 带 G♯），i–iv–V7–i 每圈都有导音的强终止；比自然小调的 i–iv–v 戏剧性和回家的拉力都更强
+  sounds_like: 戏剧、热烈、步步回到原点
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {tango: 0.9, klezmer: 0.7, balkan: 0.7, rebetiko: 0.7, k-trot: 0.7, enka: 0.7, classical: 0.7, flamenco: 0.4}
+  claims: {tonal: 'modal:harmonic-minor', harm_rate: medium}
+  pairs_well: [H.mode.harmonic-minor]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: A, mode: harmonic_minor, sections: [{name: demo, bars: 4, chords: [i, iv, V7, i]}]}
+  tension: 0
+  source: 乐理：和声小调的主、下属、属（乐理通识）
+  status: assumption
+- id: H.prog.diatonic-circle
+  name: 调内五度圈
+  what: 根音在调内一路下行五度（I–IV–vii°–iii–vi–ii–V–I），七个调内和弦全部走一遍；中间 IV–vii° 是减五度，保证不出调；配七和弦就是一串调内的二五
+  sounds_like: 有条不紊地绕一大圈回家
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {baroque: 0.9, jazz: 0.7, classical: 0.7, bossa-nova: 0.4, j-pop: 0.4, pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.two-five-one-major]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [Imaj7, IVmaj7, viiø7, iii7, vi7, ii7, V7, Imaj7]}]}
+  tension: 0
+  source: 乐理：调内五度循环（diatonic circle-of-fifths sequence；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+- id: H.prog.turnaround
+  name: I–vi–ii–V 回转
+  what: 句尾两小节用 I–vi–ii–V（各两拍）把和声带回句首，根音走 1–6–2–5 的五度链；换成 I–VI7–ii–V（vi 变副属）是同一个回转的加强版
+  sounds_like: 转个身再来一遍
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {jazz: 0.9, big-band: 0.7, musical-theatre: 0.7, rockabilly: 0.4, pop: 0.4}
+  claims: {tonal: major, harm_rate: fast}
+  pairs_well: [H.prog.two-five-one-major, H.prog.v-of-ii]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7 vi7, ii7 V7, Imaj7 VI7, ii7 V7]}]}
+  tension: 0
+  source: 乐理：回转进行（turnaround；Levine《The Jazz Theory Book》）
+  status: assumption
+- id: H.prog.three-chord
+  name: I–IV–V 三和弦骨架
+  what: 只用主、下属、属三个大三和弦（I–IV–V–IV 或 I–IV–I–V），三个和弦合起来覆盖了大调的全部七个音；功能最清楚、最容易跟唱
+  sounds_like: 直接、朴实、一听就会
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {rock: 0.9, punk: 0.9, country: 0.9, bluegrass: 0.9, folk-acoustic: 0.7, reggae: 0.7, garage-rock: 0.7, kids-jingle-ad: 0.7}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.plain-triads]
+  suno: {text: [simple three-chord changes], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 132, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, V, IV], bass: eighths}]}
+  tension: 0
+  source: 乐理：主、下属、属三和弦（功能和声通识）
+  status: assumption
+- id: H.prog.descending-thirds
+  name: 根音三度下行链
+  what: 根音一路下行三度（I–vi–IV–ii，C–Am–F–Dm），相邻和弦共用两个音、只有一个声部级进；和声缓缓沉下去，再用 V 收回
+  sounds_like: 一层层往下沉、平静地回落
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {classical: 0.7, baroque: 0.4, hymn: 0.4, pop: 0.4, k-ballad: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.prog.diatonic-sub]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I, vi, IV, ii V7, I]}]}
+  tension: 0
+  source: 乐理：三度下行的根音进行（Piston《和声学》根音进行部分）
+  status: assumption
+- id: H.prog.flat-side-fourths
+  name: 降号方向的四度链（I–IV–♭VII–♭III）
+  what: 根音连续上行四度，从调内一路走进借用和弦（C–F–B♭–E♭），每一步都往降号方向多走一格，再折回 IV–I
+  sounds_like: 越走越野、越走越暗的推进
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {rock: 0.7, garage-rock: 0.7, psych-rock: 0.7, punk: 0.4, pop: 0.4}
+  claims: {tonal: major, harm_rate: medium}
+  pairs_well: [H.color.flat-seven, H.color.flat-three-to-four]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 6, chords: [I, IV, bVII, bIII, IV, I], bass: eighths}]}
+  tension: 1
+  source: 乐理：四度根音进行与借用和弦（乐理通识）
+  status: assumption
+- id: H.rhythm.one-per-bar
+  name: 一小节一个和弦到底
+  what: 每段都是一小节换一个和弦，主歌副歌的换和弦频率一样
+  sounds_like: 匀、机械，段落之间分不开
+  seen_in: {pop: 0.9}
+  claims: {tonal: any, harm_rate: medium}
+  gravity: 生成模型默认；midi_sketch 每项一小节也是这个默认
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [I, V, vi, IV]}, {name: chorus, bars: 4, chords: [IV, I, V, vi]}]}
+  tension: 0
+  ai_default: H2
+  source: ai-defaults.md H2；scripts/midi_sketch.py L20（每项一小节）；审核笔记 MS-05
+  status: assumption
+- id: H.rhythm.chorus-doubles
+  name: 副歌和声节奏加倍
+  what: 主歌一小节（或两小节）一和弦，副歌两拍（或一小节）一和弦；和弦不变也行，只是换得更勤
+  sounds_like: 副歌更推，不用更响
+  seen_in: {pop-mandopop: 0.9, kr-rnb-trap-jersey-club: 0.9, kr-rap-jersey-club-dj-remix: 0.9, pop: 0.4}
+  claims: {tonal: any, harm_rate: fast}
+  pairs_well: [H.static.verse-holds]
+  conflicts: [H.rhythm.one-per-bar]
+  suno: {text: [with faster chord changes in the chorus, chords change every two bars in the verse and every bar in the chorus], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [I, I, IV, IV]}, {name: chorus, bars: 4, chords: [I V, vi IV, I V, IV V]}]}
+  tension: 0
+  legacy: harmonic-rhythm
+  source: creative/fusion-and-signature.md §5 harmonic-rhythm；creative/theory-pocket.md §3（chords double in the chorus；和声节奏是最省事的拉开手段）；theory/harmony-midi.md §2；genre-templates/pop-mandopop.yaml、kr-rnb-trap-jersey-club.yaml harmony_density
+  status: assumption
+  notes: 别用 twice 这个词，它和艺人黑名单里的名字同形；已经很满的副歌不用
+- id: H.rhythm.push
+  name: 和弦提前换
+  what: 换和弦提前一个八分音符，落在上一小节最后半拍
+  sounds_like: 往前冲、急
+  seen_in: {pop-punk: 0.7, funk: 0.7, kpop-jpop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  conflicts: [H.rhythm.land-on-one]
+  suno: {text: [chords pushing ahead of the beat], control: request, evidence: 未验证, midi: true}
+  midi_example: {bpm: 160, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [I I I I I I I V, V V V V V V V vi, vi vi vi vi vi vi vi IV, IV IV IV IV IV IV IV I], bass: root}]}
+  tension: 1
+  source: 设计稿 3.4 H.rhythm.push
+  status: assumption
+- id: H.rhythm.land-on-one
+  name: 和弦落在正拍一
+  what: 每次换和弦都正好落在小节第一拍，没有提前和延后
+  sounds_like: 稳、一板一眼、句子清楚
+  seen_in: {pop: 0.4, gospel-worship: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [chords land on the one], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, vi, ii, V], melody: 'r:1 E4:1 G4:1 C5:1 r:1 C5:1 A4:1 E4:1 r:1 F4:1 A4:1 D5:1 r:1 D5:1 B4:1 G4:1'}]}
+  tension: 0
+  source: creative/theory-pocket.md §3 五个和声动作之一
+  status: assumption
+- id: H.rhythm.glacial-changes
+  name: 极慢的长和弦
+  what: 一个和弦撑很多小节，慢慢换，代替鼓来推进时间
+  sounds_like: 冰川、呼吸、时间变长
+  seen_in: {ambient-newage: 0.9, drone: 0.7, classical-film-score: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  suno: {text: [slow long chord changes], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 8, chords: [Imaj7, Imaj7, Imaj7, Imaj7, IVmaj7, IVmaj7, IVmaj7, IVmaj7]}]}
+  tension: 0
+  source: style-vocab/ambient-newage.md STRUCTURE（Slow long chord changes instead of a beat）
+  status: assumption
+- id: H.rhythm.tresillo-changes
+  name: 和弦按 3+3+2 拍换
+  what: 一个八拍单位里和弦在第 1、4、7 拍换，和声节奏借用 3+3+2 的切分
+  sounds_like: 和声在跳舞，句子被推着走
+  seen_in: {}
+  claims: {tonal: any, harm_rate: fast}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I I I IV IV IV V V, I I I IV IV IV V V, vi vi vi IV IV IV V V, I I I IV IV IV V V]}]}
+  tension: 2
+  source: 设计稿 4.2 跨维转译算子的例子（tresillo 用到和声节奏）；乐理常识
+  status: assumption
+- id: H.rhythm.two-per-bar
+  name: 两拍一换
+  what: 4/4 里每两拍换一个和弦（一小节两个和弦），和声节奏比一小节一换快一倍，推进感强；适合短句和级进的低音线
+  sounds_like: 步子变碎、往前推
+  seen_in: {pop: 0.7, jazz: 0.7, classical: 0.7, musical-theatre: 0.7, j-pop: 0.7, gospel-worship: 0.4}
+  claims: {tonal: any, harm_rate: fast}
+  conflicts: [H.rhythm.one-per-bar]
+  suno: {text: [chords changing every two beats], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [I vi, IV V, I vi, ii V]}]}
+  tension: 0
+  source: 乐理：和声节奏（harmonic rhythm；Piston《和声学》）
+  status: assumption
+- id: H.rhythm.every-beat
+  name: 每拍一换
+  what: 每一拍换一个和弦，多是三和弦和转位，常配一条级进的低音；和声本身变成了一条有旋律感的线
+  sounds_like: 庄重、步步为营、合唱式
+  seen_in: {hymn: 0.9, baroque: 0.9, choral: 0.9, gospel: 0.7, gospel-worship: 0.7, classical: 0.7}
+  claims: {tonal: any, harm_rate: fast}
+  pairs_well: [H.bass.stepwise-ascent]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 76, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [I V/E vi I/C, IV I/A ii V, I V/E vi IV, I/C V7 I I]}]}
+  tension: 0
+  source: 乐理：和声节奏（四部和声的逐拍换和弦；Piston《和声学》）
+  status: assumption
+- id: H.rhythm.chorus-halves
+  name: 副歌和声节奏减半
+  what: 和常见做法反过来：主歌和弦换得勤（两拍一换），副歌突然放慢到两小节一换；副歌靠空间和长音打开，而不是靠更密
+  sounds_like: 一下子开阔、呼吸变长
+  seen_in: {post-rock: 0.7, rock: 0.4, pop: 0.4, shoegaze: 0.4, film-score: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  conflicts: [H.rhythm.chorus-doubles]
+  suno: {text: [slower chord changes in the chorus], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [vi IV, I V, vi IV, I V]}, {name: chorus, bars: 4, chords: [IV, IV, I, I]}]}
+  tension: 1
+  source: 乐理：段落间的和声节奏对比（乐理通识）
+  status: assumption
+- id: H.rhythm.accelerate-to-cadence
+  name: 向终止加速
+  what: 一句里和声节奏越来越快：前面一小节一个、接着两拍一个、终止前一拍一个，然后在主和弦上停住；加速本身就是“快到了”的信号
+  sounds_like: 越走越急、最后一步落定
+  seen_in: {classical: 0.9, hymn: 0.7, musical-theatre: 0.7, pop: 0.4, film-score: 0.4}
+  claims: {tonal: any, harm_rate: fast}
+  pairs_well: [H.cadence.cadential-six-four]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I, IV, vi ii, IV ii7 I/G V7, I]}]}
+  tension: 0
+  source: 乐理：终止前和声节奏加快（Piston《和声学》和声节奏部分）
+  status: assumption
+- id: H.rhythm.delayed-change
+  name: 和弦延后换
+  what: 换和弦不在小节第一拍，而是拖到第二拍（第一拍先保留上一个和弦），句子的重音和和声的重音错开；方向和提前换相反，听感是往后拖、犹豫
+  sounds_like: 往后坐、欲言又止
+  seen_in: {neo-soul: 0.7, jazz: 0.4, rnb-soul: 0.4, alt-rnb: 0.4, singer-songwriter: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  conflicts: [H.rhythm.push, H.rhythm.land-on-one]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, I IV IV IV, IV vi vi vi, vi V V V], melody: 'E4:4 C5:4 A4:4 B4:4'}]}
+  tension: 1
+  source: 乐理：和声节奏的延迟（和弦变换与小节重音错位；乐理通识）
+  status: assumption
+  notes: 例子里一小节分四格，第一格还是上一个和弦，所以钢琴每拍重复一次
+- id: H.static.one-chord
+  name: 一个和弦撑全段
+  what: 整段只有一个和弦（i 或 I7），全靠律动推进
+  sounds_like: 原地打转、越转越热
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {funk: 0.9, afrobeats: 0.7, krautrock: 0.7}
+  claims: {tonal: any, harm_rate: static}
+  pairs_well: [H.color.dominant-seventh]
+  suno: {text: [a one-chord vamp], control: request, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: E, mode: dorian, sections: [{name: demo, bars: 4, chords: [i7, i7, i7, i7], bass: eighths, melody: 'E4:0.5 G4:0.5 A4:1 B4:0.5 D5:0.5 B4:1 E4:0.5 G4:0.5 A4:1 B4:0.5 D5:0.5 B4:1 E4:0.5 G4:0.5 A4:1 B4:0.5 D5:0.5 B4:1 E4:0.5 G4:0.5 A4:1 C#5:1 B4:1'}]}
+  tension: 1
+  source: 设计稿 3.4 H.static.one-chord
+  status: assumption
+- id: H.static.verse-holds
+  name: 主歌一个和弦撑住
+  what: 主歌只有一个和弦或一个持续音撑很久，副歌才开始换和弦
+  sounds_like: 主歌像在讲话，副歌一下子动起来
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {pop-mandopop: 0.9, pop: 0.4}
+  claims: {tonal: any, harm_rate: static}
+  pairs_well: [H.rhythm.chorus-doubles]
+  suno: {text: [a single droning chord under the verses], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [I, I, I, I]}, {name: chorus, bars: 4, chords: [IV, V, vi, I]}]}
+  tension: 1
+  source: genre-templates/pop-mandopop.yaml harmony_hint（主歌一个和弦撑住、和声换得慢，副歌换得更密）；creative/form-catalog.md 段落对比六要素（和声节奏行）
+  status: assumption
+  notes: 写成持续音时算 C4 的那一种和声色彩
+- id: H.static.implied-by-root
+  name: 只有根音暗示和声
+  what: 不放和弦层，只有低音根音加一条单线动机，和声靠这两条线暗示；到副歌才加铺底
+  sounds_like: 空、冷、留出大片位置给人声
+  seen_in: {mandarin-deadpan-minimal-trap: 0.9, trap: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [X.density.two-layer]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 140, meter: 4/4, key: C, mode: minor, sections: [{name: verse, bars: 4, chords: [C5, C5, Ab5, G5], melody: 'Eb5:0.5 r:0.5 G4:0.5 Bb4:0.5 C5:1 r:1 Eb5:0.5 r:0.5 G4:0.5 Bb4:0.5 C5:1 r:1 Eb5:0.5 r:0.5 G4:0.5 Bb4:0.5 C5:1 r:1 D5:0.5 r:0.5 G4:0.5 Bb4:0.5 D5:1 r:1'}, {name: chorus, bars: 4, chords: [Cm9, Abmaj7, Ebmaj7, Bb]}]}
+  tension: 1
+  source: genre-templates/mandarin-deadpan-minimal-trap.yaml harmony_hint（主歌只有 808 根音和一条拨弦铃声动机，副歌加暖 pad）
+  status: assumption
+- id: H.static.dorian-vamp
+  name: 多利亚 i–IV 摆动
+  what: 小调主和弦和大三和弦 IV 来回摆（Am–D），IV 带进还原 6 级（F♯）；两个和弦之间没有属和弦，调式中心靠反复确立
+  sounds_like: 原地律动、有希望的小调
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {funk: 0.9, soul: 0.7, jazz-fusion: 0.7, psych-rock: 0.7, celtic: 0.4, latin-afrobeats: 0.4}
+  claims: {tonal: 'modal:dorian', harm_rate: slow}
+  pairs_well: [H.mode.dorian, H.color.dorian-four]
+  suno: {text: [a dorian two-chord vamp], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 104, meter: 4/4, key: A, mode: dorian, sections: [{name: demo, bars: 4, chords: [i7, IV9, i7, IV9], bass: eighths, melody: 'E4:1 G4:1 A4:2 F#4:1 A4:1 C5:2 E4:1 G4:1 A4:2 F#4:2 E4:2'}]}
+  tension: 0
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五）；用户要求时才写，要做实走 MIDI
+  source: 乐理：调式 vamp（多利亚 i–IV；乐理通识）
+  status: assumption
+- id: H.static.mixo-vamp
+  name: 混合利底亚 I–♭VII 摆动
+  what: 大三主和弦和降七级大三和弦来回摆（E–D），♭7 级音代替导音，始终不出现属和弦；中心稳，没有回家的拉力
+  sounds_like: 粗粝、开阔、一直在路上
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {rock: 0.9, garage-rock: 0.7, psych-rock: 0.7, celtic: 0.7, afrobeats: 0.4}
+  claims: {tonal: 'modal:mixolydian', harm_rate: slow}
+  pairs_well: [H.mode.mixolydian, H.prog.mixo-plagal]
+  suno: {text: [a two-chord mixolydian vamp], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 116, meter: 4/4, key: E, mode: mixolydian, sections: [{name: demo, bars: 4, chords: [I, bVII, I, bVII], bass: eighths}]}
+  tension: 0
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五）；用户要求时才写，要做实走 MIDI
+  source: 乐理：调式 vamp（混合利底亚 I–♭VII；乐理通识）
+  status: assumption
+- id: H.static.phrygian-vamp
+  name: 弗里几亚 i–♭II 摆动
+  what: 小调主和弦和上方半音的大三和弦来回摆（Em–F），♭2 级音紧贴主音，半音的压迫感就是全部的和声动力
+  sounds_like: 压迫、阴沉、步步紧逼
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {flamenco: 0.9, metal: 0.9, death-metal: 0.7, middle-eastern: 0.4, film-score: 0.4}
+  claims: {tonal: 'modal:phrygian', harm_rate: slow}
+  pairs_well: [H.mode.phrygian]
+  suno: {text: [a phrygian two-chord vamp], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 100, meter: 4/4, key: E, mode: phrygian, sections: [{name: demo, bars: 4, chords: [i, bII, i, bII], bass: eighths, melody: 'E4:1 F4:1 E4:2 F4:1 A4:1 G4:2 E4:1 F4:1 G4:1 B4:1 A4:2 F4:2'}]}
+  tension: 1
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五）；用户要求时才写，要做实走 MIDI
+  source: 乐理：调式 vamp（弗里几亚 i–♭II；乐理通识）
+  status: assumption
+- id: H.static.lydian-vamp
+  name: 利底亚 I–II 摆动
+  what: 大三主和弦和上方全音的大三和弦来回摆（F–G），II 带进升 4 级（B）；没有下属和弦把它拉回大调，漂浮、不着地
+  sounds_like: 悬浮、惊奇、失重
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {film-score: 0.7, prog-rock: 0.7, game-music: 0.7, dream-pop: 0.4, classical-film-score: 0.4}
+  claims: {tonal: 'modal:lydian', harm_rate: slow}
+  pairs_well: [H.mode.lydian, H.color.maj7-sharp11, H.color.lydian-two]
+  suno: {text: [a lydian two-chord vamp], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: lydian, sections: [{name: demo, bars: 4, chords: [Imaj7, II, Imaj7, II], melody: 'A4:2 C5:2 B4:2 D5:2 E5:2 C5:2 B4:4'}]}
+  tension: 1
+  default_off: Style 默认不写教会调式（PROMPT-SOP 铁律五）；用户要求时才写，要做实走 MIDI
+  source: 乐理：调式 vamp（利底亚 I–II；乐理通识）
+  status: assumption
+- id: H.static.aeolian-vamp
+  name: 小调 i–♭VI 摆动
+  what: 小调主和弦和 ♭VI 大三和弦来回摆（Am–F），两个和弦共用两个音（A、C），只有一个声部半音上下（E–F）；暗、沉、往里收
+  sounds_like: 阴沉、循环、往下陷
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {trap: 0.7, drill: 0.7, electronic: 0.7, film-score: 0.7, pop: 0.7, dark-edm-cover-remix: 0.7}
+  claims: {tonal: minor, harm_rate: slow}
+  pairs_well: [H.mode.minor]
+  suno: {text: [a dark two-chord minor vamp], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 140, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, VI, i, VI], melody: 'E5:2 C5:2 F5:2 C5:2 E5:2 A4:2 F5:2 C5:2'}]}
+  tension: 0
+  source: 乐理：两和弦摆动（小调 i–♭VI，共同音连接；乐理通识）
+  status: assumption
+- id: H.static.maj7-sway
+  name: Imaj7–IVmaj7 两和弦摇摆
+  what: 主和弦大七和下属大七来回摆（Fmaj7–B♭maj7），两个和弦共用两个音（F、A），上方的大七音和三音轮流闪现；没有属和弦，时间像停住
+  sounds_like: 摇晃、朦胧、午后的光
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {dream-pop: 0.9, city-pop: 0.7, lofi: 0.7, neo-soul: 0.7, shoegaze: 0.4, indie-folk: 0.4}
+  claims: {tonal: major, harm_rate: slow}
+  pairs_well: [H.color.major-seventh]
+  suno: {text: [two swaying major-seventh chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, IVmaj7, Imaj7, IVmaj7], melody: 'E5:4 D5:4 C5:4 A4:4'}]}
+  tension: 0
+  notes: 不带七音的 I–IV 来回叫 plagal vamp（OMT 7.08）
+  source: 乐理：两和弦摆动（大七和弦的共同音连接；乐理通识）
+  status: assumption
+- id: H.voicing.root-block
+  name: 原位块和弦
+  what: 和弦全用原位、几个音同时按下并占满整格时值，低音就是根音
+  sounds_like: 方、实、像和弦示范
+  seen_in: {pop: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 90, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, V, I]}]}
+  tension: 0
+  source: scripts/midi_sketch.py L59、L173–176、L272（预听渲染默认：钢琴原位块和弦、整格长音）；审核笔记 MS-04
+  status: assumption
+  notes: 走 MIDI 起歌或 Cover 时，预听 WAV 默认就是这种织体
+- id: H.voicing.open-fifths
+  name: 空五度
+  what: 只放根音和五度（可叠八度），不放三度，长音铺开
+  sounds_like: 空旷、古老、不偏明暗
+  seen_in: {ambient-newage: 0.7, classical-film-score: 0.4, celtic: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [H.pedal.tonic]
+  suno: {text: [open fifths], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: D, mode: minor, sections: [{name: demo, bars: 4, chords: [D5, F5, C5, D5]}]}
+  tension: 1
+  source: style-vocab/ambient-newage.md STRUCTURE（open non-resolving keys, open fifths）；设计稿 3.4 T.inst.sheng-cluster（open-fifth chords）
+  status: assumption
+- id: H.voicing.fourths-plus-third
+  name: 三个四度叠一个大三度
+  what: 从下往上三个纯四度再加一个大三度（E–A–D–G–B），五个音只有最上面一个三度；放在调式主音（D）的低音上听起来是带九、十一的小和弦，整块平移时保持形状
+  sounds_like: 冷静、开阔、一块空气
+  seen_in: {modal-jazz: 0.9, cool-jazz: 0.7, jazz: 0.7, neo-soul: 0.4, lofi: 0.4}
+  claims: {tonal: 'modal:dorian', harm_rate: slow}
+  pairs_well: [H.color.quartal, H.mode.dorian, H.nonfunc.planing-quartal]
+  suno: {text: [quartal piano voicings, open quartal chord voicings], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 120, meter: 4/4, key: D, mode: dorian, sections: [{name: demo, bars: 4, chords: [Eq4/D, Dq4/D, Eq4/D, Dq4/D], melody: 'B4:4 A4:4 B4:4 A4:4'}]}
+  tension: 1
+  source: 乐理：四度叠置加大三度的配置（Levine《The Jazz Theory Book》）
+  status: assumption
+  notes: 例子里钢琴奏四个四度叠置的音，顶上的大三度由旋律轨奏出（解析器的 q4 只有纯四度）
+- id: H.voicing.stacked-fifths
+  name: 五度叠置
+  what: 和弦用纯五度一层层往上叠（C–G–D–A），跨度宽、没有三度，音与音之间很开；比四度叠置更亮、更稳
+  sounds_like: 开阔的地平线、钟声般的共鸣
+  seen_in: {film-score: 0.7, ambient: 0.7, new-age: 0.7, post-rock: 0.4, minimalism: 0.4}
+  claims: {tonal: any, harm_rate: slow}
+  pairs_well: [H.voicing.open-fifths]
+  suno: {text: [open stacked-fifth chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [Dq5, Gq5, Aq5, Dq5]}]}
+  tension: 1
+  source: 乐理：五度叠置和弦（Persichetti《Twentieth-Century Harmony》）
+  status: assumption
+- id: H.voicing.cluster
+  name: 音簇
+  what: 相邻的半音或全音挤在一起同时按下（C–C♯–D，或 C–D–E♭–F），没有三度结构，靠密度和摩擦出效果；放在高音区发亮，低音区发浑
+  sounds_like: 嗡鸣、紧绷、冷光
+  seen_in: {film-score: 0.7, classical: 0.4, ambient: 0.4, minimalism: 0.4, noise: 0.4}
+  claims: {tonal: chromatic, harm_rate: slow}
+  suno: {text: [dense tone-cluster chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Ccl3, Ccl3, Dbcl, Ccl3]}]}
+  tension: 2
+  source: 乐理：音簇（tone cluster；Persichetti《Twentieth-Century Harmony》）
+  status: assumption
+- id: H.voicing.upper-structure
+  name: 上方结构三和弦
+  what: 属七的根音、三音、七音放在下面（C–E–B♭），上方叠一个和根音不同的大三和弦（D 大三：D–F♯–A），合起来是 C13(♯11)；选哪个上方三和弦就决定张力的颜色（II 大三得到 9、♯11、13）
+  sounds_like: 明亮的紧张、高处闪光
+  seen_in: {jazz: 0.7, jazz-fusion: 0.7, neo-soul: 0.7, gospel-worship: 0.4, smooth-jazz: 0.4}
+  claims: {tonal: chromatic, harm_rate: medium}
+  pairs_well: [H.color.altered-dominant]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [Gm9, C9#11, Fmaj9, Fmaj9], melody: 'Bb4:4 A4:4 A4:4 r:4'}]}
+  tension: 2
+  source: 乐理：上方结构三和弦（upper structure triads；Levine《The Jazz Theory Book》）
+  status: assumption
+  notes: 解析器没有 13♯11 后缀，例子用 C9♯11（钢琴里有 D、F♯）加旋律轨的 A，拼出完整的 D 大三
+- id: H.voicing.open-spread
+  name: 开放排列
+  what: 和弦音铺开超过一个八度、常铺到两三个八度，相邻声部隔开四度以上（C–G–E 而不是 C–E–G），三音放到上方，低音区只留根音和五度，越往上音越近（像泛音列那样下宽上窄）；和密集排列相比更透、更宽，低音区不浑；密集排列那一端见 X.register.close-spacing
+  sounds_like: 透气、宽、弦乐式的铺开
+  seen_in: {classical: 0.7, film-score: 0.9, choral: 0.7, folk-acoustic: 0.4, hymn: 0.4, classical-film-score: 0.9, post-rock: 0.4, ambient: 0.4}
+  claims: {tonal: any, harm_rate: medium, register: wide}
+  pairs_well: [H.voicing.open-fifths]
+  conflicts: [H.voicing.root-block]
+  see_also: [X.register.close-spacing]
+  suno: {text: [wide open-voiced chords, wide open-voiced string chords spread over three octaves, spacious open-voiced piano chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: major, sections: [{name: close, bars: 4, chords: [I, IV, V, I]}, {name: open, bars: 4, chords: [C5, F5, G5, C5], melody: 'E4:4 A4:4 B4:4 E4:4'}]}
+  tension: 0
+  source: 乐理：密集排列与开放排列（四部和声通识；Piston《和声学》）；配器通识（开放排列与泛音列式的音区分配）
+  status: assumption
+  notes: 前一段是解析器默认的密集排列；后一段钢琴只放根音和五度，三音由旋律轨放在上方第十度。P2 合并了 X.register.open-spacing（织体维那条，同一个决定）；密集排列那一端是 X.register.close-spacing
+- id: H.voicing.shell
+  name: 骨架配置（根音加三音、七音）
+  what: 七和弦只留根音、三音、七音，去掉五音（Dm7 弹成 D–F–C）；三音和七音决定和弦性质，配置稀，给旋律和其他乐器留位置
+  sounds_like: 干净、利落、留白
+  seen_in: {jazz: 0.9, bebop: 0.9, big-band: 0.7, bossa-nova: 0.7, lofi: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.two-five-one-major]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [A5/F, G5/E, F5/D, E5/C]}]}
+  tension: 0
+  source: 乐理：骨架配置（shell voicings，3、7 导音；Levine《The Jazz Theory Book》）
+  status: assumption
+  notes: 例子是 Fmaj7–Em7–Dm7–Cmaj7 的骨架，钢琴只奏 3、7 两个音、根音在贝斯；属七的骨架是三全音（如 B–F），解析器没有这种两音后缀，所以例子没放属七
+- id: H.voicing.rootless
+  name: 无根音配置
+  what: 钢琴不弹根音，根音交给贝斯，左手放 3、5、7、9 四个音（Dm9 弹成 F–A–C–E，G9 弹成 B–D–F–A，Cmaj9 弹成 E–G–B–D）；和弦更紧凑、颜色更浓，二五一里上方声部几乎只做级进
+  sounds_like: 紧凑、圆润、浓
+  seen_in: {jazz: 0.9, bossa-nova: 0.7, neo-soul: 0.7, smooth-jazz: 0.7, lofi: 0.4}
+  claims: {tonal: any, harm_rate: medium}
+  pairs_well: [H.prog.two-five-one-major]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Fmaj7/D, Bm7b5/G, Em7/C, Em7/C]}]}
+  tension: 0
+  source: 乐理：无根音配置（rootless voicings；Levine《The Jazz Theory Book》）
+  status: assumption
+  notes: 例子用“上方和弦名/贝斯根音”写法，钢琴轨正好没有根音
+
+# upgrade begin 2026-12-22 r16（乐理补充；全部没有在 Suno 上试听过，证据一律未验证）
+- id: H.prog.four-five-three-six-two-five-one
+  name: 4536251（IV–V–iii–vi–ii–V–I）
+  what: 王道进行 IV–V–iii–vi 后面接 ii–V–I，把停在 vi 的失落收回主和弦；七个和弦走完一句，华语抒情副歌最常见的骨架
+  sounds_like: 先发酸再回家，像 KTV 里一开口就认得的副歌
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {mandopop-ballad: 0.9, c-pop: 0.8, pop-mandopop: 0.8, j-pop: 0.6, k-ballad: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [IVmaj7, V7, iii7, vi7, ii7, V7, Imaj7, Imaj7], melody: 'A5:2 C6:2 B5:2 G5:2 G5:2 E5:2 E5:1 D5:1 C5:2 F5:2 D5:2 F5:1 E5:1 D5:2 E5:4 r:4'}]}
+  tension: 0
+  notes: 前四个和弦就是 H.prog.royal-road（已有），这条是它接 ii–V–I 的整句；“4536251”是华语圈的数字叫法，本次没读到成文出处；属于默认引力很强的写法，建议入库时带 gravity
+  source: 乐理：乐理通识（本次没有逐条对原文）；ja.wikipedia 王道進行（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.royal-road-dominant-three
+  name: 王道进行的 III7 变体（IV–V–III7–vi）
+  what: 王道进行里的 iii7 换成属七 III7（C 大调里 Em7 换 E7），多出的 ♯5 级音半音顶向 vi，比原型更戏剧、更“昭和”
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {j-pop: 0.8, anime: 0.8, city-pop: 0.6, kpop-jpop: 0.7, mandopop-ballad: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj7, V7, III7, vi7]}]}
+  tension: 1
+  notes: ja.wikipedia 同一条还列了 IV△7 换成 ii9 的变体；III7→vi 的副属已有 H.prog.v-of-vi，这条是它放进王道进行的固定位置
+  source: 乐理：ja.wikipedia 王道進行（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.royal-road-passing-dim
+  name: 王道进行加 ♯V 减七经过（IV–V–♯v°7–vi）
+  what: V 和 vi 之间插一个 ♯v°7（C 大调里 G–G♯°7–Am），低音半音上行 5–♯5–6，减七等于 vi 的导七和弦
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {j-pop: 0.7, anime: 0.7, mandopop-ballad: 0.5, musical-theatre: 0.5, gospel: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj7, V7, '#v°7', vi7]}]}
+  tension: 1
+  notes: 已有 H.color.diminished-passing 管 ♯i°、♯ii° 的上行经过，这条是 5→6 之间的那一个
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.subdominant-minor-descent
+  name: 下属小调滑落（IVmaj7–iv7–iii7–VI7–ii7–V7–I）
+  what: IVmaj7 变 iv7（可接 ♭VII7），再落 iii7–VI7–ii7–V7–I；先借小调暗一下，再用一串二五滑回主和弦
+  sounds_like: 夕阳、都市、甜里带涩
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {city-pop: 0.8, j-pop: 0.8, kpop-jpop: 0.7, mandopop-ballad: 0.5, neo-soul: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [IVmaj7, iv7 bVII7, iii7, VI7, ii7, V7, Imaj7, Imaj7]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.hopscotch
+  name: IV–V–vi–I（hopscotch，跳房子）
+  what: 从下属起，V 不回 I 而上到 vi，最后才落 I；小调读法是 ♭VI–♭VII–i–♭III。和王道进行只差第三个和弦，方向一路向上
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.7, k-pop: 0.6, j-pop: 0.6, electronic: 0.5, hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IV, V, vi, I]}]}
+  tension: 1
+  notes: OMT 给的替换型是 VI–V–i–III；日语圈把前三个叫 456 进行（社区说法，未核实出处）
+  source: 乐理：Open Music Theory 2e 7.09 Four-Chord Schemas（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.one-three-four-minor-four
+  name: I–III–IV–iv（大三级接变格叹息）
+  what: I 后面直接上大三和弦 III（不解决到 vi），再到 IV，IV 变 iv 后回 I；III 的 ♯5 级和 iv 的 ♭6 级是同一个音高的两种身份
+  sounds_like: 自嘲、失重、亮一下又瘪下去
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {alt-rock: 0.7, rock: 0.5, grunge: 0.5, pop: 0.4, singer-songwriter: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [I, III, IV, iv]}]}
+  tension: 1
+  notes: OMT 7.11 把 I–iii–IV 叫 puff 图式，I–III♯–IV 是它的变体，这条是变体再接 IV–iv（OMT 称 plagal sigh）
+  source: 乐理：Open Music Theory 2e 7.11 Puff Schemas（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.one-five-two-four
+  name: I–V–ii–IV
+  what: 轴心进行把 vi 换成 ii：I–V–ii–IV，第三个和弦更软，没有 vi 的忧郁，整圈停在下属一侧
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.6, country: 0.5, folk-rock: 0.5, worship: 0.5, singer-songwriter: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, V, ii, IV]}]}
+  tension: 0
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.one-five-flat-seven-four
+  name: I–V–♭VII–IV
+  what: I–V 之后落到 ♭VII 再到 IV；根音 1–5–♭7–4 都在小调五声上，♭VII–IV–I 是两次变格连用
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {rock: 0.6, rnb-soul: 0.5, pop: 0.5, folk-rock: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, V, bVII, IV]}]}
+  tension: 1
+  source: 乐理：Open Music Theory 2e 7.13 Pentatonic Harmony；Open Music Theory 2e 7.08 Blues-Based Schemas（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.dorian-loop-three-seven-four
+  name: 多利亚循环 i–♭III–♭VII–IV
+  what: 小调主和弦起，经 ♭III、♭VII 到大三和弦 IV（带还原 6 级），再回 i；从 ♭III 起根音连续下行四度（C–G–D–A），是一串变格，不出现属和弦
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {alt-rock: 0.6, new-wave: 0.5, folk-rock: 0.5, pop: 0.5, celtic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: dorian, sections: [{name: demo, bars: 4, chords: [i, III, VII, IV]}]}
+  tension: 1
+  notes: 已有 H.static.dorian-vamp（i–IV 两和弦）和 H.color.dorian-four，这条是四和弦整圈
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.minor-circle-fifths
+  name: 小调五度圈（i–iv–VII–III–VI–ii°–V–i）
+  what: 小调里根音一路下行五度，中途经过关系大调的 III，最后 iiø–V7 收回 i；巴洛克到迪斯科都用
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {baroque: 0.8, classical: 0.7, disco: 0.6, kpop-jpop: 0.5, pop: 0.5, tango: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 8, chords: [i, iv, VII, III, VI, iiø7, V7, i]}]}
+  tension: 1
+  notes: 已有 H.prog.diatonic-circle 是大调版；OMT 指出流行歌里它常从小调 i 走到关系大调
+  source: 乐理：Open Music Theory 2e 7.10 Classical Schemas (in a Pop Context)（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.absent-tonic-loop
+  name: 不出现主和弦的循环（IV–ii–vi–V）
+  what: 整圈只用 IV、ii、vi、V，主和弦 I 从头到尾不出现，调性靠旋律和 V 暗示；一直悬着，循环停不下来
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.6, electronic: 0.5, k-pop: 0.5, dance-pop-house: 0.5, alt-rnb: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IV, ii, vi, V], melody: 'C5:1 C5:1 E5:1 D5:1 D5:1 D5:1 F5:1 E5:1 E5:1 E5:1 G5:1 E5:1 D5:2 B4:2'}]}
+  tension: 2
+  notes: 术语出自 Mark Spicer（MTO 23.2，2017），OMT 7.14 转述：fragile / emergent / absent tonic 三种
+  source: 乐理：Open Music Theory 2e 7.14 Fragile, Absent, and Emergent Tonics（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.plagal-cascade
+  name: 连环变格（♭VI–♭III–♭VII–IV–I）
+  what: 根音连续下行四度，每一步都是一次 IV–I 式的变格，从 ♭VI 一路落到主和弦；全是大三和弦
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {rock: 0.6, psych-rock: 0.6, blues: 0.4, garage-rock: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [bVI bIII, bVII IV, I, I]}]}
+  tension: 1
+  notes: 已有 H.prog.flat-side-fourths 是反方向（I–IV–♭VII–♭III 往降号走）；只用后三个和弦 ♭VII–IV–I 即 OMT 说的 double plagal
+  source: 乐理：Open Music Theory 2e 7.08 Blues-Based Schemas；Open Music Theory 2e 7.13 Pentatonic Harmony（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.one-four-flat-seven-four
+  name: I–IV–♭VII–IV
+  what: I 到 IV，再借 ♭VII，又回 IV；♭VII 夹在两个 IV 中间当上方辅助，不出现 V
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {rock: 0.7, folk-rock: 0.5, country: 0.4, garage-rock: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, bVII, IV]}]}
+  tension: 1
+  notes: 和已有 H.prog.mixo-plagal（I–♭VII–IV–I）同一组和弦，顺序不同，听感是 IV 为轴
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.minor-doo-wop
+  name: 小调 i–VI–iv–V
+  what: doo-wop 进行的小调版：i–♭VI–iv–V7，属和弦用和声小调的大三和弦，每圈都有导音拉回 i
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {pop: 0.5, reggaeton: 0.6, latin-afrobeats: 0.5, k-pop: 0.4, tango: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, VI, iv, V7]}]}
+  tension: 1
+  notes: 已有 H.prog.harmonic-minor-loop 是 i–iv–V7–i，这条多一个 ♭VI
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.eight-bar-blues
+  name: 八小节布鲁斯（I–V–IV–IV–I–V–I–V）
+  what: 八小节一圈：I7｜V7｜IV7｜IV7｜I7｜V7｜I7｜V7，第二小节就上属和弦，比十二小节紧凑
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {blues: 0.8, country: 0.4, folk-acoustic: 0.4, rock: 0.4, new-orleans: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: major, sections: [{name: demo, bars: 8, chords: [I7, V7, IV7, IV7, I7, V7, I7, V7]}]}
+  tension: 1
+  notes: 八小节布鲁斯有多种排法，这是最常被引用的一种；已有 blues-twelve-bar、quick-four、minor、jazz 四条都是十二小节
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.bird-blues
+  name: Bird 布鲁斯（一路二五下行的十二小节）
+  what: 十二小节布鲁斯的 bebop 改写：第一小节用大七主和弦，随后一串 ii–V 每小节下行，第五小节落 IV7，再半音下行的 ii–V 回到 ii–V–I
+  seen_in: {bebop: 0.9, jazz: 0.7, big-band: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 12, chords: [Fmaj7, Em7b5 A7, Dm7 G7, Cm7 F7, Bb7, Bbm7 Eb7, Am7 D7, Abm7 Db7, Gm7, C7, Fmaj7 D7, Gm7 C7]}]}
+  tension: 2
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.rhythm-changes-a
+  name: rhythm changes 的 A 段
+  what: 八小节：I–VI7–ii–V 两遍，再 I–I7–IV–♯iv°7–I/5–V–I；前半是回转，后半走到下属再用升四级减七抬回来
+  seen_in: {bebop: 0.9, big-band: 0.8, jazz: 0.8, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: Bb, mode: major, sections: [{name: demo, bars: 8, chords: [Bb G7, Cm7 F7, Dm7 G7, Cm7 F7, Bb Bb7, Eb Edim7, Bb/F F7, Bb]}]}
+  tension: 1
+  notes: B 段是 III7–VI7–II7–V7，已有 H.prog.ragtime-circle
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.montgomery-ward-bridge
+  name: Montgomery Ward 桥段（I7–IV–II7–V7）
+  what: AABA 的 B 段八小节：I7 两小节（当 V/IV）｜IV 两小节｜II7 两小节（V/V）｜V7 两小节，把和声带回 A 段
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {jazz: 0.7, big-band: 0.7, musical-theatre: 0.5, country: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [I7, I7, IV, IV, II7, II7, V7, V7]}]}
+  tension: 1
+  notes: 名称是爵士乐手的行话，本次没核对出处
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.dameron-turnaround
+  name: Tadd Dameron 回转（I–♭III–♭VI–♭II）
+  what: I–vi–ii–V 回转的后三个和弦全部换成三全音替代并改成大七：Imaj7–♭IIImaj7–♭VImaj7–♭IImaj7，根音走 1–♭3–♭6–♭2，最后半音落回 I
+  sounds_like: 一步踩空又稳稳落地
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {bebop: 0.8, jazz: 0.7, neo-soul: 0.4, city-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 3, chords: [Imaj7 bIIImaj7, bVImaj7 bIImaj7, Imaj7]}]}
+  tension: 2
+  notes: 名称里是作曲家姓名，只写在 name 和 notes，不进 suno.text
+  source: 乐理：en.wikipedia Turnaround (music)（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.sideslip-two-five
+  name: 半音侧滑的二五（♭iii7–♭VI7 → ii7–V7）
+  what: 在本调的 ii–V 前面先放高半音的一组 ii–V（E♭m7–A♭7 → Dm7–G7 → C），整组平移，像滑进来
+  seen_in: {bebop: 0.7, jazz: 0.7, jazz-fusion: 0.6, neo-soul: 0.5, city-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Ebm7 Ab7, Dm7 G7, Cmaj7, Cmaj7]}]}
+  tension: 2
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.sub-two-five
+  name: 三全音替代的整组二五（♭vi7–♭II7–I）
+  what: 不只把 V7 换成 ♭II7，连前面的 ii 也换成 ♭II7 自己的 ii（A♭m7–D♭7–Cmaj7）；整组从三全音外滑回主和弦
+  seen_in: {jazz: 0.7, bebop: 0.7, neo-soul: 0.5, jazz-fusion: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Dm7 G7, Cmaj7, Abm7 Db7, Cmaj7]}]}
+  tension: 2
+  notes: 已有 H.prog.tritone-sub 只换 V7 一个和弦
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.major-to-minor-two-five-chain
+  name: 大七变小七的全音下行转调链
+  what: 主和弦大七原地变小七，当成下方全音调的 ii，接 V 落到新的大七；再重复（Cmaj7–Cm7–F7–B♭maj7–B♭m7–E♭7–A♭maj7）
+  seen_in: {bebop: 0.8, jazz: 0.7, big-band: 0.6, bossa-nova: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [Cmaj7, Cm7 F7, Bbmaj7, Bbm7 Eb7, Abmaj7]}]}
+  tension: 2
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.minor-turnaround
+  name: 小调回转（i–viø–iiø–V7alt）
+  what: 小调句尾两小节：i6–viø7–iiø7–V7(alt)，根音走 1–6–2–5，属和弦带变化音收紧
+  seen_in: {jazz: 0.7, bebop: 0.7, bossa-nova: 0.5, tango: 0.4, gypsy-jazz: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cm6 Am7b5, Dm7b5 G7alt, Cm6 Am7b5, Dm7b5 G7alt]}]}
+  tension: 1
+  notes: 已有 H.prog.turnaround 是大调 I–vi–ii–V
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.sharp-four-half-dim-descent
+  name: 从 ♯ivø 起的半音下行低音
+  what: ♯ivø7–iv6–I/3–♭iii°7–ii7–V7–I：低音从升四级一路半音下行到二级，上方保持共同音；常用作前奏、间奏或副歌的开头
+  seen_in: {jazz: 0.7, j-pop: 0.6, city-pop: 0.6, musical-theatre: 0.5, anime: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [F#m7b5, Fm6, C/E, Ebdim7, Dm7, G7, Cmaj7, Cmaj7]}]}
+  tension: 1
+  notes: 已有 H.bass.chromatic-descent 管低音线本身，这条是从 ♯iv 起步的固定和弦配法
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.sharp-four-dim-lift
+  name: IV–♯iv°7–I/5 上抬（福音走上去）
+  what: I–I7/3–IV–♯iv°7–I/5–V7：低音 1–3–4–♯4–5 一路上行，♯iv°7 把 IV 顶到主和弦的四六，再落属
+  sounds_like: 教堂、庆典、往上托
+  seen_in: {gospel: 0.9, gospel-worship: 0.8, blues: 0.6, jazz: 0.6, new-orleans: 0.6, soul: 0.5}
+  suno: {text: [gospel walk-up chords], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C C7/E, F F#dim7, C/G G7, C]}]}
+  tension: 1
+  notes: rhythm changes 的第 5–7 小节是同一招；“7-3-6”（viiø7–III7–vi）是福音钢琴教学里的数字叫法（hearandplay，社区说法），等于已有的 H.prog.ii-v-expansion 用在 vi 上，不另立
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.passing-minor-sevenths
+  name: 小七和弦半音经过（iii7–♭iii7–ii7）
+  what: iii7 到 ii7 之间插一个 ♭iii7，三个小七和弦整体半音下行；形状不变，只滑一格
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {neo-soul: 0.8, rnb-soul: 0.7, jazz: 0.6, city-pop: 0.5, lofi: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, iii7 biii7, ii7, V7]}]}
+  tension: 1
+  notes: 已有 H.nonfunc.planing-sevenths 是不讲功能的整体平移，这条是调内两个和弦之间的一格经过
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.major-two-seven-deflate
+  name: Imaj7–II7–ii7–♭II7（大二级不去属，原地瘪成小七）
+  what: 主和弦之后上 II7，它不解决到 V，而是原地变成 ii7，再经 ♭II7 半音落回 I
+  sounds_like: 懒洋洋地抬头又坐下
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {bossa-nova: 0.9, mpb: 0.7, jazz: 0.7, big-band: 0.6, lounge: 0.6}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 132, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 8, chords: [Imaj7, Imaj7, II7, II7, ii7, bII7, Imaj7, bII7]}]}
+  tension: 1
+  notes: 已有 H.color.lydian-two 是大三和弦 II 不带七音、回 I 或 IV；这条是属七 II7 → ii7 → ♭II7
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.line-cliche-major-down
+  name: 大调下行半音内声部（I–Imaj7–I7–IV）
+  what: 主和弦不动，一个声部从主音半音下行 1–7–♭7，落到 IV 的三音（6 级）；可再接 iv
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {pop: 0.6, rock: 0.5, soul: 0.5, mandopop-ballad: 0.5, musical-theatre: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, Imaj7, I7, IV]}]}
+  tension: 1
+  notes: 已有三条 line-cliche：小调下行、大调 5 级上行（I–I+–I6–I7）、五度上爬；大调主音下行这条没有
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.line-cliche-on-two
+  name: 二级上的半音内声部（ii–ii(maj7)–ii7–V7）
+  what: 把小调的 line cliché 搬到 ii 上（Dm–Dm(maj7)–Dm7–G7），内声部 2–♯1–1–7 半音下行，最后落到 V 的三音
+  seen_in: {jazz: 0.6, musical-theatre: 0.6, bossa-nova: 0.5, pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Dm, Dmmaj7, Dm7, G7]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.omnibus
+  name: omnibus 进行（两条半音线反向张开）
+  what: 延长一个属七：低音半音下行（7–♭7–6–♭6–5），最高声部半音上行（5–♯5–6–♯6–7），中间两个声部不动；五个和弦是 V65–德六式–四六–德六式转位–V7
+  sounds_like: 楼梯同时向上向下，晕眩后站稳
+  seen_in: {romantic: 0.8, classical: 0.6, film-score: 0.5, musical-theatre: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [G7/B Bb7, Dm/A Bb7/Ab, G7, C]}]}
+  tension: 2
+  notes: 维基只给了“低音半音下行、上声部反向上行、内声部延长属功能”的定义（读了原文）；五个和弦的拼写是我按声部逐个推出来的（B–D–F–G、B♭–D–F–G♯、A–D–F–A、A♭–D–F–B♭、G–D–F–B），入库前请再对一次谱例
+  source: 乐理：en.wikipedia Omnibus progression；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.folia
+  name: La Folia 固定和声（i–V–i–VII–III–VII–i–V）
+  what: 十六小节、三拍子：i–V–i–VII｜III–VII–i–V，再来一遍并在最后用 i–V–i 收住；每小节一个和弦，是巴洛克变奏曲的公共骨架
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {baroque: 0.9, classical: 0.6, film-score: 0.4, flamenco: 0.3, game-music: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 84, meter: 3/4, key: D, mode: minor, sections: [{name: demo, bars: 16, chords: [i, V7, i, VII, III, VII, i, V7, i, V7, i, VII, III, VII, i V7, i]}]}
+  tension: 1
+  source: 乐理：en.wikipedia Folia（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.passamezzo-antico
+  name: passamezzo antico（i–VII–i–V–III–VII–i–V–i）
+  what: 文艺复兴的小调固定和声：i–♭VII–i–V｜III–♭VII–i–V–i，两句各四个和弦
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {baroque: 0.7, classical: 0.5, folk-acoustic: 0.5, celtic: 0.4, game-music: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: D, mode: minor, sections: [{name: demo, bars: 8, chords: [i, VII, i, V, III, VII, i V, i]}]}
+  tension: 1
+  source: 乐理：en.wikipedia Passamezzo antico（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.romanesca
+  name: romanesca（III–VII–i–V–III–VII–i–V–i）
+  what: passamezzo antico 把第一个和弦换成 III：从关系大调起，III–♭VII–i–V 走两遍收到 i；开头亮、结尾暗
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {baroque: 0.7, classical: 0.5, folk-acoustic: 0.5, celtic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: D, mode: minor, sections: [{name: demo, bars: 8, chords: [III, VII, i, V, III, VII, i V, i]}]}
+  tension: 1
+  notes: 维基只说“第一个和弦是 III 的变体”，整串是按这句话推的；galant 图式里的 Romanesca（低音 1–7–6–3）是另一种说法，两者同名不同物
+  source: 乐理：en.wikipedia Passamezzo antico；en.wikipedia Galant Schemata（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.passamezzo-moderno
+  name: passamezzo moderno（I–IV–I–V–I–IV–I–V–I）
+  what: 大调固定和声：I–IV–I–V｜I–IV–I–V–I，两句只差结尾；后来的老式提琴曲和蓝草常见
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {baroque: 0.6, folk-acoustic: 0.6, bluegrass: 0.6, country: 0.5, americana: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 8, chords: [I, IV, I, V, I, IV, I V, I]}]}
+  tension: 0
+  notes: 维基只说它是 antico 的大调版，和弦顺序凭通识写的，未核对原文
+  source: 乐理：en.wikipedia Passamezzo antico；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.prinner
+  name: Prinner（旋律 6–5–4–3，低音 4–3–2–1）
+  what: galant 图式：旋律 6–5–4–3 下行，低音 4–3–2–1 同步下行，两条线始终隔十度；和弦是 IV–I6–vii°6–I，常当一句话的应答
+  seen_in: {classical: 0.9, baroque: 0.7, film-score: 0.4, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [F, C/E, Bdim/D, C], melody: 'A5:4 G5:4 F5:4 E5:4'}]}
+  tension: 0
+  notes: 旋律和低音的音级读了原文；和弦配法（IV–I6–vii°6–I）是通行配法，维基表里没有数字低音
+  source: 乐理：en.wikipedia Galant Schemata（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.monte
+  name: Monte（上行模进：V/IV–IV，V/V–V）
+  what: galant 图式：低音 7–1，然后整体高一级再来一次；先副属到 IV，再副属到 V，一级一级往上爬
+  seen_in: {classical: 0.9, baroque: 0.7, musical-theatre: 0.5, film-score: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C7/E, F, D7/F#, G], melody: 'C5:2 Bb4:2 A4:4 D5:2 C5:2 B4:4'}]}
+  tension: 1
+  notes: 已有 H.mod.sequential 和 M.motif.sequence-up 是泛指，这条是固定的两步图式
+  source: 乐理：en.wikipedia Galant Schemata（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.fonte
+  name: Fonte（下行模进：V/ii–ii，V–I）
+  what: galant 图式：先小调一步（V65/ii–ii），整体低一级再大调一步（V65–I）；低音 7–1 两次，一暗一亮往下走
+  seen_in: {classical: 0.9, baroque: 0.7, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [A7/C#, Dm, G7/B, C], melody: 'G5:4 F5:4 F5:4 E5:4'}]}
+  tension: 1
+  source: 乐理：en.wikipedia Galant Schemata（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.quiescenza
+  name: Quiescenza（主音持续上的 ♭7–6–7–1）
+  what: galant 图式：低音钉在主音，上方一条线走 ♭7–6–♮7–1，和弦是 I7–IV64–V7/1–I；用在乐句结束之后再确认一次主调
+  seen_in: {classical: 0.9, baroque: 0.7, film-score: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C7, F/C, G7/C, C], melody: 'Bb4:4 A4:4 B4:4 C5:4'}]}
+  tension: 0
+  source: 乐理：en.wikipedia Galant Schemata（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.prog.ascending-five-six
+  name: 上行 5–6 模进
+  what: 每个根音位三和弦后面跟一个共用低音的六和弦（C–Am/C｜Dm–Bdim/D｜Em–C/E），低音每小节上行一级，避免平行五度地把和声整体抬高
+  seen_in: {classical: 0.7, baroque: 0.7, musical-theatre: 0.4, pop: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [C Am/C, Dm Bdim/D, Em C/E, F G7, C]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.prog.four-three-two-one-sevenths
+  name: 七和弦级进下行（IVmaj7–iii7–ii7–Imaj7）
+  what: 调内七和弦从 IV 一级一级走到 I，没有属和弦，四个和弦像滑梯
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {city-pop: 0.7, neo-soul: 0.6, rnb-soul: 0.6, lofi: 0.6, j-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj7, iii7, ii7, Imaj7]}]}
+  tension: 0
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.blackadder
+  name: Blackadder 和弦（分数 aug，イキスギコード）
+  what: 一个增三和弦压在比它根音高全音的低音上（B♭aug/C），相对低音是 根–大二–增四–小七；最常放在升四级（C 大调里 Eaug/F♯），低音半音落到 IV，上方的 ♯5 级音（G♯）反向上行到 6 级
+  sounds_like: 一瞬间失重，再被接住；日系歌里“哪里不对但很好听”的那一下
+  seen_in: {j-pop: 0.8, anime: 0.8, kpop-jpop: 0.6, city-pop: 0.5, game-music: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Eaug/F#, Fmaj7, G7]}]}
+  tension: 2
+  notes: SoundQuest：2017 年由 Joshua Taipale 在视频里命名；可读成省三音的属九（♯11），♯IVblk 最好用、通常解决到 IV。日语俗称イキスギコード、分数 aug（搜索摘要，社区说法）。SoundQuest 给的其他用法：VIm7–♯IVø–IVblk–III7、IIm7–V7–IIIblk–VI7
+  source: 乐理：SoundQuest Blackadder Chord；日文搜索摘要（イキスギコード、分数aug 的叫法）（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.color.lydian-dominant
+  name: 利底亚属七（7♯11）
+  what: 属七和弦加升十一音（C7♯11：C E G B♭ F♯），不急着解决；常落在 II7、IV7、♭VII7 和三全音替代的 ♭II7 上
+  sounds_like: 亮、带一点金属的悬空
+  seen_in: {jazz: 0.7, jazz-fusion: 0.7, bossa-nova: 0.6, film-score: 0.5, city-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cmaj7, D7#11, Dm7, G7]}]}
+  tension: 1
+  notes: 已有 H.color.maj7-sharp11 是大七加 ♯11，这条是属七加 ♯11
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.maj7-sharp-five
+  name: 大七升五（maj7♯5）
+  what: 增三和弦加大七度（C E G♯ B）；小调里是和声、旋律小调的 ♭III 级，它的 ♯5 就是小调的导音（A 小调里的 G♯），接 ♭VI 或 i 时半音上行到主音
+  sounds_like: 冷光、不安的明亮
+  seen_in: {jazz-fusion: 0.6, film-score: 0.6, jazz: 0.5, art-pop: 0.4, prog-rock: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [Am, Cmaj7#5, F, E7]}]}
+  tension: 2
+  notes: 已有 H.color.augmented 是增三和弦本身
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.tonic-seven-sharp-nine
+  name: 主和弦用 7♯9
+  what: 主和弦是属七加升九音（E7♯9：E G♯ B D G），大三度和小三度同时响，不解决，当成主和弦的常态颜色
+  sounds_like: 又甜又脏，咬着牙笑
+  seen_in: {funk: 0.7, blues: 0.6, psych-rock: 0.6, rock: 0.5, jazz-fusion: 0.5}
+  suno: {text: [a gritty sharp-nine chord riff on guitar, a gritty sharp-nine chord riff], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: E, mode: major, sections: [{name: demo, bars: 4, chords: [E7#9, E7#9, A7, E7#9]}]}
+  tension: 2
+  notes: 已有 H.color.altered-dominant 把 ♯9 当属和弦的变化音去解决，这条是不解决的主和弦
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.dim-major-seventh
+  name: 减大七（主音上的导音和弦）
+  what: 主音不动，上面换成下方小二度的大三和弦（B/C = C E♭ G♭ B），再原路解决回主大七；三个音同时半音上行
+  sounds_like: 镜头前的一次吸气
+  seen_in: {jazz: 0.6, musical-theatre: 0.5, film-score: 0.5, bossa-nova: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cmaj7, B/C, Cmaj7, G7]}]}
+  tension: 2
+  notes: 已有 H.color.common-tone-dim 是共同音减七（C–D♯°7–C），这条多一个大七度
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.tritone-polychord
+  name: 三全音复合和弦（两个大三和弦相距三全音同时响）
+  what: C 大三和弦和 F♯ 大三和弦叠在一起，六个音正好是一个八声音阶的大半；两个调同时存在，谁也不让谁
+  sounds_like: 木偶、机关、锋利的滑稽
+  seen_in: {film-score: 0.5, impressionist: 0.4, jazz-fusion: 0.4, art-pop: 0.3, game-music: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Gb/C, C, Gb/C]}]}
+  tension: 3
+  notes: midi_sketch 写不了真正的复合和弦，例子用 G♭/C 近似（少了 C 大三和弦的 E、G）；已有 H.voicing.upper-structure 是在属七上叠三和弦
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.sus-flat-nine
+  name: 挂留降九（弗里几亚挂留属和弦）
+  what: 属位置用 sus4 加 ♭9（Gsus♭9，可写成 Dm7♭5/G 或 Fm6/G；A♭maj7/G 是再带 ♭13 的弗里几亚写法），没有三音，♭9 压在根音上方小二度；解决到小调主和弦
+  sounds_like: 西班牙式的暗，悬着不落
+  seen_in: {modal-jazz: 0.7, jazz: 0.6, jazz-fusion: 0.6, flamenco: 0.4, film-score: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Dm7b5, Dm7b5/G, Cm9, Cm9]}]}
+  tension: 2
+  notes: 已有 H.color.dominant-sus 是 IV/V（大调的挂留属）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.tristan-chord
+  name: Tristan 和弦（半减七的另一种解决）
+  what: F–B–D♯–G♯ 这组音（听起来是 Fm7♭5）不按 iiø 解决，而是各声部半音滑向 E7；解决本身又是一个不稳定的属七，渴望被无限推迟
+  seen_in: {romantic: 0.8, film-score: 0.5, classical: 0.5, impressionist: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 60, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [Fm7b5, E7, Fm7b5, E7]}]}
+  tension: 3
+  notes: 已有 H.color.half-diminished（iiø 的常规用法）和 H.color.french-sixth；这条是同一个声响的另一种走法
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.sixth-diminished
+  name: 六和弦与减七交替（sixth-diminished）
+  what: 用主六和弦和它的导减七轮流给音阶每个音配和弦：C6–D°7–C6/E–F°7–C6/G–A♭°7–C6/A–B°7；音阶是大调加一个 ♯5 级（bebop 大调音阶）
+  sounds_like: 老派爵士钢琴整块平移的丝滑
+  seen_in: {bebop: 0.8, jazz: 0.7, big-band: 0.7, gypsy-jazz: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [C6 Ddim7, C6/E Fdim7, C6/G Abdim7, C6/A Bdim7, C6]}]}
+  tension: 1
+  notes: Barry Harris 的教学体系叫法，维基 Jazz scale 条目只证实了 bebop 大调音阶（5、6 级之间加半音），六减交替这部分凭通识；和 r06 的 H.voicing.locked-hands 是同一传统的两面
+  source: 乐理：乐理通识（本次没有逐条对原文）；en.wikipedia Jazz scale（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.half-step-slide-in
+  name: 从下方半音滑入的同形和弦
+  what: 目标和弦前半拍先弹低半音的同一个和弦形状（E♭9→E9），再滑上去；不算功能和弦，是节奏吉他和键盘的装饰
+  seen_in: {funk: 0.8, soul: 0.5, disco: 0.5, gospel: 0.4, jazz-fusion: 0.4}
+  suno: {text: [funk chords sliding in from a half step below], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: E, mode: major, sections: [{name: demo, bars: 4, chords: [Eb9 E9, E9, Eb9 E9, E9]}]}
+  tension: 1
+  notes: r06 的 H.bass.chromatic-approach 只管低音；已有 H.cadence.flat-two-maj7 是从上方半音落下
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.color.dominant-thirteenth
+  name: 属十三和弦当常态
+  what: 属七上加九音和十三音（C13：C E B♭ D A），I、IV、V 全用这个形状；比属七圆、厚，放克和 jump blues 的底色
+  seen_in: {funk: 0.7, big-band: 0.6, soul: 0.6, blues: 0.5, neo-soul: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C13, F13, C13, G13]}]}
+  tension: 1
+  notes: 已有 H.color.dominant-seventh；r06 的 H.color.extensions-bloom 讲副歌才加延伸音
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.cadence.landini
+  name: Landini 终止（下三度终止）
+  what: 最高声部在导音和主音之间先下到六级再跳上主音（7–6–8），下方声部级进到空五度；中世纪晚期的收束
+  seen_in: {choral: 0.5, classical: 0.4, film-score: 0.3, game-music: 0.3, chant: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 3, chords: [F, Bdim/D, C5], melody: 'A4:2 C5:2 B4:2 A4:2 C5:4'}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.cadence.subdominant-hang
+  name: 停在下属的开放句尾
+  what: 乐句或整段的最后一个和弦是 IV（或 IVmaj7），既不到属也不回主，像话说了一半；下一段从 I 或 vi 接
+  seen_in: {pop: 0.6, indie-folk: 0.5, singer-songwriter: 0.5, worship: 0.5, dream-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [I, V, vi, IV, I, V, IV, IV]}]}
+  tension: 1
+  notes: 已有 H.cadence.half 停在 V、H.cadence.plagal 是 IV–I
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.cadence.tag-ending
+  name: 三遍 tag 结尾（iii–VI–ii–V 绕三圈）
+  what: 最后一句不直接收，把 iii7–VI7–ii7–V7 连同最后一行歌词重复三遍，第三遍才落主和弦
+  seen_in: {jazz: 0.7, gospel: 0.7, big-band: 0.6, musical-theatre: 0.5, soul: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, lyric: 最后一行完整重复三遍，第三遍拖长, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [iii7 VI7, ii7 V7, iii7 VI7, ii7 V7, iii7 VI7, ii7 V7, Imaj7, I6]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.cadence.flat-six-flat-two-one
+  name: ♭VImaj7–♭IImaj7–I 收尾
+  what: 属和弦之后不直接回主，先走 ♭VImaj7、♭IImaj7 两个大七，再半音落回 Imaj7；根音 ♭6–♭2 是一个纯四度，再下行小二度
+  seen_in: {jazz: 0.7, city-pop: 0.5, neo-soul: 0.5, bossa-nova: 0.5, lounge: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [ii7, V7, bVImaj7 bIImaj7, Imaj7]}]}
+  tension: 1
+  notes: 已有 H.cadence.flat-two-maj7（只有 ♭IImaj7→I）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.cadence.minor-final-after-major
+  name: 大调作品落在同主音小和弦（反向 Picardy）
+  what: 全曲是大调，最后一个和弦改成同主音小三和弦，三音降半音；光被关掉
+  seen_in: {film-score: 0.5, art-pop: 0.4, musical-theatre: 0.4, alt-rock: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, V, i]}]}
+  tension: 2
+  notes: 已有 H.cadence.major-final 是正向的 Picardy
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mod.deceptive-flat-six-pivot
+  name: 假终止到 ♭VI 并就地当新主和弦
+  what: 属七不回主，落到 ♭VI（C 大调里 G7→A♭），随后用新调的 ii–V 确认它是新的 I；等于向下大三度转调
+  seen_in: {romantic: 0.6, film-score: 0.5, musical-theatre: 0.5, j-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 6, chords: [C, G7, Ab, Bbm7, Eb7, Ab]}]}
+  tension: 2
+  notes: 已有 H.cadence.deceptive（不转调）和 H.mod.major-third（没说手法）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mod.borrowed-chord-pivot
+  name: 借用和弦当枢纽（iv = 新调的 ii）
+  what: 大调里借来的 iv7 不回主，接 ♭VII7，落到 ♭III：iv7–♭VII7 正好是 ♭III 调的 ii–V，向上小三度转调没有接缝
+  seen_in: {j-pop: 0.7, anime: 0.7, city-pop: 0.6, k-pop: 0.5, musical-theatre: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Fm7, Bb7, Ebmaj7]}]}
+  tension: 1
+  notes: 已有 H.mod.pivot-chord（两调共有的调内和弦）、H.mod.minor-third-up（没说手法）、H.prog.backdoor（同两个和弦但回原主和弦）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mod.augmented-pivot
+  name: 增三和弦当枢纽
+  what: 增三和弦三个音等距，C+、E+、A♭+ 是同一组音；把它重新当成另一个调的属增和弦，就能转到相距大三度的三个调之一
+  seen_in: {romantic: 0.6, film-score: 0.5, jazz: 0.4, prog-rock: 0.4, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [C, Caug, Db, Gb Ab7, Db]}]}
+  tension: 2
+  notes: 已有 H.mod.enharmonic-dim7、H.mod.enharmonic-german 两条等音转调，没有增三和弦这条
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mod.double-lift
+  name: 连升两次（阶梯式升调）
+  what: 最后两遍副歌各升一次调（半音或全音），第二次落在第一次的基础上；每一级都重新唱同一句
+  seen_in: {pop: 0.5, musical-theatre: 0.6, mandopop-ballad: 0.5, k-ballad: 0.5, gospel: 0.5, schlager: 0.6}
+  suno: {text: [], control: none, evidence: 未验证, tag: Key Change, tag_control: weak, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: part1, bars: 2, chords: [I, V], key: C}, {name: part2, bars: 2, chords: [I, V], key: Db}, {name: part3, bars: 3, chords: [I, V, I], key: D}]}
+  tension: 1
+  notes: 已有 H.mod.half-step-up-final 只升一次；Suno 的升调照做率见 r 系列其他记录，本条没有试听证据
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mod.excursion-and-return
+  name: 桥段去远调再回来
+  what: 桥段整段搬到远关系调（常是 ♭VI 或 III），用那个调的 ii–V–I 站稳，结尾用原调的 ii–V 接回；出走只有一段，回来才显得稳
+  seen_in: {jazz: 0.7, musical-theatre: 0.7, big-band: 0.6, city-pop: 0.5, j-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [Cmaj7, Cmaj7, Abmaj7, Bbm7 Eb7, Abmaj7, Dm7 G7, Cmaj7, Cmaj7]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mode.double-harmonic
+  name: 双和声大调（1 ♭2 3 4 5 ♭6 7）
+  what: 两个增二度（♭2–3、♭6–7）；主和弦是大三和弦，旁边是 ♭II 大三和弦和 iv 小三和弦，导音还在
+  sounds_like: 拜占庭、冲浪吉他、蛇形的旋律
+  seen_in: {middle-eastern: 0.7, balkan: 0.6, klezmer: 0.5, surf-rock: 0.5, film-score: 0.5, metal: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Db, C, Fm C], melody: 'E5:1 F5:1 G5:1 Ab5:1 Ab5:1 G5:1 F5:1 Db5:1 E5:2 Db5:1 C5:1 Ab4:1 B4:1 C5:2'}]}
+  tension: 2
+  cultural_sensitivity: 常被当成“东方、阿拉伯”的符号贴上去；要用就连节拍、乐器和装饰一起对，别只借音阶
+  notes: 音阶音级核对了 tonal 的 scale-type 数据（别名 gypsy、byzantine）；等于阿拉伯 hijazkar 的十二平均律近似。已有 H.mode.phrygian-dominant 是 ♭7 版本
+  source: 乐理：tonal 的 scale-type 数据（packages/scale-type/data.ts，commit 59f6cab）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mode.hungarian-minor
+  name: 匈牙利小调（1 2 ♭3 ♯4 5 ♭6 7）
+  what: 和声小调再升四级，♭3–♯4、♭6–7 两个增二度；♯4 和 ♭6 把属音夹在中间，♭VI7 就是现成的增六和弦
+  seen_in: {balkan: 0.6, romantic: 0.6, klezmer: 0.5, film-score: 0.5, metal: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [Cm, Cm, Ab7 G7, Cm], melody: 'C5:1 D5:1 Eb5:1 F#5:1 G5:2 Ab5:1 G5:1 F#5:1 Eb5:1 D5:1 B4:1 C5:4'}]}
+  tension: 2
+  source: 乐理：tonal 的 scale-type 数据（packages/scale-type/data.ts，commit 59f6cab）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mode.mixolydian-flat-six
+  name: 混合利底亚 ♭6（爱奥利亚属，1 2 3 4 5 ♭6 ♭7）
+  what: 主和弦是大三和弦，但 6、7 级都降：I–iv–♭VII–I，大调的主和弦配小调的下半截
+  sounds_like: 英雄主题里的一点悲壮
+  seen_in: {film-score: 0.7, classical-film-score: 0.6, game-music: 0.5, prog-rock: 0.4, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Fm, Bb, C], melody: 'E5:2 G5:2 Ab5:2 F5:2 D5:2 Bb4:2 C5:4'}]}
+  tension: 1
+  notes: 音阶音级核对了 tonal（mixolydian b6，别名 hindu）；旋律小调的第五个调式
+  source: 乐理：tonal 的 scale-type 数据（packages/scale-type/data.ts，commit 59f6cab）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mode.acoustic
+  name: 泛音音阶（利底亚属调式，1 2 3 ♯4 5 6 ♭7）
+  what: 把 I7♯11 当主和弦，旁边用 II7 摆动；♯4 往上亮、♭7 往下拉，两头都不解决
+  sounds_like: 好奇、调皮、飘在半空
+  seen_in: {film-score: 0.6, jazz: 0.6, jazz-fusion: 0.6, impressionist: 0.5, game-music: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C7#11, D7, C7#11, D7], melody: 'E5:1 F#5:1 G5:1 Bb5:1 A5:2 F#5:2 G5:1 E5:1 D5:1 Bb4:1 C5:2 D5:2'}]}
+  tension: 1
+  notes: 旋律小调的第四个调式；H.color.lydian-dominant（本批候选）是单个和弦的颜色，这条是把它当调式中心
+  source: 乐理：tonal 的 scale-type 数据（packages/scale-type/data.ts，commit 59f6cab）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.mode.ukrainian-dorian
+  name: 乌克兰多利亚（多利亚 ♯4，1 2 ♭3 ♯4 5 6 ♭7）
+  what: 多利亚升四级，♭3–♯4 是增二度；主和弦小三，旁边是带 ♯4 的大三和弦 II（或 II7）
+  seen_in: {klezmer: 0.8, balkan: 0.7, middle-eastern: 0.4, film-score: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: D, mode: dorian, sections: [{name: demo, bars: 4, chords: [Dm, E7, Dm, Dm], melody: 'D5:1 E5:1 F5:1 G#5:1 B5:2 G#5:1 E5:1 F5:1 E5:1 D5:1 C5:1 D5:4'}]}
+  tension: 1
+  cultural_sensitivity: 克莱兹默和东欧传统调式，有固定的装饰和终止习惯
+  notes: 音级核对了 tonal（dorian
+  source: 乐理：tonal 的 scale-type 数据（packages/scale-type/data.ts，commit 59f6cab）；乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.nonfunc.major-tritone-progression
+  name: 相距三全音的两个大三和弦来回
+  what: 两个大三和弦根音相距三全音（E–B♭），没有共同音，声部进行最不平滑，分不清谁是主；来回摆动不解决
+  sounds_like: 太空、失重、巨大而陌生的东西
+  seen_in: {film-score: 0.7, classical-film-score: 0.6, game-music: 0.5, prog-rock: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: E, mode: major, sections: [{name: demo, bars: 4, chords: [E, Bb, E, Bb]}]}
+  tension: 2
+  notes: Scott Murphy（MTO 12.2，2006）称 major tritone progression，指出它在好莱坞科幻片里和外太空绑定；已有 H.mod.tritone 是转调、H.cadence.tritone-resolution 是 ♭II7→I
+  source: 乐理：Scott Murphy, MTO 12.2 (2006)（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.nonfunc.tarnhelm
+  name: Tarnhelm 进行（小三和弦下行大三度到另一个小三和弦）
+  what: 两个小三和弦根音相距大三度（Cm–A♭m），只有一个共同音（E♭），另两个声部半音移动；阴森、魔法、隐身
+  seen_in: {film-score: 0.8, romantic: 0.6, game-music: 0.5, symphonic-metal: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 66, meter: 4/4, key: C, mode: minor, sections: [{name: demo, bars: 4, chords: [Cm, Abm, Cm, Abm]}]}
+  tension: 2
+  notes: 名称来自瓦格纳《指环》里的动机（通识，本次未核对文献）；已有 H.nonfunc.hexatonic-pole 是大三对小三（C–A♭m），这条是小三对小三
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.nonfunc.pandiatonic
+  name: 泛自然音（调内音自由叠置）
+  what: 只用一个调的七个音，但不按三度叠、不讲功能进行：任意几个调内音叠成和弦，低音常不动；没有不协和需要解决
+  sounds_like: 白键上的光，开阔、干净
+  seen_in: {minimalism: 0.7, ambient: 0.6, film-score: 0.5, impressionist: 0.5, new-age: 0.5, chamber-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cmaj9, Dm7/C, Gsus4/C, Fmaj7/C]}]}
+  tension: 1
+  notes: 已有 H.color.no-outside-chord 是“不出调”，这条是调内但不走功能
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.nonfunc.polytonal-layers
+  name: 复调性分层（旋律和伴奏不在一个调）
+  what: 伴奏稳在一个调，旋律或另一层在相距很远的另一个调（如 C 上方用 F♯ 五声）；两层各自成立
+  seen_in: {impressionist: 0.4, film-score: 0.5, art-pop: 0.4, jazz-fusion: 0.3, noise: 0.3}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C5, C5, C5, C5], melody: 'F#5:1 G#5:1 A#5:2 C#6:1 A#5:1 G#5:2 F#5:1 D#5:1 C#5:2 F#5:4'}]}
+  tension: 3
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.nonfunc.dim7-planing
+  name: 减七和弦半音平移
+  what: 减七和弦保持形状半音上行或下行一串；每三个就回到同一组音，听不出调
+  sounds_like: 默片里的危机、楼梯间的追逐
+  seen_in: {film-score: 0.6, romantic: 0.5, game-music: 0.4, metal: 0.4, musical-theatre: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cdim7 Dbdim7, Ddim7 Ebdim7, Edim7 Ebdim7, Ddim7 Dbdim7]}]}
+  tension: 2
+  notes: 已有 H.nonfunc.planing、planing-sevenths、planing-quartal，没有减七这一种
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.nonfunc.tritone-root-riff
+  name: 根音三全音跳的 riff
+  what: riff 的根音在主音和 ♭5 之间来回（E5–B♭5），用强力和弦，没有三音；不稳定本身就是主题
+  seen_in: {metal: 0.8, doom: 0.8, industrial: 0.5, film-score: 0.4, grunge: 0.4}
+  suno: {text: [a heavy tritone guitar riff], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: E, mode: minor, sections: [{name: demo, bars: 4, chords: [E5, E5, Bb5, Bb5 E5], bass: pulse}]}
+  tension: 2
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.two-five-vamp
+  name: ii–V 摆动（不解决）
+  what: ii7 和 V7 来回，主和弦一直不出现；始终在“快到了”的状态
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {disco: 0.6, funk: 0.6, rnb-soul: 0.6, jazz-fusion: 0.5, house: 0.5, latin-afrobeats: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [ii7, V7, ii7, V7]}]}
+  tension: 1
+  notes: 已有 H.prog.two-five-one-major 会落到 I；H.static.dorian-vamp 的 i7–IV9 听起来一样但以 ii 为主音
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.one-two-sway
+  name: Imaj7–ii7 摆动
+  what: 主大七和二级小七来回，根音只差一个全音，整块上下一步；没有属和弦
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {soul: 0.6, rnb-soul: 0.6, bossa-nova: 0.5, city-pop: 0.5, lofi: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, ii7, Imaj7, ii7]}]}
+  tension: 0
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.two-three-sway
+  name: ii7–iii7 摆动
+  what: 两个相邻的小七和弦来回（Dm7–Em7），主和弦不出现，调性靠旋律暗示
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {neo-soul: 0.7, rnb-soul: 0.7, lofi-hip-hop: 0.6, afrobeats: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [ii7, iii7, ii7, iii7]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.minor-one-four-sevenths
+  name: 小调 i7–iv7 摆动
+  what: 小调主和弦和下属都用小七，来回摆（Am7–Dm7）；比 i–♭VI 更软，比多利亚 i–IV 更暗
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {deep-house: 0.7, soul: 0.5, reggae: 0.5, trip-hop: 0.5, lofi: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i7, iv7, i7, iv7]}]}
+  tension: 0
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.tonic-dominant-shuttle
+  name: I–V 两和弦来回
+  what: 只有主和属两个和弦（I｜V7｜V7｜I），最基本的张和收
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {folk-acoustic: 0.7, children: 0.7, cumbia: 0.7, country: 0.6, zydeco: 0.6, latin-afrobeats: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, V7, V7, I]}]}
+  tension: 0
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.sus-dominant-vamp
+  name: 挂留属和弦长停与平移
+  what: 一个 9sus4 和弦停四到八小节，再整体平移到另一个 9sus4；没有三音，不解决，也不需要解决
+  sounds_like: 清晨出海，水面很平
+  seen_in: {modal-jazz: 0.8, jazz-fusion: 0.7, city-pop: 0.5, neo-soul: 0.5, deep-house: 0.5}
+  suno: {text: [floating suspended chords that never resolve], control: weak, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: D, mode: major, sections: [{name: demo, bars: 4, chords: [D9sus4, D9sus4, F9sus4, D9sus4]}]}
+  tension: 1
+  notes: 已有 H.color.suspended、H.color.dominant-sus（单个和弦）、H.cadence.unresolved-sus（句尾）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.maj7-whole-step-sway
+  name: Imaj7–♭VIImaj7 摆动
+  what: 两个大七和弦根音相距全音来回（Cmaj7–B♭maj7），第二个是借来的；同一个形状往下挪一格再回来
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {neo-soul: 0.6, city-pop: 0.5, jazz-fusion: 0.5, lofi: 0.5, dream-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Imaj7, bVIImaj7, Imaj7, bVIImaj7]}]}
+  tension: 1
+  notes: 已有 H.static.maj7-sway 是 Imaj7–IVmaj7，H.static.mixo-vamp 是三和弦的 I–♭VII
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.four-three-sway
+  name: IVmaj7–iii7 摆动
+  what: 下属大七和三级小七来回（Fmaj7–Em7），根音只差半音；主和弦不出现
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {lofi-hip-hop: 0.7, neo-soul: 0.7, city-pop: 0.6, rnb-soul: 0.6, alt-rnb: 0.6}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj7, iii7, IVmaj7, iii7]}]}
+  tension: 0
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.static.subtonic-shuttle-minor
+  name: 小调 i–♭VII 摆动
+  what: 小调主和弦和下方全音的大三和弦来回（Am–G），没有导音
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {rock: 0.5, pop: 0.5, folk-rock: 0.5, celtic: 0.5, hip-hop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, VII, i, VII]}]}
+  tension: 0
+  notes: OMT 称 subtonic shuttle；已有 H.static.mixo-vamp 是大调主和弦版（I–♭VII），H.static.aeolian-vamp 是 i–♭VI，H.prog.aeolian-shuttle 是 i–♭VII–♭VI–♭VII
+  source: 乐理：Open Music Theory 2e 7.12 Modal Schemas（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.static.minor-one-five-shuttle
+  name: 小调 i–v 摆动（小属）
+  what: 小调主和弦和自然小调的小属和弦来回（Am–Em），终止很弱，一直往前走
+  params: {function: 稳定型（停在一处晃，适合主歌、律动段）}
+  seen_in: {reggae: 0.7, dub: 0.6, folk-acoustic: 0.4, afrobeats: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 4, chords: [i, v, i, v]}]}
+  tension: 0
+  notes: 已有 H.color.minor-five 是单个和弦的颜色
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.rhythm.beat-four-pickup-chord
+  name: 第四拍换一个带路和弦
+  what: 一小节前三拍不动，第四拍插一个和弦（多是下一个和弦的副属或经过和弦），把下一小节拉过来
+  seen_in: {gospel: 0.7, soul: 0.6, mandopop-ballad: 0.5, country: 0.5, musical-theatre: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I I I III7, vi vi vi I7, IV IV IV V7, I]}]}
+  tension: 1
+  notes: r06 的 H.prog.secondary-pickup-into-chorus 只管进副歌那一个位置
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.rhythm.three-bar-loop
+  name: 三小节一圈的和弦循环
+  what: 和弦循环三小节一圈，旋律仍按四小节或两小节造句，两者每十二小节才对齐一次
+  seen_in: {indie-folk: 0.4, art-pop: 0.5, math-rock: 0.5, alt-rnb: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 6, chords: [i, VI, VII, i, VI, VII]}]}
+  tension: 2
+  notes: r06 有五和弦循环（H.prog.five-chord-loop）；Suno 倾向把循环补成四小节，入库后要试听
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.rhythm.decelerate-at-cadence
+  name: 句尾和声放慢
+  what: 前面每小节换两个和弦，到句尾最后一个和弦停满两小节；动得快的地方在句中，句尾留白
+  seen_in: {pop: 0.5, soul: 0.5, mandopop-ballad: 0.5, singer-songwriter: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [I V, vi IV, ii V, I, I]}]}
+  tension: 0
+  notes: 已有 H.rhythm.accelerate-to-cadence 是反方向
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.rhythm.midbar-changes
+  name: 小节中间换和弦（跨小节线）
+  what: 和弦都在第三拍换，每个和弦跨过小节线；强拍上和声不动，句子听起来比小节线晚半小节
+  seen_in: {indie-folk: 0.4, rnb-soul: 0.5, neo-soul: 0.5, art-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I I IV IV, IV IV V V, V V vi vi, vi vi I I]}]}
+  tension: 2
+  notes: 已有 H.rhythm.delayed-change、H.rhythm.push（提前半拍）
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.pedal.inner
+  name: 内声部持续音
+  what: 一个音留在中间声部不动（常是属音），低音和最高声部都在走；每个和弦都含这个音或把它当延伸音
+  seen_in: {pop: 0.5, post-rock: 0.5, indie-folk: 0.5, worship: 0.5, minimalism: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Em/B, Am7, C/G], melody: 'E5:4 E5:2 D5:2 C5:4 E5:4'}]}
+  tension: 1
+  notes: 已有 tonic、dominant（低音）、inverted（最高声部）、double，没有中间声部这条；旋律自己停在一个音上的写法已有 M.harm.common-tone-pedal
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.pedal.release-at-chorus
+  name: 主歌压持续音，副歌放开低音
+  what: 主歌低音钉在主音上，和弦在上面换；进副歌低音才开始跟着根音走，同样的和弦突然有了地面
+  seen_in: {worship: 0.6, pop: 0.5, rock: 0.5, electronic: 0.5, film-score: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 8, chords: [C, F/C, G/C, C, F, G, Am, C]}]}
+  tension: 1
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.bass.inverted-tonic
+  name: 主和弦用第一转位（脆弱的主和弦）
+  what: 该落主和弦的地方低音放三音（I/3），主和弦到了但没踩实；留到最后一遍副歌才给根音
+  seen_in: {pop: 0.5, singer-songwriter: 0.5, indie-folk: 0.5, k-ballad: 0.4, mandopop-ballad: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C/E, F, G, C/E]}]}
+  tension: 1
+  notes: OMT 7.14 转述 Spicer 的 fragile tonic；已有 H.bass.slash-bass 泛指转位低音
+  source: 乐理：Open Music Theory 2e 7.14 Fragile, Absent, and Emergent Tonics（r16 调研 2026-12-22，可信度 A）
+  status: assumption
+- id: H.voicing.tenths
+  name: 左手十度
+  what: 伴奏低声部只弹根音和上方十度（跨一个八度的三音），中间空着；比根音加五度暖，比密集和弦透
+  seen_in: {jazz: 0.6, singer-songwriter: 0.5, mandopop-ballad: 0.5, k-ballad: 0.5, new-orleans: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, Am, F, G]}]}
+  tension: 0
+  notes: midi_sketch 的例子只能给和弦，配置方式表达不出来
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.voicing.parallel-six-three
+  name: 平行六和弦（fauxbourdon）
+  what: 一串第一转位三和弦级进下行或上行，上方两个声部平行四度，低音和最高声部平行六度；没有平行五度
+  seen_in: {choral: 0.6, baroque: 0.6, classical: 0.5, film-score: 0.4, chamber-pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 5, chords: [C/E Bdim/D, Am/C G/B, F/A Em/G, Dm/F G7, C]}]}
+  tension: 1
+  notes: 加上 7–6 延留就是下行 7–6 链；已有 H.nonfunc.planing-diatonic 是根音位的调内平移
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.voicing.mu-add2
+  name: 大三和弦里挤一个二度（mu 式 add2）
+  what: 大三和弦加二度音，并且把二度和三度贴在一起排（C–D–E–G 或 E–G–C–D），不放七音；两个相邻的音摩擦出一点毛边
+  seen_in: {sophisti-pop: 0.7, city-pop: 0.5, jazz-fusion: 0.5, pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Cadd2, Fadd2, Gadd2, Cadd2]}]}
+  tension: 1
+  notes: 已有 H.color.add9-open 把九音放在高处拉开；这条的要点是二度、三度相邻
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+- id: H.voicing.barbershop-close
+  name: 理发店四重唱的密集和声
+  what: 四个声部挤在一个八度多一点里，旋律在第二声部，上面还有一个高声部；属七和弦一个接一个沿五度圈走，长音上各声部滑到下一个和弦
+  seen_in: {choral: 0.5, musical-theatre: 0.4, kids-jingle-ad: 0.4, big-band: 0.3}
+  suno: {text: [close-harmony barbershop quartet chords], control: request, evidence: 未验证, midi: true}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [C, E7 A7, D7 G7, C]}]}
+  tension: 1
+  notes: r17 调研读了维基 Barbershop music，“旋律在第二高的声部、上面还有一个高声部、属七和弦占很大比例”的说法和这条一致；r17 提的是人声侧的 V.stack.held-note-tag，这条是和声配置
+  source: 乐理：乐理通识（本次没有逐条对原文）（r16 调研 2026-12-22，可信度 B）
+  status: assumption
+# upgrade end 2026-12-22 r16
+# upgrade begin 2026-12-22 r06
+- id: H.prog.neapolitan-pop-loop
+  name: 那不勒斯流行循环
+  what: vi–iv–♭II–V–I：小调主和弦起，借小 iv，再经降二级大三和弦进属、落大调主
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {j-pop: 0.3, chanson: 0.3, pop: 0.15}
+  see_also: [H.color.neapolitan, H.color.borrowed-iv]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 2
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [vi, iv, bII V7, I], bass: root, melody: 'E5:2 C5:2 C5:2 Ab4:2 Ab4:1 F4:1 G4:1 F4:1 E4:4'}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.vi-iii-iv-i
+  name: 小起两小和弦后落主
+  what: vi–iii–IV–I：两个小三和弦开头，后两小节亮起来落 I
+  params: {function: 回家型（不经属和弦回到主和弦，适合民谣、副歌尾）}
+  seen_in: {anime: 0.5, j-pop: 0.4, pop: 0.3}
+  see_also: [H.prog.vi-iv-i-iii]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 150, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [vi, iii, IV, I], bass: eighths}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.turnaround-from-vi
+  name: 从 vi 起的回转
+  what: vi–ii–V–I：五度圈四连，句尾正好落主
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {anime: 0.5, city-pop: 0.5, jazz: 0.6, rnb-soul: 0.4}
+  see_also: [H.prog.turnaround]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 100, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [vi7, ii7, V7, Imaj7], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.one-three-four-five
+  name: 低音 1–3–4–5 上行
+  what: I–iii–IV–V：根音一路往上，推向属
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {pop: 0.4, folk-acoustic: 0.4, anime: 0.4}
+  see_also: [H.bass.stepwise-ascent]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, iii, IV, V], bass: pulse}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.five-chord-loop
+  name: 五和弦的环
+  what: I–V–vi–iii–IV：5 小节一圈，和 4 小节的乐句错开，第 6 小节起环和句子不再对齐
+  params: {function: 循环型（尾巴接回开头，适合一直转）}
+  seen_in: {pop: 0.2, k-pop: 0.2}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 2
+  midi_example: {bpm: 128, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 10, chords: [I, V, vi, iii, IV], bass: root, melody: 'E4:1 G4:1 C5:2 B4:1 G4:1 D5:2 C5:1 A4:1 E5:2 D5:4 E4:1 G4:1 C5:2 B4:1 G4:1 D5:2 C5:1 A4:1 E5:2 D5:4 E4:1 G4:1 C5:2 B4:1 G4:1 D5:2'}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.minor-start-major-land
+  name: 小调起、落关系大调
+  what: vi–IV–V–I：前半像小调，句尾停在大调主和弦上
+  params: {function: 强终止型（走到主和弦收住，适合段尾、结尾）}
+  seen_in: {pop: 0.5, k-pop: 0.4, anime: 0.4}
+  see_also: [H.mod.relative-swap]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 105, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [vi, IV, V, I], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.one-four-six-five
+  name: I–IV–vi–V
+  what: I–IV–vi–V：轴心进行换了顺序，下属先出来
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {pop: 0.5, folk-acoustic: 0.4, rock: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 118, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, IV, vi, V], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 进行库），级数和例子是自己写的
+  status: assumption
+- id: H.prog.secondary-pickup-into-chorus
+  name: 副歌前半小节的副属
+  what: 预副歌最后一小节后半插入 V7/x，x 是副歌第一个和弦（ii、IV、V 或 vi）
+  params: {function: 蓄力型（停在要解决的地方，适合预副歌、转场前）}
+  seen_in: {j-pop: 0.5, city-pop: 0.5, pop: 0.4, k-ballad: 0.4}
+  see_also: [H.prog.v-of-vi]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 110, meter: 4/4, key: C, mode: major, sections: [{name: pre, bars: 2, chords: [IV, V V7/vi], bass: root}, {name: chorus, bars: 4, chords: [vi, IV, I, V], bass: eighths}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 副属规划），级数和例子是自己写的
+  status: assumption
+- id: H.rhythm.prechorus-doubles
+  name: 预副歌和声节奏加倍
+  what: 主歌一小节一个和弦，预副歌两拍一换，副歌回到一小节一个
+  seen_in: {pop: 0.5, k-pop: 0.5, j-pop: 0.4}
+  see_also: [H.rhythm.chorus-doubles]
+  suno: {text: [faster chord changes in the pre-chorus], control: weak, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 112, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [I, vi, IV, V], bass: root}, {name: pre, bars: 4, chords: [ii iii, IV V, ii iii, IV V], bass: pulse}, {name: chorus, bars: 4, chords: [I, V, vi, IV], bass: eighths}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 和声节奏），级数和例子是自己写的
+  status: assumption
+- id: H.color.extensions-bloom
+  name: 副歌才开扩展音
+  what: 主歌只用三和弦；副歌同一条进行换成 Imaj9、vi9、IVmaj9、V9（iii 级留在小七）
+  seen_in: {city-pop: 0.5, rnb-soul: 0.5, k-pop: 0.4}
+  see_also: [H.color.plain-triads, H.color.major-seventh]
+  suno: {text: ['plain triads in the verses, lush ninth chords in the chorus'], control: weak, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 92, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, chords: [I, vi, IV, V], bass: root}, {name: chorus, bars: 4, chords: [Cmaj9, Am9, Fmaj9, G9], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 扩展规划），级数和例子是自己写的
+  status: assumption
+- id: H.voicing.drop2
+  name: drop 2 排列
+  what: 四声部密集排列，上数第二个声部降一个八度（Cmaj7：G3–C4–E4–B4）
+  seen_in: {jazz: 0.7, bossa-nova: 0.6, neo-soul: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 84, meter: 4/4, key: C, mode: major, sections: [{name: close, bars: 4, chords: [Imaj7, vi7, ii7, V7], bass: root}, {name: drop2, bars: 4, voicing: drop2, chords: [Imaj7, vi7, ii7, V7], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（tonal、midi-sketch），级数和例子是自己写的
+  status: assumption
+  notes: 排列只能走 MIDI：sp.py midi 的 voicing、voice_lead 字段（2026-12-22 起支持）；文字通道管不住
+- id: H.voicing.locked-hands
+  name: 锁手块和弦
+  what: 旋律在最上，下面三个和弦音密集排列，最低声部重复旋律低八度，每个旋律音都配一个和弦
+  seen_in: {jazz: 0.5, big-band: 0.5}
+  see_also: [H.voicing.root-block]
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 2
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, voicing: block, chords: [I6, ii7, I6/E, V7], bass: none, melody: 'G4:1 A4:1 C5:1 A4:1 A4:1 C5:1 D5:1 C5:1 E5:1 D5:1 C5:1 A4:1 B4:2 G4:2'}]}
+  source: 乐理：通行写法；整理自 r06 调研（tonal（block）），级数和例子是自己写的
+  status: assumption
+  notes: 排列只能走 MIDI：sp.py midi 的 voicing、voice_lead 字段（2026-12-22 起支持）；文字通道管不住
+- id: H.voicing.close-verse-open-chorus
+  name: 主歌密集、副歌开放
+  what: 同一条进行，主歌用一个八度内的密集排列，副歌铺开到两个八度以上；段落对比靠排列的宽窄
+  seen_in: {pop: 0.5, k-ballad: 0.5, mandopop-ballad: 0.5}
+  see_also: [H.voicing.open-spread, X.register.close-spacing]
+  suno: {text: ['tight piano chords in the verses, wide open-voiced chords in the chorus', 'tight close chords in the verses, wide open-voiced chords in the chorus'], control: weak, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 76, meter: 4/4, key: C, mode: major, sections: [{name: verse, bars: 4, voicing: close, chords: [I, V, vi, IV], bass: root}, {name: chorus, bars: 4, voicing: open, chords: [C5, G5, A5, F5], bass: root, melody: 'E4:4 B4:4 C5:4 A4:4'}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch 按段落选排列），级数和例子是自己写的
+  status: assumption
+  notes: 排列只能走 MIDI：sp.py midi 的 voicing、voice_lead 字段（2026-12-22 起支持）；文字通道管不住
+- id: H.voicing.smooth-leading
+  name: 最小移动连接
+  what: 每次换和弦保留共同音，其余声部只走二度（I–vi–IV–V 整条下来最高音只动一次）
+  seen_in: {pop: 0.6, jazz: 0.6, classical: 0.7, k-ballad: 0.6}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 80, meter: 4/4, key: C, mode: major, sections: [{name: root-position, bars: 4, chords: [I, vi, IV, V], bass: root}, {name: led, bars: 4, voicing: close, voice_lead: true, chords: [I, vi, IV, V], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（tonal 的选路、midi-sketch 的打分），级数和例子是自己写的
+  status: assumption
+  notes: 排列只能走 MIDI：sp.py midi 的 voicing、voice_lead 字段（2026-12-22 起支持）；文字通道管不住
+- id: H.bass.chromatic-approach
+  name: 半音靠近音
+  what: 每小节最后一拍，低音走到下一个根音下方半音（去 IV 前踩 3 级，去 V 前踩升 4 级，回 I 前踩 7 级）
+  seen_in: {jazz: 0.7, blues: 0.5, rnb-soul: 0.5, city-pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 132, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [[C, C, C, C/E], [F, F, F, F/F#], [G, G, G, G/B], C], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（midi-sketch、通行乐理），级数和例子是自己写的
+  status: assumption
+- id: H.bass.dominant-approach
+  name: 属音靠近音
+  what: 每小节最后一拍，低音先踩下一个根音的属音（下方纯四度）再落根音
+  seen_in: {jazz: 0.5, country: 0.5, folk-acoustic: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  midi_example: {bpm: 108, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [[C, C, C, C/D], [G, G, G, G/E], [Am, Am, Am, Am/C], [F, F, F, F/G]], bass: root}]}
+  source: 乐理：通行写法；整理自 r06 调研（通行乐理（midi-sketch 那张表有出入，没用）），级数和例子是自己写的
+  status: assumption
+# upgrade end 2026-12-22 r06
+# upgrade begin 2026-12-22 r02
+- id: H.color.thirteenth
+  name: 十三和弦的爵士色彩
+  what: 十三和弦的色彩（private-school amapiano 的爵士钢琴）
+  seen_in: {amapiano: 0.5, city-pop: 0.6, jazz: 0.8, neo-soul: 0.7}
+  claims: {harm_rate: medium, tonal: any}
+  suno: {text: [jazzy piano chords with ninths and thirteenths, jazzy chords with ninths and thirteenths], control: weak, evidence: 社区无试听}
+  tension: 1
+  midi_example: {bpm: 84, meter: 4/4, key: F, mode: major, sections: [{name: demo, bars: 4, chords: [IVmaj9, V13, iii9, vi9], bass: root, voicing: rootless}]}
+  source: r02 调研，社区说法：AW prompts/afrobeats.md、README.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02

@@ -1,0 +1,1874 @@
+# F 曲式与段落（原子化升级 P1a，第 1 组迁移，2026-11-21）
+# 来源：creative/form-catalog.md F01–F22（每条一个原子，legacy 写 F 编号）；structure-tags.md 段落、器乐、电子、影视、结尾、小节数、音效各家族（带可靠性）；
+# style-vocab/*.md 的 STRUCTURE 段落笔记（归并）；genre-templates 的 structure；ai-defaults.md R2、A8；设计稿 3.4 的 F 示例。
+# 通道：段落标签和歌词顺序是强通道（设计稿 3.7）；标签可靠性来自 structure-tags.md（社区手测，多数 v5.5），手法本身多数“Suno 写法未验证”。
+# 通用工艺层（每条都适用，不再逐条重复）：副歌每遍逐字相同；器乐段标签下不放字；以 [Outro - …] 加 [End] 收；全静超过 1 秒 qc 判否决。
+# P2（2026-11-21）去重：F10 并进 E.contour.inverted，F15 并进 R.tempo.half-double-switch，F16 并进 L.function.bridge-new-truth，F.unit.final-chorus-rewrite 并进 L.function.final-chorus-line-change，R.meter.odd-length-phrase 并进本维 F.unit.odd-bar-section。
+- id: F.break.dance-break
+  name: dance break
+  what: 最后一遍副歌前（或桥段位置）放一段给编舞的器乐段：鼓和贝斯推到前面，常换一种律动，没有主唱，之后硬切回副歌
+  sounds_like: 舞台上所有人开始跳
+  params: {bars: 16–24}
+  seen_in: {kpop-jpop: 0.9, k-pop: 0.9, electronic: 0.4}
+  conflicts: [F.unit.post-chorus]
+  suno: {text: [a heavy drum-led dance break before the last chorus, a heavy dance break before the last chorus], tag: '[Instrumental Break]', control: request, evidence: 社区无试听}
+  tension: 1
+  legacy: F11
+  source: creative/form-catalog.md F11；style-vocab/kpop-jpop.md STRUCTURE（dance break, half-time switch）；AW k-pop.md（社区说法）
+  status: assumption
+  notes: 短于 2:30 的歌不用；换律动仍全曲同一个 BPM
+- id: F.break.fake-ending
+  name: 假结尾
+  what: 歌像要结束了，最后一个和弦响着停住，然后再回来唱最后一遍副歌或尾声
+  sounds_like: 你以为完了，它又回来了
+  seen_in: {rock: 0.4, soul: 0.4, gospel-worship: 0.4, pop-punk: 0.4}
+  conflicts: [F.break.measured-silence, F.transition.hard-cut]
+  suno: {text: [], tag: '[Break - beat stops, final chord rings]', control: none, evidence: 未验证, tag_control: weak}
+  tension: 2
+  legacy: F12
+  source: creative/form-catalog.md F12；creative/strategy-deck.md K29
+  status: assumption
+  notes: 更像真结束的做法是 Extend：先生成到 [Outro - dead stop] 加 [End]，再从结尾 Extend，续写以 [Continue] 开头；和弦要响着，否则全静超过 1 秒 qc 否决；文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.break.measured-silence
+  name: 计时静默（停拍）
+  what: 在副歌第一句前、包袱前或标题前，让鼓和低频停一拍到一小节再进；一首最多三处
+  sounds_like: 一下子被抽空，下一句砸得更响
+  params: {length: 空半小节或一小节；混响和延迟一起切掉会更干脆}
+  seen_in: {trap: 0.7, hip-hop: 0.7, mandarin-deadpan-minimal-trap: 0.9, kr-rap-jersey-club-dj-remix: 0.9, electronic: 0.4, funk: 0.4, pop-rap-edm-switch: 0.7}
+  suno: {text: [the beat cutting out before each chorus, one bar of silence before the drop], tag: '[Break - beat stops]', control: request, evidence: 未验证}
+  tension: 1
+  legacy: F13
+  source: creative/form-catalog.md F13（mandarin-deadpan-minimal-trap.yaml evidence：停住时底鼓与 808 掉 40–56 dB、0.9–1.5 秒）；style-vocab/electronic.md STRUCTURE（Big Room 1-bar silence before the drop）；creative/strategy-deck.md K53；r15 调研 S08、S01；AW edm.md
+  status: assumption
+  notes: 部分验证，只有一个提示词；停拍段下面放一句短词；伴奏版超过 1 秒 qc 否决，别的模板只停一拍或留一层持续音。P1a 复核：本机模板这样生成过，但没有做过“写了就照做”的听题对照，证据降为未验证
+- id: F.break.instrumental-break
+  name: 器乐断奏段
+  what: 两段人声之间插一段鼓或全乐队的器乐断奏，不是独奏，是律动本身被拿出来
+  sounds_like: 人声让开，节奏组自己走一会儿
+  seen_in: {hip-hop: 0.4, funk: 0.4, trap: 0.4}
+  suno: {text: [], tag: '[Drum Break]', control: none, evidence: 官方, tag_control: request}
+  tension: 0
+  source: structure-tags.md 器乐家族（[Instrumental Break] [Drum Break] 中到高；[drum break] 是官方 2024 年出现过的方括号）；模板 structure（Interlude Trap Break、Instrumental Break）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.close.unresolved
+  name: 不解决的结尾
+  what: 结尾不落回主和弦：停在挂留、属和弦或半句上；歌词最后落在没回答的问题或没做完的动作上；这条管结尾怎么收（和声与最后一句），歌词里全曲留一条没解决的情绪线见 L.device.unresolved
+  sounds_like: 门没关上
+  seen_in: {art-pop: 0.4, ambient-newage: 0.4, emo-rap: 0.4, jazz: 0.4}
+  pairs_well: [H.cadence.unresolved-sus]
+  see_also: [L.device.unresolved]
+  suno: {text: [ending on an unresolved suspended chord], tag: '[Outro - unresolved, hanging chord]', control: weak, evidence: 未验证}
+  tension: 1
+  legacy: F18
+  source: creative/form-catalog.md F18；creative/strategy-deck.md K23
+  status: assumption
+  notes: Exclude 不写 unresolved ending；颂歌、庆典、舞曲不用
+- id: F.close.reharmonized-outro
+  name: 尾奏重配和声
+  what: 尾奏把 hook 旋律或前奏动机再奏一次，下面换成不同的和弦（更暗、更亮或一个持续低音）；这条管尾奏的和声怎么变，歌词上把尾巴放进 Outro、副歌不动见 L.function.outro-tail
+  sounds_like: 同一句话换了一种心情说
+  seen_in: {pop: 0.4, classical-film-score: 0.4, jazz: 0.4, mandopop-guofeng: 0.4}
+  see_also: [L.function.outro-tail]
+  suno: {text: [the outro restates the hook on solo piano over darker chords, the outro restates the hook over darker chords], control: weak, evidence: 未验证, midi: true}
+  tension: 1
+  legacy: F19
+  source: creative/form-catalog.md F19
+  status: assumption
+  notes: 算这首唯一的和声色彩（C4）；Suno 管不住和弦，只作强提示
+- id: F.close.intro-reversed
+  name: 尾奏是前奏倒过来
+  what: 前奏的动机在尾奏里倒序或逆行出现
+  sounds_like: 首尾互为镜像
+  seen_in: {}
+  suno: {text: [], control: none, evidence: 未验证, midi: true, tag_control: weak}
+  tension: 2
+  source: 设计稿 3.4 F.close.intro-reversed；乐理常识
+  status: assumption
+  notes: 文字通道无短语；走段落标签或歌词，该通道照做程度估计 weak
+- id: F.close.dead-stop
+  name: 干脆收（dead stop）
+  what: 最后一下齐奏后全部停住，不淡出、不拖尾
+  sounds_like: 一刀收住
+  seen_in: {mandarin-deadpan-minimal-trap: 0.9, rock: 0.4, punk: 0.4, trot-edm-oneshot: 0.4}
+  suno: {text: [], tag: '[Outro - dead stop]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 结尾家族（[Outro - dead stop]）；creative/form-catalog.md 能量曲线“结尾选一种”；genre-templates/mandarin-deadpan-minimal-trap.yaml structure（Outro 干脆收）
+  status: assumption
+  notes: End 标签之后可能多出一段器乐，准备 Crop；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.close.fade-out
+  name: 淡出
+  what: 结尾一段循环素材慢慢变小直到消失
+  sounds_like: 车开远了
+  seen_in: {jazz: 0.4, rnb-soul: 0.4, ambient-newage: 0.7, pop: 0.4}
+  suno: {text: [], tag: '[Fade Out]', control: none, evidence: 社区无试听, tag_control: strong}
+  tension: 0
+  source: structure-tags.md 结尾家族（[End]、[Fade Out] 高；另一说 40%）；creative/form-catalog.md 能量曲线（淡出只用在能一直循环的收尾素材上）；style-vocab/jazz.md STRUCTURE（smooth jazz fade-outs）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 strong
+- id: F.close.big-finish
+  name: 大收尾
+  what: 最后一下全编制重击收住，常带一个长尾
+  sounds_like: 落幕的那一下
+  seen_in: {classical-film-score: 0.7, rock: 0.4, musical-theatre: 0.4}
+  suno: {text: [], tag: '[Big Finish]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 结尾家族（[Big Finish]）；style-vocab/classical-film-score.md STRUCTURE（final hit with long tail）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.close.mirror-unwind
+  name: 镜像结尾
+  what: 把开头一层层累加的顺序倒过来，一层层撤掉，最后只剩开头那个声音
+  sounds_like: 回到起点
+  seen_in: {ambient-newage: 0.7, post-rock: 0.4}
+  suno: {text: [], tag: '[Outro - opening sound alone]', control: none, evidence: 未验证, tag_control: weak}
+  tension: 1
+  source: creative/form-catalog.md 能量曲线“结尾选一种”（镜像）；style-vocab/ambient-newage.md STRUCTURE（end on the opening sound alone）；ai-defaults.md A8 拉开手段
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.close.strip-per-pass
+  name: 逐遍减层
+  what: 尾部每遍撤一层，以最弱的一层收；这条管尾部的编制怎么撤，歌词上把尾巴放进 Outro、副歌不动见 L.function.outro-tail
+  sounds_like: 灯一盏一盏关掉
+  seen_in: {pop: 0.4, folk-acoustic: 0.4, pop-mandopop: 0.4}
+  see_also: [L.function.outro-tail]
+  suno: {text: [], tag: '[Outro - voice and one guitar]', control: none, evidence: 未验证, tag_control: weak}
+  tension: 0
+  source: creative/form-catalog.md 能量曲线“结尾选一种”（逐遍减层）；ai-defaults.md A8 拉开手段（减到一件）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.close.untreated
+  name: 结尾没有处理
+  what: 时长总在 3:30 左右，最后随手结束或淡掉，没有设计过的收尾
+  sounds_like: 歌就这么没了
+  seen_in: {pop: 0.9}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: A8
+  source: ai-defaults.md A8
+  status: assumption
+  notes: 拉开手段是选一种结尾（镜像、减到一件、dead stop），写进 [Outro - …]
+- id: F.event.crowd-sound
+  name: 人声类音效
+  what: 段落里插掌声、人群声、笑声这类人声音效
+  sounds_like: 现场感
+  seen_in: {hip-hop: 0.4, gospel-worship: 0.4, funk: 0.4, soca: 0.4, latin-afrobeats: 0.4, kids-jingle-ad: 0.4}
+  suno: {text: [], tag: '[applause]', control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 1
+  source: structure-tags.md 音效家族（[applause] [crowd] [laughter] 低到中，只有人声类稳定）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.event.environment-sound
+  name: 环境音效
+  what: 雨声、雷声等环境音当段落事件
+  sounds_like: 窗外有雨
+  seen_in: {lofi: 0.4}
+  suno: {text: [], control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 1
+  source: structure-tags.md 音效家族（环境音多半失败，需要时同时写进 Style）；creative/strategy-deck.md K18（雨声、雷声这类多半出不来）；style-vocab/lofi.md（light rain）
+  status: assumption
+  notes: 做 hook 时用乐器动机，不用音效（lyric-craft.md §5）；文字通道无短语；走段落标签或歌词，该通道照做程度估计 weak
+- id: F.motif-layout.motif-return
+  name: 动机回归
+  what: 一个短的非人声动机在前奏出现，再在 2–3 个不均匀的位置回来，最后一次换一点（换八度、换音色、拉长）
+  sounds_like: 老朋友在不同时刻露面
+  seen_in: {pop: 0.4, classical-film-score: 0.7, mandopop-guofeng: 0.4, electronic: 0.4}
+  pairs_well: [M.motif.third-varied, M.hook.instrument-motif]
+  suno: {text: [a music box motif opens the song and returns in the outro, a short opening motif that returns in the outro], tag: '[Outro - music box motif, lower octave]', control: weak, evidence: 未验证}
+  tension: 1
+  legacy: F17
+  source: creative/form-catalog.md F17；creative/arrangement-roles.md §8（全曲至少三次，位置不平均，最后一次变形）；creative/strategy-deck.md K32
+  status: assumption
+- id: F.motif-layout.bookends
+  name: 签名声音只在首尾出现
+  what: 签名声音只在前奏和尾奏出现，中间完全不出现
+  sounds_like: 一本书的封面和封底
+  seen_in: {classical-film-score: 0.4, film-score: 0.4, k-ballad: 0.4, mandopop-ballad: 0.4, folk-acoustic: 0.4}
+  suno: {text: [a music box opens and closes the song, the same small motif opens and closes the song], tag: '[Intro - music box]', control: weak, evidence: 未验证}
+  tension: 1
+  legacy: K19
+  source: creative/strategy-deck.md K19；creative/fusion-and-signature.md §2（前奏先出场、尾奏变薄或单独收尾）
+  status: assumption
+- id: F.open.hook-first
+  name: hook 开场
+  what: 第一段就唱一遍副歌，全编制冲进来，或只用人声加一件乐器；后面要省一段（第二轮去预副歌，或第三遍副歌就收）
+  sounds_like: 一开口就是最好的那句
+  seen_in: {pop: 0.7, kpop-jpop: 0.4, hip-hop: 0.4, dark-edm-cover-remix: 0.7, dongbei-shaman-orchestral-trap: 0.7, pop-rap-edm-switch: 0.7, trap-classical-jersey-club-rap: 0.7}
+  conflicts: [F.open.intro-previews-hook, F.whole.aaba, F.whole.strophic]
+  suno: {text: [the song opens straight on the chorus], tag: '[Chorus - voice and piano]', control: request, evidence: 未验证}
+  tension: 1
+  legacy: F01
+  source: creative/form-catalog.md F01；style-vocab/pop.md STRUCTURE（modern pop often opens on the chorus hook）；style-vocab/hip-hop.md STRUCTURE（hook starts immediately）；模板 structure；r15 调研 S53
+  status: assumption
+  notes: 开场那遍和后面每遍副歌逐字相同，不唱半遍、不写成 [Hook]；慢热叙事歌和 hook 不够硬时别用；2021 年起日本年榜前 100 里约三成是 0 秒前奏
+- id: F.open.intro-previews-hook
+  name: 前奏先放副歌动机
+  what: 前奏 4–8 小节，由一件乐器先奏副歌旋律的头一句（题眼节奏）；主歌进来时它退下，到副歌才被认出来
+  sounds_like: 先打招呼，副歌时才认出是谁
+  seen_in: {mandopop-guofeng: 0.7, pop: 0.4, kpop-jpop: 0.4, classical-film-score: 0.4}
+  pairs_well: [M.hook.rhythmic-cell, M.hook.instrument-motif]
+  conflicts: [F.motif-layout.motif-return]
+  suno: {text: [a lone erhu previews the chorus melody in the intro, the chorus melody previewed alone in the intro], tag: '[Intro - erhu, chorus melody]', control: request, evidence: 未验证}
+  tension: 1
+  legacy: F02
+  source: creative/form-catalog.md F02；creative/arrangement-roles.md §8；style-vocab/mandopop-guofeng.md STRUCTURE（[Intro] xiao or guzheng starts）
+  status: assumption
+  notes: 旋律由 Suno 定，前奏奏出来的不一定是后面副歌那条；[Intro] 来源不一致，没出来时单变量换 [Short Instrumental Intro]
+- id: F.open.instrumental-intro
+  name: 器乐前奏
+  what: 先有一段不唱的器乐前奏，再进主歌；可以是一件乐器的引子，也可以是长的管弦序奏
+  sounds_like: 先把房间布置好
+  seen_in: {pop: 0.7, country: 0.7, metal: 0.4, classical-film-score: 0.7, thai-pop: 0.7}
+  suno: {text: [], tag: '[Short Instrumental Intro]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 段落家族（[Intro] 来源不一致，上游建议 [Short Instrumental Intro]）；style-vocab/country.md STRUCTURE（bluegrass kickoff intro）；style-vocab/metal.md STRUCTURE（symphonic longer orchestral intros）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.open.spoken-intro
+  name: 念白开场
+  what: 前奏是一段念白或短喊词，伴奏垫在下面，之后才进主歌或 hook
+  sounds_like: 有人先开口说话，像片头
+  seen_in: {hip-hop: 0.7, kr-rap-jersey-club-dj-remix: 0.9, mandarin-deadpan-minimal-trap: 0.9, trap-classical-jersey-club-rap: 0.9, latin-afrobeats: 0.4}
+  suno: {text: [], tag: '[Intro - spoken]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 段落家族（[Intro - spoken]）；style-vocab/hip-hop.md STRUCTURE（[Intro - Spoken]）；style-vocab/latin-afrobeats.md STRUCTURE（spoken intros）；模板 structure（Intro 念白）
+  status: assumption
+  notes: 不写成真实制作人签名（[Producer Tag Intro] 不收，form-catalog 没收的）；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.open.fade-in
+  name: 渐入开场
+  what: 一个声音从无慢慢浮出来，层一层层加进来
+  sounds_like: 从远处走近
+  seen_in: {ambient-newage: 0.9, electronic: 0.4}
+  suno: {text: [], tag: '[Fade In]', control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 0
+  source: structure-tags.md 段落家族（[Fade In] 低）；style-vocab/ambient-newage.md STRUCTURE（a sound fades in）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.open.dj-intro
+  name: 只有鼓的 DJ 前奏
+  what: 前奏很长，只有底鼓和镲（或只有律动），方便 DJ 接歌，之后才进和声与人声；这条管前奏这一段的写法，整首首尾都给 DJ 留混接见 P.edit.dj-edges
+  sounds_like: 俱乐部里接上一首
+  seen_in: {dance-pop-house: 0.9, electronic: 0.7, house: 0.7, techno: 0.7}
+  see_also: [P.edit.dj-edges]
+  suno: {text: [], tag: '[Intro - kick and hats]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: genre-templates/dance-pop-house.yaml structure（Intro DJ 友好）；style-vocab/electronic.md STRUCTURE（[Intro - 32 bars kick and hats]）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.transition.hard-cut
+  name: 硬切
+  what: 段落交界不铺垫：没有预副歌、riser、过门，下一段直接以完全不同的编制或律动出现；进要硬切，出要迂回
+  sounds_like: 剪辑点，一刀切
+  seen_in: {kpop-jpop: 0.4, hyperpop: 0.4, drill: 0.4, math-rock: 0.4, electronic: 0.4, pop-rap-edm-switch: 0.7}
+  suno: {text: [sparse verses that cut straight into a loud chorus], control: weak, evidence: 未验证}
+  tension: 2
+  legacy: F14
+  source: creative/form-catalog.md F14
+  status: assumption
+  notes: Suno 默认爱加过门和 riser；Style 不写 no build、no fill
+- id: F.transition.final-modulation
+  name: 末段转调
+  what: 最后一遍副歌或尾声换到新调；替代升半音的有上行小三度、下行全音、同主音大小调切换，或不转调改编制
+  sounds_like: 结尾换了一片天
+  seen_in: {gospel-worship: 0.7, musical-theatre: 0.4, pop: 0.4, kpop-jpop: 0.4, metal: 0.4, j-pop: 0.7, k-pop: 0.5}
+  pairs_well: [H.mod.minor-third-up, H.mod.whole-step-down, H.mod.parallel-swap]
+  suno: {text: [modulating up a minor third into the last chorus, the final chorus lifts up a half step], control: weak, evidence: 社区无试听}
+  tension: 1
+  legacy: F22
+  default_off: PROMPT-SOP 铁律五：Style 默认不写转调，用户要求时才写；音频验收前评测卡别用（H1 会把转调后的小节算成调外）
+  source: creative/form-catalog.md F22；style-vocab/gospel-worship.md、kpop-jpop.md、metal.md STRUCTURE（key change 只当 F22 强提示）；r15 调研 S39、S43（社区说法）
+  status: assumption
+  notes: 算这首唯一的和声色彩（C4）；另一条路是从末遍副歌前 Extend 换 Style 里的调
+- id: F.transition.beat-switch
+  name: 同一首里换律动（beat switch）
+  what: 同一个 BPM 下段与段换律动或换流派（半速、Jersey 弹跳、四拍底鼓轮换）；做法按 suno-prompting 第 6 节四选一：同速倍速切换、Extend 换 Style、分段生成再拼接、单次生成赌一把
+  sounds_like: 同一首歌换了一副骨架
+  seen_in: {pop-rap-edm-switch: 0.9, trap-classical-jersey-club-rap: 0.9, kr-rap-jersey-club-dj-remix: 0.9, kr-rnb-trap-jersey-club: 0.7, jazz-rnb-memphis-melodic-rap: 0.7, trot-dj-multigenre-remix: 0.7}
+  suno: {text: [], tag: '[Break]', control: none, evidence: 未验证, tag_control: weak}
+  tension: 2
+  source: genre-templates/pop-rap-edm-switch.yaml、trap-classical-jersey-club-rap.yaml、kr-rap-jersey-club-dj-remix.yaml structure 与 meter_feel；creative/fusion-and-signature.md §5b（速度不兼容会被平均）；PROMPT-SOP 铁律二
+  status: assumption
+  notes: 不把几套流派和 BPM 塞进同一个 Style 框；evidence 指本机这些模板做过，没有分做法的对照；文字通道无短语；走段落标签，该通道照做程度估计 weak。P1a 复核：本机模板这样生成过，但没有做过“写了就照做”的听题对照，证据降为未验证
+- id: F.unit.no-prechorus
+  name: 没有预副歌
+  what: 主歌直接进副歌，主歌最后一句把副歌第一句引出来；进副歌时段落对比六要素至少翻两项
+  sounds_like: 直接撞进去
+  seen_in: {hip-hop: 0.7, rock: 0.4, folk-acoustic: 0.4, country: 0.4, rnb-soul: 0.4}
+  pairs_well: [M.range.low-verse-high-chorus]
+  conflicts: [F.unit.rising-prechorus]
+  suno: {text: ['low talky verses that jump straight into a high, open chorus'], control: strong, evidence: 社区无试听}
+  tension: 0
+  legacy: F03
+  source: creative/form-catalog.md F03（lw-structure 语料：有预副歌的约四分之一）；style-vocab/hip-hop.md STRUCTURE
+  status: assumption
+  notes: 用户指定的大副歌式华语流行或 K-pop 不用；主副歌同一音区时不用
+- id: F.unit.rising-prechorus
+  name: 往上推的预副歌
+  what: 主歌和副歌之间插一段 2–4 行的预副歌，越来越紧，把人推进副歌
+  sounds_like: 熟悉的“要来了”
+  seen_in: {pop: 0.9, kpop-jpop: 0.9, mandopop-guofeng: 0.7}
+  gravity: 作者的旧卡过半在预副歌写 rising 一类（设计稿 1.1），是输入卡默认骨架的第 ② 步
+  suno: {text: [], tag: '[Pre-Chorus]', control: none, evidence: 社区无试听, tag_control: strong}
+  tension: 0
+  source: structure-tags.md 段落家族（[Pre-Chorus] 高）；creative/form-catalog.md“和默认骨架的对照”②；style-vocab/pop.md、kpop-jpop.md STRUCTURE
+  status: assumption
+  notes: 预副歌靠逐句截短变急（M.phrase.prechorus-shrink），不写 rising；文字通道无短语；走段落标签，该通道照做程度估计 strong
+- id: F.unit.verse2-variant
+  name: 第二主歌变形（含主歌去鼓）
+  what: 第二主歌不照抄第一主歌的编制：第一主歌已满就减，很空就加或换鼓型；或第一主歌直接去鼓，鼓留到第一遍副歌才进
+  sounds_like: 同一段旋律换了一个房间
+  seen_in: {pop: 0.4, rock: 0.4, folk-acoustic: 0.4, gospel-worship: 0.7}
+  suno: {text: ['piano and voice alone in the first verse, drums entering at the first chorus', a second verse arranged differently from the first], tag: '[Verse 2 - bass and voice]', control: request, evidence: 未验证}
+  tension: 0
+  legacy: F04
+  source: creative/form-catalog.md F04；creative/arrangement-roles.md §5 硬约束 2；style-vocab/gospel-worship.md STRUCTURE（worship sparse verse）；creative/strategy-deck.md K20、K30
+  status: assumption
+  notes: Style 不写 no drums，写 drumless 或鼓从哪里进；Exclude 不写 drums；“第二主歌第一小节只剩人声”不收（伴奏版出静音）
+- id: F.unit.through-composed-verses
+  name: 通谱式主歌
+  what: 每段主歌换新的句式往前走，不回到上一段主歌的旋律；副歌保留当全曲的锚
+  sounds_like: 一直在往前讲故事
+  seen_in: {singer-songwriter: 0.4, art-pop: 0.4, classical-film-score: 0.4}
+  suno: {text: [], lyric: 每段主歌的行数、句长、押的辙都不一样，提示写不同的音区或唱法, control: none, evidence: 未验证, tag_control: weak}
+  tension: 1
+  legacy: F05
+  source: creative/form-catalog.md F05（lw-structure reference §1.5）
+  status: assumption
+  notes: 文字通道无短语；走歌词，该通道照做程度估计 weak
+- id: F.unit.spoken-insert
+  name: 念白插段
+  what: 在桥段（或前奏、某段主歌之前）插 2–4 行念白，用唱法对比代替编曲减法，伴奏照常走
+  sounds_like: 歌唱到一半，有人停下来说话
+  seen_in: {mandopop-guofeng: 0.7, hip-hop: 0.4, kpop-jpop: 0.4}
+  conflicts: [F.unit.stripped-bridge]
+  suno: {text: [a spoken-word bridge over the full groove], tag: '[Bridge - spoken word]', control: request, evidence: 社区无试听}
+  tension: 1
+  legacy: F06
+  source: creative/form-catalog.md F06；structure-tags.md 演绎家族（裸 [Spoken Word] 有 10 次以上失败，Style 同时写才稳）；style-vocab/mandopop-guofeng.md STRUCTURE（[Bridge] 念白）
+  status: assumption
+- id: F.unit.post-chorus
+  name: 后副歌
+  what: 副歌后接一小段（不超过 8 小节）：尾声型把标题最后两三个字变成重复口号、能量往下走；高潮型把副歌推上去的能量放出来（如 drop）
+  sounds_like: 副歌之后还有一口气
+  seen_in: {pop: 0.4, kpop-jpop: 0.4, electronic: 0.4, rnb-soul: 0.4, k-pop: 0.7}
+  suno: {text: [], tag: '[Post-Chorus]', control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 1
+  legacy: F07
+  source: creative/form-catalog.md F07（MTO 2022：1335 首 Top-40 约 13.3% 有后副歌）；structure-tags.md（[Post-Chorus] 低）；creative/strategy-deck.md K28；Hit Songs Deconstructed 2025 年终回顾
+  status: assumption
+  notes: 口号是真词，不用 la la；最稳的是写成副歌的最后两行（附着式）；同一首已有 dance break 或硬 drop 时不用；文字通道无短语；走段落标签，该通道照做程度估计 weak；2025 年 Hot 100 前十里 63% 有后副歌 hook，十多年来最高
+- id: F.unit.double-chorus
+  name: 双副歌
+  what: 副歌连唱两遍，第二遍加一层（换鼓型、加和声、加对位旋律），通常放在最后；常常因此不需要桥段
+  sounds_like: 唱完还想再唱一遍
+  seen_in: {pop: 0.4, rock: 0.4, country: 0.4, gospel-worship: 0.4, pop-punk: 0.4}
+  conflicts: [F.unit.fall-then-return]
+  suno: {text: [], tag: '[Chorus - harmonies added]', control: none, evidence: 未验证, tag_control: request}
+  tension: 0
+  legacy: F08
+  source: creative/form-catalog.md F08
+  status: assumption
+  notes: 两遍各写成一个 [Chorus]，不在一段里把词写两遍，不写 (x2)；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.fall-then-return
+  name: 回来更大（先落后起）
+  what: 某一遍副歌突然只剩人声和一件乐器，下一遍再全部回来，并写清加了什么（合唱、倍速鼓、新对位）
+  sounds_like: 屏住呼吸，再一起爆发
+  seen_in: {pop: 0.4, rock: 0.4, gospel-worship: 0.7, j-pop: 0.4, anime: 0.7}
+  suno: {text: [a hushed piano chorus before the last chorus returns with a full choir, a hushed stripped chorus before the full last chorus returns], tag: '[Chorus - voice and piano]', control: request, evidence: 未验证}
+  tension: 1
+  legacy: F09
+  source: creative/form-catalog.md F09；style-vocab/gospel-worship.md STRUCTURE（Breakdown band drops out, voice leads；bridge drops then builds）；creative/strategy-deck.md K27；日英曲式术语对照 https://www.tetsu7017.com/blog/comparison-of-japanese-and-english-names-of-music-composition-terms/
+  status: assumption
+  notes: 不写 biggest、fullest；减法落在副歌上，不在桥段；日语叫“落ちサビ”
+- id: F.unit.stripped-bridge
+  name: 桥段减法
+  what: 桥段撤掉鼓和大部分乐器，只剩人声加一两件，之后末遍副歌全回来
+  sounds_like: 熟悉的“安静下来说真心话”
+  seen_in: {pop: 0.9, lofi: 0.7, kpop-jpop: 0.7, dongbei-shaman-orchestral-trap: 0.9, trap-classical-jersey-club-rap: 0.9, kr-rnb-trap-jersey-club: 0.9, jazz-rnb-memphis-melodic-rap: 0.9, pop-mandopop: 0.4}
+  gravity: 作者的旧卡只要有桥段，桥段就全是减法（设计稿 1.1）；输入卡默认骨架第 ④ 步
+  suno: {text: [], tag: '[Bridge - stripped, exposed]', control: none, evidence: 未验证, tag_control: request}
+  tension: 0
+  source: creative/form-catalog.md 能量曲线“不默认放在桥段”、和默认骨架的对照 ④；style-vocab/kpop-jpop.md、lofi.md STRUCTURE（[Bridge] stripped piano；bass drops out）；模板 structure（无鼓桥段、去鼓）
+  status: assumption
+  notes: evidence 只说明本机常被这样写，不是照做率测试；C14 报“减法只在桥段”时写保留理由（strategy-deck K22）；文字通道无短语；走段落标签，该通道照做程度估计 request。P1a 复核：本机模板这样生成过，但没有做过“写了就照做”的听题对照，证据降为未验证
+- id: F.unit.bridge
+  name: 桥段
+  what: 主歌、副歌之外插一段新的材料，通常一次，放在最后一遍副歌之前
+  sounds_like: 绕开一下再回来
+  seen_in: {pop: 0.7, rock: 0.7, rnb-soul: 0.7}
+  suno: {text: [], tag: '[Bridge]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 段落家族（[Bridge] 中，常被当主歌处理）
+  status: assumption
+  notes: 说唱、朋克常常不写桥段（style-vocab/hip-hop.md、rock.md STRUCTURE）；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.interlude
+  name: 器乐间奏
+  what: 两段人声之间一段短的器乐，常由前奏动机或签名乐器承担
+  sounds_like: 喘口气
+  seen_in: {mandopop-guofeng: 0.7, pop: 0.4}
+  suno: {text: [], tag: '[Melodic Interlude]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 段落、器乐家族（[Interlude] 中；[Melodic Interlude] 中到高）；style-vocab/mandopop-guofeng.md STRUCTURE（ballad template 的 [Interlude]）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.instrumental-solo
+  name: 点名乐器的独奏段
+  what: 一段由一件点名乐器独奏，伴奏照常；独奏乐器的音色写进 Style
+  sounds_like: 乐手站到台前
+  seen_in: {rock: 0.9, country: 0.9, metal: 0.9, jazz: 0.7}
+  suno: {text: [], tag: '[Guitar Solo]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 器乐家族（点名乐器优于 [Solo]，标签后不放占位文字）；style-vocab/rock.md、country.md、metal.md STRUCTURE
+  status: assumption
+  notes: 没有歌词的段落可能被拉长或循环上一段；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.rotating-solos
+  name: 轮流独奏
+  what: 几件乐器轮流独奏：爵士里四小节一换（trading fours），蓝草里每件乐器在两段人声之间各奏一整段
+  sounds_like: 乐手之间在对话
+  seen_in: {jazz: 0.9, bluegrass: 0.9, country: 0.4}
+  pairs_well: [F.whole.head-solos-head]
+  suno: {text: [saxophone and guitar trading four-bar phrases, instruments trading four-bar solo phrases], tag: '[Piano Solo]', control: weak, evidence: 社区无试听, tag_control: weak}
+  tension: 1
+  source: style-vocab/jazz.md STRUCTURE（Trading fours）；style-vocab/country.md STRUCTURE（bluegrass：each instrument solos）；r15 调研 S65
+  status: assumption
+  notes: 多段长独奏装不进短生成（jazz.md STRUCTURE）；文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.unit.vamp
+  name: vamp 循环段
+  what: 一两个和弦的短循环反复，乐队垫着，人声在上面即兴、应答，常放在尾部越拉越长
+  sounds_like: 教堂里越唱越热，或乐队收不住
+  seen_in: {gospel-worship: 0.9, rnb-soul: 0.7, neo-soul: 0.7}
+  suno: {text: [], tag: '[Outro - band vamp, bass fills, fade]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/gospel-worship.md STRUCTURE（Vamp；Outro with free ad-libs）；style-vocab/rnb-soul.md STRUCTURE（extended outros, vamp sections；[Outro - band vamp, bass fills, fade]）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.verse2-rap
+  name: 第二主歌换成说唱
+  what: 第一主歌演唱，第二主歌换成说唱段，之后回到唱的预副歌和副歌
+  sounds_like: 中途换一个人上来说话
+  seen_in: {kpop-jpop: 0.9, k-pop: 0.9}
+  suno: {text: [], tag: '[Verse 2 - rap]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/kpop-jpop.md STRUCTURE（2nd verse switches to rap）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.breakdown-electronic
+  name: 电子 breakdown
+  what: 两个 drop 之间撤掉底鼓和低频，只剩铺底和气氛，再接 build 回到第二个 drop
+  sounds_like: 舞池里抬头喘口气
+  seen_in: {electronic: 0.9, dance-pop-house: 0.7, house: 0.7}
+  suno: {text: [], tag: '[Breakdown]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: structure-tags.md 电子家族（[Breakdown] 中，一份 v6 文章称只在电子流派里成立）；style-vocab/electronic.md STRUCTURE（Breakdown with atmospheric pads）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.breakdown-heavy
+  name: 重型 breakdown
+  what: 段中或结尾一段放慢、加重的砸拍段，2–4 行能齐喊的词
+  sounds_like: 全场跟着点头砸下去
+  seen_in: {metalcore: 0.9, metal: 0.7}
+  suno: {text: [], tag: '[Breakdown]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/metal.md STRUCTURE（metalcore verse-chorus-breakdown，chant-friendly 2-4 line breakdowns）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.drop-as-chorus
+  name: 器乐 drop 当副歌
+  what: 副歌位置不唱，用器乐 drop 承担 hook
+  sounds_like: 该唱的地方，乐器在“唱”
+  seen_in: {electronic: 0.9, dance-pop-house: 0.7, dark-edm-cover-remix: 0.7, kr-rap-jersey-club-dj-remix: 0.7, pop-rap-edm-switch: 0.9}
+  suno: {text: [], tag: '[Drop]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 1
+  source: 设计稿 3.4 F.unit.drop-as-chorus；structure-tags.md 电子家族（[Drop] 中）；genre-templates/dance-pop-house.yaml structure（Chorus/Drop）
+  status: assumption
+  notes: Drop 段下面不放字；放进民谣会被忽略；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.unit.odd-bar-section
+  name: 不是 8 小节的段落
+  what: 有一段是 6、7、10 小节或 2 小节，或在段尾多出两拍，不按 8 的倍数切，打破方正的段落网格；写明为什么
+  sounds_like: 一脚踩空、被提前或延后
+  seen_in: {prog-rock: 0.7, math-rock: 0.7, folk-acoustic: 0.4, singer-songwriter: 0.4, musical-theatre: 0.4, classical: 0.4, pop: 0.1}
+  claims: {pulse_grid: any}
+  suno: {text: [], tag: '[CHORUS 6]', lyric: 靠歌词行数间接影响, control: none, evidence: 社区无试听, midi: true, tag_control: weak}
+  tension: 2
+  source: theory/harmony-midi.md §2（小节数不必都是 8 的倍数）；ai-defaults.md R2 拉开手段；structure-tags.md 小节数家族（近似，10 以上常被忽略）；设计稿 4.2 时间拉伸算子；乐理常识（乐句扩展与缩减）
+  status: assumption
+  notes: Song Editor 按拍数插段是另一条路；form-catalog 没收“段落不能全是 8 的倍数”这条硬规则；文字通道无短语；走段落标签，该通道照做程度估计 weak。Song Editor 也做不出来时本地剪辑。P2 合并了 R.meter.odd-length-phrase（节奏维那条，同一个决定）
+- id: F.unit.eight-bar-everything
+  name: 段落小节数全是 8 的倍数
+  what: 所有段落都是 8 或 16 小节，结构完全对称
+  sounds_like: 方正、可预测
+  seen_in: {pop: 0.9, electronic: 0.9, kpop-jpop: 0.9}
+  conflicts: [F.unit.odd-bar-section]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: R2
+  source: ai-defaults.md R2；ai-defaults.md R2
+  status: assumption
+  notes: P1a 查重：合并了 R.meter.eight-bar-hypermeter（同一个决定，另一维也写过）
+- id: F.whole.radio-formula
+  name: 主副歌加桥段的标准骨架
+  what: 前奏 – 主歌 – 预副歌 – 副歌 – 主歌 – 预副歌 – 副歌 – 桥段 – 末遍副歌 – 尾奏
+  sounds_like: 电台里最常见的那一种
+  seen_in: {pop: 0.9, pop-mandopop: 0.9, mandopop-guofeng: 0.7, kpop-jpop: 0.7}
+  gravity: 输入卡和 _template.yaml 的默认 structure
+  suno: {text: [], control: none, evidence: 社区无试听, tag_control: strong}
+  tension: 0
+  source: genre-templates/_template.yaml structure；genre-templates/pop-mandopop.yaml structure；style-vocab/pop.md STRUCTURE（classic radio formula）；creative/form-catalog.md“和默认骨架的对照”
+  status: assumption
+  notes: 文字通道无短语；走段落标签或歌词，该通道照做程度估计 strong
+- id: F.whole.aaba
+  name: AABA
+  what: 三段 A（同一条旋律，每段同一位置唱标题）夹一段对比的 B；B 第一句就不同，最后一句送回 A；没有副歌
+  sounds_like: 老派、完整、像一个故事讲了三遍
+  seen_in: {jazz: 0.7, musical-theatre: 0.7, singer-songwriter: 0.4}
+  conflicts: [F.open.hook-first]
+  suno: {text: [], lyric: 标题放在每个 A 的同一位置，那一行每次逐字相同；A 段每段至少一行字数不同, control: none, evidence: 未验证, tag_control: weak}
+  tension: 1
+  legacy: F20
+  source: creative/form-catalog.md F20；style-vocab/folk-acoustic.md STRUCTURE（singer-songwriter：AABA）；creative/strategy-deck.md K31
+  status: assumption
+  notes: 不要把 A 标成 [Chorus]；舞曲、说唱不用；文字通道无短语；走歌词，该通道照做程度估计 weak
+- id: F.whole.strophic
+  name: 分节歌
+  what: 每段同一条旋律、不同的词，没有副歌，可以也没有桥段；每段末尾可以有一行固定叠句；起伏靠编制逐段变化
+  sounds_like: 一段一段往下讲，像民歌
+  seen_in: {folk-acoustic: 0.9, country: 0.4, gospel-worship: 0.4, blues: 0.4, kids-jingle-ad: 0.4, sevdah: 0.9}
+  conflicts: [F.open.hook-first]
+  suno: {text: [each verse adding one instrument before the last verse falls back to guitar and voice, each verse adding one layer before the last verse falls back to almost nothing], control: request, evidence: 未验证}
+  tension: 1
+  legacy: F21
+  source: creative/form-catalog.md F21；style-vocab/folk-acoustic.md STRUCTURE（strophic form with refrain line）
+  status: assumption
+  notes: 不超过 4–5 段；短于 2 分钟的歌不用（qc 时长下限 120 秒）
+- id: F.whole.bar-form
+  name: AAB 巴歌式
+  what: 两段相同的乐句，接一段更长的收句，副歌就是那个收句
+  sounds_like: 说两遍，第三句给答案
+  seen_in: {blues: 0.7}
+  suno: {text: [], control: none, evidence: 未验证, tag_control: weak}
+  tension: 1
+  source: 设计稿 3.4 F.whole.bar-form；J lw-structure；R song-structure
+  status: assumption
+  notes: 文字通道无短语；走段落标签或歌词，该通道照做程度估计 weak；十二小节蓝调的 AAB 指词的关系；一行唱九拍、留七拍给乐器应答
+- id: F.whole.cumulative
+  name: 累积歌
+  what: 每段多加一句前面的词，越唱越长
+  sounds_like: 越滚越大的雪球
+  seen_in: {kids-jingle-ad: 0.4, folk-acoustic: 0.4}
+  suno: {text: [], lyric: 每段把前面各段的新句依次带上, control: none, evidence: 未验证, tag_control: strong}
+  tension: 1
+  default_off: 副歌每遍多一句，和 PROMPT-SOP 铁律四“副歌每遍逐字相同”冲突（本项目约定，2026-11-14 和 2026-11-21）；只在用户点名要时用
+  source: 设计稿 3.4 F.whole.cumulative
+  status: assumption
+  notes: 文字通道无短语；走歌词，该通道照做程度估计 strong
+- id: F.whole.variations
+  name: 主题变奏
+  what: 同一段副歌每遍换一种和声、律动或配器，词不变
+  sounds_like: 同一句话被不同的乐队演
+  seen_in: {classical: 0.7}
+  suno: {text: [], control: none, evidence: 未验证, tag_control: weak}
+  tension: 1
+  source: 设计稿 3.4 F.whole.variations（和“副歌逐字相同”完全相容）
+  status: assumption
+  notes: 文字通道无短语；走段落标签或歌词，该通道照做程度估计 weak
+- id: F.whole.mirror
+  name: 镜像 ABCBA
+  what: 后半按前半倒序回来，中心段落是转折点
+  sounds_like: 对称的建筑
+  seen_in: {classical: 0.4, prog-rock: 0.4, post-rock: 0.1, classical-film-score: 0.1, pop: 0.1}
+  suno: {text: [], control: none, evidence: 未验证, tag_control: request}
+  tension: 2
+  source: 设计稿 3.4 F.whole.mirror；乐理：拱形曲式（arch form，如巴托克第四、第五弦乐四重奏）
+  status: assumption
+  notes: 文字通道无短语；走段落标签或歌词，该通道照做程度估计 request
+- id: F.whole.verse-hook-rap
+  name: 说唱主歌与 hook 交替
+  what: 长主歌（常 16 小节）与短 hook（常 8 小节）交替三轮，桥段少见；可加念白前奏
+  sounds_like: 讲一段，喊一句，再讲一段
+  seen_in: {hip-hop: 0.9, boom-bap: 0.9, trap: 0.7}
+  suno: {text: [], tag: '[Verse 3]', control: none, evidence: 社区无试听, tag_control: strong}
+  tension: 0
+  source: style-vocab/hip-hop.md STRUCTURE（[Intro - Spoken] → [Verse 1] → [Chorus] → [Verse 2] → [Chorus] → [Verse 3]；Boom bap 16-bar verses, 8-bar hooks, bridges rare）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 strong
+- id: F.whole.head-solos-head
+  name: 主题–独奏–主题
+  what: 先奏主题（head），中间轮流独奏，最后回到主题收
+  sounds_like: 爵士现场的一整首
+  seen_in: {jazz: 0.9, smooth-jazz: 0.7, bebop: 0.9}
+  pairs_well: [F.unit.rotating-solos]
+  suno: {text: [], tag: '[Head - main melody]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/jazz.md STRUCTURE（Head–solos–head；[Head out]；smooth jazz theme–solo–theme）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.whole.build-drop-arc
+  name: build–drop 架构
+  what: 前奏 → build → drop → breakdown → build → 第二个 drop → 尾奏；build 常 8 小节、drop 常 16 小节
+  sounds_like: 攒起来、放出去、再来一次
+  seen_in: {electronic: 0.9, dance-pop-house: 0.9, dark-edm-cover-remix: 0.7, kr-rap-jersey-club-dj-remix: 0.7, pop-rap-edm-switch: 0.7, trot-edm-oneshot: 0.4}
+  suno: {text: ['a clear build, one drop idea, a groove reset and one final lift'], tag: '[Build]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/electronic.md STRUCTURE（Intro → Build → Drop → Breakdown → Build → Second Drop → Outro；Big Room bar counts）；structure-tags.md 电子家族（[Build] [Drop] [Breakdown] 中，只在电子流派里成立）；CB genres/electronic-dance.md（社区说法）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.whole.three-act-cue
+  name: 三幕配乐
+  what: 安静开场（一个动机、持续音或独奏）→ 固定音型加打击逐渐升起、中间有突停 → 全编制高潮，最后一击带长尾
+  sounds_like: 电影预告片的三段
+  seen_in: {classical-film-score: 0.9}
+  suno: {text: [], tag: '[Climax]', control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/classical-film-score.md STRUCTURE（three acts；[Intro] [Build] [Climax] [Breakdown] [Final Climax] [Outro]）；structure-tags.md 影视家族（[Theme] [Development] [Climax] [Resolution] 中）
+  status: assumption
+  notes: 纯器乐要把歌词框留空，只放这些标签的效果未验证；文字通道无短语；走段落标签，该通道照做程度估计 request
+- id: F.whole.layer-drift
+  name: 层次漂移
+  what: 没有主歌和 drop：一个声音渐入，层在几分钟里陆续加入、离开，最后长淡出或只剩开头那个声音
+  sounds_like: 天光慢慢变
+  seen_in: {ambient-newage: 0.9, drone: 0.7}
+  suno: {text: [], tag: '[Drift]', control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 0
+  source: style-vocab/ambient-newage.md STRUCTURE（layers join and leave over minutes；[Drift] [Swell] [Recede]）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.whole.single-long-arc
+  name: 单弧长曲
+  what: 全曲一个长弧：长时间的安静段落慢慢堆到压倒性的高潮，没有主副歌循环
+  sounds_like: 一口气爬一座山
+  seen_in: {post-rock: 0.9, rock: 0.4}
+  pairs_well: [E.contour.slow-burn]
+  suno: {text: [], control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 1
+  source: style-vocab/rock.md STRUCTURE（post-rock：single long arc, extended quiet passages building to crushing crescendo）
+  status: assumption
+  notes: 文字通道无短语；走段落标签或歌词，该通道照做程度估计 weak
+- id: F.whole.loop-ab
+  name: A/B 两段循环
+  what: 适合循环的前奏，加一个 A 段、一个 B 段，同一个律动到底，没有戏剧性的 drop；这条管曲式，律动一个锁到底见 R.kit.locked-groove
+  sounds_like: 可以放一整个下午
+  seen_in: {lofi: 0.9, game-music: 0.7, k-pop: 0.4}
+  see_also: [R.kit.locked-groove]
+  suno: {text: [one steady groove throughout], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/lofi.md STRUCTURE（loop-friendly intro, A section, B section；one steady groove throughout）；style-vocab/classical-film-score.md STRUCTURE（game：loopable, consistent energy）；r15 调研 S33、S36（Korea Times、Korea Herald，2026）
+  status: assumption
+- id: F.whole.social-loop
+  name: 30 秒循环片段
+  what: 为短视频做的 30 秒左右可循环结构：4 小节器乐 hook → 8 小节人声 hook → 8 小节变奏 → 4 小节 breakdown → 4 小节 build
+  sounds_like: 刷到就停不下来的那一段
+  seen_in: {jersey-club: 0.7, phonk: 0.7, hip-hop: 0.4}
+  suno: {text: [], tag: '[DROP 16]', control: none, evidence: 社区无试听, tag_control: weak}
+  tension: 0
+  source: style-vocab/hip-hop.md STRUCTURE（Jersey 30-second loop @135；gym phonk 30s loop）
+  status: assumption
+  notes: 默认 qc 时长 120–360 秒，短于 120 秒要改模板 qc；文字通道无短语；走段落标签，该通道照做程度估计 weak
+- id: F.whole.jingle
+  name: 单副歌短曲
+  what: 只有一段反复的副歌，名字放在第一行或 hook，强拍上至少出现两次；15、30、60 秒
+  sounds_like: 广告结尾那一句
+  seen_in: {kids-jingle-ad: 0.9, advertising: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听, tag_control: request}
+  tension: 0
+  source: style-vocab/kids-jingle-ad.md STRUCTURE（one repeating chorus；brand name in the first line or hook；generate at 30 s and trim）
+  status: assumption
+  notes: 避免会招来额外材料的段落标签；默认 qc 时长下限要改；文字通道无短语；走段落标签或歌词，该通道照做程度估计 request
+- id: F.whole.tv-size
+  name: TV-size 90 秒
+  what: 约 90 秒的片头曲结构：主歌 – 预副歌 – 两遍副歌
+  sounds_like: 动画片头
+  seen_in: {anime: 0.9, kpop-jpop: 0.7}
+  suno: {text: [90 second opening structure], control: request, evidence: 社区无试听}
+  tension: 0
+  source: style-vocab/kpop-jpop.md STRUCTURE（Anime OP：TV-size，verse–pre-chorus–two choruses）
+  status: assumption
+  notes: 时长写进提示词无效（theory-pocket §5，danlex 五轮失败）；这里的短语只是结构提示
+- id: F.whole.genre-medley
+  name: 段段换流派的串烧
+  what: 每段一种流派（trance、house、Jersey、trap、dubstep……），分段生成再拼接，主唱另行叠加
+  sounds_like: DJ 串烧
+  seen_in: {trot-dj-multigenre-remix: 0.9, trot-edm-oneshot: 0.9, jazz-rnb-memphis-melodic-rap: 0.7, pop-rap-edm-switch: 0.9}
+  pairs_well: [F.transition.beat-switch]
+  suno: {text: [], control: none, evidence: 未验证, tag_control: weak}
+  tension: 2
+  source: genre-templates/trot-dj-multigenre-remix.yaml、trot-edm-oneshot.yaml、jazz-rnb-memphis-melodic-rap.yaml structure；PROMPT-SOP 铁律二（分段生成再拼接）
+  status: assumption
+  notes: 拼接前用色度对照，和声冲突的段换 clip（trot-dj-multigenre-remix harmony_hint）；文字通道无短语；走段落标签或歌词，该通道照做程度估计 weak。P1a 复核：本机模板这样生成过，但没有做过“写了就照做”的听题对照，证据降为未验证
+- id: F.whole.chorus-withheld
+  name: 副歌只在最后出现
+  what: 前面几段主歌之间只用停拍包袱隔开，副歌只在全曲后段出现一次
+  sounds_like: 憋到最后才唱出来
+  seen_in: {mandarin-deadpan-minimal-trap: 0.9}
+  pairs_well: [F.break.measured-silence]
+  suno: {text: [], tag: '[Break - beat stops]', control: none, evidence: 未验证, tag_control: strong}
+  tension: 2
+  source: genre-templates/mandarin-deadpan-minimal-trap.yaml structure（Verse 1–4 之间 Break 停拍包袱，Chorus 只在最后）
+  status: assumption
+  notes: 标题在副歌出现两次的规则仍守；首个副歌不晚于 0:45 的经验值（structure-tags.md）在这里是有意违反；文字通道无短语；走段落标签，该通道照做程度估计 strong。P1a 复核：本机模板这样生成过，但没有做过“写了就照做”的听题对照，证据降为未验证
+- id: F.whole.reworked-cover
+  name: 改编（保旋律与段落，换编曲）
+  what: 整首沿用一首已有歌曲的旋律、歌词和段落顺序，只换律动、配器、音色和制作；新加的段落跟着原曲的句长
+  sounds_like: 听得出是那首歌，但换了一身衣服
+  seen_in: {dark-edm-cover-remix: 0.9, kr-rap-jersey-club-dj-remix: 0.7, trot-dj-multigenre-remix: 0.7, electronic: 0.4}
+  suno: {text: [], control: none, evidence: 官方}
+  tension: 0
+  source: genre-templates/dark-edm-cover-remix.yaml（Cover 通道）；creative/genre-identity/dark-edm-cover-remix.md 身份第 1 条（原曲旋律还在）；suno-prompting.md 第 5 节 Cover 一条（歌词与旋律来自上传的音频、沿用段落结构；help 8105281）
+  status: assumption
+  notes: 走 Cover 通道（上传音频由用户本人点）；素材权利先过 G0。文字管不住“保旋律”，只能靠 Cover
+- id: F.whole.march-strains
+  name: 进行曲式多段
+  what: 几段各 16 小节、主题各不相同的段落依次出现（常见 AABBACCDD），中段（trio）常转到下属调；没有主副歌
+  sounds_like: 一段接一段换主题，像游行、像老式钢琴卷
+  seen_in: {ragtime: 0.9, brass-band: 0.4}
+  suno: {text: [], lyric: 器乐曲歌词框留空；歌曲版每段写不同的词，不标 Chorus, control: none, evidence: 未验证, tag_control: weak}
+  tension: 2
+  source: creative/genre-pool.yaml ragtime groove（像进行曲那样分成几段，每段 16 小节）
+  status: assumption
+  notes: 中段转下属调要走 MIDI；文字通道无短语
+# upgrade begin 2026-12-22 r15
+- id: F.build.halving-roll
+  name: 越打越稀的滚奏
+  what: 反着用套路：军鼓滚奏每小节密度减半，越接近落点越空。
+  seen_in: {electronic: 0.5, house: 0.4}
+  see_also: [R.accent.snare-roll-build]
+  suno: {text: [a snare roll that thins out bar by bar before the drop], control: weak, evidence: 未验证, tag: '[Build - snare roll thinning out]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.snare-roll-build（越打越密，方向相反）
+- id: F.build.marching-snare
+  name: 行进军鼓铺垫
+  what: 用行进式军鼓花点推到副歌或 drop，代替密度加倍的滚奏。
+  seen_in: {electronic: 0.4, k-pop: 0.4, trap: 0.3}
+  see_also: [R.kit.march-cadence, R.accent.snare-roll-build]
+  suno: {text: [a marching snare pattern driving the build into the chorus], control: request, evidence: 未验证, tag: '[Build - marching snare]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S08 Soundfly Flypaper https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.kit.march-cadence（整段律动）；R.accent.snare-roll-build
+- id: F.build.odd-length
+  name: 少一小节的铺垫
+  what: 铺垫不是 8 小节而是 7 小节（或多半小节），落点比预期早或晚。
+  seen_in: {art-pop: 0.3, electronic: 0.3}
+  see_also: [F.unit.odd-bar-section]
+  suno: {text: [a seven-bar build that drops one bar early], control: weak, evidence: 未验证, tag: '[Build 7]', tag_control: weak, local_post: 剪掉铺垫最后一小节（按 bpm 算长度），接缝处 10 ms 交叉淡化}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.odd-bar-section（任意段落的奇数小节）；本条专指铺垫
+- id: F.build.bass-withheld
+  name: 铺垫撤低音，落点还回来
+  what: 铺垫段把贝斯和底鼓的低频拿掉（高通 60–100 Hz 以上），落点才还回来；流行歌里副歌前 1–4 小节也这么抽。
+  seen_in: {dance-pop-house: 0.7, electronic: 0.8, k-pop: 0.6}
+  see_also: [X.entry.early-exit, P.edit.filter-sweep]
+  suno: {text: [the bass dropping out for the build and returning at the drop], control: request, evidence: 未验证, tag: '[Build - bass out]', tag_control: weak, local_post: 时间窗滤波（配方 L2） 在铺垫时间窗对低音、鼓分轨 highpass=f=100}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S40 仓库 regiellis/suno-songwriter-agent-skill；S43 只读到搜索结果摘要的一组（读了原文、社区说法、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：X.entry.early-exit（一件乐器提前退场，不专指低频）；P.edit.filter-sweep
+- id: F.build.reverb-wash-to-dry
+  name: 越铺越湿，落点全干
+  what: 铺垫里混响和延迟越开越大直到糊成一片，落点瞬间全部关掉，鼓和低音又干又近。
+  seen_in: {electronic: 0.6, house: 0.4, k-pop: 0.4}
+  pairs_well: [P.space.dry-small]
+  see_also: [P.space.reverb-drenched, E.contrast.sudden]
+  suno: {text: [the build drowning in reverb before the drop lands completely dry], control: weak, evidence: 未验证, local_post: 铺垫时间窗内给总线发送混响并用包络从 0 推到满（REAPER），落点切回 0}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop；S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：P.space.reverb-drenched（全曲状态）；E.contrast.sudden
+- id: F.build.tease-hook
+  name: 铺垫里先漏一点 drop 的主奏
+  what: 把 drop 主奏或人声切片的一小块提前放进铺垫，滤着、断续地露出来。
+  seen_in: {electronic: 0.5, house: 0.4, trance: 0.5}
+  see_also: [F.open.intro-previews-hook]
+  suno: {text: [filtered fragments of the drop melody teased during the build], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks；S06 iZotope https://www.izotope.com/en/learn/9-tips-to-produce-an-edm-drop-that-hits-harder（读了原文）
+  status: assumption
+  notes: 相近的条目：F.open.intro-previews-hook（在前奏预告）
+- id: F.build.drums-return-filtered
+  name: 鼓隔着高通提前回来
+  what: 铺垫最后两小节鼓先回来，但高通在 250 Hz 以上，听得见律动没有重量。
+  seen_in: {house: 0.5, techno: 0.4, trance: 0.5}
+  see_also: [X.register.filtered-band]
+  suno: {text: [thin filtered drums creeping back for the last two bars of the build], control: weak, evidence: 未验证, local_post: 时间窗滤波（配方 L2） 鼓分轨 highpass=f=250，时间窗为铺垫最后两小节}
+  tension: 1
+  source: r15 调研：S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.filtered-band
+- id: F.build.vocal-loop-shortening
+  name: 人声越切越短
+  what: 一句人声循环从一小节切到半小节、一拍、半拍，越切越短直到落点。
+  seen_in: {dubstep: 0.5, electronic: 0.6, future-bass: 0.5}
+  see_also: [T.proc.pitched-vocal-chops]
+  suno: {text: [one vocal phrase looping shorter and shorter until the drop], control: weak, evidence: 未验证, tag: '[Build - vocal loop shortening]', tag_control: weak, local_post: 口吃重复（配方 L6） 依次用 1 小节、1/2、1/4、1/8 的片段}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：T.proc.pitched-vocal-chops
+- id: F.build.triplet-switch
+  name: 铺垫末尾改三连音
+  what: 铺垫最后一小节把打击改成三连音，节奏忽然换格。
+  seen_in: {electronic: 0.4, trap: 0.4}
+  see_also: [R.micro.straight-swing-switch, R.poly.3-over-2]
+  suno: {text: [the last bar of the build switching to triplet hits], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S07 Splice https://splice.com/blog/6-tips-for-effective-build-ups/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.micro.straight-swing-switch；R.poly.3-over-2
+- id: F.build.pitched-snare-roll
+  name: 逐击升调的滚奏
+  what: 军鼓滚奏每一击比上一击高一点。
+  seen_in: {electronic: 0.6, future-bass: 0.5, trap: 0.4}
+  see_also: [R.accent.snare-roll-build]
+  suno: {text: [a snare roll rising in pitch with every hit], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S08 Soundfly Flypaper https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.snare-roll-build（只说越打越密）
+- id: F.build.glitch-last-bar
+  name: 最后一小节每拍一种故障剪辑
+  what: 铺垫最后一小节的四拍各做一种剪辑：重复、倒放、降调、静音。
+  seen_in: {dubstep: 0.5, hyperpop: 0.5}
+  see_also: [P.texture.glitch, R.kit.glitch-drums]
+  suno: {text: ['the last bar before the drop cut into four different glitch edits, one per beat'], control: weak, evidence: 未验证, local_post: 逐拍切 item：口吃重复（配方 L6）（重复）、areverse、asetrate 降调、时间窗静音（配方 L1）（静音）}
+  tension: 1
+  source: r15 调研：S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：P.texture.glitch（全曲质感）；R.kit.glitch-drums
+- id: F.build.kick-out-last-bar
+  name: 落点前一小节底鼓先走
+  what: 落点前一小节底鼓停，最后一拍放军鼓滚奏或搓碟；UK garage 的常规。
+  seen_in: {drum-and-bass: 0.5, house: 0.6, uk-garage: 0.6}
+  see_also: [F.break.measured-silence]
+  suno: {text: [the kick dropping out for the bar before the drop], control: request, evidence: 未验证, local_post: 时间窗静音（配方 L1） 鼓分轨（或只对 120 Hz 以下）}
+  tension: 1
+  source: r15 调研：S30 The Producer School https://theproducerschool.com/blogs/featured-blogs/uk-garage-resurgence-how-the-new-wave-kettama-sammy-virji-interplanetary-criminal-differs-from-the-originals（社区说法）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence（全体停）
+- id: F.drop.tail-filled-gap
+  name: 只剩尾巴的空隙
+  what: 落点前留一到两小节，干声全停，只剩混响和延迟的尾巴在响。
+  seen_in: {electronic: 0.6, house: 0.5, k-pop: 0.4}
+  pairs_well: [P.edit.vocal-delay-throw]
+  see_also: [F.break.measured-silence, F.break.fake-ending]
+  suno: {text: ['everything stops one bar before the drop, only reverb tails ringing in the gap'], control: weak, evidence: 未验证, tag: '[Break - tails ring]', tag_control: weak, local_post: 时间窗静音（配方 L1） 只静音干声分轨；尾巴不够就 单词甩延迟或混响（配方 L5） 补一个甩尾}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence（全静）；F.break.fake-ending
+- id: F.drop.overshoot
+  name: 落点晚一两拍
+  what: 第一拍留空，鼓和低音到第 2 或第 3 拍才进；空的那一拍放一个人声采样或倒放底鼓。
+  seen_in: {dubstep: 0.4, electronic: 0.4, hip-hop: 0.3}
+  see_also: [F.break.measured-silence, X.entry.gap-before-new]
+  suno: {text: ['the drop landing one beat late, the first beat left empty'], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 静音落点第一拍（时长 = 60/bpm 秒）}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop；S06 iZotope https://www.izotope.com/en/learn/9-tips-to-produce-an-edm-drop-that-hits-harder；S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence；X.entry.gap-before-new
+- id: F.drop.extended-pause
+  name: 多停一小节
+  what: 在听众以为要落的地方再多停 1、2 或 4 小节，trance 常用。
+  seen_in: {electronic: 0.4, trance: 0.5}
+  see_also: [F.break.measured-silence]
+  suno: {text: [one extra bar of silence after the build before the drop arrives], control: weak, evidence: 未验证, tag: '[Break - one extra bar of silence]', tag_control: weak, local_post: 在落点前插入一小节静音（anullsrc 生成后 concat），或复制一小节尾巴}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence（没有“多出来”的那一小节）
+- id: F.drop.anti-drop
+  name: 反 drop
+  what: 铺垫推到头，落下来的却是只剩脉冲的极简段：底鼓、一条低音、一句念白或口哨，留着余量后面再加。
+  seen_in: {dance-pop-house: 0.4, k-pop: 0.7}
+  conflicts: [E.contrast.quiet-loud]
+  see_also: [E.contour.inverted, F.unit.drop-as-chorus]
+  suno: {text: ['the build falls into a stripped drop of kick, bass and one spoken line'], control: weak, evidence: 未验证, tag: '[Drop - stripped, kick and bass]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop；S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)；S35 Soompi https://www.soompi.com/article/1447907wpp/12-lit-anti-drop-k-pop-songs-to-check-out（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：E.contour.inverted（主歌响副歌静的整体轮廓）；F.unit.drop-as-chorus（不要求极简）
+- id: F.drop.fake-drop
+  name: 假落点
+  what: 先落一个空拍或换了律动的一小节，停一下，再真的砸下来。
+  seen_in: {dubstep: 0.5, electronic: 0.5, techno: 0.4}
+  see_also: [F.break.fake-ending]
+  suno: {text: ['a false drop of one thin bar, a pause, then the full drop'], control: weak, evidence: 未验证, local_post: 复制落点第一小节并 时间窗滤波（配方 L2） 滤薄，后面接一拍静音再接原落点}
+  tension: 1
+  source: r15 调研：S06 iZotope https://www.izotope.com/en/learn/9-tips-to-produce-an-edm-drop-that-hits-harder（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.fake-ending（假结尾）
+- id: F.drop.lofi-contrast-drop
+  name: 落点反而更窄更脏
+  what: 铺垫又宽又亮，落点反而收窄、降保真，靠反差打人。
+  seen_in: {electronic: 0.3, hyperpop: 0.3}
+  see_also: [E.contrast.timbre-only]
+  suno: {text: [a wide bright build falling into a narrow lo-fi drop], control: weak, evidence: 未验证, local_post: 落点时间窗 宽度按时间变（配方 L7）（收窄）+ 降位深降采样（配方 L9）（mix 0.4）}
+  tension: 1
+  source: r15 调研：S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文）
+  status: assumption
+  notes: 相近的条目：E.contrast.timbre-only
+- id: F.drop.single-808-drop
+  name: 落到只剩一条 808
+  what: 落点把所有东西切掉，只剩一条 808 和人声。
+  seen_in: {alt-rnb: 0.3, plugg: 0.5, trap: 0.5}
+  see_also: [X.density.two-layer]
+  suno: {text: [the drop cutting everything down to a single 808 and the voice], control: weak, evidence: 未验证, tag: '[Drop - 808 alone]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats（社区说法）
+  status: assumption
+  notes: 相近的条目：X.density.two-layer
+- id: F.drop.vocal-sample-in-gap
+  name: 空隙里只放一句人声
+  what: 落点前的空隙里只有一句人声或一个采样词，其余全停。
+  seen_in: {dubstep: 0.7, electronic: 0.6, hardstyle: 0.5}
+  pairs_well: [F.drop.overshoot]
+  see_also: [F.break.measured-silence, F.unit.spoken-insert]
+  suno: {text: [one spoken line alone in the silence right before the drop], control: request, evidence: 未验证, tag: '[Break - one spoken line]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop；S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops；S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence；F.unit.spoken-insert（一整段念白）
+- id: F.drop.anti-climax-second
+  name: 第二个 drop 去旋律加硬度
+  what: 第一个 drop 有旋律，第二个 drop 把旋律拿掉，只留更硬的鼓和低音；hardstyle 的 climax / anti-climax。
+  seen_in: {hardstyle: 0.8}
+  see_also: [X.entry.second-drop-new-lead, X.entry.drop-repeat]
+  suno: {text: [the second drop strips the melody and hits with harder kicks and bass alone], control: weak, evidence: 未验证, tag: '[Drop 2 - melody out, harder kick]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：X.entry.second-drop-new-lead（换主角）；X.entry.drop-repeat
+- id: F.drop.collapse
+  name: 推上去以后塌掉
+  what: 铺垫推到顶以后没有落点，而是散架：节拍碎开、音高掉下去。deconstructed club 的做法。
+  seen_in: {hyperpop: 0.5, noise: 0.3}
+  see_also: [E.contour.slow-burn]
+  suno: {text: [the build collapsing into scattered broken hits instead of a beat], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：E.contour.slow-burn（最后崩落的整体轮廓）
+- id: F.drop.half-empty-return
+  name: 回来的前半句留空
+  what: 最后一次回到 hook 时前半句不给旋律，只让低音暗示它，后半句才唱出来。
+  seen_in: {electronic: 0.3, trap: 0.3}
+  see_also: [F.unit.fall-then-return]
+  suno: {text: ['the last hook returns with its first half left empty, the bass hinting at the missing melody'], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 静音人声分轨的前半句}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：F.unit.fall-then-return
+- id: F.drop.filter-open-entry
+  name: 不铺垫，滤波打开就是了
+  what: 没有 riser 和滚奏，被滤住的鼓和低音慢慢打开就进了正段。
+  seen_in: {disco: 0.4, house: 0.6, hyperpop: 0.4}
+  see_also: [P.edit.filter-sweep, F.open.dj-intro]
+  suno: {text: [the muffled beat simply opening up into the full groove], control: request, evidence: 未验证, local_post: 前奏时间窗做低通扫频（numpy 分块滤波）}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop；S32 Native Instruments https://www.native-instruments.com/blogs/blog/hyperpop（读了原文）
+  status: assumption
+  notes: 相近的条目：P.edit.filter-sweep（泛指）；F.open.dj-intro
+- id: F.drop.melody-gone-drop
+  name: 旋律铺垫落到只有节拍
+  what: 铺垫全是旋律与和弦，落点把旋律全拿走，只剩鼓和低音。
+  seen_in: {drum-and-bass: 0.4, electronic: 0.5, tech-house: 0.6}
+  see_also: [F.unit.drop-as-chorus]
+  suno: {text: [a melodic build giving way to a drop of drums and bass alone, a melodic build giving way to a drop of pure rhythm], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.drop-as-chorus
+- id: F.drop.spoken-hook-drop
+  name: 念白当 drop
+  what: K-pop 反 drop 的一种：副歌位置是一句念出来的口号压在干鼓和低音上。
+  seen_in: {k-pop: 0.7, tech-house: 0.5}
+  see_also: [V.role.chant-hook]
+  suno: {text: [the chorus is one chanted spoken line over bare drums and bass], control: request, evidence: 未验证, tag: '[Chorus - spoken hook, bare beat]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S35 Soompi https://www.soompi.com/article/1447907wpp/12-lit-anti-drop-k-pop-songs-to-check-out（社区说法）
+  status: assumption
+  notes: 相近的条目：V.role.chant-hook（人声角色）；本条是段落构造
+- id: F.drop.soft-kick-return
+  name: 底鼓轻轻回来
+  what: breakdown 之后不做冲击，底鼓直接在还在走的打击乐下面回来。afro house 是长铺垫、软落点。
+  seen_in: {afro-house: 0.7, deep-house: 0.6, techno: 0.4}
+  conflicts: [T.sfx.sub-boom-impacts]
+  see_also: [F.unit.breakdown-electronic]
+  suno: {text: [after the breakdown the kick simply returns under the running percussion], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S23 Orphiq https://orphiq.com/resources/what-is-afro-house；S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：F.unit.breakdown-electronic；软着陆的落点不配冲击类音效
+- id: F.drop.sub-drop-breakdown-entry
+  name: breakdown 第一个和弦下垫 sub 下坠
+  what: 金属核的做法：breakdown 第一个和弦落下的同时放一个 sub 下坠。
+  seen_in: {deathcore: 0.7, metalcore: 0.8}
+  see_also: [F.unit.breakdown-heavy, T.sfx.sub-boom-impacts]
+  suno: {text: [a sub bass dive under the first chord of the breakdown], control: weak, evidence: 未验证, local_post: 自制过渡音效（配方 L4） + 拼贴一次性音效（配方 L18）}
+  tension: 1
+  source: r15 调研：S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.breakdown-heavy；T.sfx.sub-boom-impacts
+- id: F.drop.breath-in-gap
+  name: 空隙里一声吸气
+  what: 副歌前的静默里只留一声清楚的吸气。
+  seen_in: {alt-rnb: 0.3, k-pop: 0.4, pop: 0.4}
+  see_also: [F.break.measured-silence]
+  suno: {text: [one audible breath in the silence before the chorus], control: weak, evidence: 未验证, local_post: 从人声分轨找一声吸气，复制到空隙}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S35 Soompi https://www.soompi.com/article/1447907wpp/12-lit-anti-drop-k-pop-songs-to-check-out（社区说法、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence；V 维的气声原子
+- id: F.transition.vocal-pickup-alone
+  name: 人声单独唱弱起
+  what: 伴奏在副歌前半小节到一小节全停，人声单独唱弱起的几个字带进副歌。
+  seen_in: {k-pop: 0.6, pop: 0.7, rnb-soul: 0.5}
+  see_also: [F.break.measured-silence]
+  suno: {text: [the band stops for half a bar while the voice alone sings the pickup into the chorus], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 静音全部伴奏分轨}
+  tension: 1
+  source: r15 调研：S08 Soundfly Flypaper https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence（没有人声弱起）
+- id: F.transition.tom-run-fill
+  name: 通鼓下行过门
+  what: 段落最后一小节通鼓从高到低一串十六分，落在下一段第一拍的吊镲上。
+  seen_in: {k-ballad: 0.5, pop: 0.5, rock: 0.7, synthwave: 0.5}
+  see_also: [R.accent.fill-every-four, R.kit.tom-driven]
+  suno: {text: [a descending tom fill into each chorus], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S09 Native Instruments https://www.native-instruments.com/blogs/blog/drum-fills；S08 Soundfly Flypaper https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.fill-every-four（只说频率）；R.kit.tom-driven
+- id: F.transition.last-beat-fill
+  name: 只占最后一拍的过门
+  what: 编曲已经在做过渡时，鼓只在最后一拍（或两拍）加一小下。
+  seen_in: {country: 0.6, pop: 0.7, rock: 0.6}
+  see_also: [R.accent.fill-every-four]
+  suno: {text: [a tiny snare fill on the last beat before each new section], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：R.accent.fill-every-four
+- id: F.transition.foreign-kit-fill
+  name: 用别的鼓组打过门
+  what: 过门故意用主律动里没有的音色（另一套鼓、一个采样）。
+  seen_in: {art-pop: 0.3, electronic: 0.3, hip-hop: 0.3}
+  see_also: [R.kit.same-kit-throughout]
+  suno: {text: [fills played on a different drum kit from the main groove], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S05 MusicRadar https://www.musicradar.com/how-to/6-essential-build-up-edit-and-fill-tricks；S10 Audient https://audient.com/tutorial/ear-candy-production-tips/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.kit.same-kit-throughout（相反的选择）
+- id: F.transition.scratch-pickup
+  name: 最后一拍搓碟
+  what: 落点前最后一拍放一下搓碟。
+  seen_in: {hip-hop: 0.5, new-jack-swing: 0.4, uk-garage: 0.4}
+  see_also: [T.artic.dj-scratch]
+  suno: {text: [a vinyl scratch on the last beat before the drop], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S30 The Producer School https://theproducerschool.com/blogs/featured-blogs/uk-garage-resurgence-how-the-new-wave-kettama-sammy-virji-interplanetary-criminal-differs-from-the-originals（社区说法）
+  status: assumption
+  notes: 相近的条目：T.artic.dj-scratch（演奏法）；本条规定位置
+- id: F.transition.held-note-over-boundary
+  name: 一个长音跨过段落线
+  what: 一个长音从上一段拖进下一段，其他声部在它下面换。
+  seen_in: {k-ballad: 0.5, musical-theatre: 0.4, trance: 0.4}
+  see_also: [H.pedal.inverted, X.relation.drone-bed]
+  suno: {text: [one held note carrying across from the verse into the chorus while everything changes beneath it], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：H.pedal.inverted（上方持续音，不要求跨段）；X.relation.drone-bed
+- id: F.transition.elided-phrase
+  name: 句尾句头叠在一起
+  what: 上一段的最后一个音同时是下一段的第一个音，中间没有缝。
+  seen_in: {classical: 0.4, musical-theatre: 0.4, pop: 0.3}
+  see_also: [F.transition.hard-cut]
+  suno: {text: [the last note of the verse landing as the first note of the chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：F.transition.hard-cut（硬切有缝）
+- id: F.transition.roll-over-muted-beat
+  name: 静掉节拍只留滚奏
+  what: 八小节段的最后两拍把鼓组静掉，只剩军鼓滚奏；trap 的做法。
+  seen_in: {hip-hop: 0.6, trap: 0.7}
+  see_also: [R.accent.snare-roll-build]
+  suno: {text: [the beat muting for the last two beats under a lone snare roll], control: weak, evidence: 未验证, local_post: 分轨不够细时做不到（滚奏和鼓在同一轨）}
+  tension: 1
+  source: r15 调研：S09 Native Instruments https://www.native-instruments.com/blogs/blog/drum-fills（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.snare-roll-build
+- id: F.transition.triplet-fill
+  name: 三连音过门
+  what: 摇摆感的三连音军鼓加通鼓过门，落在下一小节的吊镲和底鼓上。
+  seen_in: {big-band: 0.6, blues: 0.5, rock: 0.4}
+  see_also: [R.accent.fill-every-four, R.micro.swing-eighths]
+  suno: {text: [a swung triplet snare-and-tom fill landing on a crash], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S09 Native Instruments https://www.native-instruments.com/blogs/blog/drum-fills（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.fill-every-four；R.micro.swing-eighths
+- id: F.transition.two-tom-pickup
+  name: 两下通鼓加军鼓的弱起
+  what: 六十年代灵歌式的短过门：小节后半高通鼓一下、低通鼓一下，最后一拍两下军鼓，下一小节第一拍吊镲。
+  seen_in: {country: 0.4, pop: 0.4, rock: 0.6}
+  see_also: [F.transition.tom-run-fill]
+  suno: {text: [a short pickup of two tom hits and two snare hits into a crash], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S09 Native Instruments https://www.native-instruments.com/blogs/blog/drum-fills（读了原文）
+  status: assumption
+  notes: 相近的条目：F.transition.tom-run-fill（本批候选，一整串下行）
+- id: F.unit.killing-part
+  name: 杀招段
+  what: K-pop 为短视频设计的三四秒到十五秒：节拍变薄，一句话或一个动作点单独出现。
+  seen_in: {k-pop: 0.8}
+  see_also: [F.whole.social-loop]
+  suno: {text: [a four-second moment where the beat thins and one hook line lands alone], control: weak, evidence: 未验证, tag: '[Hook - beat thins, one line]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S34 The Korea Times https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260314/time-it-takes-to-make-a-k-pop-hit-15-seconds；S39 仓库 bitwize-music-studio/claude-ai-music-（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：F.whole.social-loop（30 秒循环片段）
+- id: F.unit.first-half-instrumental-chorus
+  name: 副歌前半只有乐器
+  what: 副歌的前半段由乐器奏旋律，后半段人声才回来。
+  seen_in: {dance-pop-house: 0.4, electronic: 0.4, k-pop: 0.4}
+  see_also: [F.unit.drop-as-chorus]
+  suno: {text: [the first half of the chorus played by the instruments alone before the voice returns], control: weak, evidence: 未验证, tag: '[Chorus - instrumental first half]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.drop-as-chorus（整段器乐）
+- id: F.unit.post-chorus-chop-hook
+  name: 人声切片当后副歌
+  what: 副歌之后接一段由人声切片或合成器带的 hook（pop-drop）；2025 年 Hot 100 前十里有后副歌 hook 的占 63%。
+  seen_in: {dance-pop-house: 0.7, future-bass: 0.6, k-pop: 0.5}
+  see_also: [F.unit.post-chorus, F.unit.drop-as-chorus]
+  suno: {text: [a post-chorus hook carried by pitched vocal chops over the full beat], control: request, evidence: 未验证, tag: '[Post-Chorus - vocal chop hook]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S03 Wikipedia https://en.wikipedia.org/wiki/Drop_(music)；S21 Hit Songs Deconstructed https://www.hitsongsdeconstructed.com/hsd_wire/the-state-of-the-hot-100-top-10-2025-year-in-review/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.post-chorus（泛指）；F.unit.drop-as-chorus（顶替副歌，不是跟在后面）
+- id: F.unit.percussion-breakdown
+  name: 只剩打击乐的 breakdown
+  what: breakdown 把和声与低音都拿掉，只剩打击乐和一点氛围；amapiano 和 UK funky 的标志。
+  seen_in: {afro-house: 0.6, amapiano: 0.5, house: 0.4, samba: 0.4}
+  see_also: [F.unit.breakdown-electronic, F.break.instrumental-break]
+  suno: {text: [a breakdown stripped to percussion and atmosphere alone], control: request, evidence: 未验证, tag: '[Breakdown - percussion alone]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-；S24 Wikipedia https://en.wikipedia.org/wiki/Amapiano（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：F.unit.breakdown-electronic（泛指）；F.break.instrumental-break（Drum Break）
+- id: F.unit.dissonant-detour
+  name: 不协和的一段再回来
+  what: 中段故意走进不协和，回到原调时反而显得新鲜。
+  seen_in: {art-pop: 0.4, film-score: 0.3, prog-rock: 0.5}
+  see_also: [F.unit.bridge]
+  suno: {text: [a short dissonant passage before the familiar chorus returns], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.bridge
+- id: F.unit.second-verse-halved
+  name: 第二主歌减半
+  what: 第二段主歌只有第一段的一半长，更快回到副歌。
+  seen_in: {hip-hop: 0.4, k-pop: 0.7, pop: 0.7}
+  see_also: [F.unit.verse2-variant]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.unit.verse2-variant（编制变，长度不变）
+- id: F.unit.half-chorus-first
+  name: 第一遍副歌只唱一半
+  what: 第一遍副歌只给四小节，完整的八小节留到第二遍。
+  seen_in: {k-ballad: 0.4, pop: 0.4}
+  see_also: [X.entry.half-size-first-chorus]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.entry.half-size-first-chorus（本批候选，说的是编制）
+- id: F.whole.multi-section-idol
+  name: 偶像团体多段式
+  what: 8–12 个段落：主歌、预副歌、副歌、说唱主歌、桥段、dance break、末遍副歌，段段换质感。
+  seen_in: {k-pop: 0.8}
+  see_also: [F.whole.radio-formula, F.whole.genre-medley]
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Verse 1] [Pre-Chorus] [Chorus] [Rap Verse] [Bridge] [Dance Break] [Final Chorus] [End]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：F.whole.radio-formula；F.whole.genre-medley（换流派）
+- id: F.whole.no-bridge-short
+  name: 三分钟以内、不写桥段
+  what: 2:00–3:00，前奏压到最短或副歌先出，不写桥段。2026 年 K-pop 主打歌的走向。
+  seen_in: {hip-hop: 0.5, k-pop: 0.7, pop: 0.6}
+  conflicts: [F.unit.bridge]
+  see_also: [F.unit.no-prechorus, F.whole.jingle]
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Chorus] [Verse 1] [Chorus] [Verse 2] [Chorus] [End]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S34 The Korea Times https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260314/time-it-takes-to-make-a-k-pop-hit-15-seconds；S43 只读到搜索结果摘要的一组（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：F.unit.no-prechorus；F.whole.jingle
+- id: F.whole.jpop-full-size
+  name: J-pop 全尺寸
+  what: A 段、B 段、副歌走两遍，间奏独奏，C 段，落ちサビ，末遍副歌升半音；全长 4:00–5:30。
+  seen_in: {anime: 0.8, city-pop: 0.5, j-pop: 0.9}
+  see_also: [F.whole.radio-formula, F.whole.tv-size]
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Verse 1] [Pre-Chorus] [Chorus] [Verse 2] [Pre-Chorus] [Chorus] [Guitar Solo] [Bridge] [Chorus - voice and piano] [Final Chorus] [Outro] [End]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S37 tetsu7017.com https://www.tetsu7017.com/blog/comparison-of-japanese-and-english-names-of-music-composition-terms/；S39 仓库 bitwize-music-studio/claude-ai-music-（社区说法）
+  status: assumption
+  notes: 相近的条目：F.whole.radio-formula；F.whole.tv-size（89 秒版）
+- id: F.open.processed-teaser
+  name: 处理过的副歌碎片开场
+  what: 开头几秒是副歌的碎片，但被滤波、倒放或压进小喇叭，然后正片干净地进来。
+  seen_in: {electronic: 0.4, hip-hop: 0.5, k-pop: 0.4}
+  see_also: [F.open.intro-previews-hook]
+  suno: {text: ['the song opens on a muffled, reversed scrap of the chorus before the clean first verse'], control: weak, evidence: 未验证, tag: '[Intro - muffled chorus fragment]', tag_control: weak, local_post: 截副歌 2–4 秒 → 时间窗滤波（配方 L2） 或 areverse → 拼到开头}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.open.intro-previews-hook（干净地预告动机）
+- id: F.open.riff-first
+  name: riff 单独开场
+  what: 主 riff 先单独奏两小节，乐队再进。
+  seen_in: {disco: 0.5, funk: 0.6, metal: 0.7, rock: 0.8}
+  see_also: [F.open.instrumental-intro]
+  suno: {text: [the main riff alone for two bars before the band enters], control: request, evidence: 未验证, tag: '[Intro - riff alone]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.open.instrumental-intro（泛指）
+- id: F.open.no-intro-verse
+  name: 零前奏，人声第一秒就进
+  what: 没有前奏，第一秒就是主歌的人声。2025 年耐听的上榜歌前奏平均约 11 秒，K-pop 在继续压短。
+  seen_in: {j-pop: 0.6, pop: 0.6, singer-songwriter: 0.4}
+  see_also: [F.open.hook-first]
+  suno: {text: [the voice starts the first verse at the very first second], control: request, evidence: 未验证, tag: '[Verse 1]', tag_control: weak, local_post: 前奏过长时直接剪到人声前 0.2 秒}
+  tension: 1
+  source: r15 调研：S34 The Korea Times https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260314/time-it-takes-to-make-a-k-pop-hit-15-seconds；S21 Hit Songs Deconstructed https://www.hitsongsdeconstructed.com/hsd_wire/the-state-of-the-hot-100-top-10-2025-year-in-review/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.open.hook-first（开场是副歌）
+- id: F.open.front-loaded-fifteen
+  name: 十五秒内交齐
+  what: 歌名、hook 和签名声音都在前十五秒出现。
+  seen_in: {j-pop: 0.5, k-pop: 0.7, pop: 0.6}
+  see_also: [F.open.hook-first]
+  suno: {text: [the title hook and the signature sound both heard inside the first fifteen seconds], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S34 The Korea Times https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260314/time-it-takes-to-make-a-k-pop-hit-15-seconds（读了原文）
+  status: assumption
+  notes: 相近的条目：F.open.hook-first
+- id: F.open.count-in
+  name: 数拍开场
+  what: 鼓棒或人声数四下再进。
+  seen_in: {country: 0.4, jazz: 0.4, punk: 0.7, rock: 0.6}
+  see_also: [P.texture.performance-noise]
+  suno: {text: [a drumstick count-in before the band enters], control: request, evidence: 未验证, tag: '[Intro - count-in]', tag_control: weak}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：P.texture.performance-noise
+- id: F.open.false-start
+  name: 假开头
+  what: 开头两小节以后停住，隔一拍重新开始。
+  seen_in: {garage-rock: 0.4, hip-hop: 0.2, indie-folk: 0.2}
+  see_also: [F.break.fake-ending]
+  suno: {text: ['the song starts, stops after two bars, then restarts'], control: weak, evidence: 未验证, local_post: 复制开头两小节 + 一拍静音，拼在最前面}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.break.fake-ending
+- id: F.open.radio-dial-intro
+  name: 调台声开场
+  what: 开头像在拧收音机，几个台掠过去，最后停在这首歌上。
+  seen_in: {city-pop: 0.3, hip-hop: 0.4, trip-hop: 0.3}
+  see_also: [F.event.environment-sound, T.proc.radio-band-piano]
+  suno: {text: [a radio dial sweeping across stations before locking onto the song], control: weak, evidence: 未验证, tag: '[Intro - radio tuning]', tag_control: weak, local_post: 拼贴一次性音效（配方 L18）}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.event.environment-sound；T.proc.radio-band-piano
+- id: F.close.a-cappella-last-line
+  name: 最后一句清唱
+  what: 伴奏全停，最后一句人声单独唱完。
+  seen_in: {pop: 0.4, rnb-soul: 0.4, singer-songwriter: 0.4}
+  see_also: [X.density.a-cappella, F.close.strip-per-pass]
+  suno: {text: [the band drops out and the voice sings the last line alone], control: request, evidence: 未验证, tag: '[Outro - voice alone]', tag_control: weak, local_post: 时间窗静音（配方 L1） 静音伴奏分轨}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：X.density.a-cappella（整段清唱）；F.close.strip-per-pass
+- id: F.close.strip-then-rebuild
+  name: 先减到底再堆回来
+  what: 尾段先减到一件乐器，再一层层加回去做大结尾。
+  seen_in: {electronic: 0.3, post-rock: 0.4}
+  see_also: [F.close.big-finish, F.close.strip-per-pass]
+  suno: {text: [the outro strips to one instrument and rebuilds layer by layer to a full ending], control: weak, evidence: 未验证, tag: '[Outro - strips down, then rebuilds]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.close.big-finish；F.close.strip-per-pass（只减不回）
+- id: F.close.segue
+  name: 交叉淡化接下一首
+  what: 结尾不停，和下一首交叉淡化；做专辑或串烧时用。
+  seen_in: {electronic: 0.4, hip-hop: 0.3, prog-rock: 0.5}
+  see_also: [F.close.fade-out, P.edit.dj-edges]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 两首之间 acrossfade=d=4（时长按 bpm 取整小节）}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：F.close.fade-out；P.edit.dj-edges
+- id: F.close.dissolve-into-noise
+  name: 溶进噪声里
+  what: 结尾不是收束而是溶解：声部一点点散进混响或噪声。
+  seen_in: {ambient: 0.4, noise: 0.6, post-rock: 0.5, shoegaze: 0.6}
+  see_also: [F.close.fade-out, P.texture.tape-wow-rising]
+  suno: {text: [the ending dissolving into reverb and noise], control: request, evidence: 未验证, tag: '[Outro - dissolves into noise]', tag_control: weak, local_post: 尾段低通逐步下移（numpy）并加大混响发送}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.close.fade-out；P.texture.tape-wow-rising
+- id: F.close.new-melody-coda
+  name: 新旋律的尾声
+  what: 尾声用一条全曲没出现过的新旋律。
+  seen_in: {film-score: 0.3, prog-rock: 0.4, rock: 0.3}
+  see_also: [F.close.reharmonized-outro]
+  suno: {text: [the outro introducing a new melody heard nowhere else in the song], control: weak, evidence: 未验证, tag: '[Outro - new melody]', tag_control: weak}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：F.close.reharmonized-outro（旧旋律换和声）
+- id: F.event.one-off-sound
+  name: 全曲只响一次的声音
+  what: 一个只出现一次的声音；放在段落线附近就同时是过渡。
+  seen_in: {art-pop: 0.4, electronic: 0.4, pop: 0.4}
+  see_also: [F.event.environment-sound, M.hook.timbre-event]
+  suno: {text: ['one odd sound appearing a single time, right before the second chorus'], control: weak, evidence: 未验证, local_post: 拼贴一次性音效（配方 L18）}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.event.environment-sound；M.hook.timbre-event
+- id: F.event.single-processing-gesture
+  name: 只用一次的处理手势
+  what: 某种处理全曲只用一次：一个词忽然倒放、被拉长或降八度。
+  seen_in: {alt-rnb: 0.4, hip-hop: 0.4, hyperpop: 0.5}
+  see_also: [V.fx.screwed]
+  suno: {text: ['one word in the second verse suddenly slowed and pitched down, a single time'], control: weak, evidence: 未验证, local_post: 把那个词切成 item，asetrate 降调或 areverse}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：V.fx.pitched-shifted、V.fx.screwed（整段处理）
+- id: F.event.spot-detail-cadence
+  name: 每四小节一个小细节
+  what: 每四小节放一个不重复的小声音，保持耳朵新鲜。是由耳朵糖的做法推出来的排法，不是原文原话。
+  seen_in: {electronic: 0.5, k-pop: 0.5, pop: 0.4}
+  see_also: [R.accent.fill-every-four]
+  suno: {text: [a different tiny one-off sound closing every four-bar phrase], control: weak, evidence: 未验证, local_post: 拼贴一次性音效（配方 L18）}
+  tension: 1
+  source: r15 调研：S10 Audient https://audient.com/tutorial/ear-candy-production-tips/；S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.fill-every-four（鼓的过门）
+- id: F.build.three-layer-build
+  name: 三层铺垫
+  what: 铺垫分三层，越靠后的越短、越显眼：最早是鼓件一点点加进来，中段进 riser，最后几小节才是军鼓滚奏（常见 4 或 8 小节），末尾留一小节空。
+  seen_in: {electronic: 0.6, house: 0.5, trance: 0.5}
+  pairs_well: [T.sfx.rhythmic-pluck-riser, F.build.filtered-snare-roll]
+  see_also: [R.accent.snare-roll-build, F.whole.build-drop-arc]
+  suno: {text: ['a build in three stages, drums thickening first, a riser joining midway, a short snare roll only at the very end'], control: weak, evidence: 未验证, tag: '[Build - riser, then snare roll]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.snare-roll-build（只有滚奏）；F.whole.build-drop-arc（整体架构）
+- id: F.build.pre-build-cue
+  name: 铺垫之前的预告
+  what: 正式铺垫开始之前先给一个小信号：一个短的白噪上扬、主奏淡出、军鼓上的倒放混响，或者一下 impact。
+  seen_in: {electronic: 0.5, k-pop: 0.3, trance: 0.4}
+  see_also: [T.sfx.sub-boom-impacts, X.role.section-marker-sound]
+  suno: {text: [a single impact and a short noise swell announcing the build before it starts], control: weak, evidence: 未验证, local_post: 自制过渡音效（配方 L4） 加 拼贴一次性音效（配方 L18），放在铺垫前一小节}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/（读了原文）
+  status: assumption
+  notes: 相近的条目：T.sfx.sub-boom-impacts（冲击本身）；X.role.section-marker-sound（第一轮候选，每次换段同一个声音）
+- id: F.build.filtered-snare-roll
+  name: 高通往上扫的滚奏
+  what: 军鼓滚奏的高通从 30 Hz 扫到 300 Hz，越滚越薄；最后两小节可以把混响开满让它糊掉。底鼓不滤，低频的重量还在。
+  seen_in: {electronic: 0.6, house: 0.5}
+  see_also: [R.accent.snare-roll-build, F.build.pitched-snare-roll, F.build.halving-roll]
+  suno: {text: [a snare roll thinning under a rising filter and washing out in reverb over its last two bars], control: weak, evidence: 未验证, local_post: 要有单独的 Snare 分轨：numpy 分块高通 30→300 Hz；鼓只有一轨时做不到}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.snare-roll-build；F.build.pitched-snare-roll、F.build.halving-roll（第一轮候选）
+- id: F.drop.mid-drop-melody-break
+  name: drop 走到一半，鼓和低音歇四小节
+  what: drop 的后半段（1B）开头四小节不放鼓和低音，只留旋律，然后鼓和低音一起回来；等于在 drop 里面再落一次。
+  seen_in: {drum-and-bass: 0.5, dubstep: 0.4}
+  see_also: [X.density.bar-mutes, F.drop.half-empty-return, X.entry.drop-second-half-add]
+  suno: {text: ['halfway through the drop the drums and bass rest for four bars while the melody carries on, then return together'], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 只对鼓和低音分轨，时长四小节（960/bpm 秒）}
+  tension: 1
+  source: r15 调研：S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.density.bar-mutes（第一轮候选，全体静一小节）；F.drop.half-empty-return（第一轮候选，末遍 hook 前半句留空）；X.entry.drop-second-half-add（第一轮候选，后八小节加一层，方向相反）
+- id: F.drop.delayed-regroup
+  name: 落点不宣而至，鼓隔几小节才合拢
+  what: 3-step 的落法：drop 没有预告，真正的释放在几小节之后，等鼓件重新凑齐才来。
+  seen_in: {electronic: 0.3, techno: 0.4}
+  conflicts: [T.sfx.sub-boom-impacts]
+  see_also: [F.drop.overshoot, F.drop.soft-kick-return]
+  suno: {text: ['the drop arriving unannounced, the drum parts regrouping piece by piece a few bars later'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S51 Beatportal https://www.beatportal.com/articles/807844-where-did-that-kick-go-an-introduction-to-3step（读了原文）
+  status: assumption
+  notes: 相近的条目：F.drop.overshoot（第一轮候选，晚一两拍）；F.drop.soft-kick-return（第一轮候选）；晚半拍才聚齐的落点不配冲击类音效
+- id: F.drop.plucked-folk-lead-drop
+  name: 民乐拨弦当 drop 主奏
+  what: 国风电子（future bass、trap 一路）的 drop 让琵琶或古筝弹主奏，下面是重低音和合成器和弦。只在一个 AI 曲风导航页的搜索摘要里见到（约 160 BPM、琵琶主奏），没有制作教程可以核对。
+  seen_in: {electronic: 0.2, guofeng: 0.6}
+  see_also: [F.unit.drop-as-chorus, T.proc.chopped-yangqin, T.artic.pipa-tremolo]
+  suno: {text: [the drop led by a sharp pipa riff over heavy bass and wide synth chords, the drop led by a sharp plucked folk riff], control: weak, evidence: 未验证, tag: '[Drop - pipa lead]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S68 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：F.unit.drop-as-chorus（器乐 drop 当副歌，不规定主奏）；T.proc.chopped-yangqin；T.artic.pipa-tremolo
+- id: F.transition.phrase-end-kick-skip
+  name: 句尾抽掉一两下底鼓
+  what: 每个 8 或 16 小节句子的最后一小节抽掉一两下底鼓（或者低音静两拍），下一句第一拍照常；不做铺垫也有换行的感觉。
+  seen_in: {drum-and-bass: 0.5, house: 0.5, techno: 0.5}
+  see_also: [F.build.kick-out-last-bar, R.accent.fill-every-four]
+  suno: {text: [the kick skipping its last two hits at the end of every eight-bar phrase], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 只对鼓和低音分轨，时长两拍（120/bpm 秒），每 8 小节一次}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/；S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.build.kick-out-last-bar（第一轮候选，落点前整小节撤底鼓）；R.accent.fill-every-four
+- id: F.transition.ghost-kick-pickup
+  name: 句尾加一下弱底鼓
+  what: 每第 8 小节的最后加一下很轻的底鼓，把人带进下一句。liquid dnb 的例子里鬼音军鼓比主击低 6–12 dB，鬼底鼓放在每第 8 小节末。
+  seen_in: {drum-and-bass: 0.5, house: 0.3}
+  see_also: [R.accent.ghost-notes, T.sfx.reversed-kick-pickup]
+  suno: {text: [one soft extra kick at the very end of every eighth bar leading into the next phrase], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/；S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：R.accent.ghost-notes（军鼓鬼音）；T.sfx.reversed-kick-pickup（第一轮候选，倒放底鼓）
+- id: F.transition.solo-kick-restart
+  name: 句首只剩底鼓
+  what: 新句子的第一拍只留底鼓，其余声部晚一拍才回来。
+  seen_in: {house: 0.5, techno: 0.5}
+  see_also: [F.drop.overshoot, R.kit.heartbeat-kick]
+  suno: {text: [each new phrase starting on the kick alone for one beat before everything else returns], control: weak, evidence: 未验证, local_post: 要有单独的 Kick 分轨：时间窗静音（配方 L1） 静音其余分轨一拍（60/bpm 秒）}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.drop.overshoot（第一轮候选，第一拍全空）；R.kit.heartbeat-kick
+- id: F.transition.melody-fragment-fill
+  name: 用旋律碎片当过门
+  what: 倒放镲、滤波、鼓的铺垫都做完了，本该落拍的那一小节不落，插一小节主旋律的碎片，再进正段。
+  seen_in: {electronic: 0.4, game-music: 0.3, house: 0.4}
+  see_also: [F.build.tease-hook, F.drop.fake-drop]
+  suno: {text: [a one-bar fill made from a fragment of the main melody right where the beat should land], control: weak, evidence: 未验证, local_post: 从 drop 截一小节旋律（静掉鼓和低音分轨），插到落点前}
+  tension: 1
+  source: r15 调研：S60 MusicRadar https://www.musicradar.com/how-to/10-ways-for-electronic-music-producers-to-create-better-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：F.build.tease-hook（第一轮候选，铺垫里漏主奏）；F.drop.fake-drop（第一轮候选）
+- id: F.transition.resampled-bar
+  name: 一小节换成切碎的自己
+  what: 律动走着走着，有一小节换成它自己被切碎重排的版本（或整个混音重采样后的一小节），下一小节恢复。
+  seen_in: {drum-and-bass: 0.4, electronic: 0.4, hip-hop: 0.4}
+  see_also: [F.build.glitch-last-bar, P.edit.master-stutter]
+  suno: {text: ['one bar of the groove swapped for a chopped-up version of itself, then straight back'], control: weak, evidence: 未验证, local_post: 截出那一小节 → 按八分切成 8 段重排，或 口吃重复（配方 L6） → 放回}
+  tension: 1
+  source: r15 调研：S60 MusicRadar https://www.musicradar.com/how-to/10-ways-for-electronic-music-producers-to-create-better-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：F.build.glitch-last-bar（第一轮候选，专指落点前最后一小节、每拍一种剪辑）；P.edit.master-stutter（第一轮候选）
+- id: F.transition.lowpass-into-breakdown
+  name: 进 breakdown 前慢慢拿掉高频
+  what: 进低能量段之前 8–16 小节就开始把高频一点点滤掉，到 breakdown 时已经是暗的，中间没有断层。
+  seen_in: {house: 0.6, techno: 0.5, trance: 0.5}
+  see_also: [E.tension.darkening-before-open, P.edit.filter-sweep]
+  suno: {text: [the highs slowly filtering away over the eight bars before the breakdown], control: weak, evidence: 未验证, local_post: 时间窗滤波（配方 L2） 的扫频版：该时间窗低通从 16 kHz 扫到 1.5 kHz（numpy 分块滤波）}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/（读了原文）
+  status: assumption
+  notes: 相近的条目：E.tension.darkening-before-open（第一轮候选，暗下去是为了副歌一下子打开）；P.edit.filter-sweep
+- id: F.unit.long-melodic-breakdown
+  name: 三十二小节的旋律 breakdown
+  what: melodic house 的 breakdown 是全曲最长的一段：32 小节没有鼓，新旋律在延迟里出现，再用 16 小节把低音还回来，然后回到 drop。
+  seen_in: {house: 0.5, techno: 0.4, trance: 0.7}
+  pairs_well: [T.proc.vocal-slice-pad, T.proc.three-sixteenth-delay-arp]
+  see_also: [F.unit.breakdown-electronic, F.unit.percussion-breakdown]
+  suno: {text: [a long drumless breakdown where a new melody appears in delays before the bass returns, a long beatless breakdown where a new melody appears in delays], control: weak, evidence: 未验证, tag: '[Breakdown - drums out, new melody]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S48 EDMProd https://www.edmprod.com/how-to-make-melodic-house/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.breakdown-electronic（泛指）；F.unit.percussion-breakdown（第一轮候选，只剩打击乐，方向相反）
+- id: F.break.highpassed-kick-mini-break
+  name: 底鼓滤薄的小 breakdown
+  what: house 和 techno 里的小 breakdown：底鼓不停，只是被高通滤薄，律动一直在；低频回来时等于一次小落点。
+  seen_in: {house: 0.5, techno: 0.6}
+  see_also: [F.build.drums-return-filtered, E.tension.kickless-pulse]
+  suno: {text: [short breaks where the kick keeps going thin and filtered while the low end rests], control: weak, evidence: 未验证, tag: '[Break - kick filtered thin]', tag_control: weak, local_post: '时间窗滤波（配方 L2）：鼓分轨 highpass=f=200:enable=''between(t,a,b)'''}
+  tension: 1
+  source: r15 调研：S47 MusicRadar https://www.musicradar.com/how-to/9-creative-strategies-thatll-improve-your-track-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：F.build.drums-return-filtered（第一轮候选，铺垫最后两小节）；E.tension.kickless-pulse（第一轮候选，底鼓完全拿掉）
+- id: F.open.bangzi-dagu-swell
+  name: 梆子起、大鼓渐强、唢呐二胡接
+  what: 国风管弦的一种前奏：梆子单独开场，大鼓由疏到密渐强，唢呐和二胡接进来。只读到搜索摘要（B 站一篇作者自述，页面抓回来是空的）。
+  seen_in: {chinese-traditional: 0.6, guofeng: 0.5}
+  see_also: [F.open.instrumental-intro, T.inst.chinese-drum, T.inst.opera-percussion, X.entry.pyramid]
+  suno: {text: ['the intro opens on a lone wooden clapper, then a big drum swelling faster and louder before suona and erhu enter'], control: weak, evidence: 未验证, tag: '[Intro - clapper, drum swell]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S68 只读到搜索结果摘要的一组（只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：F.open.instrumental-intro（泛指）；T.inst.chinese-drum；T.inst.opera-percussion；X.entry.pyramid
+- id: F.close.filter-fade
+  name: 滤着淡出的结尾
+  what: 尾奏不靠音量淡出，靠低通一路往下关：钢琴或铺底在最后 16 小节里越来越闷，直到没有。
+  seen_in: {drum-and-bass: 0.4, house: 0.4, lofi-hip-hop: 0.5}
+  see_also: [F.close.fade-out, F.close.dissolve-into-noise]
+  suno: {text: [the outro piano slowly filtering down to a muffled murmur before it stops, the outro slowly filtering down to a muffled murmur before it stops], control: weak, evidence: 未验证, tag: '[Outro - filters away]', tag_control: weak, local_post: 时间窗滤波（配方 L2） 的扫频版：最后 16 小节低通从 16 kHz 扫到 300 Hz（numpy 分块滤波），末尾 afade 收掉}
+  tension: 1
+  source: r15 调研：S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.close.fade-out（音量淡出）；F.close.dissolve-into-noise（第一轮候选，溶进混响和噪声）
+- id: F.whole.sixteen-bar-club-form
+  name: 十六小节一格的俱乐部长曲式
+  what: 全曲按 16 小节一格排，没有主歌副歌：旋律前奏 16，鼓贝斯主奏 16，加副旋律打击铺底 16，加拍手和高频氛围 16，扫频和延迟 16，breakdown 32 加 16，再回到 drop。124 BPM 的 melodic house 例子；liquid dnb 的例子是 6 格、约 96 小节。
+  seen_in: {drum-and-bass: 0.8, house: 0.8, techno: 0.8, trance: 0.7}
+  see_also: [F.whole.build-drop-arc, F.whole.layer-drift, F.whole.loop-ab]
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Intro] [Groove] [Groove - counter-melody] [Groove - claps] [Breakdown - drums out, new melody] [Breakdown - bass returns] [Drop] [Outro]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S48 EDMProd https://www.edmprod.com/how-to-make-melodic-house/；S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.whole.build-drop-arc（build 8、drop 16 的 EDM 架构）；F.whole.layer-drift；F.whole.loop-ab
+# upgrade end 2026-12-22 r15
+# upgrade begin 2026-12-22 r02
+- id: F.whole.kpop-title-track
+  name: K-pop 主打歌的完整段落表（带预副歌、后副歌、dance break）
+  what: 主歌（说唱）→ 预副歌（旋律）→ 副歌 → 后副歌 → 第二轮 → dance break → 桥 → 末副歌
+  seen_in: {k-pop: 0.9}
+  suno: {text: [], control: none, evidence: 社区无试听, tag: '[Verse 1] [Pre-Chorus] [Chorus] [Post-Chorus] [Verse 2] [Pre-Chorus] [Chorus] [Dance Break] [Bridge] [Final Chorus] [Outro]', tag_control: weak}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: F.whole.edit-two-drops
+  name: 短视频 edit
+  what: 短视频 edit：短前奏 → drop → 短 break → drop → 短尾，中间不留空段
+  seen_in: {electronic: 0.4, hardstyle: 0.4, phonk: 0.6}
+  suno: {text: [a four-bar intro straight into the drop], control: weak, evidence: 社区无试听, tag: '[Intro] [Drop] [Break] [Drop] [Outro]', tag_control: weak}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/phonk.md、packs/gym-workout.json（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: F.close.vo-loop-tail
+  name: 结尾留两小节纯器乐
+  what: 结尾留两小节纯器乐，给口播接着循环
+  seen_in: {advertising: 0.8}
+  suno: {text: [ending on two instrumental bars that can loop under a voice-over], control: weak, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/examples/22-brand-safe-morning-jingle.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: F.whole.sting-three-stage
+  name: 十几秒的片头
+  what: 十几秒的片头：脉冲 → 三音动机 → 干净收束
+  seen_in: {advertising: 0.8, game-music: 0.4}
+  suno: {text: ['a short sting built from a soft pulse, a three-note motif, then a clean resolution'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/examples/21-podcast-intro-sting.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: F.transition.acapella-into-drop
+  name: 无伴奏人声叠层直接切进 drop
+  what: 无伴奏人声叠层，直接切进 drop
+  seen_in: {dance-pop-house: 0.4, house: 0.4, k-pop: 0.4}
+  suno: {text: [an a cappella vocal stack cutting straight into the drop], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/k-pop.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02
+# upgrade begin 2026-12-22 r04
+- id: F.whole.verse-refrain
+  name: 主歌带叠句
+  what: 几段主歌，每段末句是同一句标题，没有独立副歌
+  seen_in: {blues: 0.5, country: 0.5, folk-acoustic: 0.8, singer-songwriter: 0.6}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-structure/reference；R song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：strophic 没有叠句
+- id: F.whole.abac
+  name: ABAC
+  what: 第二个 A 之后接新的 C
+  seen_in: {jazz: 0.6, musical-theatre: 0.6}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-structure/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：aaba
+- id: F.whole.extended-aaba
+  name: 扩展 AABA
+  what: AABABA
+  seen_in: {country: 0.4, jazz: 0.5, musical-theatre: 0.5}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-structure/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：aaba
+- id: F.unit.stretched-last-a
+  name: 末段 A 拉长
+  what: 最后一个 A 多两到四行
+  seen_in: {jazz: 0.4, musical-theatre: 0.5}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-structure/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：odd-bar-section
+- id: F.unit.climb-no-bridge
+  name: 有爬升段不写桥
+  what: 主歌、爬升、副歌循环，爬升段够长够不同
+  seen_in: {dance-pop-house: 0.5, pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：J lw-structure/reference（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：no-prechorus 的反面
+- id: F.whole.riff-led
+  name: riff 主导
+  what: 器乐 riff 在段落之间回归，人声给它留空
+  seen_in: {funk: 0.6, metal: 0.7, rock: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：motif-layout.motif-return
+- id: F.whole.suite
+  name: 组曲式
+  what: 几个明显不同的段落共享或变形同一素材
+  seen_in: {k-pop: 0.2, musical-theatre: 0.4, prog-rock: 0.8}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：genre-medley
+- id: F.whole.stasis
+  name: 单一状态
+  what: 全曲一个状态；只写什么不变、什么在动、在哪切
+  seen_in: {ambient: 0.7, drone: 0.8, krautrock: 0.5, minimal-techno: 0.5}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R experimental-composition、song-matrix（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：single-long-arc 有弧，这里没有
+- id: F.whole.fragmentary
+  name: 碎片式
+  what: 以剪切、省略、碰撞为组织方式
+  seen_in: {art-pop: 0.3, hyperpop: 0.3, musique-concrete: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R compositional-approaches（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：hard-cut 是单次
+- id: F.whole.process-form
+  name: 过程式
+  what: 一条规则产生事件（例如五拍音型对四拍音型）
+  seen_in: {math-rock: 0.3, minimalism: 0.8}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R creative-constraints（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：需查 R 维；文字通道多半做不准，R 自己也这么说
+- id: F.motif-layout.tune-withheld
+  name: 完整旋律留到最后
+  what: 前面只给片段，最后几秒才给完整形状
+  seen_in: {art-pop: 0.3, film-score: 0.4}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R creative-constraints（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：chorus-withheld
+- id: F.motif-layout.subtractive-return
+  name: 每次回归少一点
+  what: 音型每次回来少一个音或一层
+  seen_in: {ambient: 0.4, minimalism: 0.5}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R creative-constraints（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：close.strip-per-pass 只在结尾
+- id: F.close.instrumental-buffer
+  name: 末句后垫器乐尾奏
+  what: 最后一段后加 [Instrumental Outro] 再 [End]，Style 加一句收尾
+  seen_in: {k-ballad: 0.5, pop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Instrumental Outro]', tag_control: weak}
+  tension: 1
+  source: r04 调研：R v6-production-direction（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：untreated；防唱到一半被切
+- id: F.open.lyric-under-intro
+  name: 歌词从 Intro 起
+  what: 第一句词直接放在 [Intro] 下，不留无标签空白
+  seen_in: {k-pop: 0.4, pop: 0.4}
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Intro]', tag_control: weak}
+  tension: 1
+  source: r04 调研：R v6-production-direction（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：instrumental-intro 的另一条路
+- id: F.close.loop-point
+  name: 循环出口
+  what: 不写终止式，标 [Loop Point]，出口织体对上入口
+  seen_in: {game-music: 0.8, lofi-hip-hop: 0.5}
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Loop Point]', tag_control: weak}
+  tension: 1
+  source: r04 调研：R suno-meta-tags、song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：loop-ab
+- id: F.close.button
+  name: 短促收束
+  what: '[Button]：一个短的收束音型后停'
+  seen_in: {advertising: 0.6, big-band: 0.5, musical-theatre: 0.8}
+  suno: {text: [], control: none, evidence: 未验证, tag: '[Button]', tag_control: weak}
+  tension: 1
+  source: r04 调研：R song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：dead-stop；标签本身未验证
+- id: F.whole.trailer-cut
+  name: 预告片结构
+  what: Setup、Turn 或 Impact、Action Build、Climax、Button
+  seen_in: {advertising: 0.4, film-score: 0.7}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：three-act-cue
+- id: F.whole.hookless-rap
+  name: 没有 hook 的说唱
+  what: 靠回归的 cadence、主题推进、换 beat 组织
+  seen_in: {boom-bap: 0.6, drill: 0.3, hip-hop: 0.6}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R genre-rap-rock-and-heavy、song-structure（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：verse-hook-rap 的反面
+- id: F.unit.exact-repeat
+  name: 原样重复
+  what: 词、重音、伴奏都不动地重复；Style 里写明持续不变
+  seen_in: {chant: 0.5, house: 0.5, minimalism: 0.4}
+  see_also: [L.function.same-mold]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r04 调研：R creative-constraints、rule-of-3（J = jtydhr88/lyric-writing-skills，R = regiellis/suno-songwriter-agent-skill），做法是转述
+  status: assumption
+  notes: 相近的条目：L.function.same-mold 是旗标，这里是有意的
+# upgrade end 2026-12-22 r04
+# upgrade begin 2026-12-22 r13
+- id: F.break.solo-drum-bars
+  name: 两小节只有鼓
+  what: 两小节只有鼓；给后期留一段可以采干净单发的鼓
+  seen_in: {funk: 0.7, hip-hop: 0.5, rock: 0.4}
+  see_also: [F.break.dance-break, F.open.dj-intro]
+  suno: {text: [a two-bar drums-only break], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：F.break.dance-break、F.open.dj-intro（只有鼓的前奏，位置不同）
+- id: F.break.solo-bass-bar
+  name: 一小节只有贝斯
+  what: 一小节只有贝斯；同上，采贝斯音色、测调音偏差
+  seen_in: {disco: 0.4, funk: 0.5, tech-house: 0.5}
+  suno: {text: [one bar of bass alone before the drop], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r13
+# upgrade begin 2026-12-22 r18
+- id: F.open.cold-vocal-open
+  name: 人声先行的冷开场
+  what: 人声先行的冷开场；开头 0.1–0.3 秒留白后就是人声，片段和电台都友好
+  seen_in: {country: 0.4, k-ballad: 0.5, pop: 0.5, rnb-soul: 0.5}
+  see_also: [F.open.hook-first]
+  suno: {text: ['the lead vocal enters alone on the first beat, the band joining on the second line'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: 相近的条目：`F.open.hook-first` 是直接从副歌开；这条是从主歌第一句开
+- id: F.open.short-radio-intro
+  name: 四小节短前奏
+  what: 四小节短前奏；省掉 radio edit 的第一刀
+  seen_in: {country: 0.6, k-pop: 0.5, pop: 0.8}
+  see_also: [F.whole.radio-formula, F.open.instrumental-intro]
+  suno: {text: [a four-bar intro before the first verse], control: weak, evidence: 未验证}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: 相近的条目：`F.whole.radio-formula`、`F.open.instrumental-intro`
+- id: F.close.ring-out
+  name: 末和弦响完
+  what: 末和弦响完；对付 Suno 截断的结尾；尾巴完整性检查的生成侧对应
+  seen_in: {k-ballad: 0.6, rock: 0.6, singer-songwriter: 0.6}
+  see_also: [F.close.dead-stop, F.close.fade-out]
+  suno: {text: [the last chord rings out and decays into silence], control: weak, evidence: 未验证}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: 相近的条目：`F.close.dead-stop`、`F.close.fade-out`
+- id: F.close.dj-outro
+  name: 只剩鼓和贝斯的尾奏
+  what: 只剩鼓和贝斯的尾奏；DJ 加长版可以少搭一段
+  seen_in: {house: 0.7, techno: 0.7, dance-pop-house: 0.5}
+  see_also: [P.edit.dj-edges, F.open.dj-intro]
+  suno: {text: [a sixteen-bar drums-and-bass outro after the last vocal line, a sixteen-bar rhythm-only outro after the last vocal line], control: weak, evidence: 未验证}
+  tension: 1
+  source: r18 调研：交付版本和片段的需要倒推出来的写法
+  status: assumption
+  notes: 相近的条目：`P.edit.dj-edges` 把首尾写在一条里；`F.open.dj-intro` 只有开头
+# upgrade end 2026-12-22 r18
+# upgrade begin 2026-12-22 r03
+- id: F.motif-layout.leitmotif
+  name: 人物动机
+  what: 给一个人、一件物或一个念头配一小段固定旋律，每次提到它就出现，换乐器、换和声但认得出
+  seen_in: {film-score: 0.7, musical-theatre: 0.6, prog-rock: 0.3}
+  suno: {text: [a short motif that returns each time in a different instrument], control: request, evidence: 社区无试听}
+  tension: 1
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: F.motif-layout.villain-inversion
+  name: 反面动机
+  what: 把主动机倒过来或换成小调给对立面用，听众能感觉是同一家的影子
+  seen_in: {film-score: 0.4, musical-theatre: 0.4}
+  suno: {text: [the main motif returning darker and upside down], control: request, evidence: 社区无试听}
+  tension: 2
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: ''
+- id: F.break.collapse
+  name: 塌陷段
+  what: 编曲在一两小节内一件件掉光或糊成一团，只剩一个声音撑着
+  seen_in: {post-rock: 0.4, noise: 0.4, art-pop: 0.3}
+  suno: {text: [the arrangement falling apart until one instrument remains], control: request, evidence: 社区无试听}
+  tension: 3
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 社区里有自造标签 Collapse，Suno 认不认没有人测过
+- id: F.break.rupture
+  name: 撕裂段
+  what: 连贯的段落突然被完全不相干的声音切断，几秒后接回来
+  seen_in: {noise: 0.4, art-pop: 0.3, metalcore: 0.2}
+  suno: {text: [an abrupt noise burst cutting the song in half], control: request, evidence: 社区无试听}
+  tension: 3
+  source: claude-ai-music-skills genres/*/README.md 的 Suno Prompt Keywords 与 reference/suno/*.md（CC0）；音乐事实按通用乐理与乐器常识写
+  license: CC0
+  status: assumption
+  notes: 社区里有自造标签 Rupture，Suno 认不认没有人测过
+# upgrade end 2026-12-22 r03

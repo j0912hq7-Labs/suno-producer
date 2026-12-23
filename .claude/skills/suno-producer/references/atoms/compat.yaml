@@ -1,0 +1,91 @@
+# 原子组合的兼容规则（2026-11-21，原子化升级 P1a 写规则，P3 的 sp.py compose 执行）。
+# 设计稿 3.3.1、4.3。它不规定选什么，只保证选出来的东西不打架。hard = 冲突即丢弃这个组合；soft = 降分并提醒。
+# 证据：混音与编曲常识【乐理】；regiellis genre-fusion（MIT）的冲突表思路；都没在 Suno 上做过对照。
+
+version: 2026-11-21
+
+rules:
+  - id: C01
+    level: hard
+    what: 每个段落只有一个低频主人（low_end 为 owner 的最多一个）；shares 的原子要和主人互答，写进段落矩阵
+  - id: C02
+    level: hard
+    what: 同一段落的脉冲网格要相容（见 pulse_grid 表）；overlay 为 true 的原子可以叠在别的网格上
+  - id: C03
+    level: hard
+    what: 同一首里所有带 tempo_band 的原子要有交集；半速、倍速算等价（70 和 140 互通）
+  - id: C04
+    level: soft
+    what: 和声节奏 fast 又配上能量 3 的密集律动，判“拥挤”（律动越密，和声越慢）
+  - id: C05
+    level: soft
+    what: 调性要相容（见 tonal 表）；不相容时要有一个桥接原子（持续音、共用音阶），没有就降分
+  - id: C06
+    level: hard
+    what: 同一时刻层数总和不超过 6（评分卡“层数 ≤5–6”）。候选阶段还没有段落，生成器只按软规则提醒；段落矩阵里按段按硬规则查（P4 已实现，scripts/atoms_matrix.py：乐器、鼓组各算 1 层，演奏法和处理类算半层，主唱和和声各 1 层，“不用鼓组”不算层）
+  - id: C07
+    level: soft
+    what: 有主唱的段落，mid_vocal 为 occupies 的伴奏原子不超过 1 个，而且不能和人声同节奏（arrangement-roles 第 2 节）。候选阶段按软规则提醒，段落矩阵里按段提醒（P4 已实现；只数音色和律动原子，织体原子描述的是关系，不另算一件）
+  - id: C08
+    level: soft
+    what: 同一音区（register 相同）的前景原子最多两个
+  - id: C09
+    level: soft
+    what: 全曲 brightness 全是 dark 或全是 bright 时提醒（只统计，不强制）
+  - id: C10
+    level: hard
+    what: 原子自己写的 conflicts 里出现的原子不能同段出现；requires 里的原子必须同时在
+  - id: C11
+    level: soft
+    what: “不用鼓组”和整套鼓型不能同段出现（见 no_kit 表）。抽样时不会一起抽到；自己写矩阵时可以分到不同段落（比如主歌无鼓、副歌进鼓）
+
+# 脉冲网格相容表。any 与一切相容；同组相容；表里没写的组合视为不相容（C02）。
+pulse_grid:
+  groups:
+    straight: [straight-8, straight-16]
+    swung: [swung-8, swung-16]
+    triplet: [triplet, compound-12-8]
+    additive: [additive]
+    free: [free]
+  compatible_pairs:
+    - [straight, triplet]      # 只在一方 overlay: true 时（三连音叠直拍）
+    - [swung, triplet]         # 摇摆八分和三连音同源
+    - [free, straight]         # 自由速度的持续音、铺底可以浮在任何直拍上
+    - [free, swung]
+    - [free, triplet]
+  needs_overlay: [[straight, triplet], [straight, additive], [swung, additive]]
+
+# 调性相容表（C05）。同值相容；any 与一切相容。
+tonal:
+  compatible:
+    - [major, pentatonic]
+    - [minor, pentatonic]
+    - [blues, major]
+    - [blues, minor]
+    - [blues, pentatonic]
+    - [minor, "modal:aeolian"]
+    - [minor, "modal:dorian"]
+    - [minor, "modal:harmonic-minor"]
+    - [minor, "modal:melodic-minor"]
+    - [minor, "modal:phrygian"]
+    - [major, "modal:lydian"]
+    - [major, "modal:mixolydian"]
+    - [pentatonic, "modal:mixolydian"]
+    - [pentatonic, "modal:dorian"]
+    - [pentatonic, "modal:pentatonic-minor"]
+    - [pentatonic, "modal:yo"]
+    - ["modal:phrygian-dominant", "modal:hijaz"]
+    - ["modal:in", "modal:phrygian"]
+  bridge_subs: [H.pedal, H.static, M.scale]   # 这些子维度的原子可以当桥接（C05）
+
+no_kit:   # 2026-12-22：左边的原子在，就不再抽右边开头的鼓型；except 是不靠整套鼓也成立的节奏型
+  atoms: [R.perc.drumless, R.perc.beatless]
+  blocks: [R.kit]
+  except: [R.kit.polka-two-beat, R.kit.heartbeat-kick, R.kit.same-kit-throughout]
+
+limits:
+  max_layers: 6
+  max_low_end_owner: 1
+  max_mid_vocal_occupies: 1
+  max_foreground_per_register: 2
+  crowded: {harm_rate: fast, energy: 3}

@@ -1,0 +1,108 @@
+# 音乐原子库的格式（2026-11-21，原子化升级 P1a）。scripts/atoms.py 按这份文件校验原子库。
+# 方案：设计稿 第 3 节。一条原子 = 作曲或制作中的一个决定：不提流派也能说清、能单独换掉、听得出来、说得出怎么落地。
+# 改这份文件就是改校验规则；加值可以，删值前先查有没有原子在用。
+
+version: 2026-11-21
+
+# 十个维度：文件名和子维度。id 写成 <维>.<子维>.<名字>，名字只用小写字母、数字和连字符，全库唯一，删掉的 id 不复用。
+dims:
+  H: {name: 和声, file: H-harmony.yaml, subs: [prog, color, voicing, rhythm, cadence, mode, mod, pedal, static, nonfunc, neg, bass]}
+  M: {name: 旋律, file: M-melody.yaml, subs: [contour, range, interval, scale, motif, hook, onset, blue, phrase, nct, harm]}
+  R: {name: 节奏与律动, file: R-rhythm.yaml, subs: [tempo, meter, kit, micro, accent, bass, poly, perc]}
+  T: {name: 音色与配器, file: T-timbre.yaml, subs: [inst, artic, proc, gear, synth, ensemble, sfx]}
+  X: {name: 织体, file: X-texture.yaml, subs: [relation, density, register, entry, answer, role]}
+  F: {name: 曲式与段落, file: F-form.yaml, subs: [whole, unit, open, transition, break, close, motif-layout, event, build, drop]}
+  E: {name: 能量与动态, file: E-energy.yaml, subs: [contour, contrast, dynamics, tension, release]}
+  V: {name: 人声, file: V-vocal.yaml, subs: [timbre, phonation, register, delivery, ornament, vibrato, breath, timing, projection, stack, role, flow, fx, era, part]}
+  P: {name: 制作, file: P-production.yaml, subs: [space, texture, dyn, stereo, tone, edit, era, use, depth, medium]}
+  L: {name: 歌词与韵律, file: L-lyric.yaml, subs: [rhyme, meter, pov, time, image, device, title, prosody, type, function, density, addressee]}
+
+# 必填字段。suno.text 只有 control 是 none 时可以是空列表。control 管 Style 框文字；只靠段落标签落地的原子另写 suno.tag_control。
+required: [id, name, what, seen_in, suno, source, status]
+
+# 选填字段（写了就按这里校验）
+optional: [sounds_like, params, claims, pairs_well, conflicts, requires, gravity, tension, legacy, ai_default,
+           default_off, cultural_sensitivity, license, notes, midi_example, see_also]
+
+# see_also（2026-11-21 P2）：相关但不是同一个决定的原子（例如同一个手法在节奏和织体两维的两个侧面），只作交叉指引，不算相容或冲突。
+# midi_example（2026-11-21 P1b）：一段能用 sp.py midi 渲染的小例子，格式就是 templates/harmony-plan.yaml 的子集：
+#   {bpm: 90, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, bVII, IV, I], bass: root, melody: "E4:1 D4:1 C4:2"}]}
+# 和声（H）、旋律（M）原子都要有；最多 16 小节。sp.py atoms check 会真的排一遍，排不出就是错误；sp.py atoms render 把它渲染成 MIDI 和预听 WAV。
+
+suno_fields:
+  required: [text, control, evidence]
+  optional: [tag, tag_control, lyric, exclude_hint, midi, local_post]   # tag_control：段落标签通道的照做程度，取值同 control
+
+values:
+  control:              # Suno 照做的程度（文字通道）
+    strong: 写了基本能听到
+    request: 写了提高概率，不保证
+    weak: 很少照做
+    none: 文字管不住，只能走 MIDI、Cover、本地后期，或只写在 brief
+  evidence:             # 关于“Suno 会不会照做”的证据，不是乐理依据（乐理依据写进 source）
+    - 官方
+    - 界面
+    - 社区有试听
+    - 社区无试听
+    - 本机实测
+    - 未验证
+  status: [assumption, confirmed, rejected]   # 本机两次以上听题一致才改 confirmed
+  tension: [0, 1, 2, 3]                       # 放进一首歌带来的陌生感（相对它最常见的语境）
+
+# 资源占用（设计稿 3.3.1）。组合时由 compat.yaml 的规则查冲突。
+claims:
+  low_end: [owner, shares, none]              # 约 120 Hz 以下归谁
+  mid_vocal: [occupies, yields, gaps-only]    # 约 300 Hz–2 kHz 的人声频带
+  pulse_grid: [straight-8, straight-16, swung-8, swung-16, triplet, compound-12-8, additive, free, any]
+  tempo_band: range                           # [lo, hi] BPM，30–250；半速、倍速等价由 compat 换算
+  harm_rate: [static, slow, medium, fast]
+  tonal: [major, minor, pentatonic, blues, chromatic, any, "modal:dorian", "modal:phrygian", "modal:lydian",
+          "modal:mixolydian", "modal:aeolian", "modal:locrian", "modal:harmonic-minor", "modal:phrygian-dominant",
+          "modal:melodic-minor", "modal:pentatonic-minor", "modal:hijaz", "modal:pelog", "modal:slendro", "modal:yo", "modal:in",
+          "modal:whole-tone", "modal:octatonic", "modal:hirajoshi"]
+  register: [low, mid, high, wide]
+  brightness: [dark, neutral, bright]
+  layers: int0-6
+  energy: int0-3
+  overlay: bool                               # 有意叠在另一种网格上（复合节奏、三连音叠直拍）
+
+# seen_in 的语境 id：原子“常见于”哪里（统计，不是归属），值是典型度 0–1。
+# 前三组来自现有文件（style-vocab 文件名、genre-templates id、genre-pool id）；后面是常用的流派与传统。
+# 表外的 id 校验时只报 WARN；要新加，加进 extra。
+contexts:
+  style_vocab: [pop, hip-hop, electronic, rock, metal, rnb-soul, jazz, folk-acoustic, mandopop-guofeng, kpop-jpop,
+                latin-afrobeats, country, classical-film-score, ambient-newage, gospel-worship, kids-jingle-ad, lofi]
+  templates: [dance-pop-house, dark-edm-cover-remix, dongbei-shaman-orchestral-trap, jazz-rnb-memphis-melodic-rap,
+              kr-rap-jersey-club-dj-remix, kr-rnb-trap-jersey-club, mandarin-deadpan-minimal-trap, pop-mandopop,
+              pop-rap-edm-switch, trap-classical-jersey-club-rap, trot-dj-multigenre-remix, trot-edm-oneshot]
+  genre_pool: [sophisti-pop, twee-pop, thai-pop, turkish-pop, schlager, space-disco, witch-house, visual-kei, ska,
+               rocksteady, soca, zouk, son-cubano, tango, tropicalia, ragtime, swamp-pop, zydeco, sea-shanties,
+               rebetiko, sevdah, rai, shaabi, taarab, throat-singing, qawwali]
+  extra: [blues, funk, soul, disco, reggae, dub, dancehall, reggaeton, dembow, amapiano, afrobeats, highlife, afro-house,
+          house, deep-house, techno, minimal-techno, trance, drum-and-bass, jungle, dubstep, uk-garage, 2-step,
+          jersey-club, phonk, trap, drill, boom-bap, lofi-hip-hop, memphis-rap, emo-rap, hyperpop, synthwave, city-pop,
+          j-pop, anime, k-pop, k-ballad, k-trot, enka, mandopop-ballad, c-pop, guofeng, chinese-traditional,
+          korean-traditional, japanese-traditional, gamelan, indian-classical, bollywood, middle-eastern, arabic-classical,
+          flamenco, fado, bossa-nova, samba, mpb, salsa, cumbia, bachata, tango-nuevo, west-african, celtic, nordic-folk,
+          balkan, klezmer, bluegrass, americana, singer-songwriter, indie-folk, chamber-pop, baroque-pop, art-pop,
+          dream-pop, shoegaze, post-rock, math-rock, prog-rock, psych-rock, grunge, punk, pop-punk, alt-rock, metalcore,
+          doom, black-metal, industrial, krautrock, new-wave, post-punk, gospel, choral, baroque, classical, romantic,
+          impressionist, minimalism, film-score, musical-theatre, big-band, bebop, modal-jazz, cool-jazz, jazz-fusion,
+          neo-soul, smooth-jazz, ambient, new-age, drone, noise, musique-concrete, children, advertising, game-music,
+          lullaby, chant, worship,
+          trip-hop, surf-rock, alt-rnb, power-metal, symphonic-metal, future-bass, hymn, baile-funk, gypsy-jazz, g-funk, baltimore-club, hardstyle, djent, psytrance, plugg, afro-swing, moombahton, garage-rock, death-metal, folk-rock, lounge, rockabilly,
+          kuduro, gqom, afrobeat, calypso, forro, maracatu, new-orleans, brass-band,
+          doo-wop, barbershop, a-cappella, deathcore, hardcore-punk, persian-classical, mongolian, south-african, chanson, tech-house, ghetto-house, footwork, breakbeat, electro, miami-bass, new-jack-swing, cha-cha, ottoman-classical, corridos-tumbados, norteno-banda, darkwave]
+
+# 不进卡的写法（suno.text 里出现就报）：艺人名走 artist-blocklist.txt；下面是 Style 框的硬规则。
+banned_in_text:
+  - pattern: "\\bno\\s+\\w"            # 否定只进 Exclude
+    why: 否定写法
+  - pattern: "[\\[\\]]"
+    why: 方括号
+  - pattern: "\\w+:\\s"                 # Key: G minor 这类冒号标签
+    why: 冒号标签
+  - pattern: "\\b(professional|beautiful|radio-ready|catchy|anthemic|soaring|epic)\\b"
+    why: 评价词或触发默认的词
+  - pattern: "\\b\\d+\\s*%|\\bLUFS\\b|\\bdB\\b"
+    why: 混音参数

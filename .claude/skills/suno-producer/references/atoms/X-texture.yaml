@@ -1,0 +1,1322 @@
+# X 织体（原子化升级 P1a，第 1 组迁移，2026-11-21）
+# 来源：creative/descriptors-extra.md §2“织体与编配”（律动、演奏声、空间类留给别组）；creative/arrangement-roles.md（四角色、中频让位、弦乐四种写法、
+# 段落进出、副歌拉开、贝斯与底鼓三种关系）；creative/fusion-and-signature.md §1.3、§3（上下层写法、乐器角色与融合动词）；ai-defaults.md A1、A4–A6；
+# genre-templates 的 roles；creative/strategy-deck.md 相关卡；设计稿 3.4 的 X 示例。
+# 通道：写成“上下层”关系、乐器带角色动词有效（设计稿 3.7：中，社区）；段落进出走标签。动词 Suno 听不听得懂未验证（fusion-and-signature §3）。
+# P1b（2026-11-21，第 2 组）：按设计稿 3.6 织体清单补写 22 条；能用 midi_sketch 演示的附 midi_example（只有一条旋律轨，两条独立线的例子省略）。
+- id: X.answer.gap-answer
+  name: 句间应答
+  what: 一件乐器只在人声换气时响，句与句之间答一句，不和人声同节奏、同音区
+  sounds_like: 唱一句，乐器回一句
+  seen_in: {rnb-soul: 0.7, kr-rap-jersey-club-dj-remix: 0.9, kr-rnb-trap-jersey-club: 0.9, jazz: 0.7, pop-mandopop: 0.7, rebetiko: 0.7}
+  claims: {mid_vocal: gaps-only}
+  suno: {text: [haegeum answers each vocal line, a muted trumpet answering each vocal line, requinto answering each vocal line, a short riff answering each vocal line in the gaps], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §1 应答；creative/fusion-and-signature.md §3 钩子（answers, riffs, doubles）、§1.3；模板 roles.answer；AW regional-mexican.md（社区说法）
+  status: assumption
+  notes: 空档短于约 0.2 秒的交替不算交替；弦乐应答和吉他应答不同时上
+- id: X.answer.opposite-register
+  name: 反音区应答
+  what: 句与句之间的应答放在和人声相反的音区（人声低它就高，人声高它就低）
+  sounds_like: 一高一低在对话
+  seen_in: {pop: 0.4}
+  claims: {register: high, mid_vocal: gaps-only}
+  suno: {text: [each vocal phrase answered by a bell repeating its outline an octave higher, each vocal phrase answered by the same outline an octave higher], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §6 副歌拉开第 2 种；ai-defaults.md A3 拉开手段；r15 调研 S65
+  status: assumption
+  notes: 文字通道无短语；落地靠应答乐器的选择；回答可以换八度或换音色，轮廓不变
+- id: X.answer.alternate
+  name: 交替出现
+  what: 两件抢同一频段的乐器不同时响，轮流出现
+  sounds_like: 你说完我再说
+  seen_in: {}
+  claims: {mid_vocal: gaps-only}
+  suno: {text: [one sound on the downbeats and another on the offbeats], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §2（交替出现往往最好）；乐理常识；r15 调研 S60、S61
+  status: assumption
+  notes: 只写在 brief；另一种说法：伴奏只在主唱不忙的时候变忙
+- id: X.answer.stab-punctuation
+  name: 短促和弦点缀
+  what: 一件乐器用短促的和弦 stab 在每小节或副歌的固定位置点一下
+  sounds_like: 标点符号
+  seen_in: {house: 0.7, funk: 0.7, kr-rap-jersey-club-dj-remix: 0.7, trot-dj-multigenre-remix: 0.4}
+  claims: {mid_vocal: gaps-only, pulse_grid: any}
+  suno: {text: [sheng stabs punctuate each bar, piano stabs punctuating the chorus, short stabs punctuating the chorus], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/fusion-and-signature.md §1.3、§3 钩子（punctuates）；creative/arrangement-roles.md §7；genre-templates/kr-rap-jersey-club-dj-remix.yaml roles.lift（house organ stabs）
+  status: assumption
+- id: X.answer.downbeat-impacts
+  name: 重拍冲击
+  what: 一件打击或低频冲击只在副歌和高潮的重拍上砸一下，不每段都打
+  sounds_like: 每一下都像关门
+  seen_in: {classical-film-score: 0.7, trap: 0.4}
+  claims: {low_end: shares, energy: 3}
+  suno: {text: [taiko hits mark the chorus downbeats, trailer impacts on the chorus downbeats], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/fusion-and-signature.md §3 冲击（hits, slams, swells, drops）；creative/descriptors-extra.md §2 trailer impacts（空间与媒介表）
+  status: assumption
+- id: X.answer.ornament-fills
+  name: 拨奏加花
+  what: 一件乐器用拨奏、短句在人声空档里点缀（弦乐的四种写法之一，当应答）
+  sounds_like: 缝隙里闪一下
+  seen_in: {pop: 0.4, classical-film-score: 0.4}
+  claims: {mid_vocal: gaps-only, register: high}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §3（加花：拨奏、短句点缀 → 应答）
+  status: assumption
+  notes: 弦乐一首只选一种写法；不写 sul ponticello、divisi 这类总谱术语
+- id: X.answer.antiphony
+  name: 分组交替（对答式合唱）
+  what: 两组地位相当的声部（两组合唱、两组铜管，常一左一右）轮流唱奏整句，有时在句尾交叠，最后合在一起
+  sounds_like: 两岸隔着水对唱
+  seen_in: {choral: 0.9, chant: 0.7, baroque: 0.7, gospel-worship: 0.4, classical-film-score: 0.4}
+  claims: {mid_vocal: occupies, register: mid}
+  suno: {text: [two choirs answering each other line by line from left and right, antiphonal brass choirs trading phrases, two choirs answering from left and right, two groups answering each other line by line from left and right], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：交替合唱与复合唱（antiphony，合唱织体通识）；r17 调研（写法未验证）
+  status: assumption
+  notes: V.role.call-response 是一人领、众人短答；这条是两组对等、整句交替
+- id: X.answer.solo-tutti
+  name: 独奏与全体交替
+  what: 一件独奏乐器（或一个人）和整个乐队轮流：全体奏一个固定的段落主题，独奏插进来自由发挥，再回到全体
+  sounds_like: 一个人站出来说话，大家再齐声回应
+  seen_in: {baroque: 0.9, big-band: 0.7, classical: 0.7, film-score: 0.4}
+  claims: {register: wide}
+  suno: {text: [a solo violin alternating with the full string orchestra, full-band shout passages alternating with a solo saxophone], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：独奏与全奏交替（ritornello 原则，协奏曲通识）
+  status: assumption
+  notes: F.unit.rotating-solos 是几件独奏乐器轮流；这条是一件独奏和全体之间的交替
+- id: X.density.two-layer
+  name: 只有两层
+  what: 整段只有人声和一件乐器；或某一段突然减到只剩一件
+  sounds_like: 很近、很空、每个字都听得见
+  seen_in: {folk-acoustic: 0.7, singer-songwriter: 0.9, pop: 0.4, dongbei-shaman-orchestral-trap: 0.7, mandarin-deadpan-minimal-trap: 0.9, pop-mandopop: 0.7}
+  claims: {layers: 2}
+  suno: {text: [sparse piano and vocals, the bridge thins to solo guqin, only two layers under the verse], tag: '[Verse - voice and one guitar]', control: strong, evidence: 官方}
+  tension: 0
+  source: 设计稿 3.4 X.density.two-layer；creative/arrangement-roles.md §4（sparse piano and vocals 出自官方词汇表 help 9010177）、§5 第 5 条；creative/fusion-and-signature.md §3 反差（strips down, exposes, thins, suspends）
+  status: assumption
+  notes: evidence 指写法出自官方词汇表；极简编制没有足够的层可进退，用音区、力度、织体疏密承担段落对比
+- id: X.density.noise-wash
+  name: 噪声铺层
+  what: 宽频的噪声、失真或空气声铺成一层，在某段慢慢涨起来
+  sounds_like: 海浪、风暴、一面声墙
+  seen_in: {post-rock: 0.7, industrial: 0.7, shoegaze: 0.7}
+  claims: {register: wide, brightness: neutral}
+  suno: {text: [a noise wash swelling under the last chorus], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md §2 noise wash
+  status: assumption
+- id: X.density.static-lineup
+  name: 编制从头到尾不变
+  what: 同一组乐器从第一小节响到最后，或者随手重置，没有谁中途进、谁提前退
+  sounds_like: 一张平的照片
+  seen_in: {pop: 0.9, electronic: 0.7}
+  claims: {pulse_grid: any}
+  conflicts: [X.entry.mid-song-entry, X.entry.early-exit]
+  gravity: 生成模型的默认
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: A1
+  source: ai-defaults.md A1；creative/arrangement-roles.md §5 硬约束 1
+  status: assumption
+- id: X.density.steady-background
+  name: 背景少变、前景多变
+  what: 背景元素长时间不变，变化只留给前景的一两件；背景变得和主角一样勤，就没有主角
+  sounds_like: 舞台灯只打在一个人身上
+  seen_in: {}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §2（mc-texture-layering §5）；乐理常识
+  status: assumption
+  notes: 只写在 brief，是选原子时的分工原则
+- id: X.density.a-cappella
+  name: 整段无伴奏清唱
+  what: 某一段只有人声，没有任何乐器；这条管某一段撤掉全部乐器，整首无伴奏见 V.role.a-cappella
+  sounds_like: 一下子只剩一个人
+  seen_in: {gospel-worship: 0.4, choral: 0.9}
+  claims: {layers: 1, low_end: none}
+  see_also: [V.role.a-cappella]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  default_off: 伴奏版会出现长静音，qc 的 internal_silence 默认 1.0 秒判否决（form-catalog.md 没收的、strategy-deck.md 没收的）
+  source: creative/form-catalog.md 没收的；creative/strategy-deck.md 没收的
+  status: assumption
+- id: X.density.pointillist
+  name: 点描式稀疏织体
+  what: 单个的短音散落在不同音区、不同乐器上，音与音之间大量留白，没有连续的线和铺底
+  sounds_like: 一颗颗光点，夜里零星的雨滴
+  seen_in: {minimalism: 0.4, ambient: 0.4, art-pop: 0.4, electronic: 0.4, musique-concrete: 0.4}
+  claims: {register: wide, layers: 1}
+  suno: {text: [sparse pointillistic plucks scattered across registers with long silences, isolated bell and pizzicato dots with wide gaps], control: weak, evidence: 未验证}
+  midi_example: {bpm: 72, meter: 4/4, key: C, mode: lydian, sections: [{name: demo, bars: 4, chords: ['-'], bass: none, melody: 'C6:0.5 r:1.5 F#3:0.5 r:1.5 r:1 B4:0.25 r:0.75 E5:0.5 r:1.5 G3:0.5 r:2 D6:0.25 r:1.25 A4:0.5 r:1 F#5:0.25 r:0.75 E3:0.5 r:1'}]}
+  tension: 2
+  source: 乐理：点描织体（二十世纪音乐织体通识）
+  status: assumption
+  notes: 大量留白容易被 qc 的内部静音检查判否决；要用时底下留一层极轻的空气声或持续音
+- id: X.density.outer-voices-only
+  name: 只有旋律和低音
+  what: 只保留最高的旋律线和一条独立的低音线，中间不放和弦填充，和声由两条线自己暗示
+  sounds_like: 骨架清楚、干净，有点冷
+  seen_in: {baroque: 0.9, classical: 0.4, minimalism: 0.4, indie-folk: 0.4, math-rock: 0.4}
+  claims: {layers: 2, mid_vocal: yields}
+  pairs_well: [X.relation.contrary-outer]
+  suno: {text: [only a melody and a bass line with nothing in between], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：二声部写作（对位通识）
+  status: assumption
+  notes: X.density.two-layer 是人声加一件乐器（可以是和弦乐器），这条是两条线、没有和弦层；X.register.polar 是两极拉开，这条音区可以正常；预听总有钢琴和弦轨，例子省略
+- id: X.entry.pyramid
+  name: 金字塔进入
+  what: 每小节进一层，四小节内从一层叠到五层
+  sounds_like: 一层一层搭起来
+  seen_in: {electronic: 0.4, classical-film-score: 0.4}
+  claims: {layers: 5}
+  suno: {text: [a new layer every eight bars], tag: '[Intro - layers stack one by one]', control: none, evidence: 未验证}
+  tension: 0
+  source: 设计稿 3.4 X.entry.pyramid；AW jersey-club.md（社区说法）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，标签通道照做程度估计 request
+- id: X.entry.mid-song-entry
+  name: 一件乐器中途进场
+  what: 至少一件乐器不在开头，而在中途某段才第一次进来
+  sounds_like: 新人推门进来，屋里一下子不一样了
+  seen_in: {folk-acoustic: 0.7, pop: 0.4, mandarin-deadpan-minimal-trap: 0.4, pop-mandopop: 0.7, trot-edm-oneshot: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: ['upright bass enters in the second verse, a lone cello in the third', drums entering at the pre-chorus, one new sound arriving only in the second verse], tag: '[Pre-Chorus - bass enters]', control: request, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §5 硬约束 1、§4 标签示例；ai-defaults.md A1 拉开手段；creative/form-catalog.md F21 示例；CB genres/mandopop-ballad.md（社区说法）
+  status: assumption
+- id: X.entry.early-exit
+  name: 一件乐器提前退场
+  what: 至少一件乐器在全曲结束前就退出，后面不再出现
+  sounds_like: 有人先离席了
+  seen_in: {pop-mandopop: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [], tag: '[Verse 2 - drums out]', control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §5 硬约束 1（说不出什么时候退的乐器，通常就是让编曲变平的那一件；mc-arrangement-arch §5，62 首多轨实测）；乐理常识
+  status: assumption
+  notes: 文字通道无短语；走段落标签，标签通道照做程度估计 request
+- id: X.entry.chorus-only-lift
+  name: 只在副歌进来的一件
+  what: 一件乐器只在副歌进来（鼓刷、扫弦或一条副旋律，三选一），主歌里不在
+  sounds_like: 副歌一来就多了一股力
+  seen_in: {pop: 0.7, kr-rap-jersey-club-dj-remix: 0.9, kr-rnb-trap-jersey-club: 0.9, dongbei-shaman-orchestral-trap: 0.4, mandarin-deadpan-minimal-trap: 0.4, pop-mandopop: 0.4}
+  claims: {energy: 1}
+  suno: {text: [], tag: '[Chorus - lift enters]', control: none, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §1 抬副歌、§4 标签示例；模板 roles.lift（house organ stabs 只在副歌；床垫吱声切片只在副歌）
+  status: assumption
+  notes: 文字通道无短语；走段落标签，标签通道照做程度估计 request
+- id: X.entry.full-band-arrival
+  name: 节奏组整体进场
+  what: 鼓、贝斯、节奏乐器在同一个点一起进来，通常是第一遍副歌
+  sounds_like: 乐队一下子全到齐
+  seen_in: {soul: 0.7, rock: 0.7, pop: 0.7}
+  claims: {layers: 5, energy: 3}
+  suno: {text: [the full rhythm section arriving at the first chorus], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/descriptors-extra.md §2 full rhythm section
+  status: assumption
+- id: X.entry.identical-choruses
+  name: 副歌三遍一样
+  what: 每遍副歌的编制、律动、人声处理完全相同
+  sounds_like: 复制粘贴
+  seen_in: {pop: 0.9}
+  claims: {pulse_grid: any}
+  conflicts: [X.entry.chorus-pass-variant]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: A4
+  source: ai-defaults.md A4
+  status: assumption
+- id: X.entry.chorus-pass-variant
+  name: 每遍副歌编制差一项
+  what: 歌词逐字相同，每遍副歌只在编制上差一项（加一件应答、换鼓型、加和声）
+  sounds_like: 同一句话，每次多了点什么
+  seen_in: {pop: 0.4}
+  claims: {pulse_grid: any}
+  suno: {text: [], tag: '[Chorus - answer joins]', control: none, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §5 硬约束 3、§4 标签示例；ai-defaults.md A4 拉开手段；creative/strategy-deck.md K35
+  status: assumption
+  notes: 文字通道无短语；走段落标签，标签通道照做程度估计 request
+- id: X.entry.drop-repeat
+  name: 第二个 drop 等于第一个
+  what: 第二个 drop 的主角、律动、音色和第一个完全一样
+  sounds_like: 同一个惊喜放了两次
+  seen_in: {electronic: 0.9}
+  claims: {pulse_grid: any}
+  conflicts: [X.entry.second-drop-new-lead]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 0
+  ai_default: A5
+  source: ai-defaults.md A5
+  status: assumption
+- id: X.entry.second-drop-new-lead
+  name: 第二个 drop 换主角
+  what: 第二个 drop 换一件主奏乐器，或换一种律动
+  sounds_like: 同样的高潮，换了一个人领舞
+  seen_in: {electronic: 0.4}
+  claims: {energy: 3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: ai-defaults.md A5 拉开手段
+  status: assumption
+  notes: 文字通道无短语；走 [Drop - …] 段落标签点名新主角
+- id: X.entry.gap-before-new
+  name: 新音色进来前先留空
+  what: 新音色进来之前，上一句句尾先停一下，留一个空隙
+  sounds_like: 先安静一下，再亮相
+  seen_in: {}
+  claims: {pulse_grid: any}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/form-catalog.md 段落对比六要素配套三条（新音色进来之前先留一个空隙；Suno 做不做得出未验证）；乐理常识
+  status: assumption
+- id: X.entry.imitative
+  name: 模仿式依次进入
+  what: 一个短主题先由一个声部单独奏出，其他声部隔一两小节依次在别的音高（常在上五度或下四度）奏同一个主题，先进来的声部接着走自由的对位
+  sounds_like: 一个人起头，大家一个接一个跟上来
+  seen_in: {baroque: 0.9, choral: 0.7, classical: 0.7, film-score: 0.4, prog-rock: 0.4}
+  claims: {register: wide, layers: 3}
+  pairs_well: [X.relation.polyphony]
+  suno: {text: [voices entering one by one with the same theme, a fugue-like opening with staggered entries], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：模仿与赋格呈示部（对位通识）
+  status: assumption
+  notes: 即常说的“赋格式进入”；X.relation.canon 是整条旋律严格跟随，这条只模仿主题、之后各走各的；X.entry.pyramid 叠的是不同的层，这条叠的是同一个主题；midi_sketch 只有一条旋律轨，排不出两条同时进行的独立线，例子省略
+- id: X.entry.subtractive
+  name: 减法织体：一层层撤
+  what: 一段从满编开始，每一两小节撤掉一层（多先撤最亮或最密的那层），最后只留一件；撤的顺序本身就是设计，和金字塔进入互为镜像
+  sounds_like: 灯一盏一盏关掉，最后只剩一束光
+  seen_in: {minimal-techno: 0.9, techno: 0.7, house: 0.7, electronic: 0.7, post-rock: 0.4, kr-rap-jersey-club-dj-remix: 0.4}
+  claims: {pulse_grid: any}
+  pairs_well: [X.entry.pyramid, F.close.strip-per-pass]
+  suno: {text: [the arrangement strips away one layer at a time], tag: '[Breakdown - layers drop out one by one]', control: weak, evidence: 未验证, tag_control: weak}
+  tension: 0
+  source: 乐理：织体递减（编曲通识）；Ableton Making Music https://makingmusic.ableton.com/arranging-as-a-subtractive-process
+  status: assumption
+  notes: F.close.strip-per-pass 是用在尾奏的同一手法，F.unit.stripped-bridge 是桥段一次撤光；这条是任何位置逐层撤；做法：先把整条时间线铺满，再从最厚的一段往回删
+- id: X.register.mid-yield
+  name: 中频让给主唱
+  what: 300 Hz–2 kHz 让给主唱；钢琴、吉他不在人声音区里和人声同节奏挤占
+  sounds_like: 人声清清楚楚站在前面
+  params: {low: 底鼓和贝斯占 20–160 赫兹}
+  seen_in: {pop: 0.7}
+  claims: {mid_vocal: yields}
+  suno: {text: ['guitar voiced high and piano voiced low, leaving the middle register to the voice', the middle register left open for the voice], control: weak, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §2（mc-texture-layering §4.2）；r15 调研 S61
+  status: assumption
+  notes: 只写在 brief；生成后 sp.py audit 按段报人声频带占比
+- id: X.register.high-hook-above
+  name: 人声上方的短奏 hook
+  what: 副歌时在人声上方的高音区加一个短奏 hook，放在句尾
+  sounds_like: 副歌顶上亮了一盏灯
+  seen_in: {pop: 0.4}
+  claims: {register: high, mid_vocal: gaps-only}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §6 副歌拉开第 1 种；ai-defaults.md A3 拉开手段
+  status: assumption
+  notes: 文字通道无短语；落地靠乐器句里那件乐器的角色动词或段落标签
+- id: X.register.bass-melody-lead
+  name: 低音当主旋律
+  what: 签名是一条低音旋律，由贝斯或低音乐器领奏，不是高音主奏
+  sounds_like: 旋律从地板下面冒上来
+  seen_in: {funk: 0.4, jazz-fusion: 0.4, rocksteady: 0.9, city-pop: 0.7, rnb-soul: 0.4, kpop-jpop: 0.4, rock: 0.4}
+  claims: {low_end: owner, register: low}
+  suno: {text: [a melodic fretless bass line leads, an active melodic bassline answering the vocal, melodic bass runs], control: request, evidence: 未验证}
+  tension: 2
+  legacy: [K16]
+  source: creative/strategy-deck.md K16；设计稿 4.2 反转算子（低音当主旋律、高音当持续音）；style-vocab/rock.md L48（melodic bass）；style-vocab/kpop-jpop.md L35、L39；creative/strategy-deck.md K16；ai-defaults.md P3 例句；creative/genre-pool.yaml rocksteady
+  status: assumption
+  notes: P1a 查重：合并了 R.bass.melodic-lead（同一个决定，另一维也写过）
+- id: X.register.split-ranges
+  name: 错开音区
+  what: 两件乐器抢同一频段时，把其中一件移到别的八度
+  sounds_like: 各自有自己的楼层
+  seen_in: {}
+  claims: {register: wide}
+  suno: {text: [], control: none, evidence: 社区无试听}
+  tension: 0
+  source: creative/arrangement-roles.md §2（三选一：让频、错开音区、交替出现）；creative/fusion-and-signature.md §1.3 冲突处理（两种低音身份，另一个移到高音区）；乐理：音区分配（配器通识）
+  status: assumption
+  notes: 只写在 brief
+- id: X.register.filtered-band
+  name: 滤波织体
+  what: 整段被滤掉高频或低频，像隔着一堵墙，到某一处才打开
+  sounds_like: 隔壁房间传来的音乐，门一开就清楚了
+  seen_in: {electronic: 0.7, dream-pop: 0.4}
+  claims: {brightness: dark, register: mid}
+  pairs_well: [E.contrast.timbre-only]
+  suno: {text: [a band-limited filtered texture held through the verse], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md §2 filtered texture
+  status: assumption
+- id: X.register.polar
+  name: 高低两极、中间留空
+  what: 只有很低的低音（或持续音）和很高的一层（旋律、泛音、高音铺底），中间两三个八度不放东西
+  sounds_like: 天和地之间一片空旷
+  seen_in: {ambient: 0.7, classical-film-score: 0.7, film-score: 0.7, minimalism: 0.4, post-rock: 0.4}
+  claims: {register: wide, low_end: owner, mid_vocal: yields}
+  pairs_well: [X.register.mid-yield]
+  suno: {text: [a deep low drone and a high glassy line with an empty middle], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：音区分布（配器通识）
+  status: assumption
+  notes: 中间留给人声时效果最明显；例子省略（预听的钢琴轨固定在中音区）
+- id: X.register.close-spacing
+  name: 密集排列
+  what: 伴奏和声的几个音挤在一个八度以内（相邻音隔二度到四度），音区集中；开放排列那一端在和声维（H.voicing.open-spread）
+  sounds_like: 厚、紧、暖，有时发闷
+  seen_in: {big-band: 0.7, jazz: 0.7, gospel-worship: 0.7, choral: 0.4, pop: 0.4}
+  claims: {register: mid}
+  see_also: [H.voicing.open-spread]
+  suno: {text: [tight close-voiced horn chords, close-voiced warm piano chords in the middle register, tight close-voiced chords in the middle register], control: weak, evidence: 未验证}
+  tension: 0
+  source: 乐理：密集排列与开放排列（Piston《和声学》；配器通识）
+  status: assumption
+  notes: 和 H.voicing.open-spread（开放排列）是同一轴的两端；开放排列原来在本维（X.register.open-spacing），P2 并进了和声维那条；预听钢琴轨固定是密集原位，例子省略
+- id: X.register.inner-melody
+  name: 旋律放在中声部
+  what: 主旋律不在最高处，而在中音区（大提琴、中提琴、圆号、次中音萨克斯一类），上方有高音长音或高音层，下方有低音，旋律被包在中间
+  sounds_like: 温暖、被裹住，像从屋子中央传出来
+  seen_in: {romantic: 0.7, classical: 0.7, classical-film-score: 0.7, film-score: 0.7, chamber-pop: 0.4}
+  claims: {register: mid}
+  suno: {text: [a cello melody in the middle with high sustained violins above it, a quiet second melody moving in the middle of the chords], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：内声部旋律（配器通识；Adler《The Study of Orchestration》）
+  status: assumption
+  notes: 有人声时人声多半就在中音区；这条多用在器乐段或人声空档
+- id: X.relation.heterophony
+  name: 支声复调
+  what: 人声和一件乐器（或两件乐器）同时唱奏同一条旋律，各加各的装饰，时合时分
+  sounds_like: 两个人凭记忆唱同一首老歌
+  seen_in: {chinese-traditional: 0.9, korean-traditional: 0.9, arabic-classical: 0.9, celtic: 0.7, mandopop-guofeng: 0.4}
+  claims: {mid_vocal: occupies, register: mid, pulse_grid: any}
+  suno: {text: [erhu and dizi in loose heterophony on the melody, the erhu shadows the vocal melody with its own ornaments, two leads playing the same melody in loose heterophony], control: weak, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 X.relation.heterophony；creative/descriptors-extra.md §2 heterophony
+  status: assumption
+- id: X.relation.hocket
+  name: 分解旋律
+  what: 一条旋律拆给两件乐器，你一个音我一个音，合起来才完整
+  sounds_like: 旋律在两边跳来跳去
+  seen_in: {gamelan: 0.9, minimalism: 0.7}
+  claims: {register: mid, pulse_grid: any}
+  suno: {text: [two marimbas trading single notes to form one melody, a hocketed synth line bouncing left and right, two voices trading single notes of one melody], control: weak, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 X.relation.hocket；creative/descriptors-extra.md §2 hocket；r17 调研（写法未验证）
+  status: assumption
+- id: X.relation.interlocking
+  name: 交错拼合的律动层
+  what: 两三件乐器各打一部分，单听都不完整，拼起来才是一条律动
+  sounds_like: 齿轮咬在一起
+  seen_in: {gamelan: 0.9, west-african: 0.9, funk: 0.7, minimalism: 0.7, afrobeats: 0.7, latin-afrobeats: 0.7, throat-singing: 0.4}
+  claims: {pulse_grid: any, layers: 3}
+  suno: {text: [interlocking marimba and guitar patterns, interlocking congas and shekere, layered interlocking percussion, tightly interlocking rhythmic patterns], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md §2 interlocking pattern；creative/descriptors-extra.md 第 2 节 interlocking pattern；style-vocab/latin-afrobeats.md L42；creative/fusion-and-signature.md 第 4 节 gamelan metallophones；creative/genre-pool.yaml throat-singing
+  status: assumption
+  notes: P1a 查重：合并了 R.poly.interlocking-parts（同一个决定，另一维也写过）
+- id: X.relation.drone-melody
+  name: 持续音加一条旋律
+  what: 只有一个持续音和一条旋律，没有和弦
+  sounds_like: 古老、空、一个人在旷野里唱
+  seen_in: {indian-classical: 0.9, middle-eastern: 0.7, ambient-newage: 0.4}
+  claims: {layers: 2, pulse_grid: free}
+  pairs_well: [X.relation.drone-bed]
+  suno: {text: [a single drone under a lone melody], control: request, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 X.relation.drone-melody
+  status: assumption
+  notes: 持续音算这首唯一的和声色彩（fusion-and-signature §5 名额）
+- id: X.relation.drone-bed
+  name: 持续音铺底
+  what: 一两个音在底下一直持续，托住全曲，上面的东西照常走
+  sounds_like: 地面在嗡嗡地响
+  seen_in: {ambient-newage: 0.9, classical-film-score: 0.7, drone: 0.9, dongbei-shaman-orchestral-trap: 0.7, throat-singing: 0.7}
+  claims: {pulse_grid: free, register: low, mid_vocal: yields}
+  pairs_well: [H.pedal.tonic, X.relation.drone-melody]
+  suno: {text: [over a low drone bed, a low drone, a held vocal drone under the lead], control: request, evidence: 未验证}
+  tension: 1
+  source: creative/descriptors-extra.md §2 drone bed；style-vocab/ambient-newage.md（low sustained drone）；genre-templates/dongbei-shaman-orchestral-trap.yaml harmony_hint（持续音承托呼麦）；r17 调研（写法未验证）
+  status: assumption
+  notes: 是和声词：fusion_signature 开着时用了就算这首唯一的和声色彩（id pedal）；关着时只在模板 harmony_hint 已有持续音或流派词库本来就有 drone 时用
+- id: X.relation.ostinato-free-vocal
+  name: 固定音型加自由人声
+  what: 伴奏一个音型循环到底，人声用自由速度唱在上面，不跟音型对齐
+  sounds_like: 钟摆在走，人在旁边自言自语
+  seen_in: {classical-film-score: 0.4, minimalism: 0.7}
+  claims: {pulse_grid: any, mid_vocal: yields}
+  suno: {text: [a steady plucked ostinato with a free-floating vocal], control: request, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 X.relation.ostinato-free-vocal
+  status: assumption
+- id: X.relation.stop-time
+  name: 停顿伴奏
+  what: 全队只在重拍齐奏一下，其余留空，人声唱在空里
+  sounds_like: 砰、空、砰，人声在缝里说话
+  seen_in: {blues: 0.9, funk: 0.7, rock: 0.7}
+  claims: {pulse_grid: any, mid_vocal: yields}
+  suno: {text: [stop-time band hits under the verse, stop-time band hits with the vocal in the gaps], control: request, evidence: 未验证}
+  tension: 1
+  source: 设计稿 3.4 X.relation.stop-time；creative/descriptors-extra.md §2 stop-time；creative/descriptors-extra.md 第 2 节“织体与编配”stop-time
+  status: assumption
+  notes: P1a 查重：合并了 R.accent.stop-time（同一个决定，另一维也写过）
+- id: X.relation.canon
+  name: 副歌卡农
+  what: 第二个声部晚一句进同一条旋律，两声部错开叠在一起
+  sounds_like: 回声变成了另一个人
+  seen_in: {choral: 0.7, kids-jingle-ad: 0.4}
+  claims: {mid_vocal: occupies, register: mid}
+  suno: {text: [a round-style second voice entering one line later, voices entering one after another in a round], control: weak, evidence: 未验证}
+  tension: 2
+  source: 设计稿 3.4 X.relation.canon-chorus；r17 调研（写法未验证）
+  status: assumption
+- id: X.relation.counterline
+  name: 副旋律
+  what: 第二条旋律在人声周围走动：人声长音时它动，人声密时它停
+  sounds_like: 有人在旁边轻声接话
+  seen_in: {chamber-pop: 0.7, folk-acoustic: 0.4, pop: 0.4}
+  claims: {mid_vocal: gaps-only, register: mid}
+  suno: {text: [a cello counterline moving when the vocal holds, a counterline moving when the vocal holds], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/descriptors-extra.md §2 counterline；creative/fusion-and-signature.md §3 副旋律（weaves, replies, circles, descends）；creative/arrangement-roles.md §3（弦乐副旋律当抬副歌）
+  status: assumption
+  notes: 弦乐一首只选一种写法；做副旋律时它就是抬副歌那一件
+- id: X.relation.octave-double
+  name: 两件乐器八度齐奏
+  what: 两件不相干的乐器在八度上齐奏同一条短句
+  sounds_like: 一个声音有了两种质地
+  seen_in: {}
+  claims: {register: wide, layers: 2}
+  suno: {text: [violin and analog synth doubling one riff in octaves, one riff doubled in octaves], control: request, evidence: 未验证}
+  tension: 1
+  legacy: K17
+  source: creative/strategy-deck.md K17；creative/fusion-and-signature.md §1.3 融合动词（double）；乐理：八度叠置（配器通识）
+  status: assumption
+- id: X.relation.vocal-double
+  name: 乐器跟唱人声
+  what: 一件乐器同度或低八度跟着人声走同一条旋律（影随）
+  sounds_like: 人声多了一个影子
+  seen_in: {classical-film-score: 0.4, chamber-pop: 0.4, dark-edm-cover-remix: 0.4}
+  claims: {mid_vocal: occupies, register: mid}
+  suno: {text: [a muted trumpet doubling the first chorus line, cello shadows the vocal an octave below, a soft lead doubling the first chorus line], control: request, evidence: 未验证}
+  tension: 1
+  legacy: K55
+  source: creative/strategy-deck.md K55；creative/fusion-and-signature.md §3 副旋律（shadows）与融合动词（shadow、double）；creative/arrangement-roles.md §3（弦乐齐奏只用在最后一遍副歌）
+  status: assumption
+  notes: 齐奏和人声同节奏同音区，只放在一处（副歌第一句或最后一遍副歌）
+- id: X.relation.bass-kick-lock
+  name: 贝斯咬紧底鼓
+  what: 贝斯的节奏跟底鼓重合，同时落下
+  sounds_like: 结实、一体
+  seen_in: {rnb-soul: 0.7, funk: 0.7, rock: 0.7}
+  claims: {low_end: owner}
+  conflicts: [X.relation.bass-kick-answer]
+  suno: {text: [round bass locking with a soft kick, upright bass locks with the kick], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §1（贝斯与底鼓三选一：咬紧，mc-rhythm-section §7.1）；creative/fusion-and-signature.md §3 稳律动
+  status: assumption
+  notes: 写不出交织哪里合哪里分时，退回咬紧
+- id: X.relation.bass-kick-answer
+  name: 贝斯与底鼓互答
+  what: 贝斯避开底鼓的点，一问一答，低频不糊；这条管两者的关系，四踩底鼓下最常见的具体型是反拍滚动低音（R.bass.offbeat-rolling）
+  sounds_like: 底鼓说一句，贝斯回一句
+  seen_in: {house: 0.9, dance-pop-house: 0.9, electronic: 0.7}
+  claims: {low_end: shares}
+  see_also: [R.bass.offbeat-rolling]
+  suno: {text: [bass notes answering between the kicks], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §1（互答：舞曲常用）；creative/fusion-and-signature.md §7（rolling offbeat bass 是 house 惯例）
+  status: assumption
+- id: X.relation.bass-kick-interlock
+  name: 贝斯与底鼓交织
+  what: 需要时和底鼓重合，不需要时分开；要说得出哪里合、哪里分
+  sounds_like: 时而并肩，时而错开
+  seen_in: {}
+  claims: {low_end: shares}
+  suno: {text: [], control: none, evidence: 未验证, midi: true}
+  tension: 1
+  source: creative/arrangement-roles.md §1（交织；mc-rhythm-section §7.1）；乐理常识
+  status: assumption
+  notes: 只写在 brief；文字通道管不住
+- id: X.relation.monophony
+  name: 单声：一条线，无伴奏
+  what: 整段只有一条旋律线：一个人清唱或一件乐器独奏，没有和声、没有低音、没有节奏层
+  sounds_like: 赤裸、古老，像在空屋里
+  seen_in: {chant: 0.9, japanese-traditional: 0.7, middle-eastern: 0.7, celtic: 0.7, folk-acoustic: 0.4}
+  claims: {layers: 1, low_end: none}
+  suno: {text: [a single unaccompanied voice, one unaccompanied flute line], control: request, evidence: 未验证}
+  midi_example: {bpm: 72, meter: 4/4, key: D, mode: dorian, sections: [{name: demo, bars: 4, chords: ['-'], bass: none, melody: 'D4:1 E4:1 F4:1 G4:1 A4:2 G4:1 F4:1 E4:1 G4:1 F4:1 E4:1 D4:4'}]}
+  tension: 1
+  source: 乐理：单声织体（monophony，织体类型通识）
+  status: assumption
+  notes: 人声清唱时，伴奏版那一段是长静音，qc 的 internal_silence 会判否决（同 X.density.a-cappella）；X.density.a-cappella 可以是多声部清唱，这条只有一条线
+- id: X.relation.tutti-unison
+  name: 全体齐奏
+  what: 所有乐器（常连同人声）在同度或八度上奏同一条线，暂时没有和声分工；多用在主 riff、段落开头的一句或高潮的一句，之后再分开
+  sounds_like: 一股劲往一处使，又硬又整齐
+  seen_in: {metal: 0.9, jazz-fusion: 0.9, prog-rock: 0.9, rock: 0.7, funk: 0.7, middle-eastern: 0.7, big-band: 0.7}
+  claims: {register: wide, energy: 3}
+  pairs_well: [X.relation.octave-double]
+  suno: {text: [the whole band playing the main riff in unison, the full ensemble in octave unison on one phrase], control: request, evidence: 未验证}
+  tension: 1
+  source: 乐理：齐奏与八度叠置（unison / octave doubling，配器通识）
+  status: assumption
+  notes: X.relation.octave-double 是两件乐器的八度叠奏，这条是全体；旋律轨只能排出一条线，和单声听起来一样，例子省略
+- id: X.relation.homophony
+  name: 主调织体：旋律加和弦
+  what: 一条主旋律在最上面，其余声部用和弦托住（柱式或长音），伴奏的节奏和旋律分开、不抢旋律
+  sounds_like: 一个人在唱，大家在后面托着
+  seen_in: {pop: 0.9, folk-acoustic: 0.9, singer-songwriter: 0.9, mandopop-ballad: 0.9, hymn: 0.7}
+  claims: {layers: 3}
+  gravity: 生成模型的默认织体
+  suno: {text: [a lead melody over simple block chords], control: request, evidence: 未验证}
+  midi_example: {bpm: 88, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [I, vi, IV, V], bass: root, melody: 'E4:1 G4:1 C5:1.5 B4:0.5 A4:1 C5:1 E5:2 F5:1 E5:0.5 D5:0.5 C5:1 A4:1 B4:1 D5:1 G4:2'}]}
+  tension: 0
+  source: 乐理：主调织体（homophony，织体类型通识）
+  status: assumption
+  notes: 写不写都会出；要拉开时换成复调、支声或持续音一类
+- id: X.relation.four-part-homorhythm
+  name: 四声部同节奏柱式进行
+  what: 四个声部（人声或四件乐器）同时换音、节奏完全相同，旋律在最上面，每个旋律音都配一个和弦，低音是一条真正的低音线
+  sounds_like: 庄重、整齐，一群人一起呼吸
+  seen_in: {hymn: 0.9, choral: 0.9, gospel-worship: 0.7, baroque: 0.7, worship: 0.7}
+  claims: {harm_rate: fast, layers: 4, register: wide}
+  pairs_well: [V.stack.four-part-quartet]
+  suno: {text: [four-part block harmony moving together like a hymn, a brass quartet playing in block chords], control: request, evidence: 未验证}
+  midi_example: {bpm: 76, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 4, chords: [I IV I V, vi IV I/D V, I IV vi V, IV V I I], bass: root, melody: 'G4:1 G4:1 B4:1 A4:1 B4:1 C5:1 B4:1 A4:1 D5:1 C5:1 B4:1 A4:1 G4:1 F#4:1 G4:2'}]}
+  tension: 0
+  source: 乐理：四部和声（Piston《和声学》；Kostka–Payne《Tonal Harmony》）
+  status: assumption
+  notes: 即常说的“众赞歌式”织体；例子一拍一个和弦、旋律同节奏（钢琴轨是原位排列，只示意节奏关系）
+- id: X.relation.polyphony
+  name: 复调：几条独立的线
+  what: 两条或更多地位相当的旋律线同时进行，各有自己的节奏和轮廓：一条长音时另一条动，方向常相反，合起来才构成和声
+  sounds_like: 几个人同时在说话，却句句咬得上
+  seen_in: {baroque: 0.9, classical: 0.7, choral: 0.7, prog-rock: 0.4, chamber-pop: 0.4, math-rock: 0.4}
+  claims: {register: wide, layers: 2}
+  pairs_well: [X.entry.imitative]
+  suno: {text: [two independent melodic lines weaving around each other, contrapuntal piano and cello lines], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：复调与对位（Fux《Gradus ad Parnassum》的类别对位；对位通识）
+  status: assumption
+  notes: X.relation.counterline 是从属于人声的副旋律，这条是几条线平起平坐；midi_sketch 只有一条旋律轨，排不出两条同时进行的独立线，例子省略
+- id: X.relation.broken-chord-accomp
+  name: 分解和弦伴奏音型
+  what: 伴奏不按柱式和弦，而是把和弦音按固定顺序拆开、均匀地连续奏出（如 低–高–中–高：C G E G），音型在一小节内反复，托在旋律下面
+  sounds_like: 轻快地流动，像钟表在走
+  seen_in: {classical: 0.9, romantic: 0.7, pop: 0.4, singer-songwriter: 0.4, children: 0.4}
+  claims: {mid_vocal: yields, register: mid}
+  suno: {text: [a steady broken-chord piano accompaniment, light classical broken-chord figures under the melody], control: request, evidence: 未验证}
+  midi_example: {bpm: 96, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: ['-'], bass: none, melody: 'C4:0.5 G4:0.5 E4:0.5 G4:0.5 C4:0.5 G4:0.5 E4:0.5 G4:0.5 B3:0.5 G4:0.5 D4:0.5 G4:0.5 B3:0.5 G4:0.5 D4:0.5 G4:0.5 C4:0.5 A4:0.5 F4:0.5 A4:0.5 C4:0.5 A4:0.5 F4:0.5 A4:0.5 B3:0.5 G4:0.5 D4:0.5 F4:0.5 C4:0.5 G4:0.5 E4:0.5 G4:0.5'}]}
+  tension: 0
+  source: 乐理：分解和弦伴奏音型（键盘织体通识）
+  status: assumption
+  notes: 低–高–中–高的那一种就是常说的 Alberti 式低音；例子只排了伴奏音型本身（放在旋律轨，和声 I–V6–IV6/4–V7–I），上方主旋律省略
+- id: X.relation.walk-and-comp
+  name: 行进低音加切分和弦
+  what: 三层分工：低音每拍一个音，用级进和半音接近把和弦连起来；和声乐器用短促、不规则的切分和弦点在拍子之间；旋律或独奏在最上面
+  sounds_like: 一直在走，又松又活
+  seen_in: {jazz: 0.9, bebop: 0.9, cool-jazz: 0.9, big-band: 0.7, lounge: 0.7}
+  claims: {low_end: owner, pulse_grid: swung-8, layers: 3}
+  pairs_well: [R.bass.walking, M.harm.guide-tones]
+  suno: {text: [a walking upright bass with sparse syncopated piano comping], control: request, evidence: 未验证}
+  midi_example: {bpm: 120, meter: 4/4, key: C, mode: major, sections: [{name: demo, bars: 4, chords: [Dm7 Dm7/E Dm7/F Dm7/A, G7 G7/F G7/D G7/Db, Cmaj7 Cmaj7/E Cmaj7/G Cmaj7/B, A7 A7/G A7/E A7/Eb], bass: root, melody: 'r:0.5 A4:0.5 C5:0.5 D5:0.5 F5:1 E5:1 D5:0.5 B4:0.5 G4:1 F4:1 r:1 E4:0.5 G4:0.5 B4:0.5 D5:0.5 C5:2 r:1 C#5:0.5 E5:0.5 G5:1 E5:1'}]}
+  tension: 0
+  source: 乐理：行进低音与和弦伴奏（comping）（Levine《The Jazz Theory Book》）
+  status: assumption
+  notes: 例子的和弦每拍敲一下（midi_sketch 的和弦和低音同一节奏），真正的 comping 是不规则的切分短和弦；低音线 D E F A | G F D Db | C E G B | A G E Eb，每小节最后一拍用半音接近下一个根音；R.bass.walking 只管低音这一层
+- id: X.relation.timbre-relay
+  name: 音色接力
+  what: 一条旋律不由一件乐器从头奏到尾，而是每个乐句（或每两三个音）交给下一件乐器，音高线连贯、音色一路在换
+  sounds_like: 一句话被几个人接着说完
+  seen_in: {impressionist: 0.7, classical-film-score: 0.7, film-score: 0.7, art-pop: 0.4, minimalism: 0.4}
+  claims: {register: mid}
+  suno: {text: [the melody passed from flute to clarinet to muted trumpet phrase by phrase, the melody passed from one instrument to the next phrase by phrase], control: weak, evidence: 未验证}
+  tension: 2
+  source: 乐理：音色旋律（Klangfarbenmelodie，配器通识）；Open Music Theory 2e（只取术语）
+  status: assumption
+  notes: X.relation.hocket 是两件乐器一音一音地交错、靠节奏咬合；这条是按乐句换音色；MIDI 预听只有一种旋律音色，例子省略；管弦配器里叫 dovetailing
+- id: X.relation.parallel-thirds
+  name: 平行三度或六度叠奏
+  what: 两件乐器（或一件乐器用双音）把同一条旋律在三度或六度上平行叠奏，音程随音阶在大小三度（大小六度）之间自动变
+  sounds_like: 甜、和睦、成双成对
+  params: {interval: [3, 6]}
+  seen_in: {highlife: 0.9, rock: 0.7, country: 0.7, classical: 0.7, folk-acoustic: 0.4, latin-afrobeats: 0.4}
+  claims: {register: mid, layers: 2}
+  pairs_well: [V.stack.two-part]
+  suno: {text: [twin guitars harmonizing the riff in thirds, two violins playing the melody in parallel sixths, the riff harmonized in parallel thirds], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：平行三度、六度（和声与配器通识）
+  status: assumption
+  notes: 人声的同类做法见 V.stack.two-part；midi_sketch 只有一条旋律轨，排不出两条同时进行的独立线，例子省略
+- id: X.relation.ground-bass
+  name: 固定低音
+  what: 一条两到八小节的低音旋律原样反复，上面的旋律、和声、配器每一遍都变；低音线本身就是辨识点
+  sounds_like: 地基一直不变，上面的楼一层层换样
+  seen_in: {baroque: 0.9, hip-hop: 0.4, funk: 0.4, classical-film-score: 0.4, prog-rock: 0.4}
+  claims: {low_end: owner, register: low}
+  pairs_well: [H.bass.stepwise-bass-descent, F.whole.variations]
+  suno: {text: [a repeating ground bass line with the melody changing above it], control: request, evidence: 未验证}
+  midi_example: {bpm: 72, meter: 4/4, key: A, mode: minor, sections: [{name: demo, bars: 8, chords: [i, v/G, iv/F, V, i, v/G, iv/F, V], bass: root, melody: 'E5:2 C5:1 B4:1 B4:2 G4:1 E4:1 F4:1 A4:1 D5:2 B4:2 G#4:2 A4:0.5 B4:0.5 C5:0.5 E5:0.5 A5:2 G5:1 E5:0.5 D5:0.5 B4:2 A4:0.5 D5:0.5 F5:1.5 E5:0.5 D5:0.5 C5:0.5 B4:1 G#4:0.5 A4:0.5 B4:2'}]}
+  tension: 1
+  source: 乐理：固定低音（ground bass / basso ostinato，巴洛克作曲通识）
+  status: assumption
+  notes: 例子用 A–G–F–E 下行四音做固定低音，反复两遍，上方旋律两遍不同；传统名称有帕萨卡利亚、恰空；folia、passamezzo、romanesca 是它的具体和声骨架
+- id: X.relation.contrary-outer
+  name: 外声部反向
+  what: 旋律往上走时低音往下走（或反过来），最高声部和最低声部像楔子一样张开或合拢，中间声部跟着填
+  sounds_like: 一下子撑开，视野变宽
+  seen_in: {classical: 0.7, baroque: 0.7, choral: 0.7, gospel-worship: 0.4, pop: 0.4}
+  claims: {register: wide}
+  pairs_well: [H.bass.stepwise-bass-descent]
+  suno: {text: [the melody climbing while the bass walks down underneath], control: weak, evidence: 未验证}
+  midi_example: {bpm: 76, meter: 4/4, key: G, mode: major, sections: [{name: demo, bars: 6, chords: [I, V/F#, vi, I/D, IV, V I], bass: root, melody: 'G4:3 A4:1 A4:3 B4:1 B4:3 C5:1 D5:3 E5:1 E5:3 F#5:1 F#5:2 G5:2'}]}
+  tension: 0
+  source: 乐理：外声部反向进行（Fux《Gradus ad Parnassum》；声部进行通识）
+  status: assumption
+  notes: 例子旋律 G4 一路上到 G5，低音 G–F#–E–D–C 一路下行，最后 D–G 收
+- id: X.role.chordal-bed
+  name: 铺底长和弦
+  what: 一件和声乐器拉长音、换和弦慢，托住人声；副歌再加厚
+  sounds_like: 一张软垫
+  seen_in: {pop: 0.9, rnb-soul: 0.7, kr-rap-jersey-club-dj-remix: 0.7, kr-rnb-trap-jersey-club: 0.7, pop-mandopop: 0.7}
+  claims: {mid_vocal: yields, register: mid}
+  suno: {text: [warm electric piano holding long chords, sheng chords sustain under the chorus, long held chords under the vocal], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/arrangement-roles.md §1 铺底、§3（弦乐长音 pad 当铺底）；creative/fusion-and-signature.md §3 铺和声（cushions, sustains, blooms, drones, warms）；模板 roles.bed
+  status: assumption
+  notes: 不写 lush strings、full orchestra（写了听不到分工，arrangement-roles §3）
+- id: X.role.pulse-carrier
+  name: 一件乐器负责脉冲
+  what: 主歌里只留一件乐器给出清楚的脉冲（分解、扫弦、拨弦），给歌词让地方
+  sounds_like: 一个人在打拍子，其他人在听
+  seen_in: {folk-acoustic: 0.7, pop: 0.4}
+  claims: {pulse_grid: any, mid_vocal: yields}
+  suno: {text: [fingerpicked gayageum carries the pulse, fingerpicked guitar carrying the verse, a plucked pattern carrying the pulse], control: request, evidence: 未验证}
+  tension: 0
+  source: creative/fusion-and-signature.md §3 推动（carries, drives, ticks, chops, strums, arpeggiates）；creative/arrangement-roles.md §7；creative/strategy-deck.md K06
+  status: assumption
+- id: X.role.arpeggio-bed
+  name: 琶音铺底
+  what: 和声用连续的琶音铺开，跨两个八度以上上下滚动、延音踏板让音彼此重叠，像一张流动的底；和分解和弦伴奏音型不同，它音区宽、音会叠在一起、不是固定的小音型
+  sounds_like: 水波、流动的光
+  seen_in: {romantic: 0.9, film-score: 0.7, classical-film-score: 0.7, ambient-newage: 0.7, post-rock: 0.7}
+  claims: {mid_vocal: yields, register: wide}
+  pairs_well: [X.relation.broken-chord-accomp]
+  suno: {text: [rolling piano arpeggios spanning two octaves under the melody, flowing harp arpeggios as the bed, flowing arpeggios as the bed], control: request, evidence: 未验证}
+  tension: 0
+  source: 乐理：琶音织体（键盘与竖琴织体通识）
+  status: assumption
+  notes: T.synth.arpeggiator、T.artic.clean-guitar-arpeggios 是会这样奏的音色，这条是织体角色
+# upgrade begin 2026-12-22 r01
+- id: X.relation.counterpoint
+  name: 对位
+  what: 两条以上的旋律各走各的、同样重要，合在一起仍然成立
+  seen_in: {baroque: 0.9, choral: 0.7, classical: 0.7, prog-rock: 0.4, chamber-pop: 0.5, jazz: 0.3}
+  claims: {mid_vocal: gaps-only, layers: 2}
+  see_also: [X.relation.counterline, X.relation.canon]
+  suno: {text: [two independent melodies in counterpoint], control: request, evidence: 官方}
+  tension: 1
+  source: Suno 官方术语表 https://help.suno.com/en/articles/9010177（官方说这些词可以写进提示词，没给试听）；乐理：对位法的定义
+  status: assumption
+# upgrade end 2026-12-22 r01
+# upgrade begin 2026-12-22 r15
+- id: X.role.texture-layer
+  name: 纯质感层
+  what: 六个编曲角色里的“质感”：一层不负责和声也不负责旋律的声音（弓噪、磁带声、泛音），只给空气。
+  seen_in: {ambient: 0.6, film-score: 0.6, indie-folk: 0.4}
+  claims: {mid_vocal: yields}
+  see_also: [X.density.noise-wash]
+  suno: {text: [a quiet textural layer of bowed harmonics and tape noise behind everything], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法）
+  status: assumption
+  notes: 相近的条目：X.density.noise-wash（副歌下涌起的噪声）；本条是全程在后面的一层
+- id: X.role.single-foreground
+  name: 同一时刻只有一个前景
+  what: 前景、中景、背景三层里，前景位置一次只给一件；人声唱时主奏退后，人声停了它才上来。
+  seen_in: {electronic: 0.4, minimalism: 0.4, pop: 0.6}
+  claims: {mid_vocal: yields}
+  see_also: [X.density.steady-background, X.register.mid-yield]
+  suno: {text: ['one lead element in front at a time, each stepping back when the next one plays'], control: weak, evidence: 未验证, local_post: 侧链闪避（配方 L11） 用人声触发主奏轨闪避 2–3 dB}
+  tension: 1
+  source: r15 调研：S06 iZotope https://www.izotope.com/en/learn/9-tips-to-produce-an-edm-drop-that-hits-harder；S43 只读到搜索结果摘要的一组（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：X.density.steady-background（背景少变）；X.register.mid-yield（让频段，不是让位置）
+- id: X.role.section-marker-sound
+  name: 段落记号声
+  what: 每次换段都用同一个短声音报信（同一个钟音、同一种过门），听众学会以后它就成了结构的一部分。
+  seen_in: {electronic: 0.4, game-music: 0.3, pop: 0.3}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.answer.downbeat-impacts]
+  suno: {text: [the same short bell figure marking every section change, the same short signal sound marking every section change], control: weak, evidence: 未验证, local_post: 拼贴一次性音效（配方 L18） 在每条段落线前半拍贴同一个音效}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/；S43 只读到搜索结果摘要的一组（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：X.answer.downbeat-impacts（重拍冲击，不要求是同一个声音）
+- id: X.density.five-part-cap
+  name: 同时不超过五个声部
+  what: 任何时刻同时发声的不超过五件；想加一件就先拿掉一件。
+  seen_in: {hip-hop: 0.4, pop: 0.5, rnb-soul: 0.5}
+  claims: {layers: 5}
+  see_also: [X.density.two-layer, X.density.static-lineup]
+  suno: {text: [at most five parts sounding at any moment], control: weak, evidence: 未验证, local_post: 分轨后静音多出来的层（混音时删，不是提示词能保证的）}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：X.density.two-layer（两层）；X.density.static-lineup
+- id: X.density.derived-from-peak
+  name: 全曲从最厚的一段删出来
+  what: 减法编曲的做法：最后一遍副歌是完整编制，前面每一段都是它拿掉几层的版本，没有哪段出现新乐器。
+  seen_in: {electronic: 0.6, pop: 0.6}
+  claims: {layers: 5}
+  see_also: [X.entry.subtractive]
+  suno: {text: ['every section is the final chorus arrangement with layers taken away, the full lineup heard only at the end'], control: weak, evidence: 未验证, local_post: 分轨后按段静音（REAPER 里切 item）最接近这个做法}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.subtractive（一段之内一层层撤）；本条是全曲的生成方法
+- id: X.density.bar-mutes
+  name: 段内整小节静音
+  what: 主歌中间忽然空掉一整小节，只留人声或什么都不留；rage 的“负空间”，嘻哈里托一句 punchline 也这么做。
+  seen_in: {hip-hop: 0.6, plugg: 0.6, trap: 0.6}
+  claims: {mid_vocal: yields}
+  see_also: [F.break.measured-silence]
+  suno: {text: [the whole beat muting for one full bar in the middle of the verse], control: weak, evidence: 未验证, tag: '[Verse - beat drops out for one bar]', tag_control: weak, local_post: 时间窗静音（配方 L1） 只静音鼓和低音分轨}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats；S11 MusicRadar https://www.musicradar.com/how-to/ear-candy-daw-music-production-tricks（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：F.break.measured-silence（位置在副歌之前）；本条在段落中间
+- id: X.density.three-element
+  name: 只有三样东西
+  what: 能通过“静音测试”的最小编制：一条 808、一个合成器短和弦、人声，每样拿掉都会被听出来。
+  seen_in: {alt-rnb: 0.4, plugg: 0.6, trap: 0.5}
+  claims: {layers: 3, low_end: owner}
+  conflicts: [P.texture.wall-of-sound]
+  see_also: [X.density.two-layer]
+  suno: {text: ['just an 808, one synth stab and the vocal', never more than three sounds at once], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats；S27 Splice https://splice.com/blog/brazilian-funk-vs-phonk/（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：X.density.two-layer
+- id: X.entry.block-switching
+  name: 整块开关
+  what: 声部不渐进渐出，而是每 8 或 16 小节整组开或关；jersey club、phonk、footwork、rage 都这样排。
+  seen_in: {footwork: 0.6, jersey-club: 0.6, phonk: 0.6}
+  claims: {layers: 4}
+  see_also: [X.entry.full-band-arrival, X.entry.pyramid]
+  suno: {text: [layers switching on and off in whole blocks every eight bars], control: weak, evidence: 未验证, local_post: 分轨按 8 小节切 item 静音}
+  tension: 1
+  source: r15 调研：S25 Native Instruments https://www.native-instruments.com/blogs/blog/jersey-club；S26 Native Instruments https://www.native-instruments.com/blogs/blog/phonk-music；S28 Music Production Wiki https://musicproductionwiki.com/articles/how-to-make-rage-beats；S39 仓库 bitwize-music-studio/claude-ai-music-（读了原文、社区说法）
+  status: assumption
+  notes: 相近的条目：X.entry.full-band-arrival（只说进场）；X.entry.pyramid（逐件进）
+- id: X.entry.change-by-removal
+  name: 用拿掉来换段
+  what: 每到新段不是加一件，而是拿掉一件再过几小节还回来；afro house 的段落感这么来。
+  seen_in: {afro-house: 0.7, house: 0.5, techno: 0.5}
+  claims: {mid_vocal: yields}
+  see_also: [X.entry.subtractive, X.entry.early-exit]
+  suno: {text: [each new section begins by taking one part away and returning it eight bars later], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S23 Orphiq https://orphiq.com/resources/what-is-afro-house（社区说法）
+  status: assumption
+  notes: 相近的条目：X.entry.subtractive；X.entry.early-exit（一件提前退场且不回来）
+- id: X.entry.saved-for-climax
+  name: 留一个音色到最高潮
+  what: 一个亮的小音色（三角铁、钟琴、吊镲）全曲不出现，只在最后的高潮用。
+  seen_in: {film-score: 0.5, musical-theatre: 0.4, pop: 0.4}
+  claims: {register: high}
+  see_also: [X.entry.chorus-only-lift]
+  suno: {text: [a glockenspiel saved for the final chorus alone, one bright sound saved for the final chorus alone], control: weak, evidence: 未验证, tag: '[Final Chorus - glockenspiel enters]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.chorus-only-lift（每遍副歌都进）；本条只进最后一次
+- id: X.entry.early-overlap
+  name: 提前半小节进
+  what: 一件乐器跨过段落线提前进来，段落边界变模糊。
+  seen_in: {electronic: 0.4, funk: 0.4, pop: 0.5}
+  claims: {low_end: shares}
+  see_also: [X.entry.mid-song-entry]
+  suno: {text: [the bass sliding in half a bar before the chorus starts], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.mid-song-entry（在段内进）
+- id: X.entry.delayed-entry
+  name: 晚一小节进
+  what: 副歌已经开始，鼓晚一小节才进。
+  seen_in: {indie-folk: 0.4, k-pop: 0.4, pop: 0.4}
+  claims: {low_end: none}
+  see_also: [X.entry.gap-before-new]
+  suno: {text: [the drums holding back and entering one bar into the chorus, the beat holding back and entering one bar into the chorus], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 静音鼓分轨的第一小节}
+  tension: 1
+  source: r15 调研：S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.gap-before-new（新音色进来前留空）
+- id: X.entry.backing-leads-in
+  name: 和声先半拍进
+  what: 和声在它要托的那句之前就先进来，像把门先打开。
+  seen_in: {doo-wop: 0.4, gospel: 0.5, pop: 0.3}
+  claims: {mid_vocal: occupies}
+  see_also: [V.stack.layered-harmonies]
+  suno: {text: [backing harmonies entering just before the lead line they support], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：V.stack.layered-harmonies（叠法）；本条是进场时机
+- id: X.entry.light-to-heavy-groups
+  name: 由轻到重按组进
+  what: 渐强靠加乐器组，顺序是轻的先进、重的后进：木管，弦乐，再到铜管和打击。
+  seen_in: {classical: 0.6, film-score: 0.7, romantic: 0.5}
+  claims: {layers: 4, register: wide}
+  see_also: [X.entry.pyramid]
+  suno: {text: ['woodwinds first, then strings, then brass and percussion joining in turn'], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.pyramid（逐件进，没有轻重顺序）
+- id: X.entry.swap-one
+  name: 每段换一件
+  what: 每到新段拿掉一件再加进一件，总层数不变，颜色在变。
+  seen_in: {art-pop: 0.4, electronic: 0.5, lofi-hip-hop: 0.4}
+  claims: {layers: 3}
+  see_also: [X.entry.chorus-pass-variant]
+  suno: {text: [each section trades one instrument for another while the layer count stays the same], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S02 iZotope https://www.izotope.com/en/learn/how-to-create-better-transitions-in-your-mix.html；S12 Ableton https://makingmusic.ableton.com/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.chorus-pass-variant（每遍副歌差一项）
+- id: X.entry.half-size-first-chorus
+  name: 第一遍副歌只给一半
+  what: 第一遍副歌不给鼓（或低八度唱、只配一把吉他），完整的鼓组等到第二遍。
+  seen_in: {alt-rock: 0.5, k-ballad: 0.6, singer-songwriter: 0.5}
+  claims: {energy: 1, low_end: none}
+  see_also: [F.unit.fall-then-return, F.unit.verse2-variant]
+  suno: {text: ['the first chorus arrives on voice and chords alone, the full kit waiting for the second chorus'], control: weak, evidence: 未验证, tag: '[Chorus 1 - half size]', tag_control: weak, local_post: 时间窗静音（配方 L1） 静音第一遍副歌的鼓分轨}
+  tension: 1
+  source: r15 调研：S08 Soundfly Flypaper https://flypaper.soundfly.com/produce/chorus-impact-accentuators-explained/（读了原文）
+  status: assumption
+  notes: 相近的条目：F.unit.fall-then-return（最后一遍之前的安静副歌）；F.unit.verse2-variant
+- id: X.entry.drop-second-half-add
+  name: drop 后半加一条
+  what: drop 的前八小节只有鼓和低音，后八小节才加上方旋律。
+  seen_in: {electronic: 0.6, house: 0.6, tech-house: 0.5}
+  claims: {energy: 3}
+  see_also: [X.entry.second-drop-new-lead]
+  suno: {text: [the drop running eight bars on drums and bass before a top line joins for the second eight], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识；S01 MusicRadar（Computer Music） https://www.musicradar.com/how-to/8-classic-recipes-for-a-perfect-drop（读了原文、通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.entry.second-drop-new-lead（第二个 drop 换主角）
+- id: X.answer.percussion-pairs
+  name: 成对互答的打击乐
+  what: 打击乐成对出现互相回答：沙锤配响器、康加配通鼓、铃配拍手，一左一右摆开，稍不对称。
+  seen_in: {afro-house: 0.7, salsa: 0.5, west-african: 0.6}
+  claims: {mid_vocal: gaps-only}
+  see_also: [P.stereo.panned-percussion, X.relation.interlocking]
+  suno: {text: ['percussion in answering pairs, shaker against rattle and conga against tom, spread left and right'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S23 Orphiq https://orphiq.com/resources/what-is-afro-house（社区说法）
+  status: assumption
+  notes: 相近的条目：P.stereo.panned-percussion（只说摆位）；X.relation.interlocking
+- id: X.answer.pitched-down-echo
+  name: 降调回答
+  what: 一小句人声切片 hook 落在第 1、3 拍，一小节后用降了调的同一句回答。
+  seen_in: {future-bass: 0.3, house: 0.4, uk-garage: 0.6}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.answer.opposite-register, T.proc.pitched-vocal-chops]
+  suno: {text: [a chopped vocal hook answered one bar later by the same chop pitched down], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S30 The Producer School https://theproducerschool.com/blogs/featured-blogs/uk-garage-resurgence-how-the-new-wave-kettama-sammy-virji-interplanetary-criminal-differs-from-the-originals（社区说法）
+  status: assumption
+  notes: 相近的条目：X.answer.opposite-register；T.proc.pitched-vocal-chops
+- id: X.answer.panned-asides
+  name: 两侧的旁白式和声
+  what: 和声不垫在主唱下面，而是硬摆到两边当插话。
+  seen_in: {k-pop: 0.5, pop: 0.5, rnb-soul: 0.5}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.answer.antiphony, V.role.ad-libs]
+  suno: {text: [short backing-vocal asides hard-panned left and right between the lead lines], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：X.answer.antiphony（两组对答）；V.role.ad-libs
+- id: X.answer.melody-handoff-to-instrument
+  name: 人声唱完交给乐器
+  what: 人声停下以后，一件乐器把同一条副歌旋律再奏一遍。
+  seen_in: {city-pop: 0.5, country: 0.5, k-ballad: 0.4, rock: 0.5}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.relation.timbre-relay, X.relation.vocal-double]
+  suno: {text: [the guitar restating the chorus melody after the voice stops, the lead riff restating the chorus melody after the voice stops], control: request, evidence: 未验证, tag: '[Interlude - guitar plays the chorus melody]', tag_control: weak}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.timbre-relay（乐器之间接力）；X.relation.vocal-double（同时跟唱）
+- id: X.answer.chop-between-kicks
+  name: 底鼓缝里的人声切片
+  what: 单音节人声切片落在底鼓之间的空里（jersey club 是第 3、第 7 个十六分）。
+  seen_in: {future-bass: 0.4, jersey-club: 0.8}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.relation.bass-kick-answer, T.proc.bed-squeak-chops]
+  suno: {text: [one-syllable vocal chops landing in the gaps between the kick hits], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S25 Native Instruments https://www.native-instruments.com/blogs/blog/jersey-club（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.bass-kick-answer（贝斯和底鼓互答）；T.proc.bed-squeak-chops
+- id: X.register.overtone-spacing
+  name: 下宽上密的排列
+  what: 低音区的音隔得开，中音区排得密，照泛音列的样子排。
+  seen_in: {classical: 0.6, film-score: 0.6, jazz: 0.4}
+  claims: {register: wide}
+  see_also: [X.register.close-spacing, H.voicing.open-spread]
+  suno: {text: [], control: none, evidence: 未验证, local_post: 用 sp.py midi 写排列}
+  tension: 1
+  source: r15 调研：S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.close-spacing（只说密集）；H.voicing.open-spread
+- id: X.register.climbing-strings
+  name: 弦乐一路往上爬
+  what: 弦乐从低音区起，每段往上挪，到结尾在最高音区。
+  seen_in: {film-score: 0.6, k-ballad: 0.6, musical-theatre: 0.5}
+  claims: {register: high}
+  see_also: [E.contrast.peak-by-register, T.artic.high-violin-line]
+  suno: {text: [strings starting low and climbing to their highest register by the last chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：E.contrast.peak-by-register（原则）；T.artic.high-violin-line
+- id: X.register.chorus-octave-lift
+  name: 副歌加高八度叠奏
+  what: 副歌里把铺底或弦乐在高八度再叠一层，不加音量也显得更大。
+  seen_in: {disco: 0.6, k-ballad: 0.4, pop: 0.5}
+  claims: {register: high}
+  see_also: [X.relation.octave-double, E.contrast.peak-by-register]
+  suno: {text: [pads and strings doubled an octave higher in every chorus, the chords doubled an octave higher in every chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组；S40 仓库 regiellis/suno-songwriter-agent-skill（社区说法、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：X.relation.octave-double（两件乐器同一 riff）；E.contrast.peak-by-register（没有文字写法）
+- id: X.register.extremes-saved
+  name: 两头留给副歌
+  what: 主歌只用中间的频段，最低和最高的声音留到副歌才给。
+  seen_in: {electronic: 0.5, k-pop: 0.5, pop: 0.6}
+  claims: {register: wide}
+  see_also: [E.contrast.timbre-only, X.register.filtered-band]
+  suno: {text: ['verses kept in the midrange, the deep lows and bright highs arriving only in the chorus'], control: weak, evidence: 未验证, local_post: '时间窗滤波（配方 L2） 在主歌时间窗 highpass=f=90,lowpass=f=9000'}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组；S04 MusicRadar https://www.musicradar.com/how-to/9-psychoacoustic-tricks-for-high-impact-drops（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：E.contrast.timbre-only；X.register.filtered-band（一条带子，不分段）
+- id: X.register.widening-range
+  name: 音域向两边撑开
+  what: 渐强靠音域：从窄的中音区往上下两头撑开，到最后一遍副歌用满。
+  seen_in: {film-score: 0.5, pop: 0.4, post-rock: 0.6}
+  claims: {register: wide}
+  see_also: [X.register.polar]
+  suno: {text: [the arrangement spreading outward from a narrow middle register to the full range by the final chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.polar（高低两极、中间空）
+- id: X.register.low-mid-clear
+  name: 中低频只留给低音
+  what: 键盘和吉他都排在中央 C 以上，100–300 Hz 只有贝斯和底鼓。
+  seen_in: {k-pop: 0.4, pop: 0.5, rnb-soul: 0.5}
+  claims: {low_end: owner, mid_vocal: yields}
+  see_also: [X.register.mid-yield, P.tone.tight-low-end]
+  suno: {text: ['keys and guitars voiced above middle C, the low mids left to the bass alone'], control: weak, evidence: 未验证, local_post: 键盘、吉他分轨 highpass=f=220}
+  tension: 1
+  source: r15 调研：S38 Mastering.com（Rob Mayzes） https://mastering.com/?p=9218（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.mid-yield（让的是人声的中频）；P.tone.tight-low-end
+- id: X.register.bass-octave-drop
+  name: 低音到副歌降八度
+  what: 主歌的贝斯在高八度弹，到副歌落回低八度。
+  seen_in: {electronic: 0.4, pop: 0.4, synthwave: 0.4}
+  claims: {low_end: owner}
+  see_also: [X.register.bass-melody-lead]
+  suno: {text: [the bass playing an octave up in the verses and dropping to the low octave at each chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.register.bass-melody-lead
+- id: X.relation.high-doubles-bass
+  name: 高处小件叠低音线
+  what: 钟琴之类的小件在高几个八度的地方跟着低音线走，让低音线在小喇叭上也听得见。
+  seen_in: {chamber-pop: 0.5, film-score: 0.3, twee-pop: 0.5}
+  claims: {register: wide}
+  see_also: [X.relation.octave-double]
+  suno: {text: [a glockenspiel doubling the bass line several octaves above it], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.octave-double
+- id: X.relation.stratified-note-values
+  name: 每层一种时值
+  what: 每加一层就换一种音符长度，从全音符到十六分各占一层。
+  seen_in: {film-score: 0.4, gamelan: 0.7, minimalism: 0.6}
+  claims: {layers: 4, pulse_grid: any}
+  see_also: [X.entry.pyramid]
+  suno: {text: ['each added part moving at a different speed, from whole notes down to sixteenths'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.pyramid；R.poly.*（节奏比例）
+- id: X.relation.three-way-contrast
+  name: 旋律和伴奏三处都不同
+  what: 主旋律在音色、音区、节奏活跃度三处同时和伴奏拉开。
+  seen_in: {film-score: 0.4, pop: 0.4}
+  claims: {register: wide}
+  see_also: [X.relation.homophony]
+  suno: {text: [a bright high busy lead over a dark low slow-moving accompaniment], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S14 Open Music Theory 2e https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/10%3A_Orchestration/10.01%3A_Core_Principles_of_Orchestration（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.homophony（只说旋律加和弦）
+- id: X.relation.attack-plus-sustain-layer
+  name: 起音层加延音层
+  what: 同一条线用两种音色叠：一个有头（钢琴、拨弦），一个有身体（铺底、弦乐）。
+  seen_in: {film-score: 0.5, k-ballad: 0.6, worship: 0.7}
+  claims: {mid_vocal: yields}
+  see_also: [X.relation.octave-double]
+  suno: {text: [each piano chord shadowed by a soft pad holding the same notes, each struck chord shadowed by a soft sustained layer holding the same notes], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S13 Sound On Sound https://www.soundonsound.com/techniques/arranging-pop（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.octave-double（八度叠，不分起音延音）
+- id: X.relation.808-replaces-kick
+  name: 808 顶替底鼓 / 808 stands in for the kick
+  what: 不放底鼓，808 的音头就是底鼓；pluggnb 的常规。
+  seen_in: {alt-rnb: 0.4, plugg: 0.7, trap: 0.4}
+  claims: {low_end: owner}
+  see_also: [X.relation.bass-kick-lock, T.inst.808-glide]
+  suno: {text: [sliding 808 notes standing in for the kick drum], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S43 只读到搜索结果摘要的一组；S29 Splice https://splice.com/blog/what-is-pluggnb/（读了原文、只有搜索摘要，未核实）
+  status: assumption
+  notes: 相近的条目：X.relation.bass-kick-lock；T.inst.808-glide
+- id: X.relation.partner-melodies
+  name: 两条旧旋律同时唱
+  what: 最后一段把主歌旋律和副歌旋律叠在一起同时唱，音乐剧常用。
+  seen_in: {k-pop: 0.3, musical-theatre: 0.8}
+  claims: {mid_vocal: occupies}
+  see_also: [X.relation.polyphony, X.relation.canon]
+  suno: {text: [the verse melody and the chorus melody sung together in the final section], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.relation.polyphony（泛指）；X.relation.canon（同一条旋律错开）
+- id: X.relation.micropolyphony
+  name: 微复调音云
+  what: 很多条慢速独立线挤在窄音域里，听不出单条，只听到一团缓慢变化的云。
+  seen_in: {ambient: 0.3, drone: 0.4, film-score: 0.4}
+  claims: {pulse_grid: free, register: wide}
+  see_also: [X.density.noise-wash, T.inst.sheng-cluster]
+  suno: {text: [a dense swarm of slow independent string lines blurring into one shifting cloud], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.density.noise-wash；T.inst.sheng-cluster
+- id: X.relation.fixed-riff-moving-bass
+  name: 上方音型不动、低音在换
+  what: 上面一条 riff 一直重复，下面的低音每小节换一个音，和声靠低音变。
+  seen_in: {minimalism: 0.4, pop: 0.5, post-punk: 0.5, rock: 0.6}
+  claims: {harm_rate: slow, low_end: shares}
+  see_also: [X.relation.ground-bass]
+  suno: {text: [a fixed guitar riff repeating while the bass note changes under it each bar, a fixed riff repeating while the root note changes under it each bar], control: request, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.relation.ground-bass（反过来：低音不动、上方在变）
+- id: X.relation.unison-to-harmony-split
+  name: 齐奏到副歌分开成和声
+  what: 主歌里管乐齐奏一条线，到副歌分成三声部和弦。
+  seen_in: {big-band: 0.7, funk: 0.6, soul: 0.6}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.relation.tutti-unison, X.register.close-spacing]
+  suno: {text: ['horns in unison through the verse, splitting into three-part chords at the chorus', unison lines through the verse splitting into three-part chords at the chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：K0 通用的编曲、配器、制作常识（通用做法，没找到可引的原文，未核实）
+  status: assumption
+  notes: 相近的条目：X.relation.tutti-unison；X.register.close-spacing
+- id: X.role.lyric-named-instrument
+  name: 词里点了名的乐器要响
+  what: 歌词里写到哪件乐器（琵琶、二胡、横笛），编曲里就要有它，最好紧跟在那一句后面应一声；词点了名而编曲里没有，就是失约。原文说的是“词点名的乐器就是对编曲的承诺”，紧跟其后应一声是我补的落法。
+  seen_in: {country: 0.4, guofeng: 0.5, musical-theatre: 0.4}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.answer.gap-answer, F.unit.instrumental-solo]
+  suno: {text: [the erhu named in the lyric answers right after that line], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S69 仓库 jtydhr88/lyric-writing-skills（社区说法）
+  status: assumption
+  notes: 相近的条目：X.answer.gap-answer（句间应答，不要求和歌词对上）；F.unit.instrumental-solo（点名乐器的独奏段，说的是标签里点名）
+- id: X.role.attention-triad
+  name: 注意力三项：最高、最响、最忙
+  what: 耳朵先听最高、最响、最忙的那一件。人声要在三项里占多数；想让一件乐器出头，就让它在人声的空隙里变忙，人声回来就退；又高又响的伴奏声部（弦乐）就拖长音。
+  seen_in: {film-score: 0.4, pop: 0.4}
+  claims: {mid_vocal: yields}
+  see_also: [X.register.mid-yield, X.role.single-foreground]
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S61 iZotope https://www.izotope.com/en/learn/how-to-write-better-song-arrangements-around-vocals.html（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.mid-yield（让频段）；X.role.single-foreground（第一轮候选，前景一次一件）
+- id: X.entry.jam-like-entries
+  name: 像即兴合奏一样进出
+  what: 声部不按 8 小节整块进出，像几个人在屋里即兴：谁想进就进，军鼓滚奏说来就来。3-step 的编排被形容成自由流动、像爵士。
+  seen_in: {ambient: 0.3, jazz-fusion: 0.5, psych-rock: 0.5}
+  claims: {pulse_grid: any}
+  conflicts: [X.entry.block-switching]
+  see_also: [X.entry.block-switching, F.whole.layer-drift]
+  suno: {text: ['parts wandering in and out like players in a jam, with sudden snare rolls'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S51 Beatportal https://www.beatportal.com/articles/807844-where-did-that-kick-go-an-introduction-to-3step（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.block-switching（第一轮候选，方向相反）；F.whole.layer-drift（氛围音乐的慢漂移）
+- id: X.entry.mid-section-entry
+  name: 段落走到一半才进
+  what: 新的一层不在段落第一拍进，而在这一段走到一半才进；和声层、副旋律、一件新乐器都可以。和声层的起点可以是旋律上方五度、七度或八度。
+  seen_in: {electronic: 0.4, gospel: 0.4, pop: 0.5}
+  claims: {mid_vocal: yields}
+  see_also: [X.entry.mid-song-entry, X.entry.drop-second-half-add]
+  suno: {text: [a harmony line joining halfway through the chorus instead of at its start], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S46 EDMProd https://www.edmprod.com/tension/；S60 MusicRadar https://www.musicradar.com/how-to/10-ways-for-electronic-music-producers-to-create-better-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：X.entry.mid-song-entry（在中途某一段的段落线上进）；X.entry.drop-second-half-add（第一轮候选，专指 drop 的后八小节）
+- id: X.entry.every-other-phrase
+  name: 响两小节、歇两小节
+  what: 一件乐器响两小节、歇两小节，交替着来，空出来的两小节让给别的声部。
+  seen_in: {drum-and-bass: 0.4, lofi-hip-hop: 0.4, minimalism: 0.4}
+  claims: {mid_vocal: gaps-only}
+  see_also: [X.answer.alternate, X.density.bar-mutes]
+  suno: {text: [the piano playing two bars and resting two bars through the intro, the main riff playing two bars and resting two bars through the intro], control: weak, evidence: 未验证, local_post: 时间窗静音（配方 L1） 按两小节一格静音该分轨}
+  tension: 1
+  source: r15 调研：S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.answer.alternate（两件抢同一频段的乐器轮流，只写在方案里）；X.density.bar-mutes（第一轮候选，全体静一小节）
+- id: X.relation.chord-split-timbres
+  name: 和弦每个音一个音色
+  what: 一个和弦的每个音交给不同的合成器音色；和弦不动，颜色在里面变。
+  seen_in: {art-pop: 0.5, electronic: 0.4, impressionist: 0.3}
+  claims: {mid_vocal: yields}
+  see_also: [X.relation.timbre-relay, X.relation.hocket]
+  suno: {text: [each note of the chord played by a different synth sound, each note of the chord played by a different sound], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S47 MusicRadar https://www.musicradar.com/how-to/9-creative-strategies-thatll-improve-your-track-arrangements（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.timbre-relay（一条旋律换乐器接力）；X.relation.hocket
+- id: X.relation.second-pass-octave-up
+  name: 第二遍高八度
+  what: 一条八小节的副旋律原样重复，第二遍整体高八度。
+  seen_in: {drum-and-bass: 0.5, electronic: 0.4, trance: 0.4}
+  claims: {mid_vocal: gaps-only, register: high}
+  see_also: [X.register.chorus-octave-lift, X.relation.octave-double]
+  suno: {text: [a bell counter-melody repeating its eight-bar phrase an octave higher the second time, a counter-melody repeating its phrase an octave higher the second time], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S63 EDMProd https://www.edmprod.com/how-to-make-liquid-drum-and-bass/（读了原文）
+  status: assumption
+  notes: 相近的条目：X.register.chorus-octave-lift（第一轮候选，副歌里同时叠高八度）；X.relation.octave-double
+- id: X.relation.stacked-ensemble-pad
+  name: 同一进行叠几种合奏音色
+  what: 同一条和弦进行同时交给合成器铺底、风琴、铜管组、弦乐组、大提琴组，叠成一层很厚的垫子；例子里每两小节换一个和弦。
+  seen_in: {film-score: 0.6, techno: 0.3, trance: 0.4}
+  claims: {layers: 4, mid_vocal: yields, register: wide}
+  see_also: [X.relation.attack-plus-sustain-layer, X.role.chordal-bed]
+  suno: {text: ['one slow chord progression played together by a synth pad, organ, brass and string ensembles as a single thick layer'], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S49 Native Instruments https://www.native-instruments.com/blogs/blog/melodic-techno（读了原文）
+  status: assumption
+  notes: 相近的条目：X.relation.attack-plus-sustain-layer（第一轮候选，两层分起音和延音）；X.role.chordal-bed（一件乐器铺底）
+- id: X.relation.similar-motion-lift
+  name: 同向不同距的两条线
+  what: 第二条线和旋律同方向走，但两条线之间的音程在变，用在预副歌：有抬升感，又不像只是叠了一层。
+  seen_in: {choral: 0.4, musical-theatre: 0.4, pop: 0.4}
+  claims: {mid_vocal: yields}
+  see_also: [X.relation.parallel-thirds, X.relation.contrary-outer, X.relation.counterline]
+  suno: {text: [a second line rising with the melody and widening away from it through the pre-chorus], control: weak, evidence: 未验证}
+  tension: 1
+  source: r15 调研：S64 Orphiq https://orphiq.com/resources/counterpoint（社区说法）
+  status: assumption
+  notes: 相近的条目：X.relation.parallel-thirds（音程不变）；X.relation.contrary-outer（反向）；X.relation.counterline（一动一静）
+# upgrade end 2026-12-22 r15
+# upgrade begin 2026-12-22 r02
+- id: X.density.two-core-one-accent
+  name: 两件核心乐器加一件点缀
+  what: 两件核心乐器加一件点缀，别的不写
+  seen_in: {indie-folk: 0.4, pop: 0.5}
+  claims: {layers: 3}
+  suno: {text: [], control: none, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB agents/skills/suno-v6-songwriter/references/prompt-patterns.md、library/failure-notes/overstuffed-style-prompt.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: 写法是模板：built on <甲> and <乙> with one <丙> accent，把三件乐器换成这首的再写进 Style
+- id: X.role.genre-accent
+  name: 第二种流派只以一件乐器或一段出现
+  what: 第二种流派只以一件乐器、一个节奏或一段出现
+  seen_in: {hyperpop: 0.4, pop: 0.4, synthwave: 0.4}
+  claims: {mid_vocal: gaps-only}
+  suno: {text: [synthwave with one muted brass accent in the bridge], control: request, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB docs/genre-playbook.md、library/failure-notes/genre-drift.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: X.relation.guitar-bass-lock
+  name: 贝斯和节奏吉他同节奏咬死
+  what: 贝斯和节奏吉他同节奏咬死；库里只有贝斯和底鼓的 lock
+  seen_in: {djent: 0.9, metal: 0.8, rock: 0.7}
+  claims: {low_end: owner}
+  suno: {text: [bass locked to the rhythm guitar riff], control: request, evidence: 未验证}
+  tension: 1
+  source: r02 调研，社区说法：CB library/genres/rock-anthem.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+- id: X.answer.drop-call-response
+  name: drop 里低音乐句和人声切片一问一答
+  what: drop 里低音乐句和人声切片一问一答（bass house）
+  seen_in: {dubstep: 0.6, electronic: 0.6, house: 0.5}
+  claims: {energy: 3, mid_vocal: gaps-only}
+  suno: {text: [a call-and-response drop between the bass riff and vocal chops], control: request, evidence: 社区无试听}
+  tension: 1
+  source: r02 调研，社区说法：AW prompts/edm.md（CB = MJorgin/suno-v6-cookbook，AW = naqashmunir21/awesome-suno-prompts）
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r02
+# upgrade begin 2026-12-22 r11
+- id: X.relation.kick-bass-lock
+  name: 贝斯节奏和底鼓逐击对齐
+  what: 贝斯节奏和底鼓逐击对齐
+  seen_in: {funk: 0.6, house: 0.3, metal: 0.6, rock: 0.5}
+  claims: {low_end: owner}
+  suno: {text: [bass locked note-for-note with the kick drum], control: weak, evidence: 未验证}
+  tension: 1
+  source: 乐理：通行的演奏和写作手法；r11 调研整理
+  status: assumption
+  notes: ''
+# upgrade end 2026-12-22 r11
+# upgrade begin 2026-12-22 r13
+- id: X.density.separated-registers
+  name: 各占一个音区
+  what: 各占一个音区；分轨串音少，转写更准
+  seen_in: {electronic: 0.4, jazz: 0.4, pop: 0.5}
+  claims: {register: wide}
+  see_also: [P.tone.separation]
+  suno: {text: [an uncluttered arrangement with each instrument in its own register], control: weak, evidence: 未验证}
+  tension: 1
+  source: r13 调研：为了让分轨好做后期而拟的写法
+  status: assumption
+  notes: 相近的条目：P.tone.separation
+# upgrade end 2026-12-22 r13

@@ -1,0 +1,317 @@
+# 创意算子与策略卡映射（原子化升级 P1a，第 1 组迁移，2026-11-21）
+# 算子：设计稿 4.2 的十类（swap、transplant、translate、exaggerate、subtract、invert、displace、hybridize、stretch、echo），另加两类：
+#   switch（段间切换：同一维在段与段之间换值）、reframe（换视角：歌词从另一个角度走到同一处）。新加的两类在报告里说明。
+operators:
+- id: OP.swap
+  name: 置换
+  what: 某一维换成远处语境的原子，其余各维不动
+  dims: [R, T, P, V, L]
+  cards: [K03, K04, K08, K10, K11, K12, K15, K37, K39, K40, K41, K44, K47, K49]
+  example: 华语抒情的鼓组换成原木鼓加沙锤；trap 里不用 808，换成一件干同样活的低音乐器
+  source: 设计稿 4.2 置换行（K08、K10、K12）；creative/strategy-deck.md
+- id: OP.transplant
+  name: 移植
+  what: 把一个原子在原语境里的角色搬到新的载体或新语境：hook、律动、持续音这些“活”换一个人来干
+  dims: [M, X, T, F]
+  cards: [K06, K13, K14, K52, K53, K54, K56]
+  example: 甘美兰的分解旋律搬到两台合成器琶音上；hook 从人声搬到一条器乐 riff 或一个停顿上
+  source: 设计稿 4.2 移植行（K13、K14）；creative/strategy-deck.md hook 一轴；creative/lyric-craft.md §5 hook 载体
+- id: OP.translate
+  name: 跨维转译
+  what: 把一维的结构用到另一维上
+  dims: [R, H, L, M]
+  cards: []
+  example: tresillo 的 3+3+2 用到歌词音节分组，或用到和声节奏（和弦按 3+3+2 拍换，见 H.rhythm.tresillo-changes）
+  source: 设计稿 4.2 跨维转译行（新增，没有对应的卡）
+- id: OP.exaggerate
+  name: 夸张
+  what: 把一个参数推到它合法范围的极端
+  dims: [R, P, H, E]
+  cards: [K07, K43]
+  example: 速度取 bpm_range 里离最近几首最远的那一头；全曲干声贴麦；整段只有一个和弦
+  source: 设计稿 4.2 夸张行（K07）；creative/strategy-deck.md K43
+- id: OP.subtract
+  name: 抽离
+  what: 整首或某一段去掉一个维度或一个惯例段落
+  dims: [R, X, F]
+  cards: [K05, K20, K22, K26, K27, K30, K31]
+  example: 没有整套鼓，律动交给手鼓；主歌去鼓；去掉预副歌；整首不用副歌
+  source: 设计稿 4.2 抽离行（K05、K20）；creative/strategy-deck.md 曲式手法一轴
+- id: OP.invert
+  name: 反转
+  what: 把常规关系倒过来：高低、明暗、静闹、解决与不解决
+  dims: [M, X, E, H, F, L]
+  cards: [K02, K16, K23, K24, K34, K51, K57]
+  example: 低音当主旋律、高音当持续音；主歌响副歌静；惯用小调就写大调；桥段不做减法改成倍速鼓
+  source: 设计稿 4.2 反转行（K16、F10）；creative/strategy-deck.md
+- id: OP.displace
+  name: 错位
+  what: 把一个原子放到它少见的段落或时间点
+  dims: [F, M, V]
+  cards: [K19, K21, K25, K29, K35]
+  example: 副歌动机先放进前奏；用一遍副歌开场；和声只在最后一遍副歌出现；drop 的音色在前奏里轻轻出现一次
+  source: 设计稿 4.2 错位行（K19）；creative/strategy-deck.md
+- id: OP.hybridize
+  name: 杂交
+  what: 两个原子合成一个新原子，听起来是一件事而不是两件并排
+  dims: [X, T, R]
+  cards: [K09, K17, K55]
+  example: 支声复调加 trap 的三连音 hi-hat：二胡随 hi-hat 的滚奏加装饰；两件不相干的乐器八度齐奏
+  source: 设计稿 4.2 杂交行（新增）；creative/strategy-deck.md K09、K17、K55
+- id: OP.stretch
+  name: 时间拉伸
+  what: 把一个段落单元拉长或压短到非常规长度
+  dims: [F]
+  cards: []
+  example: 7 小节的主歌、2 小节的副歌（见 F.unit.odd-bar-section）
+  source: 设计稿 4.2 时间拉伸行（来自 ai-defaults.md R2，没有对应的卡）
+- id: OP.echo
+  name: 回声
+  what: 让一个原子在全曲以不同的段落、不同的维度重复出现，每次略有变化
+  dims: [M, F, X, L]
+  cards: [K18, K28, K32, K38, K50]
+  example: 题眼节奏先是打击乐，再是贝斯，最后是歌词的字数；尾奏收回前奏的动机换一个八度
+  source: 设计稿 4.2 回声行（F02、F17）；creative/strategy-deck.md
+- id: OP.switch
+  name: 段间切换
+  what: 同一维在段与段之间换一次值：一段一种，交界处切换，后面要写明何时恢复
+  dims: [R, V, P]
+  cards: [K01, K33, K36, K42, K45]
+  example: 同一个 BPM 副歌换半速感；主歌念白、副歌唱开；主歌窄而近、末遍副歌放宽
+  source: 本次新增（第 1 组）：strategy-deck.md 这五张卡都是“同一维在段间换值”，设计稿 4.2 的十类里没有合适的一类
+- id: OP.reframe
+  name: 换视角
+  what: 内容不变，换一个人称、时间或角度走到同一处
+  dims: [L, F]
+  cards: [K46, K48]
+  example: 桥段从“我”转向对“你”说；两段主歌从两个不同角度走到同一句副歌
+  source: 本次新增（第 1 组）：strategy-deck.md 歌词视角一轴；creative/form-catalog.md F16
+card_map:
+  K01:
+    operator: OP.switch
+    atoms: [R.tempo.half-double-switch]
+    note: 同一个 BPM，副歌换半速感（F15）
+  K02:
+    operator: OP.invert
+    atoms: [R.tempo.half-double-switch]
+    note: 桥段用倍速鼓做对比，把“桥段减法”（F.unit.stripped-bridge）反过来
+  K03:
+    operator: OP.swap
+    atoms: []
+    note: 拍号换成三拍子或 6/8；落在 R 维（meter），P2 补
+  K04:
+    operator: OP.swap
+    atoms: []
+    note: 律动换成 shuffle 或摇摆八分；落在 R 维，P2 补
+  K05:
+    operator: OP.subtract
+    atoms: []
+    note: 去掉整套鼓，律动交给手鼓和沙锤；落在 R 维（perc），P2 补
+  K06:
+    operator: OP.transplant
+    atoms: [X.role.pulse-carrier]
+    note: 律动的活搬给一条行进贝斯，鼓只留最少的点；行进贝斯本身在 R 维
+  K07:
+    operator: OP.exaggerate
+    atoms: []
+    note: 速度取 bpm_range 里离账本最近几首最远的一头；落在 R 维（tempo）
+  K08:
+    operator: OP.swap
+    atoms: []
+    note: 去掉流派最标志的乐器，换一件干同样活的；落在 T 维
+  K09:
+    operator: OP.hybridize
+    atoms: []
+    note: 加一个对面车道的流派修饰，只负责一件听得见的事；属流派视图层
+  K10:
+    operator: OP.swap
+    atoms: []
+    note: 律动来自一个流派，主奏乐器和旋律语汇来自另一个；落在 R、T 维
+  K11:
+    operator: OP.swap
+    atoms: []
+    note: 修饰词换成冷门地方流派（genre-pool.yaml）；属流派视图层
+  K12:
+    operator: OP.swap
+    atoms: []
+    note: 选这个流派最少用的子风格；属流派视图层
+  K13:
+    operator: OP.transplant
+    atoms: [X.relation.drone-bed, H.pedal.tonic, X.answer.gap-answer]
+    note: 外来乐器只做共享机制（持续音、固定音型或应答）；写成持续音时就是那一种和声色彩
+  K14:
+    operator: OP.transplant
+    atoms: [M.hook.instrument-motif]
+    note: 主奏交给一件这个流派里不常见的乐器（乐器本身在 T 维）
+  K15:
+    operator: OP.swap
+    atoms: [M.hook.timbre-event]
+    note: 签名声音用处理过的声音（倒放钢琴、变速磁带弦乐）；音色本身在 T、P 维
+  K16:
+    operator: OP.invert
+    atoms: [X.register.bass-melody-lead]
+    note: 签名是一条低音旋律
+  K17:
+    operator: OP.hybridize
+    atoms: [X.relation.octave-double]
+    note: 两件不相干的乐器八度齐奏同一条短句
+  K18:
+    operator: OP.echo
+    atoms: [M.hook.timbre-event]
+    note: 一个打击音色每遍副歌前响一次
+  K19:
+    operator: OP.displace
+    atoms: [F.motif-layout.bookends]
+    note: 签名声音只在前奏和尾奏出现（F17 的变体）
+  K20:
+    operator: OP.subtract
+    atoms: [F.unit.verse2-variant]
+    note: 主歌去鼓，鼓留到第一遍副歌（F04）
+  K21:
+    operator: OP.displace
+    atoms: [F.open.intro-previews-hook]
+    note: 副歌动机先放进前奏（F02）
+  K22:
+    operator: OP.subtract
+    atoms: [F.unit.stripped-bridge, X.density.two-layer]
+    note: 桥段只留人声和一种新颜色；正是本机最常见的桥段减法，C14 报警时写保留理由
+  K23:
+    operator: OP.invert
+    atoms: [F.close.unresolved, H.cadence.unresolved-sus]
+    note: 结尾不解决（F18）
+  K24:
+    operator: OP.invert
+    atoms: [E.contour.inverted]
+    note: 副歌比主歌静（F10）
+  K25:
+    operator: OP.displace
+    atoms: [F.open.hook-first]
+    note: 用一遍副歌开场（F01）
+  K26:
+    operator: OP.subtract
+    atoms: [F.unit.no-prechorus]
+    note: 去掉预副歌（F03）
+  K27:
+    operator: OP.subtract
+    atoms: [F.unit.fall-then-return]
+    note: 某一遍副歌只剩人声和一件，下一遍全回来（F09）
+  K28:
+    operator: OP.echo
+    atoms: [F.unit.post-chorus]
+    note: 后副歌把标题最后几个字变成口号（F07）
+  K29:
+    operator: OP.displace
+    atoms: [F.break.fake-ending]
+    note: 假结尾（F12）
+  K30:
+    operator: OP.subtract
+    atoms: [F.unit.verse2-variant]
+    note: 第二主歌比第一主歌更空（F04）
+  K31:
+    operator: OP.subtract
+    atoms: [F.whole.aaba, F.whole.strophic]
+    note: 整首不用副歌（F20、F21）
+  K32:
+    operator: OP.echo
+    atoms: [F.motif-layout.motif-return, M.motif.third-varied]
+    note: 尾奏收回前奏动机，换八度或音色（F17）
+  K33:
+    operator: OP.switch
+    atoms: []
+    note: 主歌念白或半说半唱、副歌唱开；落在 V 维（delivery），P2 补
+  K34:
+    operator: OP.invert
+    atoms: [M.range.high-verse-low-chorus]
+    note: 音区反着用，主歌高而轻、副歌落到低音区
+  K35:
+    operator: OP.displace
+    atoms: [X.entry.chorus-pass-variant]
+    note: 和声只在最后一遍副歌出现；和声叠唱本身在 V 维（stack）
+  K36:
+    operator: OP.switch
+    atoms: []
+    note: 一段电话滤波、下一段回到干声；落在 V 维（fx），P2 补
+  K37:
+    operator: OP.swap
+    atoms: []
+    note: 选这个流派里少见的唱法；落在 V 维
+  K38:
+    operator: OP.echo
+    atoms: [V.role.call-response]
+    note: 副歌加一层括号里两三个字的真歌词应答
+  K39:
+    operator: OP.swap
+    atoms: []
+    note: 改成对唱；落在 V 维（role）
+  K40:
+    operator: OP.swap
+    atoms: []
+    note: 年代错位；落在 P 维（era）
+  K41:
+    operator: OP.swap
+    atoms: []
+    note: 空间换成一个具体的房间；落在 P 维（space）
+  K42:
+    operator: OP.switch
+    atoms: []
+    note: 主歌窄而近、末遍副歌放宽；落在 P 维（stereo）
+  K43:
+    operator: OP.exaggerate
+    atoms: []
+    note: 全曲干声贴麦；落在 P 维（space）
+  K44:
+    operator: OP.swap
+    atoms: []
+    note: 同屋录音带串音；落在 P 维（space）
+  K45:
+    operator: OP.switch
+    atoms: []
+    note: 主歌像旧录音、副歌回到清晰；落在 P 维
+  K46:
+    operator: OP.reframe
+    atoms: [L.function.bridge-new-truth]
+    note: 桥段换人称或换时间（F16）
+  K47:
+    operator: OP.swap
+    atoms: []
+    note: 核心意象换成能拍照的物件；落在 L 维（image）
+  K48:
+    operator: OP.reframe
+    atoms: []
+    note: 两段主歌从不同角度走到同一句副歌；落在 L 维
+  K49:
+    operator: OP.swap
+    atoms: []
+    note: 唱给一个原型对象而不是恋人；落在 L 维（pov）
+  K50:
+    operator: OP.echo
+    atoms: []
+    note: 一件物件贯穿全曲，每次周围的事实都变；落在 L 维（image）
+  K51:
+    operator: OP.invert
+    atoms: []
+    note: 一对镜像句承载全曲的反转；落在 L 维（device）
+  K52:
+    operator: OP.transplant
+    atoms: [M.hook.instrument-motif, X.answer.gap-answer]
+    note: hook 交给一条器乐 riff，每遍副歌后同一件乐器答一次
+  K53:
+    operator: OP.transplant
+    atoms: [F.break.measured-silence, M.hook.rhythm-carrier]
+    note: hook 交给副歌第一句前的停拍（F13）
+  K54:
+    operator: OP.transplant
+    atoms: [M.hook.rhythm-carrier]
+    note: hook 交给只在副歌出现的拍手型
+  K55:
+    operator: OP.hybridize
+    atoms: [X.relation.vocal-double]
+    note: 副歌第一句由一件乐器同度跟唱
+  K56:
+    operator: OP.transplant
+    atoms: [M.hook.timbre-event]
+    note: hook 交给每遍副歌前同一个过渡声
+  K57:
+    operator: OP.invert
+    atoms: [H.mode.major, H.mode.minor]
+    note: 调式反着用；这张卡就是这首唯一的大新鲜点，不再加和声色彩

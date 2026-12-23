@@ -1,0 +1,59 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/kr-rap-jersey-club-dj-remix.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板：韩语说唱 DJ Remix（Trap × Jersey Club × Hip House × EDM build × Dubstep drop × Funk）—— 全部数值为「待确认假设」。
+# 适用：把一小段速度较慢的韩英说唱素材改成 DJ Remix。F 小调是默认值，按素材的调改。
+# 速度：Trap、Jersey Club、Dubstep 都以 140 为惯例（两首 bass 参考曲实测 140.0），所以全曲同一速度 140，
+#   主歌用 half-time（70 的感觉），预副歌和主歌二用 Jersey club 的 140 弹跳，副歌换四拍底鼓（hip house），drop 回 half-time。
+#   这是 suno-prompting.md 第 6 节的做法 1（全曲同速、倍速切换）。素材原来的 flow 靠歌词的行数、字块数和押韵位置带过来，不靠速度。
+# 流派词只写三个（trap、Jersey club、house）；EDM、dubstep、funk 写成物理描述：snare-roll build、wobble bass、clavinet / slap bass。
+id: kr-rap-jersey-club-dj-remix
+label: 韩语说唱 DJ Remix（Trap × Jersey Club × Hip House × EDM × Dubstep × Funk）
+status: assumption
+language: Korean
+bpm_default: 140
+bpm_range: [136, 146]
+time_signature: "4/4"
+target_duration_s: [180, 240]
+structure: "Intro 念白 – Verse 1 Trap 半速 – Pre-Chorus Jersey – Break 停拍 – Chorus 四拍底鼓 – Verse 2 Jersey 倍速 – Build – Drop wobble – Break 停拍 – Chorus – Bridge Funk 减编制 – Chorus – Outro"
+harmony_hint: "F 小调（按素材的调改）；只作提示词软约束。主歌和弦慢（两小节一换），副歌一小节一换"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+meter_feel: "half-time（主歌、drop）/ Jersey club bounce / four-on-the-floor（副歌），同一个 140 BPM"
+identity_ref: "creative/genre-identity/kr-rap-jersey-club-dj-remix.md"
+roles: {bed: "Rhodes 或暗色 pad 长和弦", groove: "808 + 各段自己的底鼓型（half-time / Jersey 五下 / 四拍）", lift: "house organ stabs，只在副歌", answer: "一件 funk 乐器（clavinet、talk box 或铜管）在句间应答"}
+flow_profile: "错落音步：韩语说唱主歌 10–16 字块；英文 hook 9–10 个音节、句句押；桥段行长砍半"
+instrumentation: [sliding 808 bass, trap hi-hat rolls, Jersey club five-kick bounce, four-on-the-floor house kick, house organ stabs, snare-roll build, white noise riser, growling wobble bass, wah-wah clavinet, slap bass, chopped vocal stabs]
+vocal: "韩语男声说唱，英文 hook 半唱；全曲同一位主唱"
+harmony_vocals: "无合唱；应答只放在句间，由乐器承担"
+prompt:
+  vocal: "Bright and confident Korean male tenor rap vocal, rapid-fire flow with English hook lines"
+  genre: "Korean trap and Jersey club"
+  feel: "a half-time bounce and four-on-the-floor house sections"
+  instruments: "sliding 808 bass and rolling trap hi-hats, chopped vocal stabs, bright brass stabs and a supersaw lead on the drop"
+  mood: "playful and hype with a snare-roll build into a heavy wobble-bass drop and a funky slap-bass breakdown"
+  production: "loud modern club production with the rap upfront, deep sub and wide stereo synths"
+  section_cues: {Verse: "half-time trap", Pre-Chorus: "Jersey club bounce", Chorus: "four-on-the-floor", Build: "snare roll, riser", Drop: "wobble bass", Bridge: "funk, drums thin"}
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"
+  weirdness: 50
+  style_influence: 65                # 换流派的切换曲，沿用 suno-prompting.md 第 5 节“切换曲模板首轮 65”的假设，待实测
+  slider_range: {weirdness: [20, 40], style_influence: [50, 70]}   # 第二轮起的区间，取 style-vocab/_common.md 的嘻哈一行
+  # 下面的 style_box：A 档基线，B 档不得直接使用（2026-11-17）
+  style_box: "Bright and confident Korean male tenor rap vocal, rapid-fire flow with English hook lines. Korean trap and Jersey club at 140 BPM in F minor with a half-time bounce and four-on-the-floor house sections. Sliding 808 bass and rolling trap hi-hats, chopped vocal stabs, bright brass stabs and a supersaw lead on the drop. Playful and hype with a snare-roll build into a heavy wobble-bass drop and a funky slap-bass breakdown. Loud modern club production with the rap upfront, deep sub and wide stereo synths."
+  exclude: []
+  exclude_candidates: [acoustic guitar, ballad, choir, gang vocals, autotune, female vocals, slow tempo, live drums]
+references: []                       # 每首歌的参考曲目写在 brief 第 4 节
+evidence: []                         # 每次实测后追加 {date, clip, worked, failed}
+qc:
+  lufs_target: -14.0
+  true_peak_max_dbtp: -1.0
+  lra_lu: [4.0, 12.0]                # 停拍、减编制桥段和满编 drop 落差大，LRA 放宽
+  duration_s: [160.0, 260.0]
+  bpm: [65, 150]                     # 估计值可能落在 half-time 70 或 140
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: []
+  limiter_release_ms: 120.0

@@ -1,0 +1,46 @@
+# 2026-11-21 原子化升级 P2：本模板只读，作“历史参考组合”。音乐信息已由流派视图 references/genre-views/dance-pop-house.yaml 和原子库承接（视图的 reconstruct 逐条对照了这里的短语）；qc、master 两节仍由技术流程读取。
+# 2026-11-21 原子化升级 P6：evidence 一项、以及按它把 status 改成 confirmed，照旧可以写回（开关 atoms 关着时的旧流程，producer-playbook.md 第 5 节）；其余照旧只读。
+# 模板 B：舞曲流行 / 人声 House —— 全部数值为「待确认假设」(H2/H4/H5)。
+id: dance-pop-house
+label: 舞曲流行 / 人声 House
+status: assumption
+language: English            # 或 Mandarin（H9）
+bpm_default: 124
+bpm_range: [120, 128]
+time_signature: "4/4"
+target_duration_s: [210, 300]        # 3:30–5:00
+structure: "Intro（DJ 友好） – Verse – Build – Chorus/Drop – Break – Build – Drop – Outro"
+harmony_hint: "循环短进行，低频与和弦层分明；Suno 无和弦输入，仅作提示词软约束"
+harmony_density: "沿用 harmony_hint 的骨架；Style 里最多写一句疏密，级数与和弦名不进粘贴正文"
+identity_ref: "creative/genre-identity/dance-pop-house.md"
+instrumentation: [four-on-the-floor kick, sidechained bass, lush synth pads, vocal chops]
+vocal: "女声明亮空灵，部分人声切片处理"
+harmony_vocals: "副歌有和声（以 Backing Vocals 分轨验收）"
+suno:
+  model: latest-flagship
+  variety: "Off"
+  max_mode: "On"
+  weirdness: 50
+  style_influence: 50
+  slider_range: {weirdness: [30, 55], style_influence: [45, 65]}   # 第二轮起的区间，见 style-vocab/_common.md 的电子一行
+  # 下面的 style_box：A 档基线，B 档不得直接使用（2026-11-17）
+  style_box: "Bright and airy English female soprano vocal, light verses and a full-voice chorus with chopped vocal phrases. Vocal house and dance-pop at 124 BPM with a driving four-on-the-floor kick. Sidechained bass and lush synth pads, a plucked synth hook, long builds with a snare roll into each drop. Euphoric and warm with every drop wider than the last. Polished club mix with wide stereo and a deep clean sub."
+  exclude: ["rap verses", "acoustic guitar", "dubstep wobble"]   # v6 melodic house 套件里成对给出的清单，见 exclude-catalog.md
+references:
+  - {title: "Feel So Close", path: null}
+  - {title: "One More Time", path: null}
+  - {title: "Levitating", path: null}
+evidence: []                        # 每次实测后追加 {date, clip, worked, failed}
+qc:
+  lufs_target: -14.0                 # 本项目约定：流媒体主版本 -14 LUFS；不另做俱乐部版
+  true_peak_max_dbtp: -1.0
+  lra_lu: [2.5, 7.0]
+  duration_s: [200.0, 310.0]
+  bpm: [120, 128]
+  corr_min: 0.3
+  spectral_tol_db: 3.0
+  spectral_tol_low_db: 4.0
+master:
+  hpf_hz: 20.0
+  eq: [{freq: 3500, gain_db: -1.0, q: 1.0}]   # source: bitwize house preset (high-mid -1.0 dB)
+  limiter_release_ms: 120.0
