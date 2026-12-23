@@ -145,4 +145,4 @@ Dry front-room vocal, long plate tail on the last word.
 
 <br>
 
-<p align="center"><sub>独立项目，与 Suno 没有从属或合作关系。页面里的唱片是用程序渲染的三维画面，七条波形取自一首真的歌。仓库还没有选定许可，见 <a href="NOTICE.md">NOTICE.md</a>。</sub></p>
+<p align="center"><sub>独立项目，与 Suno 没有从属或合作关系。页面里的唱片是用程序渲染的三维画面，七条波形取自一首真的歌。本项目按 <a href="LICENSE">MIT 许可证</a>发布，第三方内容各按原来的许可，见 <a href="NOTICE.md">NOTICE.md</a>。</sub></p>

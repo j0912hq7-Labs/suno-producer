@@ -145,4 +145,4 @@ How to connect Suno, a walk through your first song, and the extra tools for sep
 
 <br>
 
-<p align="center"><sub>An independent project, not affiliated with or endorsed by Suno. The record in the animations is a 3D render computed by this project; the seven waveforms come from a real song. No licence has been chosen yet, see <a href="NOTICE.md">NOTICE.md</a>.</sub></p>
+<p align="center"><sub>An independent project, not affiliated with or endorsed by Suno. The record in the animations is a 3D render computed by this project; the seven waveforms come from a real song. Released under the <a href="LICENSE">MIT License</a>; third-party material keeps its own licence, see <a href="NOTICE.md">NOTICE.md</a>.</sub></p>

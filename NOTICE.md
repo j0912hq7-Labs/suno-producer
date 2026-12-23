@@ -1,11 +1,12 @@
 # 出处与许可 / Notices / 출처와 라이선스
 
-*English: No licence has been chosen for this repository yet. Third-party material is listed below with its own licence. This is an independent project, not affiliated with Suno.*
-*한국어: 이 저장소의 라이선스는 아직 정하지 않았습니다. 아래 제3자 자료는 각자의 라이선스를 따릅니다. Suno와 관련 없는 독립 프로젝트입니다.*
+*English: This project is released under the MIT License (see `LICENSE`). The third-party material listed below is not covered by it and keeps its own licence. This is an independent project, not affiliated with Suno.*
+*한국어: 이 프로젝트는 MIT 라이선스로 공개합니다(`LICENSE` 참고). 아래 제3자 자료는 여기에 포함되지 않으며 각자의 라이선스를 따릅니다. Suno와 관련 없는 독립 프로젝트입니다.*
 
 ## 1. 本仓库
 
-- **还没有选定开源许可。** 在选定之前，代码和文档的版权归作者，公开在 GitHub 上只代表可以看和 fork，不等于授权再分发或商用。
+- **本项目自己写的代码、文档、官网和图片按 MIT 许可证发布**，原文在 `LICENSE`。可以使用、修改、再分发和商用，条件是保留版权声明和许可原文。
+- **MIT 不覆盖第 2、3 节列出的第三方内容。** 它们仍按各自的许可（BSD-2-Clause、MIT、Apache-2.0、CC BY 4.0、OFL 1.1），再分发时要一起保留它们的版权声明、许可原文和署名，最省事的做法是带上本文件。
 - 本项目和 Suno, Inc. 没有关系，也没有得到它的认可。Suno、REAPER、MuseScore、Claude 等名称是各自权利人的商标，这里只用来说明能和什么一起用。
 - 用 Suno 生成的歌能不能商用、归谁，由你的 Suno 套餐和 Suno 当时的条款决定。本仓库不提供法律意见。
 - 仓库里没有音频文件、采样、模型权重，也没有歌曲。官网上的七条波形是从一首真的歌算出来的包络数字，还原不出声音。
@@ -71,7 +72,7 @@ MIT，只取思路、术语或少量短语：coroboros/agent-skills，regiellis/
 | FFmpeg 9.0.2 essentials | https://github.com/GyanD/codexffmpeg/releases ，gyan.dev 构建 | GPL v3 |
 | numpy、scipy、soundfile、python-soxr | https://pypi.org | BSD-3-Clause；soxr 和 soundfile 自带的 libsndfile 是 LGPL |
 | pyloudnorm、PyYAML、faster-whisper | https://pypi.org | MIT |
-| matchering | https://pypi.org/project/matchering/ | GPL-3.0，可选；没有它只是少一种参考母带 |
+| matchering | https://pypi.org/project/matchering/ | GPL-3.0，可选；没有它只是少一种参考母带。它不在本仓库里；把它和本项目打成一个包再分发时，要另外满足 GPL-3.0 |
 
 `INSTALL.md` 第 6 节的可选工具各按自己的许可使用。特别注意：
 

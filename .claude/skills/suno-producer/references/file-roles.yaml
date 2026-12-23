@@ -62,8 +62,7 @@ entries:
   stage: 官网（GitHub Pages）和 README 的配图
 - path: LICENSE
   role: C
-  stage: 许可证，作者选定后加
-  optional: true
+  stage: 本项目的许可证（MIT）
 - path: .claude/skills/suno-producer/scripts/sp.py
   role: R
   stage: 所有命令的入口

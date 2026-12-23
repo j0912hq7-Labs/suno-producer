@@ -6,12 +6,13 @@
 
 写歌、预检、生成、母带这条主线已经用来做过真实的歌。**后期这一层是新的，希望和大家一起完善。** 重混、人声处理、伴奏升级、扒谱都能跑，自测也都过，但默认数值大多是待确认的假设，听过的歌还太少。
 
-### 先说清楚许可
+### 许可
 
-仓库还没有选定许可（见 `NOTICE.md`）。选定之前：
+本项目按 [MIT 许可证](LICENSE)发布，第三方内容各按原来的许可（见 [NOTICE.md](NOTICE.md)）。
 
-- **暂时不合并外部的代码**，包括 pull request。想改代码、加功能，请先[开 issue](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) 说说想法，等许可定下来再合。
-- **听感反馈、实测数字、报错和建议不受影响**，现在就很需要。
+- **欢迎 pull request。** 你提交的内容也按 MIT 许可证授权，请只提交你有权提交的东西。用了别人的代码或资料，写明来源和许可，并登记进 `NOTICE.md`。
+- 改动比较大，或者要加新功能，先[开 issue](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) 说说想法，免得白做。
+- **听感反馈、实测数字、报错和建议**同样需要，不会写代码也能帮上忙。
 
 ### 最需要的帮助，按用处排
 
@@ -39,12 +40,13 @@
 
 The main path (writing, checks, generation, mastering) has been used on real songs. **The post-production layer is new, and we want to build it with you.** Remixing, vocal processing, instrument upgrade and transcription all run and pass their self-tests, but most default values are unconfirmed assumptions and too few songs have been listened to.
 
-### The licence comes first
+### Licence
 
-No licence has been chosen for this repository yet (see `NOTICE.md`). Until there is one:
+This project is released under the [MIT License](LICENSE). Third-party material keeps its own licence (see [NOTICE.md](NOTICE.md)).
 
-- **Outside code is not merged for now**, and that includes pull requests. If you want to change code or add a feature, please [open an issue](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) and tell us your idea; merging starts once a licence is in place.
-- **Listening feedback, measurements, bug reports and suggestions are not affected.** We need them now.
+- **Pull requests are welcome.** What you contribute is licensed under the MIT License too, so please submit only what you have the right to. If you use someone else’s code or material, name the source and its licence, and add it to `NOTICE.md`.
+- For larger changes or new features, please [open an issue](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) first and tell us your idea, so nobody’s work goes to waste.
+- **Listening feedback, measurements, bug reports and suggestions** help just as much. No code needed.
 
 ### What helps most, in order
 
@@ -72,12 +74,13 @@ All `references/` paths above are inside `.claude/skills/suno-producer/`.
 
 작사, 검사, 생성, 마스터링으로 이어지는 기본 흐름은 실제 곡 작업에 써 왔습니다. **후반 작업 레이어는 새로 만든 부분이라 여러분과 함께 다듬고 싶습니다.** 리믹스, 보컬 처리, 반주 업그레이드, 채보 모두 실행되고 자체 테스트도 통과하지만, 기본값 대부분은 아직 확인하지 않은 가정이고 직접 들어 본 곡이 너무 적습니다.
 
-### 라이선스부터 말씀드리면
+### 라이선스
 
-이 저장소는 아직 라이선스를 정하지 않았습니다(`NOTICE.md` 참고). 정해지기 전까지는:
+이 프로젝트는 [MIT 라이선스](LICENSE)로 공개합니다. 제3자 자료는 각자의 라이선스를 따릅니다([NOTICE.md](NOTICE.md) 참고).
 
-- **외부 코드는 당분간 병합하지 않습니다.** pull request도 마찬가지입니다. 코드를 고치거나 기능을 추가하고 싶다면 먼저 [이슈를 열어](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) 생각을 알려 주세요. 라이선스가 정해진 뒤에 병합합니다.
-- **들어 본 느낌, 측정 수치, 오류 제보, 제안은 상관없습니다.** 지금 바로 필요합니다.
+- **pull request를 환영합니다.** 제출한 내용에도 MIT 라이선스가 적용되므로, 제출할 권리가 있는 것만 올려 주세요. 다른 사람의 코드나 자료를 썼다면 출처와 라이선스를 밝히고 `NOTICE.md`에도 적어 주세요.
+- 변경이 크거나 새 기능을 넣고 싶다면 먼저 [이슈를 열어](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) 생각을 알려 주세요. 헛수고를 막기 위해서입니다.
+- **들어 본 느낌, 측정 수치, 오류 제보, 제안**도 똑같이 도움이 됩니다. 코드를 몰라도 됩니다.
 
 ### 가장 도움이 되는 일 (순서대로)
 
