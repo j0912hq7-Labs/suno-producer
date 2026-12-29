@@ -221,7 +221,7 @@ suno finish "demo"
 suno post "demo" --upgrade
 ```
 
-- `ingest` prints the measured sample rate. If it is not 44100, add `--sep-rate source` to the end of the `separate` line. The quality of the split has not been verified in that case.
+- No need to think about the sample rate: the stems come out at the rate of the song, 44.1 or 48 kHz.
 - On the CPU alone, splitting takes two to four times the length of the song. On the author's computer a test recording of 3 min 10 s took 10 minutes to split, and `post --upgrade` took three and a half.
 - If splitting fails halfway, fix the cause and run `separate` again. Only run `ingest` after it succeeds, or the half-finished files get imported too.
 - `--upgrade` strengthens the low end and repairs the highs before mixing. It also runs without the sampled instruments from section 6; the layers that need samples are skipped.
@@ -260,6 +260,9 @@ Run all commands in PowerShell in the repository folder. The install commands fo
 | `transcribe`: word timing, finding the sections, subtitles | faster-whisper-large-v3-turbo (MIT) | 1.6 GB | Fill in the section times by hand; LRC and SRT files need another source of timing |
 | `separate`: split a whole song into stems | audio-separator (MIT) and models | Environment about 1.3 GB, GPU version about 5 GB; models about 1 GB | Only Suno's own stems can be used |
 | `audio2midi`, chords and other polyphonic parts in `notes` | basic-pitch (Apache-2.0), needs Python 3.10 | about 0.5 GB | Polyphonic parts depend on the MIDI that Suno provides |
+| `separate --mode 4stem`, `notes`, `chords`: more accurate stems, transcription and chords | SubRoformer (MIT), dettato (Apache-2.0) and lv-chordia (MIT), sharing one environment | Environment about 16 GB, weights about 0.35 GB, needs an NVIDIA GPU | Separation falls back to Demucs; transcription and chords fall back to the built-in methods |
+| `vocal-models`: split lead from harmonies, remove reverb, restore a dull vocal | Three vocal models (two GPL-3.0, one MIT), run in the GPU environment from “Separation” | about 0.45 GB | These three are unavailable; nothing else changes |
+| `--reference`: master toward a reference track at any sample rate | Matchering 2.1.0 (GPL-3.0), in its own environment | about 0.2 GB | Only the older version in the main environment, 44.1 kHz only |
 | `notes`: more accurate beats and lead melody | beat_this (MIT), PESTO (LGPL-3.0), music21 (BSD-3), jianpu-ly (Apache-2.0) | GPU version about 4.6 GB, CPU version much smaller | Still runs, with simpler methods and rougher results |
 | `score --pdf`: staff notation as PDF | MuseScore Studio 4 (GPL-3.0) | about 0.4 GB | Only MusicXML and text |
 | `score --pdf`: numbered notation as PDF | LilyPond (GPL) | about 0.1 GB | Only numbered notation as text |
@@ -289,7 +292,7 @@ suno transcribe "projects\demo\04_takes\demo.wav" --project "demo" --write-secti
 .\.venv-sep\Scripts\audio-separator.exe -m htdemucs_6s.yaml --model_file_dir .models-sep --download_model_only
 ```
 
-Do not leave out `audioread`: audio-separator 0.49.1 uses it but does not install it, and without it `separate` fails with `No module named 'audioread'`.
+Use audio-separator 0.49.2 or later; older versions leave small seams where the pieces meet. Do not leave out `audioread`: it is not installed automatically, and without it `separate` fails with `No module named 'audioread'`.
 
 For an NVIDIA GPU create a separate `.venv-sep-gpu`, install the GPU build of torch first and then the same packages. When both environments exist, the GPU one is used:
 
@@ -300,6 +303,43 @@ For an NVIDIA GPU create a separate `.venv-sep-gpu`, install the GPU build of to
 ```
 
 Each model's weights have their own licence. Check the release page before commercial use.
+
+### More accurate stems, transcription and chords
+
+One environment, shared by three tools. It needs an NVIDIA GPU. Without one it still works, but a three-and-a-half-minute song takes over an hour, so the older methods are used by default.
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-post
+.\.venv-post\Scripts\python.exe -m pip install --no-cache-dir torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+.\.venv-post\Scripts\python.exe -m pip install --no-cache-dir soundfile librosa omegaconf einops rotary-embedding-torch safetensors dettato==2.0.1 lv-chordia==1.1.0
+git clone https://github.com/ArchiMickey/SubRoformer.git tools\SubRoformer
+git -C tools\SubRoformer checkout adb2424
+.\.venv\Scripts\hf.exe download archimickey/SubRoformer checkpoints/subroformer_base_4stem_1400000_ema_fp16.safetensors configs/sbroformer_base_4stem.yaml --revision 52aec5e --local-dir .models-post\subroformer
+.\.venv\Scripts\hf.exe download kobimusic/dettato model.safetensors config.json --local-dir .models-post\dettato\dettato
+.\.venv\Scripts\hf.exe download kobimusic/dettato-evidence model.safetensors config.json --local-dir .models-post\dettato\dettato-evidence
+.\.venv\Scripts\hf.exe download kobimusic/dettato-drums model.safetensors config.json --local-dir .models-post\dettato\dettato-drums
+```
+
+The SubRoformer weights are marked as fine for commercial use, but the training data includes MUSDB18-HQ, which is for non-commercial use only. The author asks users to check this for themselves.
+
+### Vocal models
+
+Set up the GPU environment from “Separation” first, then download the three models. They are used only when you ask for them.
+
+```powershell
+.\.venv\Scripts\hf.exe download anvuew/karaoke_bs_roformer karaoke_bs_roformer_anvuew.ckpt karaoke_bs_roformer_anvuew.yaml --revision 0d4423d --local-dir .models-post\anvuew-karaoke
+.\.venv\Scripts\hf.exe download anvuew/dereverb_bs_roformer dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt config.yaml --revision bd5c6b5 --local-dir .models-post\anvuew-dereverb
+.\.venv\Scripts\hf.exe download smulelabs/Smule-Renaissance-Small smule-renaissance-small.pt model.py --revision 12024e3 --local-dir .models-post\smule-renaissance-small
+```
+
+The first two sets of weights are GPL-3.0; the third is MIT. If `model.py` differs from the copy on record, the script refuses to run it.
+
+### Mastering toward a reference
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-mg
+.\.venv-mg\Scripts\python.exe -m pip install --no-cache-dir matchering==2.1.0
+```
 
 ### Transcription and scores
 

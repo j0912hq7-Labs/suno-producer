@@ -219,7 +219,7 @@ suno finish "demo"
 suno post "demo" --upgrade
 ```
 
-- `ingest` 会写出实测采样率。不是 44100 时，`separate` 那行末尾加 `--sep-rate source`。这种情况下的拆分质量没有验证过。
+- 采样率不用管：拆出来的分轨和原曲一样，44.1 kHz、48 kHz 都行。
 - 只用 CPU 时，拆分要歌曲时长的两到四倍。在作者的电脑上，一段 3 分 10 秒的测试音频拆了 10 分钟，`post --upgrade` 用了 3 分半。
 - 拆到一半出错，解决以后重跑 `separate`，成功了再跑 `ingest`，不然半成品也会被导进去。
 - `--upgrade` 会先加固低音、修高频再混。没装第 6 节的采样乐器也能跑，只是跳过用采样重弹的那几层。
@@ -258,6 +258,9 @@ suno deliver "demo"                                         # 打包成 08_deliv
 | `transcribe`：歌词逐词时间、段落定位、字幕 | faster-whisper-large-v3-turbo（MIT） | 1.6 GB | 段落时间手填；LRC、SRT 字幕要用别的时间来源 |
 | `separate`：把整首歌拆成分轨 | audio-separator（MIT）和模型 | 环境约 1.3 GB，显卡版约 5 GB；模型约 1 GB | 只能用 Suno 官方分轨 |
 | `audio2midi`、`notes` 的多声部 | basic-pitch（Apache-2.0），要 Python 3.10 | 约 0.5 GB | 多声部只能靠 Suno 自带的 MIDI |
+| `separate --mode 4stem`、`notes`、`chords`：更准的分离、扒带、和弦 | SubRoformer（MIT）、dettato（Apache-2.0）、lv-chordia（MIT），共用一个环境 | 环境约 16 GB，权重约 0.35 GB，要 NVIDIA 显卡 | 分离退回 Demucs，扒带和和弦退回自带的算法 |
+| `vocal-models`：主唱和声拆开、去混响、修发糊的人声 | 三个人声模型（两个 GPL-3.0，一个 MIT），在“分离”的显卡环境里跑 | 约 0.45 GB | 这三样用不了，别的不受影响 |
+| `--reference`：母带向参考曲靠，任何采样率都行 | Matchering 2.1.0（GPL-3.0），独立环境 | 约 0.2 GB | 只能用主环境里的旧版，只认 44.1 kHz |
 | `notes`：更准的拍点和主唱旋律 | beat_this（MIT）、PESTO（LGPL-3.0）、music21（BSD-3）、jianpu-ly（Apache-2.0） | 显卡版约 4.6 GB，CPU 版小得多 | 照样能跑，换成简单的算法，结果更粗 |
 | `score --pdf`：五线谱 PDF | MuseScore Studio 4（GPL-3.0） | 约 0.4 GB | 只出 MusicXML 和文本 |
 | `score --pdf`：简谱 PDF | LilyPond（GPL） | 约 0.1 GB | 只出简谱文本 |
@@ -287,7 +290,7 @@ suno transcribe "projects\demo\04_takes\demo.wav" --project "demo" --write-secti
 .\.venv-sep\Scripts\audio-separator.exe -m htdemucs_6s.yaml --model_file_dir .models-sep --download_model_only
 ```
 
-`audioread` 要写上：audio-separator 0.49.1 用到它，却不会自动装，少了它 `separate` 会报 `No module named 'audioread'`。
+audio-separator 要 0.49.2 或更新的版本，旧版本拆出来的轨在分块的地方有小接缝。`audioread` 要写上：它不会自动装，少了它 `separate` 会报 `No module named 'audioread'`。
 
 NVIDIA 显卡另建 `.venv-sep-gpu`，先装显卡版 torch，再装同样的包；两个环境都在时优先用显卡版：
 
@@ -298,6 +301,43 @@ NVIDIA 显卡另建 `.venv-sep-gpu`，先装显卡版 torch，再装同样的包
 ```
 
 模型的权重各有各的许可，商用前自己查一遍发布页。
+
+### 更准的分离、扒带和和弦
+
+一个环境，三样工具共用。要 NVIDIA 显卡；没有显卡也能算，但一首三分半的歌要一个多小时，所以默认退回旧办法。
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-post
+.\.venv-post\Scripts\python.exe -m pip install --no-cache-dir torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+.\.venv-post\Scripts\python.exe -m pip install --no-cache-dir soundfile librosa omegaconf einops rotary-embedding-torch safetensors dettato==2.0.1 lv-chordia==1.1.0
+git clone https://github.com/ArchiMickey/SubRoformer.git tools\SubRoformer
+git -C tools\SubRoformer checkout adb2424
+.\.venv\Scripts\hf.exe download archimickey/SubRoformer checkpoints/subroformer_base_4stem_1400000_ema_fp16.safetensors configs/sbroformer_base_4stem.yaml --revision 52aec5e --local-dir .models-post\subroformer
+.\.venv\Scripts\hf.exe download kobimusic/dettato model.safetensors config.json --local-dir .models-post\dettato\dettato
+.\.venv\Scripts\hf.exe download kobimusic/dettato-evidence model.safetensors config.json --local-dir .models-post\dettato\dettato-evidence
+.\.venv\Scripts\hf.exe download kobimusic/dettato-drums model.safetensors config.json --local-dir .models-post\dettato\dettato-drums
+```
+
+SubRoformer 的权重写明可以商用，但训练数据里有一套只许非商业使用的 MUSDB18-HQ，作者提醒使用的人自己核对。
+
+### 人声模型
+
+先装好上面“分离”的显卡环境，再下载三个模型。只有点名才会用到它们。
+
+```powershell
+.\.venv\Scripts\hf.exe download anvuew/karaoke_bs_roformer karaoke_bs_roformer_anvuew.ckpt karaoke_bs_roformer_anvuew.yaml --revision 0d4423d --local-dir .models-post\anvuew-karaoke
+.\.venv\Scripts\hf.exe download anvuew/dereverb_bs_roformer dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt config.yaml --revision bd5c6b5 --local-dir .models-post\anvuew-dereverb
+.\.venv\Scripts\hf.exe download smulelabs/Smule-Renaissance-Small smule-renaissance-small.pt model.py --revision 12024e3 --local-dir .models-post\smule-renaissance-small
+```
+
+前两个权重是 GPL-3.0，第三个是 MIT。`model.py` 和登记的那份对不上时，脚本不会运行它。
+
+### 母带向参考曲靠
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-mg
+.\.venv-mg\Scripts\python.exe -m pip install --no-cache-dir matchering==2.1.0
+```
 
 ### 扒带扒谱
 

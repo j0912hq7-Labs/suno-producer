@@ -19,6 +19,9 @@
 | pypinyin 的 pinyin_dict（汉字读音） | https://github.com/mozillazg/python-pinyin | MIT，© 2016 mozillazg, 闲耘；单字数据来自 pinyin-data，MIT，© 2016 mozillazg | `scripts/data/zh_finals_tones.tsv`，由它生成的韵母声调表 |
 | lyric-writing 的 verify_zh（韵表、多音字表） | https://github.com/bq1998-dot/lyric-writing | MIT，© 2026 bq1998-dot | 同上，以及 `scripts/lyric_lint.py` 的多音字修正 |
 | rhymewright 的英文音节估计 | https://github.com/Heisreason/rhymewright | MIT，© 2026 Heisreason | `scripts/lyric_lint.py`，移植成 Python |
+| Sidespread 的缺损检测、侧声道取材、保真门 | https://github.com/backrunner/sidespread | Apache-2.0，Copyright 2026 Sidespread contributors；改过，改动写在代码注释里 | `scripts/fidelity_gate.py`、`scripts/hf_defects.py`、`scripts/fx_repair.py` |
+| Deshimmer 的闪烁检测和压制 | https://github.com/TheApeMachine/deshimmer | MIT，Copyright (c) 2025-2026 TheApeMachine | `scripts/hf_defects.py`、`scripts/fx_repair.py` |
+| noslop 的包络相关 | https://github.com/leckminartor/noslop | MIT，Copyright (c) 2026 Klaus (leckminartor) | `scripts/hf_defects.py` |
 
 官网用的字体也随仓库分发，都是子集，许可是 SIL Open Font License 1.1，原文在 `docs/fonts/OFL.txt`：
 
@@ -27,7 +30,7 @@
 | Geist，© 2024 The Geist Project Authors | https://github.com/vercel/geist-font | `docs/fonts/geist-400.woff2`、`geist-700.woff2` |
 | Noto Sans SC、Noto Sans KR，© 2014-2021 Adobe | https://github.com/notofonts/noto-cjk | `docs/fonts/display.woff2`、`display-ko.woff2` |
 
-第一张表的路径都在 `.claude/skills/suno-producer/` 下。MIT 许可原文见本文件第 7 节。
+第一张表的路径都在 `.claude/skills/suno-producer/` 下。MIT 许可原文见本文件第 7 节，Apache-2.0 的许可原文在 `references/creative/LICENSE-Apache-2.0.txt`。
 
 ## 3. 改编自第三方的资料
 
@@ -63,6 +66,10 @@ MIT，只取思路、术语或少量短语：coroboros/agent-skills，regiellis/
 - Suno 帮助中心、发布说明和流派页：取事实。流派页的示例写法只留转述；界面提示、模型介绍、发布说明里有几处带出处的英文短引用，用来说明官方原话是怎么说的。
 - 音乐教学和制作文章（Attack Magazine、Native Instruments、iZotope、Sound on Sound、MusicRadar、Splice、EDMProd、Open Music Theory 等）：取速度、摇摆值、做法这类事实，附链接。
 - 算法出处：RBJ Audio EQ Cookbook；Moorer 1979；Dattorro 1997；J. O. Smith 的数字滤波资料；ITU-R BS.1770。代码自己写。
+- 修音：切音和重做的规则、一部分取值来自 miskibin/synkopa（AGPL-3.0），只取思路，没有抄代码；小弯音不修来自 sammythayermusic-ship-it/Mahogany（MIT）；音中心和整音平移来自 BERT-APC 论文（arXiv 2511.20006），选目标音的四项代价来自 MIDIBack 论文（arXiv 2609.28008）。
+- 改前改后的评测：多分辨率频谱距离的思路来自 auraloss（Apache-2.0，https://github.com/csteinmetz1/auraloss ）；差值和起音强度求相关的思路来自 Deshimmer（MIT）；听觉频带用 Glasberg 与 Moore 1990 年的公式。
+- 啸叫检测里“离音符 15 音分以内当音乐”来自 henricksmedia/shimmer，没有用代码。
+- 分离、扒带、和弦的分块拼接、补八度、量力度、合成和弦都是自己写的，只调用第 5 节那些工具公开的函数。
 
 ## 5. 安装时下载的东西（不在仓库里）
 
@@ -72,9 +79,22 @@ MIT，只取思路、术语或少量短语：coroboros/agent-skills，regiellis/
 | FFmpeg 9.0.2 essentials | https://github.com/GyanD/codexffmpeg/releases ，gyan.dev 构建 | GPL v3 |
 | numpy、scipy、soundfile、python-soxr | https://pypi.org | BSD-3-Clause；soxr 和 soundfile 自带的 libsndfile 是 LGPL |
 | pyloudnorm、PyYAML、faster-whisper | https://pypi.org | MIT |
-| matchering | https://pypi.org/project/matchering/ | GPL-3.0，可选；没有它只是少一种参考母带。它不在本仓库里；把它和本项目打成一个包再分发时，要另外满足 GPL-3.0 |
+| matchering 2.0.6 | https://pypi.org/project/matchering/ | GPL-3.0，可选；没有它只是少一种参考母带。它不在本仓库里；把它和本项目打成一个包再分发时，要另外满足 GPL-3.0 |
 
-`INSTALL.md` 第 6 节的可选工具各按自己的许可使用。特别注意：
+`INSTALL.md` 第 6 节的可选工具各按自己的许可使用，都由你自己下载，仓库里没有它们的代码和权重。后期用到的几样：
+
+| 名字 | 来源 | 许可 |
+|---|---|---|
+| matchering 2.1.0（独立环境 `.venv-mg`） | https://github.com/sergree/matchering | GPL-3.0-or-later，只当外部程序跑 |
+| SubRoformer，代码提交 adb2424，权重提交 52aec5e | https://github.com/ArchiMickey/SubRoformer | 代码 MIT，权重 MIT，写明可以商用；训练数据含 MUSDB18-HQ（那套数据只许非商业），作者提醒使用的人自己核对 |
+| dettato 2.0.1，三份权重 | https://github.com/KobiMusic/dettato | 代码、权重都是 Apache-2.0 |
+| lv-chordia 1.1.0，权重在包里 | Music X Lab，ISMIR 2019《Large-Vocabulary Chord Transcription via Chord Structure Decomposition》 | MIT |
+| Smule Renaissance Small（人声修复） | https://huggingface.co/smulelabs/Smule-Renaissance-Small | 代码和权重 MIT，Copyright (c) 2025 smulelabs |
+| anvuew 的主唱与和声拆分、去混响权重 | https://huggingface.co/anvuew/karaoke_bs_roformer 、https://huggingface.co/anvuew/dereverb_bs_roformer | GPL-3.0 |
+| audio-separator 自带的 BS-Roformer 网络 | https://github.com/karaokenerds/python-audio-separator | MIT，Copyright (c) 2023 karaokenerds |
+| zimtohrli 0.2.1.post1（量两版差多少） | https://github.com/google/zimtohrli | Apache-2.0 |
+
+特别注意：
 
 - **Music Flamingo 是 NVIDIA 非商用许可**，只当分析用的第二双耳朵，不进成品，也不自动安装。
 - MuseScore、LilyPond、Dragonfly Reverb 是 GPL，本仓库只把它们当外部程序调用。
@@ -90,7 +110,7 @@ MIT，只取思路、术语或少量短语：coroboros/agent-skills，regiellis/
 
 ## 7. MIT 许可原文
 
-适用于第 2 节的 pypinyin、lyric-writing、rhymewright，各自的版权声明见表内。
+适用于第 2 节的 pypinyin、lyric-writing、rhymewright、Deshimmer、noslop，各自的版权声明见表内。
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 >

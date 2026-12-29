@@ -5,11 +5,16 @@
               [--tune off|natural|polished|hard] [--level dB] [--music 伴奏.wav]
               [--make-harmony 3rd-above|3rd-below|5th-above] [--sections chorus]
               [--want 原子,…] [--skip 原子,…] [--out 目录] [--dry-run] [--json]
+  修音另有（2026-12-28）：[--notes-table 改过的逐音表.csv] [--melody 旋律.mid] [--tune-vote]
 
 做什么
   先量，再按 references/post/chains 里这个角色的链决定哪些步骤要跑（没越线的不做），一步一步跑。每一步前后都量，用原子自己写的
   验收条件判；没过就按它的 fallback 退回（减半再试一次、旁路、或退回整条链），退回的声音不留在输出里。
-  修音默认关：只报告偏了多少。调从 --key、project.json、方案或 chords.json 来，没有就不修并说明。
+  修音默认关：只报告偏了多少。调从 --key、project.json 或方案来（chords.json 只当提示），没有就不修并说明。
+  有伴奏的歌对着伴奏的标准音修，不是一律往 440 拉（量法在 tune_ref.py）；伴奏就在 440 附近的没有区别。
+  修音那一步只重做要修的那几个音，不碰别的地方；每个音偏多少、修不修、为什么写进 tune-notes.csv（Excel 能直接打开）。
+  改表里的一格（修不修、目标音、修正音分），用 --notes-table 再跑一次就照你的来。--dry-run 只出表不修。
+  只修单声部主唱：和声、整曲、混响很重的轨量出来就不修，写明原因。
   合成和声默认不做；做出来的是用这条主唱移调得到的，报告里写明“合成”。
 
 输出（默认写到 <项目>/06_mix/vocal/ 或 <文件所在目录>/vocal-<文件名>/；全是新文件，原文件不动，采样率不变，32-bit float）
@@ -18,13 +23,14 @@
   <轨名>_delay.wav     延迟返回，只有湿声
   <轨名>_harmony.wav   点名要和声时才有
   envelopes.json       逐句的音量包络，session_fx 的 envelopes 格式（param: volume_prefx）
+  tune-notes.csv       点名修音时才有：逐音表
   vocal-report.json / vocal-report.md
 
 退出码  0 完成；1 有步骤出错或输出不对；2 参数或输入有误；3 要的外部工具不在（目前没有必须的）。
-要去混响、去串音时只给建议的命令，不自动跑分离模型。
+要去混响、去串音、拆主唱和和声时只给建议的命令（sp.py vocal-models、separate），不自动跑模型。
 阈值在 references/post/（targets、atoms、mix-defaults.yaml），都是待确认假设。
 
-参考  引擎的做法是自写；测量口径来自 post_measure；修音用 fx_space 的 pitch_curve 和 TD-PSOLA；和声按调内音级逐音移调（r12 第 3.12 节）。
+参考  引擎的做法是自写；测量口径来自 post_measure；修音用 tune_notes（逐音）和 fx_space 的 TD-PSOLA；和声按调内音级逐音移调（r12 第 3.12 节）。
 """
 from __future__ import annotations
 
@@ -51,6 +57,9 @@ import fx_base  # noqa: E402
 import fx_registry  # noqa: E402
 import post_atoms as pa  # noqa: E402
 import post_measure as pm  # noqa: E402
+import tune_notes as tn  # noqa: E402
+import tune_ref  # noqa: E402
+import tune_table as tt  # noqa: E402
 from fx_base import as2d, db2lin  # noqa: E402
 
 VERSION = 1
@@ -156,15 +165,19 @@ class Probe:
         "res": ("resonance_count", "resonance_max_db", "resonance_max_hz", "hf_ring_count", "hf_ring_max_db"),
         "stereo": tuple(k for k, d in pm.METRICS.items() if d.group == "立体声"), "trans": ("onset_density_hz", "transient_index_db"),
         "rev": ("reverb_tail_s", "reverb_level_db"), "sib": ("sibilance_ratio_db",), "voc": ("ess_to_vowel_db", "breath_level_db"),
+        "side_hf": ("side_hole_ratio", "side_hole_5_10k", "side_hole_10_16k", "side_hole_16_20k"), "shimmer": ("hf_shimmer_per_s",), "incoherence": ("hf_incoherence",),
         "vocal_all": ("sibilance_per_min", "sibilance_hz", "breath_count", "plosive_count", "f0_voiced_ratio", "f0_median_hz", "f0_low_hz", "f0_high_hz"),
         "pitch": ("tuning_offset_cents", "pitch_dev_cents", "pitch_dev_p90_cents", "vibrato_ratio", "vibrato_rate_hz", "vibrato_depth_cents"),
     }
     WHERE = {m: g for g, ms in GROUPS.items() for m in ms}
 
-    def __init__(self, x, sr: int, role: str | None = None, frames: Frames | None = None, seed: dict | None = None, detail: dict | None = None, sections=None):
+    def __init__(self, x, sr: int, role: str | None = None, frames: Frames | None = None, seed: dict | None = None, detail: dict | None = None, sections=None, a4: float = tune_ref.A440):
         self.x, self.sections = as2d(x), sections
         self.sr, self.role, self.frames = int(sr), role, frames
         self.m: dict = dict(seed or {})
+        self.a4 = a4  # tuning_offset_cents 对着哪个标准音说；seed 里的是对着 440 量的
+        if a4 != tune_ref.A440 and "tuning_offset_cents" in self.m:
+            self.m["tuning_offset_cents"] = tune_ref.shifted(self.m["tuning_offset_cents"], a4)
         self.detail_: dict = dict(detail or {})
         self._keep: dict = {}
         self._lock = threading.Lock()
@@ -336,6 +349,19 @@ class Probe:
         self.detail_.update(d)
         return m
 
+    def _g_side_hf(self, what: str = "side"):
+        import hf_defects
+
+        m, d, _ = hf_defects.measure(self.ac, self.sr, (what,))
+        self.detail_.update(d)
+        return m
+
+    def _g_shimmer(self):
+        return self._g_side_hf("shimmer")
+
+    def _g_incoherence(self):
+        return self._g_side_hf("incoherence")
+
     def _g_trans(self):
         return pm._transients(self.ac, self.sr) if self.x.shape[0] >= self.sr else {}
 
@@ -380,7 +406,7 @@ class Probe:
             return {}
         f0, _ = pm.track_f0(self.ac.mean(axis=1), self.sr)
         p = pm.pitch_stats(f0)
-        return {k: p.get(k) for k in self.GROUPS["pitch"]}
+        return {k: p.get(k) for k in self.GROUPS["pitch"]} | {"tuning_offset_cents": tune_ref.shifted(p.get("tuning_offset_cents"), self.a4)}
 
 
 class _Detail:
@@ -715,12 +741,14 @@ def run_chain(x, sr: int, steps: list[dict], *, role: str, family: str, flat: di
     out: list[dict] = []
     whole_reverted = False
     fxctx = {"bpm": (context or {}).get("bpm"), "sections": sections, "role": role, "f0": f0, "reference": (context or {}).get("reference")}
+    fxctx["notes"] = (context or {}).get("notes")  # 扒带结果的路径，去哨音用
 
     def rel_now(names, y, gain):
         if relation is None:
             return {}
         return relation(names, y if abs(gain) < 1e-9 else y * db2lin(-gain))
 
+    fxctx["tune_plan"] = (context or {}).get("tune_plan")  # 修音的计划，pitch_correct 用
     for st in steps:
         t0 = time.perf_counter()
         atom = lib["atoms"].get(st["atom"])
@@ -758,6 +786,8 @@ def run_chain(x, sr: int, steps: list[dict], *, role: str, family: str, flat: di
         before = {n: pcur.metric(n) for n in need if n in Probe.WHERE}
         before.update(rel_now(relset, cur, work_db) if relset else {})
         step, tries = dict(st, atom=atom["id"], family=family), 0
+        if pin.a4 != tune_ref.A440 and atom["adapter"] == "pitch_correct" and step["params"].get("a4_hz") in (None, tune_ref.A440):  # 对着这首歌的标准音修；计划里自己写了别的数就听它的
+            step["params"] = {**step["params"], "a4_hz": pin.a4}
         while True:
             tries += 1
             try:
@@ -768,7 +798,7 @@ def run_chain(x, sr: int, steps: list[dict], *, role: str, family: str, flat: di
             gain = work_db
             if atom["adapter"] == "lufs_gain":
                 gain = 0.0 if atom["id"] == "PRE.gain.restore-level" else work_db + float(info.get("gain_db") or 0.0)
-            pnew = Probe(y, sr, measure_role, frames, sections=sections)
+            pnew = Probe(y, sr, measure_role, frames, sections=sections, a4=pin.a4)
             after = {n: pnew.metric(n) for n in need if n in Probe.WHERE}
             after.update(rel_now(relset, y, gain) if relset else {})
             cmp_ = compare(pcur, pnew, [n for n in need if n not in RELATION])
@@ -797,6 +827,14 @@ def run_chain(x, sr: int, steps: list[dict], *, role: str, family: str, flat: di
             rec["status"] = "reverted" if res["action"] == "revert" else "bypassed"
             rec["reason_back"] = res["why"]
             break
+        if atom["id"] == "VOC.tune.global-offset" and fxctx["tune_plan"]:
+            if rec["status"] == "run":
+                semis = float(rec["params"]["semitones"])
+                tn.shift_plan(fxctx["tune_plan"], semis)
+                if fxctx["f0"] is not None:  # 混音里不给基频，由要用的那一步自己量
+                    fxctx["f0"] = (fxctx["f0"][0], fxctx["f0"][1] * 2.0 ** (semis / 12.0), fxctx["f0"][2])
+            elif (context or {}).get("tune_replan"):
+                context["tune_replan"]()
         rec["seconds"] = round(time.perf_counter() - t0, 2)
         if whole_reverted:
             break
@@ -823,7 +861,8 @@ def source_metrics(probe: Probe, extra: dict | None = None):
     return LazyMetrics(probe, extra)
 
 
-def run_return(name: str, send: np.ndarray, sr: int, *, family: str, source, mix, key_lead=None, context: dict | None = None, preset_chain: dict | None = None) -> dict:
+# 多一个 skip_ids：点名跳过的原子，返回里也不做
+def run_return(name: str, send: np.ndarray, sr: int, *, family: str, source, mix, key_lead=None, context: dict | None = None, preset_chain: dict | None = None, skip_ids=()) -> dict:
     """一条返回：把送进来的声音过一遍它的链，只出湿声。混响或延迟那一步没过验收，就整条不要（返回里不能混进干声）。"""
     lib = pa.load_library()
     ch = preset_chain or pa.load_chain(name, family)
@@ -831,10 +870,10 @@ def run_return(name: str, send: np.ndarray, sr: int, *, family: str, source, mix
     flat = flat_metrics("returns", p, mix=mix, source=source)
     ctx = {k: v for k, v in (context or {}).items() if v is not None}
     try:
-        steps = pa.resolve(ch, flat, family, context=ctx)
+        steps = pa.resolve(ch, flat, family, context=ctx, skip_ids=skip_ids)
     except pa.PostAtomError as e:
         return {"y": None, "steps": [], "why": str(e)}
-    space = [s["atom"] for s in ch["steps"] if lib["atoms"][s["atom"]]["adapter"] in ("reverb", "delay", "slapback", "tape_echo", "ir_reverb")]
+    space = pa.space_atoms(ch, lib)  # 和 return_skipped 用同一个认法
     r = run_chain(send, sr, steps, role="returns", family=family, flat=flat, keys={"lead_vocals": key_lead, "dry": send}, context=ctx, raw={s["atom"]: s for s in ch["steps"]})
     ok = [s for s in r["steps"] if s["atom"] in space and s["status"] in ("run", "halved")]
     if space and not ok:
@@ -857,8 +896,9 @@ def parse_key(text) -> tuple[str, str] | None:
     return (k, mode) if k in KEYS and mode in SCALES else None
 
 
-def project_key(project: Path | None) -> tuple[tuple[str, str] | None, str]:
-    """调从哪来：project.json、方案、输入卡（form_audit.declared_info），再看 chords.json。估出来的调不用来修音，只写出来提醒。"""
+def project_key(project: Path | None, seconds: float | None = None) -> tuple[tuple[str, str] | None, str]:
+    """调从哪来：project.json、方案、输入卡（form_audit.declared_info）。都没写就再看 chords.json：估出来的调不用来修音，只写出来提醒。
+    seconds 是这首歌多长；时长对不上的 chords.json 是参考曲或别的 take 的，不看。"""
     if project is None:
         return None, "没给调"
     try:
@@ -869,19 +909,24 @@ def project_key(project: Path | None) -> tuple[tuple[str, str] | None, str]:
             return k, str(d.get("key_source"))
     except Exception:  # noqa: BLE001  读不到就接着找
         pass
+    other = ""
     for f in sorted(project.rglob("chords.json")):
-        k = parse_key((common.read_json(f, {}) or {}).get("key"))
-        if k:
-            return k, f"{f.relative_to(project).as_posix()}（和弦识别估的，先核对）"
-    return None, "project.json、方案和 chords.json 都没写调"
+        d = common.read_json(f, {}) or {}
+        k = parse_key(d["key"].get("name") if isinstance(d.get("key"), dict) else d.get("key"))
+        if k and seconds is not None and abs(float(d.get("duration_s") or -99) - seconds) > 1.0:
+            other = "（项目里有 chords.json，时长和这首对不上，没有看）"
+        elif k:
+            k = " ".join(k)
+            return None, f'project.json 和方案都没写调；和弦识别估的调是 {k}（{f.relative_to(project).as_posix()}），没有用来修音，核对过再写 --key "{k}"'
+    return None, "project.json 和方案都没写调" + (other or "；跑 `sp.py chords` 能得到一个提示，核对过再写 --key")
 
 
-def pitch_table(x, sr: int, key: str, scale: str, cfg: dict | None = None, f0=None) -> dict:
+def pitch_table(x, sr: int, key: str, scale: str, cfg: dict | None = None, f0=None, a4_hz: float = tune_ref.A440) -> dict:
     """音准的分布：每个音中段离最近调内音多少音分。"""
     from fx_space import pitch_curve, track_f0
 
     t, f, conf = f0 if f0 is not None else track_f0(as2d(x), sr)
-    _, notes = pitch_curve(t, np.where(conf >= 0.75, f, np.nan), key, scale)
+    _, notes = pitch_curve(t, np.where(conf >= 0.75, f, np.nan), key, scale, a4_hz=a4_hz)
     hop = t[1] - t[0] if len(t) > 1 else 0.005
     rows = [n for n in notes if n["state"] != "太短" and (n["end"] - n["start"]) * hop >= 0.1]
     if not rows:
@@ -898,7 +943,7 @@ def pitch_table(x, sr: int, key: str, scale: str, cfg: dict | None = None, f0=No
 
 
 # ====================================================================== 用主唱合成一条和声
-def make_harmony(x, sr: int, kind: str, key: str, scale: str, spans: list[tuple[float, float]], cfg: dict | None = None, f0=None) -> tuple[np.ndarray, dict]:
+def make_harmony(x, sr: int, kind: str, key: str, scale: str, spans: list[tuple[float, float]], cfg: dict | None = None, f0=None, a4_hz: float = tune_ref.A440) -> tuple[np.ndarray, dict]:
     """按调内音级给主唱配一条和声：每个音先找到它最近的调内音，再往上或往下走两级、四级，算出要移几个半音。
 
     变调用 TD-PSOLA，共振峰不动。做成左右两份，各自错开时间和几音分；清音压低，免得齿音叠双。spans 之外是静音。
@@ -913,7 +958,7 @@ def make_harmony(x, sr: int, kind: str, key: str, scale: str, spans: list[tuple[
     t, f, conf = f0 if f0 is not None else fs.track_f0(x, sr)
     f = np.where(conf >= 0.75, f, np.nan)
     hop = t[1] - t[0] if len(t) > 1 else 0.005
-    _, notes = fs.pitch_curve(t, f, key, scale)
+    _, notes = fs.pitch_curve(t, f, key, scale, a4_hz=a4_hz)  # a4_hz：和声也要和伴奏对得上
     pcs = {(fs.KEYS[key] + s) % 12 for s in fs.SCALES[scale]}
     allowed = [n for n in range(128) if n % 12 in pcs]
     k, lim = int(c["steps"][kind]), float(val(c, "max_ratio_semitones"))
@@ -960,7 +1005,7 @@ def make_harmony(x, sr: int, kind: str, key: str, scale: str, spans: list[tuple[
     g = (ref + float(val(c, "level_db")) - now) if ref is not None and now is not None else float(val(c, "level_db"))
     out *= (gate * db2lin(g))[:, None]
     return out, {"kind": kind, "synthetic": True, "note": "这条和声是用主唱移调合成的，不是另外唱的", "key": key, "scale": scale, "notes_shifted": made, "notes_skipped_too_far": over,
-                 "level_vs_lead_db": float(val(c, "level_db")), "gain_db": pm._r(g), "spans_s": [[round(a, 2), round(b, 2)] for a, b in spans], "voices": c["voices"]}
+                 "level_vs_lead_db": float(val(c, "level_db")), "gain_db": pm._r(g), "spans_s": [[round(a, 2), round(b, 2)] for a, b in spans], "voices": c["voices"], **({"a4_hz": a4_hz} if a4_hz != tune_ref.A440 else {})}
 
 
 def pm_runs(mask):
@@ -1033,7 +1078,7 @@ def step_rows(steps: list[dict]) -> list[str]:
 
 def advice(role: str, m, steps: list[dict]) -> list[str]:
     """去串音、去混响：只在量到需要、而且本机环境和模型都在的时候，给出命令。"""
-    from studio_tools import SEP_MODELS, sep_model_ready, tool
+    from studio_tools import post_model_ready, sep_model_ready, tool  # 去混响改用 sp.py vocal-models
 
     out = []
     bleed, wet = m.get("bleed_db"), m.get("reverb_level_db")
@@ -1042,10 +1087,8 @@ def advice(role: str, m, steps: list[dict]) -> list[str]:
         out.append(f"这条轨里别的声音占 {bleed:g} dB（线是 −6）。" + ("可以再分一次：sp.py separate <这条轨> --mode vocals --out <目录>，听过再决定用不用。" if ready
                    else "本机没有分离环境或模型，没有可跑的命令；不自动下载。"))
     if wet is not None and wet > -6:
-        k = next((k for k in SEP_MODELS if "verb" in k.lower()), None)
-        ready = bool(k and tool("sep_python") and sep_model_ready(k)[0])
-        out.append(f"人声自带混响 {wet:g} dB（线是 −6）。" + (f"可以试：sp.py separate <这条轨> --mode {k} --out <目录>。" if ready
-                   else "本机没有登记去混响模型；链里的轻度去混响（REP.room.light）已经按量到的数判过，见步骤表。"))
+        out.append(f"人声自带混响 {wet:g} dB（线是 −6）。" + ("可以试：sp.py vocal-models dereverb <这条轨>，听过再决定用不用。" if post_model_ready("dereverb")[0]
+                   else "去混响的模型没装；链里的轻度去混响（REP.room.light）已经按量到的数判过，见步骤表。"))
     return out
 
 
@@ -1076,10 +1119,21 @@ def load_vocal(target: str, role: str, music: str | None) -> dict:
 
     n = max(v.shape[0] for v, _ in tracks.values())
     pj = common.read_json(project / "project.json", {}) or {}
+
+    def take():
+        from stems_build import _resolve_ref_take
+
+        f = _resolve_ref_take(project, pj.get("selected_take") or pj.get("last_take"))
+        try:
+            y, r = common.read_audio(Path(f)) if f else (None, sr)
+        except (OSError, RuntimeError, ValueError):  # 读不了就当没有整曲
+            return None
+        return None if y is None or r != sr else common.ensure_stereo(y)
+
     secs, _, _ = load_sections(project, None, n / sr)
     return {"project": project, "path": Path(next(i["path"] for i in inputs if i["role"] == track)), "x": as2d(tracks[track][0]), "sr": sr,
             "stems": {k: _pad(common.ensure_stereo(v), n) for k, (v, _) in tracks.items()}, "mix": None, "sections": secs, "bpm": declared_info(project)["bpm"],
-            "family": pm.family_for(pj.get("genre_template")), "name": track, "track": track, "notes": notes}
+            "family": pm.family_for(pj.get("genre_template")), "name": track, "track": track, "notes": notes, "take": take}
 
 
 def _pad(x: np.ndarray, n: int) -> np.ndarray:
@@ -1087,12 +1141,25 @@ def _pad(x: np.ndarray, n: int) -> np.ndarray:
 
 
 def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple | None = None, key_from: str = "", level_db: float = 0.0, want=(), skip=(),
-            harmony: str | None = None, harmony_sections: str = "chorus", dry_run: bool = False, log=None) -> dict:
+            harmony: str | None = None, harmony_sections: str = "chorus", dry_run: bool = False, log=None, notes_table: list[dict] | None = None, table_name: str = "表",
+            melody: Path | None = None, tune_vote: bool = False) -> dict:
     """跑一条人声。返回 {dry, reverb, delay, harmony, envelope, report…}（数组），不写文件。"""
     from fx_space import track_f0
 
     say, cfg, lib = log or (lambda s: None), defaults(), pa.load_library()
+    harmony_key, other = key, []
+    if notes_table:
+        tt.clash(notes_table, want, skip, table_name)
+        if key and key_from == "命令行":
+            other = tt.other_key(notes_table, key, table_name)
+        else:
+            harmony_key = notes_table[0]["key"]
+        key, key_from = notes_table[0]["key"], "逐音表"
     x, sr, track = inp["x"], inp["sr"], inp["track"]
+    source = {"seconds": x.shape[0] / sr, "sha256": common.sha256_file(inp["path"]) if inp.get("path") and (notes_table or tune != "off") else None}
+    if notes_table:
+        tt.same_voice(notes_table, source, table_name)
+    moved = notes_table[0]["shift_cents"] if notes_table else None
     if x.shape[0] < sr or not np.any(np.abs(x) > 1e-5):
         raise VocalError("这条人声不到 1 秒，或者是静音")
     t0 = time.perf_counter()
@@ -1104,7 +1171,12 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
         frames, full, rm = a.result(), b.result(), c.result() if c else None
     scene = Scene(inp["stems"], sr, inp["mix"], inp["sections"]) if many else None
     relation = (lambda names, y: scene.metrics(names, {track: y}, track)) if scene else None
-    probe = Probe(x, sr, track, frames, seed=full["metrics"], detail=full["detail"])
+    tune_atoms = {tt.LIGHT, tt.NOTES, tt.HARD, tt.WHOLE}
+    a4, ref = tune_ref.A440, None
+    if tune != "off" or harmony or tune_atoms & set(want):
+        ref = tune_ref.reference(inp["stems"] or {track: x}, sr, inp.get("take"))
+        a4 = notes_table[0]["a4_hz"] if notes_table else ref["a4_hz"]
+    probe = Probe(x, sr, track, frames, seed=full["metrics"], detail=full["detail"], a4=a4)
     extra = {}
     if scene is not None:
         extra = {**{k: v for k, v in rm["metrics"].items() if isinstance(v, (int, float))}, **{k: v for k, v in rm["per_stem"][track].items() if isinstance(v, (int, float))}}
@@ -1113,11 +1185,14 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
     ctx = {k: v for k, v in ctx.items() if v is not None}
     flat = flat_metrics(role, probe, sections=secs, extra=extra, relation=(lambda names: relation(names, x)) if relation else None, detail=full["detail"])
     flat["mix"] = extra
+    if tune != "off" and role != "backing_vocals":
+        from vocal_models import harmony_hint
+        inp = {**inp, "notes": [*(inp.get("notes") or []), *harmony_hint(inp)]}
     ch = pa.load_chain(role, family)
-    notes: list[str] = list(inp.get("notes") or [])
+    notes: list[str] = [*(inp.get("notes") or []), *other]
     want, skip = set(want), set(skip) | {"PRE.time.all-stems", "PRE.time.stem-align"}
-    tune_atoms = {"VOC.tune.light", "VOC.tune.hard", "VOC.tune.global-offset"}
     f0 = None
+    prep = None  # 修音的计划
     if tune == "off":
         skip |= tune_atoms - want
         tcfg = None
@@ -1130,16 +1205,19 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
             skip |= tune_atoms
             tcfg = None
         else:
-            want.add(tcfg["atom"])
+            tatom = "VOC.tune.notes" if notes_table else tcfg["atom"]  # 照表修一律用逐音的做法
+            want.add(tatom)
             # 整条偏高偏低是从 12 平均律的网格上估的，不看调；一个音高一个音低时会估出一个假的整体偏差。知道调了就用逐音的方向核对
             f0 = track_f0(x, sr)
-            pt, off, tr = pitch_table(x, sr, *key, cfg, f0), flat["m"].get("tuning_offset_cents"), cfg["tune_report"]
+            pt, off, tr = pitch_table(x, sr, *key, cfg, f0, a4), flat["m"].get("tuning_offset_cents"), cfg["tune_report"]
             agree = off is not None and pt.get("signed_median_cents") is not None and abs(off - pt["signed_median_cents"]) <= val(cfg, "tune_report", "global_agree_cents") and pt.get("same_side_share", 0) >= val(cfg, "tune_report", "global_same_side")
-            if tune == "hard" or not agree:
+            if moved is not None:  # 出表时平移过就照样平移，没平移过就不平移：表里的数是照那时的音高写的
+                (want if moved else skip).add("VOC.tune.global-offset")
+            elif tune == "hard" or not agree:
                 skip.add("VOC.tune.global-offset")
                 if tune != "hard" and off is not None and abs(off) > 15:
                     notes.append(f"量到整条偏 {off:g} 音分，但逐个音的偏差并不都朝一边（中位 {pt.get('signed_median_cents')} 音分，{pt.get('same_side_share')} 的音在同一边）：没有整条平移，只逐音修")
-            ch["steps"] = [s for s in ch["steps"] if s["atom"] not in {"VOC.tune.light", "VOC.tune.hard"}]
+            ch["steps"] = [s for s in ch["steps"] if s["atom"] not in {"VOC.tune.light", "VOC.tune.notes", "VOC.tune.hard"}]
     try:
         steps = pa.resolve(ch, flat, family, want=want, context=ctx, skip_ids=skip & set(lib["atoms"]))
     except pa.PostAtomError as e:
@@ -1147,34 +1225,67 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
     for s in steps:
         if s["atom"] in tune_atoms and tune == "off" and s["status"] == "skip":
             s["reason"] = "修音默认关（--tune）"
-        if tcfg and s["atom"] == tcfg["atom"] and s["status"] == "run":
+        if tcfg and s["atom"] == tatom and s["status"] == "run":
             s["params"].update(tcfg["params"], key=key[0], scale=key[1])
             s["reason"] = f"点名 --tune {tune}：{tcfg['what']}"
+        if tcfg and moved and s["atom"] == "VOC.tune.global-offset" and s["status"] == "run":
+            s["params"]["semitones"], s["reason"] = moved / 100.0, f"照表：出表时整条平移了 {moved:+g} 音分"
+    if tcfg:
+        say("切音、定目标音 …")
+        whole = next((s for s in steps if s["atom"] == "VOC.tune.global-offset" and s["status"] in ("run", "recheck")), None)
+
+        def plan_tune(offset_cents):
+            try:
+                got = tt.prepare(x, sr, tune, tcfg["params"], key, f0=f0, project=inp.get("project"), offset_cents=offset_cents, table=notes_table,
+                                 table_name=table_name, melody=melody, vote=tune_vote, source=source, log=say, a4_hz=a4)
+            except tn.TuneError as e:
+                raise VocalError(str(e)) from None
+            if role == "backing_vocals" and not got["fit"]["ok"]:  # 和声轨本来就几个声部叠着：拆主唱和声帮不上，不提
+                got["say"], got["fit"]["why"] = [w.replace(tn.MORE, "") for w in got["say"]], got["fit"]["why"].replace(tn.MORE, "")
+            return got
+
+        prep = tt.start(plan_tune, -100.0 * float(whole["params"]["semitones"]) if whole else 0.0, notes)
+        if prep["plan"] is None:
+            if notes_table:  # 点明了照表修，修不了就停下来，和 sp.py mix 一样
+                raise VocalError(f"没有照 {table_name} 修。这条轨不能修音：{prep['fit']['why']}")
+            for s in steps:
+                if s["atom"] in tune_atoms and s["status"] != "skip":
+                    s.update(status="skip", reason="这条轨不能修音：" + prep["fit"]["why"])
+    tuning = any(s["atom"] in tune_atoms and s["status"] in ("run", "recheck") for s in steps)
+    if tuning:
+        notes += tune_ref.words(ref, a4, full["metrics"].get("tuning_offset_cents"), table=table_name if notes_table else None)
     rep: dict = {"role": role, "track": track, "family": family, "tune": tune, "key": " ".join(key) if key else None, "key_from": key_from, "before": full["metrics"],
-                 "sections": secs, "relations_before": {k: v for k, v in extra.items() if k in RELATION or k in ("shared_db", "bleed_db")}, "notes": notes}
+                 "sections": secs, "relations_before": {k: v for k, v in extra.items() if k in RELATION or k in ("shared_db", "bleed_db")}, "notes": notes,
+                 **({"tune_reference": {"a4_hz": a4, "measured": ref}} if tuning else {})}
     if dry_run:
         rep["planned"] = [{k: s.get(k) for k in ("atom", "name", "status", "reason", "params", "tool")} for s in steps]
-        rep["sends"] = pa.resolve_sends(ch, flat, ctx)
+        rep["sends"] = pa.resolve_sends(ch, flat, ctx, skip_ids=skip)  # skip_ids，下面两处一样
         rep["advice"] = advice(role, flat["m"], steps)
-        return {"report": rep, "dry": None}
+        res = {"report": rep, "dry": None}
+        if prep and prep["plan"]:
+            done = tt.settle(prep, None, inp["sections"])
+            rep["tune_notes"], res["notes_table"] = done["report"], done["rows"]
+        return res
     if key is not None and f0 is None:
         f0 = track_f0(x, sr)
     if key is not None:
-        rep["pitch_before"] = pitch_table(x, sr, *key, cfg, f0)
+        rep["pitch_before"] = pitch_table(x, sr, *key, cfg, f0, a4)  # a4，下面 pitch_after 一样
     say(f"跑 {sum(s['status'] in ('run', 'recheck') for s in steps)} 步 …")
     keys = {"lead_vocals": inp["stems"].get("lead_vocals"), "drums": inp["stems"].get("drums")} if inp["stems"] else {}
     if inp["stems"] and any((s.get("key_from") or lib["atoms"][s["atom"]].get("key_from")) == "music_bus" for s in steps if s["status"] in ("run", "recheck")):
         keys["music_bus"] = music_key(inp["stems"])
-    r = run_chain(x, sr, steps, role=role, family=family, flat=flat, keys=keys, context=ctx, relation=relation, frames=frames, raw={s["atom"]: s for s in ch["steps"]}, f0=f0,
+    ctx_run = {**ctx, **prep["ctx"]} if prep and prep["plan"] else ctx
+    r = run_chain(x, sr, steps, role=role, family=family, flat=flat, keys=keys, context=ctx_run, relation=relation, frames=frames, raw={s["atom"]: s for s in ch["steps"]}, f0=f0,
                   sections=inp["sections"], want=want, log=say)
     y = r["y"]
     if level_db:
         y = y * db2lin(level_db)
         notes.append(f"点名 --level：最后整条 {level_db:+g} dB")
     rep["steps"] = r["steps"]
+    notes += tt.aside({track: r["steps"]})
     if key is not None:
         done = any(s["atom"] in tune_atoms and s["status"] in ("run", "halved") for s in r["steps"])
-        rep["pitch_after"] = pitch_table(y, sr, *key, cfg) if done else rep["pitch_before"]
+        rep["pitch_after"] = pitch_table(y, sr, *key, cfg, a4_hz=a4) if done else rep["pitch_before"]
         b, a = rep["pitch_before"], rep["pitch_after"]
         if done and b.get("vibrato_depth_cents") and a.get("vibrato_depth_cents"):
             rep["vibrato_depth_change_cents"] = pm._r(a["vibrato_depth_cents"] - b["vibrato_depth_cents"], 1)
@@ -1185,7 +1296,7 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
     reverb, delay = np.zeros((x.shape[0], 2)), np.zeros((x.shape[0], 2))
     rets = []
     dry2 = common.ensure_stereo(y)
-    for s in pa.resolve_sends(ch, flat, ctx):
+    for s in pa.resolve_sends(ch, flat, ctx, skip_ids=skip):
         row = {"to": s["to"], "level_db": s["level_db"], "run": s["run"], "reason": s["reason"]}
         rets.append(row)
         if not s["run"]:
@@ -1195,7 +1306,7 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
         if not isdelay and wet is not None and wet > aw["reverb_level_db"]:
             row["level_db"] = s["level_db"] + aw["extra_db"]
             row["reason"] += f"；这条轨自带混响 {wet:g} dB，再减 {-aw['extra_db']:g} dB"
-        q = run_return(s["to"], dry2 * db2lin(row["level_db"]), sr, family=family, source=source_metrics(wet_src, extra), mix=extra, key_lead=dry2, context=ctx)
+        q = run_return(s["to"], dry2 * db2lin(row["level_db"]), sr, family=family, source=source_metrics(wet_src, extra), mix=extra, key_lead=dry2, context=ctx, skip_ids=skip & set(lib["atoms"]))
         row["steps"] = q["steps"]
         if q["y"] is None:
             row.update(run=False, reason=q["why"])
@@ -1222,7 +1333,7 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
         if not spans:
             raise VocalError(f"没有叫 {harmony_sections} 的段落（段落从 project.json 的 sections 来）；单个文件用 --sections all")
         say("合成和声 …")
-        harm, hrep = make_harmony(y, sr, harmony, *key, spans, cfg)
+        harm, hrep = make_harmony(y, sr, harmony, *harmony_key, spans, cfg, a4_hz=a4)
         if scene is not None and track == "lead_vocals":
             b0 = inp["stems"].get("backing_vocals", np.zeros_like(scene.stem(track)))
             on = np.zeros(scene.on.size, bool)
@@ -1249,7 +1360,11 @@ def process(inp: dict, role: str, *, family: str, tune: str = "off", key: tuple 
     rep["advice"] = advice(role, flat["m"], r["steps"])
     rep["envelope"] = env
     rep["seconds"] = round(time.perf_counter() - t0, 1)
-    return {"dry": y, "reverb": reverb, "delay": delay, "harmony": harm, "envelope": env, "report": rep, "chain": r}
+    res = {"dry": y, "reverb": reverb, "delay": delay, "harmony": harm, "envelope": env, "report": rep, "chain": r}
+    if prep and prep["plan"]:
+        done = tt.settle(prep, next((s for s in r["steps"] if s["atom"] == tatom), None), inp["sections"])
+        rep["tune_notes"], res["notes_table"] = done["report"], done["rows"]
+    return res
 
 
 def envelopes_doc(track: str, env: dict) -> dict:
@@ -1261,6 +1376,11 @@ def envelopes_doc(track: str, env: dict) -> dict:
 def render_md(rep: dict) -> str:
     L = [f"# 人声链报告：{rep['name']}", "", f"- 生成: {rep['created']}；角色 {rep['role']}；流派族 {rep['family']}；修音 {rep['tune']}；调 {rep.get('key') or '没有'}（{rep.get('key_from')}）"]
     L += [f"- {n}" for n in rep.get("notes") or []]
+    if rep.get("tune_notes"):
+        q = rep["tune_notes"]
+        L += ["", "## 逐音修音" + ("（只是计划，没有真的修）" if rep.get("planned") else ""), "",
+              *tt.summary(q, bool(rep.get("planned"))),
+              "想改哪个音，在 tune-notes.csv 里改“修不修”“目标音”“修正音分”中的一格，再跑 sp.py vocal … --notes-table 改过的表.csv；要进混音就跑 sp.py mix … --notes-table 改过的表.csv。"]
     if rep.get("planned"):
         L += ["", "## 会做哪些（没有真的跑）", "", "| 状态 | 步骤 | 原因 |", "|---|---|---|"] + [f"| {ZH.get(s['status'], '到时再量')} | {s['name']} `{s['atom']}` | {s['reason']} |" for s in rep["planned"] if s["status"] != "skip"]
         return "\n".join(L) + "\n"
@@ -1297,6 +1417,11 @@ def write_outputs(out: Path, name: str, res: dict, sr: int, meta: dict) -> dict:
             rep["outputs"][k] = {"file": str(p), "sha256": common.sha256_file(p), "peak_dbfs": pm._r(common.db(float(np.max(np.abs(a)))))}
         common.write_json(out / "envelopes.json", envelopes_doc(meta["track_name"], res["envelope"]))
         rep["outputs"]["envelopes"] = {"file": str(out / "envelopes.json")}
+    if res.get("notes_table"):
+        kept, given = [], (meta.get("argv") or {}).get("notes_table")
+        f = tt.write(out / "tune-notes.csv", res["notes_table"], kept)
+        rep["outputs"]["tune_notes"] = {"file": str(f)}
+        rep["notes"] = [*rep["notes"], *tt.where(f, "tune-notes.csv", kept, given and Path(given))]
     common.write_json(out / "vocal-report.json", rep)
     (out / "vocal-report.md").write_text(render_md(rep), encoding="utf-8", newline="\n")
     return rep
@@ -1311,18 +1436,21 @@ def main(argv=None) -> int:
     ap.add_argument("--key", help="主音，如 C、A、F#；也可以写 'A minor'")
     ap.add_argument("--mode", help="音阶：major、minor、chromatic、harmonic_minor、dorian …")
     ap.add_argument("--tune", default="off", choices=["off", "natural", "polished", "hard"], help="修音，默认关")
+    ap.add_argument("--notes-table", help="照改过的逐音表（tune-notes.csv）修；不写 --tune 就用出表时的档")
+    ap.add_argument("--melody", help="旋律 MIDI：目标音听它的，不猜")
+    ap.add_argument("--tune-vote", action="store_true", help="修音时再用第二个音高检测器核对（SwiftF0，要 .venv-post），对不上的音不修")
     ap.add_argument("--level", type=float, default=0.0, help="最后整条加减多少 dB（−24 到 12）")
     ap.add_argument("--music", help="单个文件时，用来量遮蔽和人声比例的伴奏 WAV")
     ap.add_argument("--make-harmony", choices=["3rd-above", "3rd-below", "5th-above"], help="用这条主唱合成一条和声，默认不做")
     ap.add_argument("--sections", default="chorus", help="和声放在哪些段落，逗号分开；all = 全曲")
     ap.add_argument("--want", default="", help="点名要做的后期原子，逗号分开")
-    ap.add_argument("--skip", default="", help="点名不做的后期原子，逗号分开")
+    ap.add_argument("--skip", default="", help="点名不做的后期原子，逗号分开；'SPC.*' 是全部空间原子（混响和延迟都不要）")
     ap.add_argument("--out", help="输出目录")
     ap.add_argument("--dry-run", action="store_true", help="只量、只列会做哪些，不处理")
     ap.add_argument("--json", action="store_true", help="把报告打印成 JSON")
     a = ap.parse_args(argv)
     say = (lambda s: print(s, file=sys.stderr)) if a.json else print
-    ids = lambda t: [w.strip() for w in re.split(r"[,，]", t) if w.strip()]  # noqa: E731
+    ids = pa.id_list  # 认 SPC.* 这种写法
     try:
         if not -24 <= a.level <= 12:
             raise VocalError("--level 要在 −24 到 12 dB 之间")
@@ -1336,16 +1464,26 @@ def main(argv=None) -> int:
                 raise VocalError(f"认不出这个调: {a.key} {a.mode or ''}")
             kfrom = "命令行"
         else:
-            key, kfrom = project_key(inp["project"])
+            key, kfrom = project_key(inp["project"], inp["x"].shape[0] / inp["sr"])
             if a.mode and key:
                 key = parse_key(f"{key[0]} {a.mode}")
         bad = [i for i in ids(a.want) + ids(a.skip) if i not in pa.load_library()["atoms"]]
         if bad:
             raise VocalError(f"没有这些原子: {'、'.join(bad)}")
+        table = tt.read(Path(a.notes_table)) if a.notes_table else None
+        if table and a.tune == "off":
+            a.tune = table[0]["preset"]
+            if a.tune not in defaults()["tune"]:
+                raise VocalError(f"表里写的档名不认识: {a.tune}；用 --tune 写明")
+        if a.melody and a.tune == "off":
+            raise VocalError("--melody 是给修音定目标的，要一起写 --tune natural 或别的档")
+        if a.tune_vote and a.tune == "off":
+            raise VocalError("--tune-vote 是修音时用的，要一起写 --tune natural 或别的档")
         out = Path(a.out) if a.out else (inp["project"] / "06_mix" / "vocal" if inp["project"] else inp["path"].parent / f"vocal-{inp['path'].stem}")
         res = process(inp, a.role, family=fam, tune=a.tune, key=key, key_from=kfrom, level_db=a.level, want=ids(a.want), skip=ids(a.skip), harmony=a.make_harmony,
-                      harmony_sections=a.sections, dry_run=a.dry_run, log=say)
-    except (VocalError, pa.PostAtomError, FileNotFoundError) as e:
+                      harmony_sections=a.sections, dry_run=a.dry_run, log=say, notes_table=table, table_name=Path(a.notes_table).name if a.notes_table else "", melody=Path(a.melody) if a.melody else None,
+                      tune_vote=a.tune_vote)
+    except (VocalError, tn.TuneError, pa.PostAtomError, FileNotFoundError) as e:
         print(f"错误：{e}", file=sys.stderr)
         return 2
     except SystemExit as e:           # common.resolve_project 找不到项目时这样退出

@@ -221,7 +221,7 @@ suno finish "demo"
 suno post "demo" --upgrade
 ```
 
-- `ingest`가 실제로 측정한 샘플레이트를 출력합니다. 44100이 아니면 `separate` 줄 끝에 `--sep-rate source`를 붙이세요. 이 경우의 분리 품질은 확인하지 않았습니다.
+- 샘플레이트는 신경 쓰지 않아도 됩니다. 스템은 원곡과 같은 샘플레이트로 나옵니다(44.1 kHz, 48 kHz 모두 가능).
 - CPU만 쓰면 분리에 곡 길이의 2~4배가 걸립니다. 제작자의 컴퓨터에서 3분 10초짜리 테스트 음원을 분리하는 데 10분, `post --upgrade`에 3분 반이 걸렸습니다.
 - 분리가 중간에 실패하면 원인을 해결하고 `separate`를 다시 실행하세요. 성공한 다음에 `ingest`를 실행해야 합니다. 그러지 않으면 만들다 만 파일까지 들어갑니다.
 - `--upgrade`는 섞기 전에 저음을 보강하고 고음을 손봅니다. 6절의 샘플 악기가 없어도 실행되며, 샘플이 필요한 층만 건너뜁니다.
@@ -260,6 +260,9 @@ suno deliver "demo"                                               # 08_delivery\
 | `transcribe`: 단어별 가사 시간, 구간 찾기, 자막 | faster-whisper-large-v3-turbo (MIT) | 1.6 GB | 구간 시간을 직접 적습니다. LRC, SRT 자막에는 다른 시간 정보가 필요합니다 |
 | `separate`: 전체 곡을 스템으로 분리 | audio-separator (MIT)와 모델 | 환경 약 1.3 GB, GPU 버전 약 5 GB. 모델 약 1 GB | Suno 공식 스템만 쓸 수 있습니다 |
 | `audio2midi`, `notes`의 화음 파트 | basic-pitch (Apache-2.0), Python 3.10 필요 | 약 0.5 GB | 화음 파트는 Suno가 주는 MIDI에만 의존합니다 |
+| `separate --mode 4stem`, `notes`, `chords`: 더 정확한 분리, 채보, 코드 | SubRoformer (MIT), dettato (Apache-2.0), lv-chordia (MIT). 환경 하나를 함께 씁니다 | 환경 약 16 GB, 가중치 약 0.35 GB, NVIDIA GPU 필요 | 분리는 Demucs로, 채보와 코드는 내장 방식으로 돌아갑니다 |
+| `vocal-models`: 리드와 화음 분리, 리버브 제거, 흐린 보컬 복원 | 보컬 모델 세 개(GPL-3.0 둘, MIT 하나). “분리”의 GPU 환경에서 실행 | 약 0.45 GB | 이 세 가지만 쓸 수 없고 나머지는 그대로입니다 |
+| `--reference`: 참고곡에 맞춘 마스터링, 모든 샘플레이트 | Matchering 2.1.0 (GPL-3.0), 별도 환경 | 약 0.2 GB | 기본 환경의 이전 버전만 쓸 수 있고 44.1 kHz만 됩니다 |
 | `notes`: 더 정확한 박자와 리드 멜로디 | beat_this (MIT), PESTO (LGPL-3.0), music21 (BSD-3), jianpu-ly (Apache-2.0) | GPU 버전 약 4.6 GB, CPU 버전은 훨씬 작음 | 실행은 되지만 단순한 방법을 써서 결과가 더 거칩니다 |
 | `score --pdf`: 오선보 PDF | MuseScore Studio 4 (GPL-3.0) | 약 0.4 GB | MusicXML과 텍스트만 나옵니다 |
 | `score --pdf`: 숫자보 PDF | LilyPond (GPL) | 약 0.1 GB | 숫자보 텍스트만 나옵니다 |
@@ -289,7 +292,7 @@ suno transcribe "projects\demo\04_takes\demo.wav" --project "demo" --write-secti
 .\.venv-sep\Scripts\audio-separator.exe -m htdemucs_6s.yaml --model_file_dir .models-sep --download_model_only
 ```
 
-`audioread`를 빼지 마세요. audio-separator 0.49.1이 이 패키지를 쓰지만 자동으로 설치하지 않아서, 없으면 `separate`가 `No module named 'audioread'` 오류로 멈춥니다.
+audio-separator는 0.49.2 이상을 쓰세요. 이전 버전은 조각이 이어지는 곳에 작은 이음매가 남습니다. `audioread`를 빼지 마세요. 자동으로 설치되지 않아서, 없으면 `separate`가 `No module named 'audioread'` 오류로 멈춥니다.
 
 NVIDIA 그래픽카드가 있으면 `.venv-sep-gpu`를 따로 만들고, GPU용 torch를 먼저 설치한 다음 같은 패키지를 설치합니다. 두 환경이 모두 있으면 GPU 쪽을 먼저 씁니다.
 
@@ -300,6 +303,43 @@ NVIDIA 그래픽카드가 있으면 `.venv-sep-gpu`를 따로 만들고, GPU용 
 ```
 
 모델 가중치는 저마다 라이선스가 다릅니다. 상업적으로 쓰기 전에 배포 페이지를 확인하세요.
+
+### 더 정확한 분리, 채보, 코드
+
+환경 하나를 세 도구가 함께 씁니다. NVIDIA GPU가 필요합니다. 없어도 계산은 되지만 3분 30초짜리 곡에 한 시간 넘게 걸리므로, 기본값은 이전 방식으로 돌아갑니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-post
+.\.venv-post\Scripts\python.exe -m pip install --no-cache-dir torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+.\.venv-post\Scripts\python.exe -m pip install --no-cache-dir soundfile librosa omegaconf einops rotary-embedding-torch safetensors dettato==2.0.1 lv-chordia==1.1.0
+git clone https://github.com/ArchiMickey/SubRoformer.git tools\SubRoformer
+git -C tools\SubRoformer checkout adb2424
+.\.venv\Scripts\hf.exe download archimickey/SubRoformer checkpoints/subroformer_base_4stem_1400000_ema_fp16.safetensors configs/sbroformer_base_4stem.yaml --revision 52aec5e --local-dir .models-post\subroformer
+.\.venv\Scripts\hf.exe download kobimusic/dettato model.safetensors config.json --local-dir .models-post\dettato\dettato
+.\.venv\Scripts\hf.exe download kobimusic/dettato-evidence model.safetensors config.json --local-dir .models-post\dettato\dettato-evidence
+.\.venv\Scripts\hf.exe download kobimusic/dettato-drums model.safetensors config.json --local-dir .models-post\dettato\dettato-drums
+```
+
+SubRoformer 가중치는 상업적 사용이 가능하다고 적혀 있지만, 학습 데이터에 비상업용인 MUSDB18-HQ가 들어 있습니다. 제작자는 사용자가 직접 확인하라고 안내합니다.
+
+### 보컬 모델
+
+먼저 위 “분리”의 GPU 환경을 만든 뒤 모델 세 개를 내려받습니다. 따로 요청할 때만 사용합니다.
+
+```powershell
+.\.venv\Scripts\hf.exe download anvuew/karaoke_bs_roformer karaoke_bs_roformer_anvuew.ckpt karaoke_bs_roformer_anvuew.yaml --revision 0d4423d --local-dir .models-post\anvuew-karaoke
+.\.venv\Scripts\hf.exe download anvuew/dereverb_bs_roformer dereverb_bs_roformer_anvuew_sdr_22.5050.ckpt config.yaml --revision bd5c6b5 --local-dir .models-post\anvuew-dereverb
+.\.venv\Scripts\hf.exe download smulelabs/Smule-Renaissance-Small smule-renaissance-small.pt model.py --revision 12024e3 --local-dir .models-post\smule-renaissance-small
+```
+
+앞의 두 가중치는 GPL-3.0, 세 번째는 MIT입니다. `model.py`가 등록된 파일과 다르면 스크립트가 실행하지 않습니다.
+
+### 참고곡에 맞춘 마스터링
+
+```powershell
+.\.venv\Scripts\python.exe -m venv .venv-mg
+.\.venv-mg\Scripts\python.exe -m pip install --no-cache-dir matchering==2.1.0
+```
 
 ### 채보와 악보
 
