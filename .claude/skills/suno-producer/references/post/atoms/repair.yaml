@@ -387,6 +387,72 @@
   source: r18 第 3 节；r08 第 3.9 节 SW-04
   status: assumption
 
+# 反过来会把中间声道里的毛刺也复制到两侧。做法和出处在 scripts/fx_repair.py，改完都过 scripts/fidelity_gate.py 的保真门，过不了自己退回原声。
+- id: REP.ring.whistle
+  name: 扣掉固定哨音（避开音符）
+  what: 高频里一直停在同一频率的细线，扣掉它自己的稳定电平；像音符、像长音的谐波、像镲片的都留着
+  stage: repair
+  roles: [mixbus]
+  adapter: whistle_remove
+  params:
+    min_prominence_db: {value: 4, unit: dB, range: [3, 12]}
+    max_cut_db: {value: 24, unit: dB, range: [6, 40]}
+    note_cents: {value: 15, unit: cent, range: [5, 30]}
+    note_top_hz: {value: 12000, unit: Hz, range: [8000, 16000]}
+  when: request
+  verify: {metric: hf_ring_max_db, op: <=, value: 0, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: bypass
+  order: 28
+  conflicts: [REP.ring.notch, REP.ring.comb]
+  ear: {question: 高频里那根一直响的细声, options: [没了, 听不出差别, 声音变闷了]}
+  notes: 点名了它，REP.ring.notch 和 REP.ring.comb 就让路。先跑过 sp.py notes 的歌按里面出现过的音避开，没跑过就避开每个半音。和 REP.ring.notch、REP.ring.comb 比：会认音符、长音的谐波和镲片，不挖坑，音乐在同一频率上响时几乎不动。实测 24 个 Suno 整曲里 6 个有这种线，都只高出旁边 4–6 dB，扣掉以后多半听不出差别（还没有人听过）。
+  source: 本机 24 个 Suno 整曲实测；12 kHz 以下 15 音分以内当音乐，来自 henricksmedia/shimmer 的教训（只借思路）
+  status: assumption
+
+- id: REP.shimmer.dynamic
+  name: 压会动的闪烁
+  what: 高频里零点几秒就没的孤立小尖峰（水声、沙沙的亮点），压到和旁边差不多高为止
+  stage: repair
+  roles: [mixbus]
+  adapter: deshimmer
+  params:
+    amount: {value: 1, unit: 无, range: [0.3, 1]}
+    threshold_db: {value: 6, unit: dB, range: [5, 9]}
+    max_cut_db: {value: 18, unit: dB, range: [6, 24]}
+  presets:
+    gentle: {threshold_db: 8, max_cut_db: 8}
+  amount: [amount]
+  when: request
+  verify: {metric: hf_shimmer_per_s, op: <=, value: -1, basis: delta, also: [{metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: halve
+  order: 33
+  conflicts: []
+  ear: {question: 高频的水声和沙沙的亮点, options: [少了, 听不出差别, 镲和气声变钝了]}
+  notes: 起音那几帧、长过 0.15 秒的、同一频率一直有的（镲片、铃）都不碰。只看 5–16 kHz。
+  source: Deshimmer 的 shimmer 一级（MIT，TheApeMachine/deshimmer），加了时间平滑和两道“当音乐”的门；门槛按本机 24 个 Suno 整曲和 7 个对照定
+  status: assumption
+
+- id: REP.side.hf-fill
+  name: 补两侧高频的缺块
+  what: 侧声道的高频一块一块突然没了的地方，照中间声道补回平时的宽度
+  stage: repair
+  roles: [mixbus]
+  adapter: side_hf_fill
+  params:
+    amount: {value: 1, unit: 无, range: [0.3, 1]}
+    lo_hz: {value: 5000, unit: Hz, range: [5000, 12000]}
+    hi_hz: {value: 20000, unit: Hz, range: [12000, 20000]}
+  amount: [amount]
+  when: request
+  verify: {metric: side_hole_ratio, op: <=, value: -0.01, basis: delta, also: [{metric: mono_fold_loss_db, op: <=, value: 0.1, basis: delta}, {metric: midband_loss_db, op: <, value: 0.3}]}
+  fallback: halve
+  order: 85
+  conflicts: []
+  ear: {question: 左右两边的高频, options: [更稳更开, 听不出差别, 发虚或有沙沙声]}
+  notes: 只加不减，折成单声道和原来一样。高频一直偏窄、没有突然缺掉的，这里不管；真要整首补宽，用 sp.py fx apply --fx side_hf_fill --set what=narrow 单独出一版再听。有损文件（mp3、YouTube）也会有缺块，先换官方 WAV。
+  source: sidespread（Apache-2.0，backrunner/sidespread）；缺块的判法和补多宽按本机 24 个 Suno 整曲、9 首人为挖块的结果改过
+  status: assumption
+
 - id: REP.hf.extend
   name: 补被截断的高频
   what: 测到高频一刀切断才做，用低一段的频谱推着补上去
@@ -432,11 +498,11 @@
 
 - id: REP.tail.rebuild
   name: 结尾被切断，补尾巴
-  what: 最后一个音还很响就断了，接一段混响尾再淡出
+  what: 最后一个音还很响就断了，接一段混响尾再淡出；断口带着一小段淡出（大约 100 毫秒以内）的，从淡出开始的地方接，再往前逐样本不变
   stage: repair
   roles: [mixbus]
   adapter: none
-  tool: 没有命令：在 REAPER 里把最后 300 毫秒送进混响，和淡出拼接
+  tool: sp.py versions tail <混音或母带.wav> --out <新文件.wav>；文件会变长，所以混音里不自动做，先听再决定
   params: {}
   when: {metric: tail_rms_dbfs, op: ">", value: -30, also: [{metric: tail_silence_s, op: <=, value: 0.1}]}
   verify: {metric: tail_rms_dbfs, op: <=, value: -50}
@@ -487,7 +553,7 @@
   stage: repair
   roles: [mixbus, lead_vocals]
   adapter: none
-  tool: 没有命令：能找到的模型权重多是非商用，只能试听不能进成品；补高频用 sp.py upgrade --what bandwidth
+  tool: sp.py vocal-models restore <人声轨>（只收人声，点名才跑）：切掉 8 kHz 以上的人声混 30%，8–16 kHz 从比真的低 39 dB 补到低 18 dB。整曲没有命令：能找到的模型权重多是非商用，只能试听不能进成品；补高频用 sp.py upgrade --what bandwidth
   params: {}
   when: {metric: hf_cutoff_hz, op: <, value: 12000}
   verify: {metric: hf_cutoff_hz, op: ">=", value: 3000, basis: delta, also: [{metric: below8k_diff_db, op: <=, value: -30}]}

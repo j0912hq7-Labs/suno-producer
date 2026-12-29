@@ -33,14 +33,14 @@ SP = <工作区>\.claude\skills\suno-producer\scripts\sp.py
 | 评分卡预填 | `sp.py scorecard <歌>`：把审计和 QC 的自动项填进评分卡（`scorecard-filled.md`），听的项和五道听题留给用户 |
 | 阈值校准 | `sp.py calibrate`：攒到 3–5 首后，统计各旗标在 KEEP / CUT 两组里的出现率，只报告不改阈值 |
 | 选曲检查（G2） | `sp.py qc <take.wav> --pre-master --genre <id> --out <目录>`：母带才决定的项显示 NA |
-| **一键后处理** | `sp.py finish <歌> [--genre id] [--take 整曲文件名] [--stem-take 1|2] [--assign 文件名=角色] [--ref-analysis 参考.json]`。有多个整曲时必须 `--take`；上一轮的输出会归档到 `_archive\`，不会混进新一轮；有阻断项时在母带之前就停下 |
+| **一键后处理** | `sp.py finish <歌> [--genre id] [--take 整曲文件名] [--stem-take 1|2] [--assign 文件名=角色] [--ref-analysis 参考.json] [--reference 参考.wav] [--match-reference 参考.wav]`。有多个整曲时必须 `--take`；上一轮的输出会归档到 `_archive\`，不会混进新一轮；有阻断项时在母带之前就停下 |
 | 单项 | `analyze` `stems`（支持 `--reuse-cache`，有和声轨时同步产出 `06_mix/instrumental_with_bgv.wav`） `master` `qc` `pack`（`master`、`qc` 必须带 `--out`；`analyze` 不带 `--out` 就不写文件）。用 `--help` 看参数 |
 | 歌词检查与离线工具 | `sp.py lint-lyrics <suno-input.md> --project <歌>`（`check-input` 自动调用）；`sp.py lyrics <输入> --mode cantonese|mandarin|homophone|normalize`（100% 离线粤拼 `ToJyutping`、普通话拼音与多音词消歧、同音替字建议、输入卡规范化与缩写加点） |
 | 硬控制通道：MIDI | `sp.py midi <harmony-plan.yaml> --out <目录>`：生成 .mid 和预听 WAV；计划格式见 `templates/harmony-plan.yaml`，要写声位、伴奏型、贝斯走法、鼓型和填充的用 `templates/arrange-plan.yaml`；说明 `references/theory/harmony-midi.md` |
-| **本地工作室**（2026-11-21） | `sp.py tools` 看本机工具；`separate`（整曲拆成人声、鼓、贝斯、吉他、钢琴、其他）、`chords`（和弦时间轴 / MIDI / 和声计划草稿）、`cut`（按秒、小节、和弦、段落，及 `--smart-segments` 低能量边界分段）、`stretch`（保音高变速、变调）、`session`（任意分轨组装 REAPER 工程，可命令行渲染）、`suno-prep`、`audio2midi`、`render-midi`。流程见 `references/local-studio.md` |
-| **后期层**（2026-12-22） | 一条命令：`sp.py post <歌> --upgrade`（量 → 伴奏升级 → 人声和各轨处理 → 混音 → 母带 → 检查 → 和原整曲母带等响对比，两版都留，不替换主版本；3 分钟的歌约 8–10 分钟，不要伴奏升级就去掉 `--upgrade`）。单步：`measure` 测量、`vocal` 人声（修音、骑行、压缩、去齿音、空间、合成和声）、`mix` 分轨混音、`moves` 只在某几拍上做的手法、`fx` 单个效果器（61 个）、`upgrade` 伴奏升级（低频加固、鼓叠层、采样乐器重演、音质修复）、`session-mix` 带效果链的 REAPER 工程、`post-atoms` 查后期做法。先读下面“后期层”一节 |
-| **扒带扒谱**（2026-12-22） | `sp.py notes <歌>`（分轨 → 干净的 MIDI、拍点、力度）→ `sp.py score <歌> [--pdf]`（主旋律谱带歌词和和弦、贝斯谱、鼓谱、键盘谱、六线谱、总谱、简谱）。自动转写只能当草稿，报告里写明每条轨有多可信。说明 `references/post/transcription.md` |
-| **母带后检查和发行打包**（2026-12-22） | `sp.py gates <歌>`（编码后真峰值、单声道、小喇叭、各平台回放推算，只报告）；`sp.py deliver <歌>`（带标签的 WAV / FLAC / MP3 / M4A、歌词时间轴、TV 版、30 / 60 秒剪辑）。放在最后一次 `finish` 之后：`finish` 重跑会把 `08_delivery` 移进 `_archive` |
+| **本地工作室**（2026-11-21） | `sp.py tools` 看本机工具；`separate`（整曲拆成人声、鼓、贝斯、吉他、钢琴、其他；`--mode 4stem` 用 SubRoformer，分出来的轨能进要发行的成品；输出采样率默认跟源一样）、`chords`（和弦时间轴 / MIDI / 和声计划草稿；装了 lv-chordia 就两家一起听，认转位，`--engine own` 是以前的走法）、`cut`（按秒、小节、和弦、段落，及 `--smart-segments` 低能量边界分段）、`stretch`（保音高变速、变调）、`session`（任意分轨组装 REAPER 工程，可命令行渲染）、`suno-prep`、`audio2midi`、`render-midi`。流程见 `references/local-studio.md` |
+| **后期层**（2026-12-22） | 一条命令：`sp.py post <歌> --upgrade`（量 → 伴奏升级 → 人声和各轨处理 → 混音 → 母带 → 检查 → 和原整曲母带等响对比，两版都留，不替换主版本；3 分钟的歌约 8–10 分钟，不要伴奏升级就去掉 `--upgrade`）。单步：`measure` 测量、`vocal` 人声（修音、骑行、压缩、去齿音、空间、合成和声）、`mix` 分轨混音、`moves` 只在某几拍上做的手法、`fx` 单个效果器（66 个）、`versions` 加速版、放慢加混响版、补尾巴、几段拼接（点名才做）、`upgrade` 伴奏升级（低频加固、鼓叠层、采样乐器重演、音质修复）、`session-mix` 带效果链的 REAPER 工程、`post-atoms` 查后期做法。先读下面“后期层”一节 |
+| **扒带扒谱**（2026-12-22） | `sp.py notes <歌>`（分轨 → 干净的 MIDI、拍点、力度；装了 dettato 就先用它）→ `sp.py score <歌> [--pdf]`（主旋律谱带歌词和和弦、贝斯谱、鼓谱、键盘谱、六线谱、总谱、简谱）。自动转写只能当草稿，报告里写明每条轨有多可信。说明 `references/post/transcription.md` |
+| **母带后检查和发行打包**（2026-12-22） | `sp.py gates <歌>`（编码后真峰值、单声道、小喇叭、各平台回放推算，只报告）；`sp.py deliver <歌>`（带标签的 WAV / FLAC / MP3 / M4A、歌词时间轴、TV 版、30 / 60 秒剪辑；用到权重不能商用的分轨会提醒）。放在最后一次 `finish` 之后：`finish` 重跑会把 `08_delivery` 移进 `_archive` |
 | 项目安全清理 | `sp.py cleanup <歌>`（只扫描不删：`inbox` 残余临时分片与 `_archive/<时间戳>/{05_stems,06_mix}` 旧档，写进 `01_analysis/cleanup-plan.json`）；确认后运行 `sp.py cleanup <歌> --execute` 全量白名单复核放行，绝不删 `project.json`、`07_master`、`08_delivery` |
 | 全流程自测（合成音频） | `sp.py selftest`；后期层 `selftest-post`（`--only <套件>` 只跑一套）；升级 `selftest-upgrade`；原子 `selftest-atoms`；本地工作室 `selftest-studio`；ego 与创作页表单 `selftest-ego`；MCP 与工具箱 `selftest-mcp`；零僵尸检查 `sp.py roles --check --privacy` |
 
@@ -131,8 +131,14 @@ SP = <工作区>\.claude\skills\suno-producer\scripts\sp.py
 
 - **什么时候用**：`finish` 之后，用户要“混音、修音、人声处理、伴奏升级”，或者听完说人声闷、刺、忽大忽小、低频糊、鼓没劲、音色假。没有测出问题、用户也没提，就不用跑，原整曲母带照旧是主版本。
 - **怎么走**：先量，再处理，再量。没越线的不做；做了没做到、或伤到别的地方的，自动减半或退回。步骤和原因都写在报告里。`sp.py post <歌>` 是整条，单步命令见上表。
+- **修音**（2026-12-28）：用户点名才做，`sp.py vocal <歌> --tune natural`。修音这一步只重做跑调的那几个音，不碰别的地方；每个音修不修、为什么写在 `06_mix/vocal/tune-notes.csv`。用户说“第二段某个字别修”，改那一行的“修不修”，再用 `--notes-table` 跑一次。要直接混进歌里就用 `sp.py post <歌> --want VOC.tune.notes`，表在 `06_mix/post/tune-notes.csv`，改完同样用 `--notes-table`。细则在 `references/post/tuning.md`。
 - **两版并排**：重混版放 `06_mix/post/`、`07_master/post/`，不替换主版本。客观项有倒退就推荐原整曲母带；没有倒退时给等响度的 A/B 听题，用户选过重混版才 `sp.py finish <歌> --promote post --choice "用户的原话"`。
 - **Suno 分轨相加不等于整曲**（本机实测残差约 −7.9 dB）：默认以原整曲为底，只把处理前后的差值叠上去；分轨和整曲对不齐时报告会写，改从分轨重混或只做母带。
+- **高频修复（2026-12-28，点名才做）**：用户说高频有水声、沙沙地闪、有一根细哨音，或戴耳机听左右忽宽忽窄时，先 `sp.py measure <整曲>` 看“高频毛病”一组，再 `sp.py post <歌> --want REP.ring.whistle,REP.shimmer.dynamic,REP.side.hf-fill`（只修一个文件用 `sp.py fx apply`）。改动很小，还没盲听过；说明在 `references/post/README.md` 的“高频修复”。
+- **点名才做的小功能（2026-12-28）**：闪光混响、哇音（`sp.py mix <歌> --want SPC.shimmer.octave` / `MUS.fx.wah`）；鼓的装饰音、一句人声放慢降调垫在后面（`sp.py moves` 的 `flam`、`slowed`）；加速版、放慢加混响版（`sp.py deliver <歌> --sped-up --slowed`）；补尾巴、几段接成一首（`sp.py versions tail` / `splice`）。用户没点名不做。加速版、放慢版是派生版本，不替代主版本，交付时写明倍率。用法在 `references/post/README.md` 的“点名才做的小功能”。
 - **补上去的东西要告诉用户**：合成的和声、叠的低频和鼓采样、按 MIDI 重演的乐器、补出来的高频，都不是 Suno 原来唱的、弹的，交付时单列。
+- **人声模型（2026-12-28，点名才做）**：`sp.py vocal-models split` 把一条人声拆成主唱和和声，`dereverb` 去混响，`restore` 修发糊的人声。用户说“只修主唱”“人声太远、混响太重”“人声糊”时用，`vocal`、`mix`、`post` 不会自己跑。要显卡和装好的模型（`status` 查）。结果是新文件，怎么接到混音见 `references/post/mixing.md` 的“人声模型”。
 - **所有阈值和默认值都是待确认假设**，没有盲听过。Claude 听不到，只报数和给选择题，不说“更好听”。
+- **母带要向某首参考曲靠**：用户给了合法持有的音频、并且说要像它，才加 `--reference`（`finish`、`post`、`master` 都行，48 kHz 也行）；只想音色轻轻靠一点，用 `--match-reference`。这只会更像，不保证更好听，做完给用户听。说明见 `references/post/master/README.md`。
+- **改了多少**：`post-report.md` 有一节写两版差多少、差在哪几秒，`listen/delta.wav` 是被拿掉和加进去的声音。用户问“你动了什么”时给他听这个。
 - **不做的**：去水印、躲平台检测、重采样充高清、俱乐部响度版。权重非商用的模型只用来分析，不进成品。

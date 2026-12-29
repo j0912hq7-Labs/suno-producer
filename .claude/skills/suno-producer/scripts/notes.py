@@ -4,7 +4,7 @@
   sp.py notes <项目|分轨目录|音频> [--stems 目录] [--midi-dir 目录] [--mix 整曲] [--out 目录]
               [--bpm N] [--beats-per-bar N] [--first-downbeat 秒] [--key "A minor"] [--roles lead_vocals,bass,drums]
               [--role 角色] [--engine 轨=来源,…] [--words 时间文件] [--grid auto|16|triplet|swing8|swing16] [--strength 0.6]
-              [--no-model] [--no-preview] [--json]
+              [--no-dettato] [--no-model] [--no-preview] [--json]
   项目      分轨取 05_stems，整曲取 04_takes 里选定的那条，Suno 的 .mid 取 inbox；写进 <项目>/10_transcription
   分轨目录  分轨按文件名认角色（和 ingest 一套规则），.mid 默认也在这个目录找；写进 <目录>_notes
   音频      单条分轨（加 --role，或文件名认得出）；认不出就当整曲：只定拍、认和弦，音符只作粗提示
@@ -14,6 +14,7 @@
             beat_this 就退回 chords.py 的办法。拍子稳就写一个速度，不稳写每小节一个速度的速度图。
   2 来源    每轨把能用的来源都转一遍：Suno 自带 MIDI（先求它对音频的偏移）、基频切音符（PESTO；没有就用 fx_space 的
             YIN）、basic-pitch（.venv-bp）、鼓的起音加频段分类。渲染回声音和原分轨比，吻合度高的那个留下。
+            装了 dettato（.venv-post）就多一个来源，别的来源要比它高出 0.3 才换；不想用它加 --no-dettato。
   3 清理    碎片合并、短音、弱音、八度鬼音、越界移八度、单音化、重叠、力度按音频重算；调外长音只标记不删。
   4 量化    score（全吸附，给谱用）和 daw（只吸附一部分，对齐音频 0 秒，给工程用）两份。
   5 核对    渲染 daw 版和原分轨比色度相关（鼓比三个频带的起音曲线）、起音 F 值，低于线的标“只能当提示”；出固定的选择题和试听片段。
@@ -34,6 +35,7 @@ import math
 import re
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import time
@@ -1434,7 +1436,7 @@ def beside(p: Path, name: str) -> Path:
     return box.parent / "10_transcription" / name if box else p.parent / name
 
 
-ENGINES = ("suno", "pesto", "yin", "basic-pitch", "onset")
+ENGINES = ("suno", "pesto", "yin", "basic-pitch", "onset", "dettato")
 
 
 def parse_engines(text: str | None) -> dict[str, str]:
@@ -1551,7 +1553,10 @@ def run_worker(py: Path, script: str, job: dict, logs: Path, name: str, timeout:
 
     f = logs / f"{name}.job.json"
     write_json(f, job)
-    r = studio_tools.run_external([py, "-I", Path(_HERE) / script, f], logs / f"{name}.log", timeout=timeout)
+    try:
+        r = studio_tools.run_restart([py, "-I", Path(_HERE) / script, f], logs / f"{name}.log", timeout=timeout, label=name)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"{timeout:.0f} 秒还没跑完，已经停掉（日志 {logs / f'{name}.log'}）") from None
     line = [x for x in (r.stdout or "").strip().splitlines() if x.startswith("{")]
     return json.loads(line[-1]) if line else {}
 
@@ -1764,6 +1769,35 @@ def transcribe(got: dict, a, say=print) -> dict:
     elif polys and not a.no_model:
         warn.append("没有 basic-pitch（.venv-bp 不在），复音轨只能用 Suno 自带的 MIDI")
     lap("basic-pitch")
+    asked = "dettato" in got["engines"].values()
+    if not a.no_model and (asked or not a.no_dettato):
+        import notes_dettato as nd
+
+        dpy, weights, why = nd.ready()
+        single = [r for r in order if r not in (MIX_ROLE, "percussion")]  # 整曲和打击乐没验证过，不用它
+        if dpy and single:
+            try:
+                files = [{"name": r, "audio": str(stems[r]["path"]), "kind": ROLES[r]["kind"], "out": str(logs / f"{r}.dettato.json")} for r in single]
+                for f in files:
+                    Path(f["out"]).unlink(missing_ok=True)  # 上次的结果不能当成这次的
+                res = run_worker(dpy, "dettato_worker.py", {"weights": str(weights), "files": files}, logs, "dettato")
+                done = {}
+                for r in single:
+                    d = read_json(logs / f"{r}.dettato.json")
+                    done[r] = (*nd.polish(d["notes"], r, ROLES[r]["kind"], stems[r], ROLES[r]["range"][0]), d.get("skipped"))
+                engines["dettato"] = f"{res.get('device')}，{res.get('seconds')} 秒"
+                for r, (ns, log, skipped) in done.items():  # 每条都好了才一起用：有一条出错，就都不用
+                    if ns:
+                        cand[r]["dettato"] = ns
+                    if log or skipped:
+                        facts[r]["dettato"] = log or {"没转": skipped}
+                if any("dettato" in cand[r] for r in polys):
+                    warn[:] = [w for w in warn if not w.startswith("没有 basic-pitch")]
+            except Exception as e:  # noqa: BLE001
+                warn.append(f"dettato 没跑通，用别的来源: {str(e)[-300:]}")
+            lap("dettato")
+        elif asked:
+            warn.append(f"--engine 点了 dettato，但{why or '这几条轨不用它'}，按分数从别的来源里选")
     for r in order:
         if ROLES.get(r, ROLES["other"])["kind"] == "drums":
             cand[r]["onset"] = classify_hits(stems[r]["m"], stems[r]["sr"], stems[r]["onsets"], r == "percussion")
@@ -1780,7 +1814,7 @@ def transcribe(got: dict, a, say=print) -> dict:
     for r in order:
         for e, ns in cand[r].items():
             strong = stems[r]["strength"] >= REPEAT_ONSET * median_or(stems[r]["strength"])
-            c, st = clean(ns, r, stems[r]["onsets"][strong], e == "suno")
+            c, st = nd.tidy(ns, r, stems[r]["onsets"]) if e == "dettato" else clean(ns, r, stems[r]["onsets"][strong], e == "suno")
             jobs2.append((r, e, ns, c, st))
     with ThreadPoolExecutor(4) as ex:
         fits = list(ex.map(lambda j: fit(j[3], j[0], stems[j[0]]), jobs2))
@@ -1799,10 +1833,12 @@ def transcribe(got: dict, a, say=print) -> dict:
         want = got["engines"].get(r)
         if want and want not in cand[r]:
             warn.append(f"{ROLES[r]['label']}：没有 {want} 这个来源，按分数选")
-        (_, e, ns, c, st), f = next((x for x in rs if x[0][1] == want), None) or max(rs, key=lambda x: x[1]["score"])
+        enough = [x for x in rs if len(x[0][3]) >= MIN_TRACK_NOTES] or rs
+        (_, e, ns, c, st), f = next((x for x in rs if x[0][1] == want), None) or max(enough, key=lambda x: nd.rank(x[0][1], x[1]["score"]) if "dettato" in cand[r] else x[1]["score"])
+        top = f["score"] >= max(x[1]["score"] for x in enough)
         rows[r] = {"label": ROLES.get(r, ROLES["other"])["label"], "status": "ok", "engine": e, "raw_notes": len(ns), "clean_notes": len(c),
                    "removed_share": round(1 - len(c) / max(len(ns), 1), 3), "cleaning": st,
-                   "candidates": {j[1]: {"score": q["score"], "chroma": q["chroma"], "bands": q["bands"], "onset_f": q["onset"]["f"], "raw": len(j[2]), "clean": len(j[3])} for j, q in rs}, "picked": "--engine 指定" if e == want else "分数最高", "facts": facts[r]}
+                   "candidates": {j[1]: {"score": q["score"], "chroma": q["chroma"], "bands": q["bands"], "onset_f": q["onset"]["f"], "raw": len(j[2]), "clean": len(j[3])} for j, q in rs}, "picked": "--engine 指定" if e == want else "分数最高" if top else "dettato 优先", "facts": facts[r]}
         if ROLES.get(r, ROLES["other"])["kind"] == "mono" and len(rs) > 1:
             rows[r]["agreement"] = {j[1]: same_pitch(c, j[3]) for j, _ in rs if j[1] != e}
         if len(c) < MIN_TRACK_NOTES:
@@ -2024,8 +2060,13 @@ def report_md(r: dict) -> str:
             L.append(f"| {t['label']} | {t.get('engine', '—')} | {t.get('raw_notes', '—')} → {t.get('clean_notes', '—')} | — | — | {t['status']}：{t.get('reason', '')} |")
             continue
         f = t["fit"]["daw"]
-        L.append(f"| {t['label']} | {t['engine']} | {t['raw_notes']} → {t['clean_notes']} | {f['chroma'] if f['chroma'] is not None else f['bands']} | {f['onset']['f']} | {HINT + '（' + t['hint_reason'] + '）' if t['hint_only'] else '可以当草稿'} |")
+        did = {**t["facts"].get("dettato", {}), **t["cleaning"]} if t["engine"] == "dettato" else {}  # 改了什么，表里就写什么
+        L.append(f"| {t['label']} | {t['engine']} | {t['raw_notes']} → {t['clean_notes']}{'（' + '，'.join(f'{k} {v}' for k, v in did.items()) + '）' if did else ''} | {f['chroma'] if f['chroma'] is not None else f['bands']} | {f['onset']['f']} | {HINT + '（' + t['hint_reason'] + '）' if t['hint_only'] else '可以当草稿'} |")
     L += ["", "来源怎么选的（分数 = 色度相关和起音 F 的加权；鼓只看频带相关，因为起音 F 对自己找的起音没有意义）：", ""]
+    if any("dettato" in (t.get("candidates") or {}) for t in r["tracks"].values()):
+        import notes_dettato as nd
+
+        L += [f"dettato 先用，别的来源要比它高出 {nd.LEAD} 才换：{nd.WHY}", ""]
     for t in r["tracks"].values():
         if t.get("candidates"):
             L.append(f"- {t['label']}：" + "；".join(f"{k} {v['score']}（" + (f"色度 {v['chroma']}" if v["bands"] is None else f"频带 {v['bands']}") + f"，起音 {v['onset_f']}，{v['clean']} 个音）" for k, v in t["candidates"].items()) + (f"。清理：{'，'.join(f'{k} {v}' for k, v in t['cleaning'].items())}" if t.get("cleaning") else "")
@@ -2061,7 +2102,8 @@ def main(argv=None) -> int:
     ap.add_argument("--words", help="逐字时间：转写的 transcript.json，或 Suno 对齐结果；主唱换字的地方会断开")
     ap.add_argument("--grid", choices=["auto", "16", "triplet", "swing8", "swing16"], default="auto", help="记谱的细分，默认自动判断")
     ap.add_argument("--strength", type=float, default=DAW_STRENGTH, help=f"daw 版吸附多少，0–1（默认 {DAW_STRENGTH}）")
-    ap.add_argument("--no-model", action="store_true", help="不用独立环境里的模型（beat_this、PESTO、basic-pitch）")
+    ap.add_argument("--no-dettato", action="store_true", help="不用 dettato 这个来源（装了就默认参加评选）")
+    ap.add_argument("--no-model", action="store_true", help="不用独立环境里的模型（beat_this、PESTO、basic-pitch、dettato）")
     ap.add_argument("--no-preview", action="store_true", help="不写试听片段")
     ap.add_argument("--json", action="store_true", help="只打印 JSON 报告")
     a = ap.parse_args(argv)

@@ -2,7 +2,7 @@
 
 用法
   python selftest_session_fx.py [--only 关键字] [--numbers] [--no-reaper]
-    --only       只跑名字里带这个关键字的分组（convert chunk map plan rpp default cli reaper）
+    --only       只跑名字里带这个关键字的分组（quiet convert chunk map plan rpp default cli reaper）
     --numbers    通过的条目也打印量到的数
     --no-reaper  不跑要 REAPER 的分组
 退出码  0 全部通过；1 有失败。末行“REAPER 混音工程自测: N/M 通过”。
@@ -470,6 +470,8 @@ def t_reaper() -> None:
     expect(f"{rep['counts']['fx']} 个效果器写进工程后参数全部读回对上", code == 0 and rb["ok"] and rb["params_ok"] == rb["params"] > 150, (rep["problems"][:5], rb["params_ok"], rb["params"]))
     expect("直接写状态块就够，没有改走 ReaScript", not rb["retried"], rb["retried"])
     expect("读回了 9 条以上的轨，标记、发送、包络都对", rb["tracks"] == 11 and not rb["problems"], rb["tracks"])
+    runs = rb["runs"] + (rep["render"].get("runs") or [])
+    expect("REAPER 每次都开在看不见的桌面上", len(runs) >= 2 and all(r.get("hidden") for r in runs), runs)
     m, b = rep["render"]["mix"], rep["render"]["bypass"]
     expect("渲染是 32-bit float、源采样率、带 1 秒尾巴", m["subtype"] == "FLOAT" and m["sample_rate"] == SR and abs(m["seconds"] - 3.0) < 0.02, m)
     expect("加了效果和直接相加不一样", m["change_vs_sum_db"] > -40, m["change_vs_sum_db"])
@@ -568,7 +570,44 @@ def t_module() -> None:
     expect("标定数据齐，表是递增的", all(np.all(np.diff(cal["reaverbate"][k]) > 0) for k in ("room", "rt60_1k", "pink_room", "hp_hz", "lp_hz")) and {"reacomp", "realimit", "readelay"} <= set(cal))
 
 
-GROUPS = {"module": t_module, "convert": t_convert, "chunk": t_chunk, "map": t_map, "plan": t_plan, "rpp": t_rpp, "default": t_default, "cli": t_cli, "reaper": t_reaper}
+def t_quiet() -> None:
+    """拿一个消息框当替身：窗口要开在看不见的桌面上，用户的桌面上一次都不能出现。"""
+    if sys.platform != "win32":
+        SKIPS.append("不是 Windows，没跑看不见的桌面这一组")
+        return
+    import os
+    import threading
+
+    import quiet_desktop as q
+
+    name, seen, looks, stop = f"suno-quiet-selftest-{os.getpid()}", [], [], threading.Event()
+
+    def watch() -> None:
+        while not stop.is_set():
+            t = q.titles()
+            looks.append(len(t))
+            seen.extend(x for x in t if name in x)
+            stop.wait(0.02)
+
+    w = threading.Thread(target=watch)
+    w.start()
+    p = q.run([sys.executable, "-I", "-c", f"import ctypes; ctypes.windll.user32.MessageBoxW(0, 'x', '{name}', 0)"], 5.0)
+    stop.set()
+    w.join()
+    expect("窗口开在看不见的桌面上，超时能说出标题", p["hidden"] and p["timed_out"] and name in p["windows"], p)
+    expect("用户的桌面上一次都没出现", not seen and len(looks) > 20 and max(looks) > 0, (len(seen), len(looks), max(looks, default=0)))
+    left = __import__("subprocess").run(["tasklist", "/FI", f"PID eq {p['pid']}", "/NH"], capture_output=True).stdout
+    expect("超时后自己启动的进程真的结束了", str(p["pid"]).encode() not in left, left[:200])
+    p = q.run([sys.executable, "-I", "-c", "import os, sys; sys.exit(7 if os.path.basename(os.getcwd()) == '有 空格' else 1)"], 60, cwd=_mkdir(TMP / "有 空格"))
+    expect("返回码和工作目录原样带过去", p["returncode"] == 7 and not p["timed_out"] and p["hidden"], p)
+
+
+def _mkdir(d: Path) -> Path:
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+GROUPS = {"quiet": t_quiet, "module": t_module, "convert": t_convert, "chunk": t_chunk, "map": t_map, "plan": t_plan, "rpp": t_rpp, "default": t_default, "cli": t_cli, "reaper": t_reaper}
 
 
 def main(argv=None) -> int:

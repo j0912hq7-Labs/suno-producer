@@ -6,6 +6,7 @@
   sp.py deliver <项目> --meta 发行信息.yaml --cover 封面.jpg
   sp.py deliver <项目> --align audio-lyrics-alignment-xxxx.json      # 用 Suno 的对齐结果做歌词时间
   sp.py deliver <项目> --cd                         # 另出 16-bit/44.1 kHz（由母带重采样得到，默认不做）
+  sp.py deliver <项目> --sped-up --slowed           # 另出加速版（默认 1.25 倍）、放慢加混响版（默认 0.85 倍）；要别的倍率写在后面，如 --sped-up 1.2；默认不做
 
 --meta 能写：title artist album year language genre bpm key isrc composer lyricist producer comment。没写的能从项目里读就读，
 读不到就空着并列进“要你填”。ISRC、权利信息只抄你给的，不编造。
@@ -775,6 +776,19 @@ def make_cd(main_wav: Path, out: Path, stem: str, spec: dict) -> dict:
             "note": f"由 {sr} Hz 母带重采样到 44.1 kHz 得到" if sr != c["sample_rate"] else "源就是 44.1 kHz，只降了位深"}
 
 
+def make_derived(kind: str, main_wav: Path, out: Path, stem: str, rate: float | None, genre_id: str | None) -> dict:
+    """由主版本母带变速得到，速度和音高一起变；变完重新过响度和真峰值。文件名和说明里都写倍率。"""
+    import versions as ver
+
+    try:
+        r = ver.make_version(kind, main_wav, out, stem, rate, genre_id)
+    except ver.VersionError as e:
+        raise DeliverError(str(e)) from e
+    q = r["loudness"]
+    return {"file": Path(r["file"]), "id": kind, "from": main_wav, "note": r["note"], "problems": [f"{ver.LABEL[kind]}：{p}" for p in r["problems"]],
+            "info": {"id": kind, "file": Path(r["file"]).name, "rate": r["rate"], "semitones": r["semitones"], "duration_s": r["duration_s"], "integrated_lufs": q["integrated_lufs"], "true_peak_dbtp": q["true_peak_dbtp"], "note": r["note"]}}
+
+
 # ============================================================ 清单
 def _audio_row(f: Path, cache: dict, sha: str) -> dict:
     from analyze_audio import ebur128
@@ -925,7 +939,7 @@ def _find_cover(project: Path) -> Path | None:
 
 
 def deliver(project: Path, *, out: Path | None = None, groups=GROUPS, meta_given: dict | None = None, cover: Path | None = None, align: Path | None = None,
-            clip_lengths: list[float] | None = None, cd: bool = False, log=print) -> dict:
+            clip_lengths: list[float] | None = None, cd: bool = False, derived: dict | None = None, log=print) -> dict:  # derived：{"sped-up": 倍率或 None, "slowed": …}
     """做交付物，返回清单报告（也写成 delivery-manifest.json / .md）。"""
     import tempfile
 
@@ -989,6 +1003,15 @@ def deliver(project: Path, *, out: Path | None = None, groups=GROUPS, meta_given
                 if r:
                     made.append(r)
                     versions["cd"] = r["file"]
+            for kind, rate in (derived or {}).items():
+                from versions import LABEL
+
+                log(f"{LABEL[kind]} …")
+                r = step(LABEL[kind], lambda k=kind, v=rate: make_derived(k, main_wav, rel / "versions", name, v, pj.get("genre_template")))
+                if r:
+                    made.append(r)
+                    versions[kind] = r["file"]
+                    failed += r["problems"]
             if (project / "06_mix" / "acapella.wav").is_file():
                 versions["acapella"] = project / "06_mix" / "acapella.wav"
         if "clips" in groups:
@@ -1019,12 +1042,18 @@ def deliver(project: Path, *, out: Path | None = None, groups=GROUPS, meta_given
         "versions": [{"id": k, "isrc": meta["values"]["isrc"] if k in ("main", "cd") else None, "isrc_needed": spec["isrc"].get("clip" if k.startswith("clip") else k)} for k in versions]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     log("清单（逐个文件算 sha256、量响度）…")
     origs = originals(project)
+    from stem_origin import delivery_check
+
+    stems, note = delivery_check(project, origs)
+    problems += [note] if note else []
     files = build_manifest(project, D, rel, made, origs)
     rep = {"tool": "deliver", "created": now_iso(), "project": project.name, "title": meta["title"], "release_dir": _rel(rel, project), "groups": list(groups), "to_fill": meta["to_fill"], "problems": problems + failed, "failed": failed,
            "lyrics": {k: v for k, v in lyr.items() if k not in ("files", "plain")}, "tag_checks": checks, "statement": "成品经过本机处理；原始 Suno 下载件逐字节保留，没有改动",
            "versions": [{"id": k, "file": _rel(v, project), "isrc": meta["values"]["isrc"] if k in ("main", "cd") else None, "isrc_needed": spec["isrc"].get("clip" if k.startswith("clip") else k)} for k, v in versions.items()],
            "clips": [{k: v for k, v in r.items() if k not in ("file", "from")} | {"file": Path(r["file"]).name} for r in made if str(r.get("id", "")).startswith("clip") and "start_s" in r],
-           "files": files, "originals": origs}
+           "files": files, "originals": origs, "stem_origin": stems}
+    if any("info" in r for r in made):  # 有派生版本才多这一项
+        rep["derived"] = [r["info"] for r in made if "info" in r]
     write_json(rel / "delivery-manifest.json", rep)
     (rel / "delivery-manifest.md").write_text(render_md(rep), encoding="utf-8", newline="\n")
     return rep
@@ -1041,6 +1070,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--align", help="歌词时间来源：Suno 的逐词对齐 JSON，或别处的 transcript.json")
     ap.add_argument("--clips", help="剪辑长度（秒），逗号分隔，默认 30,60")
     ap.add_argument("--cd", action="store_true", help="另出 16-bit/44.1 kHz（重采样得到；只在你点名要 CD 规格时用）")
+    import versions as ver
+
+    for k in ver.RATE:
+        ap.add_argument(f"--{k}", nargs="?", type=float, const=ver.RATE[k][0], metavar="倍率", help=f"另出{ver.LABEL[k]}，默认 {ver.RATE[k][0]:g} 倍：速度和音高一起变，是派生版本，只在你点名要时用")
     ap.add_argument("--json", action="store_true", help="把清单打印成 JSON")
     a = ap.parse_args(argv)
     try:
@@ -1065,11 +1098,14 @@ def main(argv: list[str] | None = None) -> int:
             raise DeliverError("--clips 要在 5 到 180 秒之间")
         if a.cd and "versions" not in groups:
             raise DeliverError("--cd 属于 versions 这一组，--only 里要有 versions")
+        derived = {k: ver.check_rate(k, v) for k in ver.RATE if (v := getattr(a, k.replace("-", "_"))) is not None}
+        if derived and "versions" not in groups:
+            raise DeliverError(f"--{next(iter(derived))} 属于 versions 这一组，--only 里要有 versions")
         if not (find_tool("ffmpeg") and find_tool("ffprobe")):
             print("⛔ 要 ffmpeg 和 ffprobe（编码、写标签、量响度都靠它）：先装 ffmpeg")
             return 3
         rep = deliver(project, out=Path(a.out) if a.out else None, groups=groups, meta_given=given, cover=Path(a.cover) if a.cover else None, align=Path(a.align) if a.align else None,
-                      clip_lengths=lengths, cd=a.cd, log=(lambda *_: None) if a.json else print)
+                      clip_lengths=lengths, cd=a.cd, derived=derived, log=(lambda *_: None) if a.json else print)
     except SystemExit as e:
         print(f"⛔ {e}")
         return 2
@@ -1086,6 +1122,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  歌词：{y.get('lines', 0)} 行，{y.get('timed', 0)} 行有时间（{y.get('timing_source') or '没有时间来源'}）")
     for c in rep["clips"]:
         print(f"  剪辑：{c['file']}，从 {c['start_s']:g} 秒（{c['from_section'] or '无段落'}）取 {c['bars']} 小节 {c['length_s']:g} 秒，真峰值 {c['true_peak_dbtp']:g} dBTP")
+    for d in rep.get("derived", []):
+        print(f"  派生版本：{d['file']}，{d['rate']:g} 倍，音高 {d['semitones']:+.2f} 个半音，{d['duration_s']:g} 秒，{d['integrated_lufs']} LUFS，真峰值 {d['true_peak_dbtp']} dBTP")
     for p in rep["problems"]:
         print(f"  ⚠ {p}")
     if rep["to_fill"]:

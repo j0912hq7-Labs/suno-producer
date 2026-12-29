@@ -3,6 +3,7 @@
 用法
   sp.py mix <项目 | 分轨目录> [--mix 整曲.wav] [--family 族] [--mode anchor|rebuild] [--plan mix-plan.yaml] [--write-plan-only]
             [--want 原子,…] [--skip 原子,…] [--no-auto] [--layers auto|none|清单] [--out 目录] [--session] [--json]
+            [--notes-table 逐音表.csv] [--melody 旋律.mid] [--tune-vote] [--key "G major"]
 
 两种做法
   anchor（默认）  以 Suno 原整曲为底，只把“处理后的分轨 − 原来的分轨”叠上去。什么都没做时逐样本等于原整曲。
@@ -21,6 +22,7 @@
   instrumental.wav、instrumental_with_bgv.wav、acapella.wav   由处理后的分轨和返回相加（两种做法都一样）
   buses/<总线>.wav、buses/reverb.wav、buses/delay.wav
   mix-plan.yaml、mix-report.json、mix-report.md；加 --session 时还有 session/（session-plan.json 和要放进工程的音频）
+  tune-notes.csv               点名修音（--want VOC.tune.notes）时才有：主唱每个音修不修、修多少。改完用 --notes-table 再跑（见 mix_tune.py）
 
 退出码  0 完成；1 有步骤出错或输出不对；2 参数、计划或输入有误。
 阈值在 references/post/（targets、atoms、mix-defaults.yaml），都是待确认假设。
@@ -32,6 +34,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import re
 import sys
 import time
@@ -49,8 +52,11 @@ if _HERE not in sys.path:
 import common  # noqa: E402
 import fx_base  # noqa: E402
 import fx_registry  # noqa: E402
+import mix_tune  # noqa: E402
 import post_atoms as pa  # noqa: E402
 import post_measure as pm  # noqa: E402
+import tune_ref  # noqa: E402
+import tune_table as tt  # noqa: E402
 import vocal_chain as vc  # noqa: E402
 from form_audit import section_kind  # noqa: E402
 from fx_base import db2lin  # noqa: E402
@@ -71,7 +77,7 @@ VOCAL_TRACKS = ("lead_vocals", "backing_vocals", "harmony")
 ENGINE_ATOMS = {"PRE.group.shared": "编组", "MIX.auto.section-arc": "段落推子", "VOC.level.section": "段落推子", "BUS.auto.vocal-section-yield": "段落推子", "BUS.auto.chorus-lift": "段落推子", "BUS.auto.width-lift": "段落宽度",
                 "BUS.auto.effects-ride": "返回的段落电平", "BUS.auto.solo-lift": "段落推子", "BUS.pan.layout": "声像", "VOC.pan.stack": "展宽", "PRE.balance.center": "左右增益",
                 "MIX.strategy.delta": "--mode anchor", "MIX.strategy.side-by-side": "sp.py post 会写一份原整曲母带", "SPC.echo.throw": "自动找句尾"}
-TOP = {"schema", "name", "created", "family", "mode", "notes", "inputs", "alignment", "anchor", "groups", "tracks", "buses", "automation", "moves", "returns", "harmony", "mixbus", "local_post", "want", "skip", "auto", "layers"}
+TOP = {"schema", "name", "created", "family", "mode", "notes", "inputs", "alignment", "anchor", "groups", "tracks", "buses", "automation", "moves", "returns", "harmony", "mixbus", "local_post", "want", "skip", "auto", "layers", "tune"}
 WORKERS = 7
 
 
@@ -113,13 +119,13 @@ def load_song(target: str, mix: str | None = None, family: str | None = None) ->
         raise MixError(f"{stems_dir} 里没有认得出角色的分轨")
     rates = {r for _, r in tracks.values()} | ({got[0][1]} if got else set())
     if len(rates) != 1:
-        raise MixError(f"采样率不一致 {sorted(rates)}：不重采样，先确认来源。分轨是 sp.py separate 出的，加 --sep-rate source 重分一次")
+        raise MixError(f"采样率不一致 {sorted(rates)}：不重采样，先确认来源。分轨是 sp.py separate 出的，重分一次就行（2026-12-28 起默认输出源采样率）")
     sr = rates.pop()
     n = max(max(x.shape[0] for x, _ in tracks.values()), got[0][0].shape[0] if got else 0)
     f32 = lambda x: vc._pad(common.ensure_stereo(np.asarray(x)).astype(np.float32), n)  # noqa: E731
     song = {"name": name, "project": project, "sr": sr, "stems": {k: f32(x) for k, (x, _) in tracks.items()}, "mix": None, "mix_len": n, "mix_path": None, "inputs": inputs, "notes": notes,
             "sections": [], "bpm": None, "key": None, "key_from": "没给调", "family": family or (pm.family_for(pj.get("genre_template")) if project else "default"), "genre": pj.get("genre_template"),
-            "local_md": None}
+            "local_md": None, "lens": {k: x.shape[0] for k, (x, _) in tracks.items()}}  # lens：分轨文件各自多长，逐音表认人声用
     if got:
         song.update(mix=f32(got[0][0]), mix_len=got[0][0].shape[0], mix_path=Path(mp))
         inputs.append(got[1])
@@ -127,7 +133,7 @@ def load_song(target: str, mix: str | None = None, family: str | None = None) ->
         from form_audit import declared_info, load_sections
         song["sections"], _, flags = load_sections(project, None, song["mix_len"] / sr)
         song["bpm"] = declared_info(project)["bpm"]
-        song["key"], song["key_from"] = vc.project_key(project)
+        song["key"], song["key_from"] = vc.project_key(project, song["mix_len"] / sr)  # 秒数
         notes += flags
         lp = project / "02_brief" / "local-post.md"
         song["local_md"] = lp if lp.is_file() else None
@@ -436,14 +442,17 @@ def track_flat(rep: dict, role: str, track: str) -> dict:
     return pa.metrics_for(rep, role, track=track)
 
 
-def plan_track(track: str, song: dict, rep: dict, cfg: dict, want: set, skip: set, group: str | None) -> dict:
+# 多一个 named：点名跳过的原子，给发送用。skip 在 --no-auto 时是“没点名的全部”，不能拿来关手写的发送
+def plan_track(track: str, song: dict, rep: dict, cfg: dict, want: set, skip: set, group: str | None, named=()) -> dict:
     lib, fam = pa.load_library(), song["family"]
     role = chain_role(track, fam)
     if role is None:
         return {"id": track, "role": None, "use": True, "bus": "vocal_bus" if track in ("vocals", "acapella") else "music_bus", "gain_db": 0, "pan": 0, "width": 1, "steps": [], "sends": []}
     ch = _with_want(pa.load_chain(role, fam), want, lib)
     fl, ctx = track_flat(rep, role, track), _ctx(song)
-    no = (skip | set(cfg["engine"]["never_auto"]) | {"VOC.tune.light", "VOC.tune.global-offset", "VOC.tune.hard"} - want) & set(lib["atoms"])
+    if (a4 := song.get("a4_hz") or tune_ref.A440) != tune_ref.A440:  # 整条偏多少是对着 440 量的，换成对着这首歌的标准音（mix_tune.base）
+        fl["m"]["tuning_offset_cents"] = tune_ref.shifted(fl["m"].get("tuning_offset_cents"), a4)
+    no = (skip | set(cfg["engine"]["never_auto"]) | {"VOC.tune.light", "VOC.tune.notes", "VOC.tune.global-offset", "VOC.tune.hard"} - want) & set(lib["atoms"])  # 加了 VOC.tune.notes
     steps = pa.resolve(ch, fl, fam, want=want & {s["atom"] for s in ch["steps"]}, context=ctx, skip_ids=no)
     rows = []
     for s in steps:
@@ -453,7 +462,7 @@ def plan_track(track: str, song: dict, rep: dict, cfg: dict, want: set, skip: se
         rows.append(r)
     wet, aw = fl["m"].get("reverb_level_db"), cfg["returns"]["already_wet"]
     sends = []
-    for s in pa.resolve_sends(ch, fl, ctx):
+    for s in pa.resolve_sends(ch, fl, ctx, skip_ids=named):
         row = {"to": s["to"], "level_db": s["level_db"], "use": s["run"], "why": s["reason"]}
         if s["run"] and s["to"] not in cfg["returns"]["delays"] and wet is not None and wet > aw["reverb_level_db"]:
             row["level_db"] += aw["extra_db"]
@@ -464,6 +473,8 @@ def plan_track(track: str, song: dict, rep: dict, cfg: dict, want: set, skip: se
 
 def _ctx(song: dict) -> dict:
     c = {"bpm": song["bpm"], "key": song["key"][0] if song["key"] else None, "scale": song["key"][1] if song["key"] else None}
+    nj = song["project"] / "10_transcription" / "notes.json" if song.get("project") else None
+    c["notes"] = str(nj) if nj is not None and nj.is_file() else None
     return {k: v for k, v in c.items() if v is not None}
 
 
@@ -544,12 +555,29 @@ def plan_automation(sections: list[dict], mix_lra, song: dict, cfg: dict, groupe
     return out
 
 
+def send_shimmer(tracks: list[dict], want, skip, cfg: dict, notes: list[str], mode: str = "rebuild", anchor: dict | None = None) -> list[str]:
+    """点名 SPC.shimmer.octave：给配置里写的那组轨各开一路到 shimmer 返回。计划里已经有这一路的不再加。返回新开的是哪几条轨。
+
+    anchor 时有的轨不处理（skip_tracks），送了也没有声音，找的时候当没有。
+    """
+    c = cfg["returns"]["shimmer"]
+    if "SPC.shimmer.octave" not in want or "SPC.shimmer.octave" in skip or any(s["to"] == "shimmer" for t in tracks for s in t["sends"]):
+        return []
+    gone = (anchor or {}).get("skip_tracks") or [] if mode == "anchor" else []
+    use, level = next(((q, v) for names, v in zip(c["from"], c["level_db"]) if (q := [t for t in tracks if t["use"] and t["id"] in names and t["id"] not in gone])), ([], None))
+    for t in use:
+        t["sends"].append({"to": "shimmer", "level_db": level, "use": True, "why": "点名 SPC.shimmer.octave"})
+    if not use:
+        notes.append(f"点名了 SPC.shimmer.octave，但 {'、'.join(k for names in c['from'] for k in names)} 这几条轨都没有，或者这次不处理，所以没有做")
+    return [t["id"] for t in use]
+
+
 def make_plan(song: dict, rep: dict, cfg: dict, align: dict, anchor: dict, mode: str, want: set, skip: set, auto: bool = True) -> dict:
     asked, skip = skip, skip_ids(want, skip, auto, pa.load_library())
     groups = _groups(rep) if "PRE.group.shared" not in skip else []
     in_group = {t: "、".join(g["tracks"]) for g in groups for t in g["tracks"]}
     done = song.get("layer_skip") or {}         # 已经做在伴奏升级的层里的处理，这条轨和它的总线都不再做一次（见 sync_layers）
-    tracks = [plan_track(t, song, rep, cfg, want, skip | done.get(t, set()), in_group.get(t)) for t in song["stems"]]
+    tracks = [plan_track(t, song, rep, cfg, want, skip | done.get(t, set()), in_group.get(t), asked) for t in song["stems"]]
     for d in anchor.get("duplicate") or []:
         if d["track"] in song.get("unused", {}):
             r = chain_role(d["track"], song["family"])
@@ -576,6 +604,8 @@ def make_plan(song: dict, rep: dict, cfg: dict, align: dict, anchor: dict, mode:
                 s.update(use=False, why="不自动处理（--no-auto）")
             if s["use"]:
                 rets.setdefault(s["to"], []).append(t["id"])
+    for k in send_shimmer(tracks, want, asked, cfg, song["notes"], mode, anchor):  # 放在 --no-auto 后面：点名的照做
+        rets.setdefault("shimmer", []).append(k)
     return {"schema": PLAN_SCHEMA, "name": song["name"], "created": common.now_iso(), "family": song["family"], "mode": mode,
             "notes": ["每一行 steps：status 写 run 就照 params 做；recheck 是跑到那里再量再决定；skip 不做；engine 由混音引擎做；manual 要手工。改完用 sp.py mix … --plan 这个文件 再跑。",
                       "automation 里 auto: true 表示跑到那里按当时的数重算；改成 false 就照这里写的做。local_post 和 moves 要用时把 use 改成 true。", *song["notes"]],
@@ -593,6 +623,65 @@ def _refresh(t: dict, fresh: dict, atoms) -> None:
         if a in fresh and s["status"] == "skip" and (a in atoms or a in ("PRE.gain.work-level", "PRE.gain.restore-level") and fresh[a]["status"] == "run"):
             s.clear()
             s.update(fresh[a])
+
+
+def open_named(plan: dict, song: dict, rep: dict, cfg: dict, atoms, only: str | None = None) -> tuple[list[str], list[str]]:
+    """拿写好的计划重跑、命令行又点了名的：那一步计划里写的是没做，或者根本没有，就打开，位置和参数照现在算的，和重新出计划时点名一样。
+    和它不能一起做的那几步关掉；计划里已经开着的不动（参数可能是你改过的）；别的步骤也不动。
+    atoms 是这次点名的；only 是只动哪一条轨。返回两组要写进报告的话：换掉了哪几步、哪些没打开和为什么。"""
+    lib, atoms = pa.load_library(), set(atoms)
+    foes = {a: {b for b, d in lib["atoms"].items() if a in (d.get("conflicts") or []) or b in (lib["atoms"][a].get("conflicts") or [])} for a in atoms}
+    want = (set(plan["want"]) | atoms) - ({b for v in foes.values() for b in v} - atoms)  # 点名的几样自己互斥，就和重新出计划一样留前面那条
+    if only is None:
+        plan["want"] = sorted(want)
+    skip, swap, stay, live = skip_ids(want, plan["skip"], plan["auto"], lib), {}, {}, set()
+    for t in plan["tracks"]:
+        if not t["use"] or not t.get("role") or only not in (None, t["id"]):
+            continue
+        layer = set(t.get("layer_skip") or [])
+        group = next(("、".join(g["tracks"]) for g in plan["groups"] if t["id"] in g["tracks"]), None)
+        new = {s["atom"]: s for s in plan_track(t["id"], song, rep, cfg, want, skip | layer, group, plan["skip"])["steps"]}
+        for a in [a for a in new if a in atoms]:
+            old = next((s for s in t["steps"] if s["atom"] == a), None)
+            if old is not None and old["status"] in ("run", "engine", "manual"):
+                live.add(a)
+                continue
+            if new[a]["status"] == "skip":
+                stay.setdefault(a, []).append(f"{t['id']} {'已经做在伴奏升级的层里，不再做一遍' if a in layer else new[a]['why']}")
+                continue
+            live.add(a)
+            for s in t["steps"]:
+                if s["atom"] in foes[a] and s["status"] in ("run", "recheck", "engine"):
+                    s.update(status="skip", why=f"这次换成 {a}")
+                    swap.setdefault((s["atom"], a), []).append(t["id"])
+            if old is None:
+                before = set(list(new)[: list(new).index(a)])
+                t["steps"].insert(1 + max((i for i, s in enumerate(t["steps"]) if s["atom"] in before), default=-1), {"atom": a, "status": "skip"})
+            else:
+                old["status"] = "skip"  # 写着“跑到那里再定”的：点了名就不看触发条件了
+            _refresh(t, new, {a})
+    said = []
+    for a in sorted(atoms - live):
+        d, roles = lib["atoms"][a], set(pa.roles_of(lib["schema"], lib["atoms"][a]["roles"]))
+        if a in cfg["engine"]["never_auto"]:
+            said.append(f"点名了 {a}：分轨和整曲的时间、极性在最前面统一对过了，链里不再做一次")
+        elif a in stay:
+            said.append(f"点名了 {a}，没有打开：{'；'.join(stay[a])}")
+        elif a in ("BUS.pan.layout", "PRE.group.shared"):
+            said.append(f"点名了 {a}，计划里没有这一步：它是出计划的时候定的，去掉 --plan 重新出计划")
+        elif a in ENGINE_ATOMS:
+            continue  # 段落推子、句尾延迟这些，跑到那里自己会看点名
+        elif d["adapter"] == "none":
+            said.append(f"点名了 {a}：这一步要手工做，{d['tool']}")
+        elif roles & {*plan["buses"], "mixbus"}:
+            continue  # 总线、混音总线也一样
+        elif "returns" in roles:
+            said.append(f"点名了 {a}：它在混响、延迟的返回里，返回里做哪几步不看点名；要开、要关一个返回，改计划里 sends 的 use")
+        elif roles <= {"master"}:
+            said.append(f"点名了 {a}：它是母带的步骤，混音里不做")
+        else:
+            said.append(f"点名了 {a}，用不上：它管的是 {'、'.join(sorted(roles))}，这次没有用到这样的轨")
+    return [f"{'、'.join(k)}：计划里开着的 {b} 和这次要做的 {a} 不能一起做，换成 {a}" for (b, a), k in swap.items()], said
 
 
 def sync_layers(plan: dict, song: dict, rep: dict, cfg: dict) -> None:
@@ -712,6 +801,11 @@ def load_plan(path: Path, song: dict) -> dict:
         no = [i for i in p.get(k) or [] if i not in lib["atoms"]]
         if no:
             raise MixError(f"{k} 里没有这些原子: {'、'.join(no)}")
+    if p.get("tune") is not None:
+        try:
+            mix_tune.check(p["tune"])
+        except mix_tune.TuneError as e:
+            raise MixError(str(e)) from None
     p["family"] = song["family"]
     lay = p.setdefault("layers", {"file": None, "use": False, "items": []})
     if not isinstance(lay, dict) or not isinstance(lay.get("items", []), list) or lay.get("use") and not lay.get("file"):
@@ -741,6 +835,8 @@ def apply_local(plan: dict, song: dict, rep: dict, cfg: dict) -> None:
     want = {a for r in plan["local_post"] if r.get("use") for a in r.get("post") or [] if a in lib["atoms"]}
     if not want:
         return
+    if new := send_shimmer(plan["tracks"], want, plan["skip"], cfg, song["notes"], plan["mode"], plan["anchor"]):  # 闪光混响光点原子没有声音，要有轨送过去
+        plan["returns"]["shimmer"] = {"from": new, "gain_db": 0}
     for t in plan["tracks"]:
         if not t.get("role") or not t["use"]:
             continue
@@ -786,8 +882,9 @@ def third_octave(x: np.ndarray, sr: int, lo: float, hi: float) -> tuple[np.ndarr
 class Mixer:
     """一次混音。run() 之后结果都在属性里。"""
 
-    def __init__(self, song: dict, rep: dict, plan: dict, cfg: dict, log=None):
+    def __init__(self, song: dict, rep: dict, plan: dict, cfg: dict, log=None, tune: dict | None = None):
         self.song, self.rep, self.plan, self.cfg = song, rep, plan, cfg
+        self.tune = tune  # 主唱的逐音计划（mix_tune.lead）
         self.say, self.sr, self.fam = log or (lambda s: None), song["sr"], song["family"]
         self.lib, self.ctx, self.mode = pa.load_library(), _ctx(song), plan["mode"]
         self.orig = song.get("orig") or song["stems"]      # 没有换过、没有加层的分轨：anchor 减掉的是它
@@ -826,9 +923,10 @@ class Mixer:
         fr = vc.Frames(x, self.sr) if t["role"] in vc.ROLES else None
         if fr is not None:
             self.frames[t["id"]] = fr
-        p = vc.Probe(x, self.sr, "lead_vocals" if t["role"] == "rap_vocal" else t["id"], fr, seed=mr["metrics"], detail=mr["detail"])
+        p = vc.Probe(x, self.sr, "lead_vocals" if t["role"] == "rap_vocal" else t["id"], fr, seed=mr["metrics"], detail=mr["detail"], a4=self.song.get("a4_hz") or tune_ref.A440)
         fl = vc.flat_metrics(t["role"], p, mix=flat["mix"], source=flat["source"], sections=flat["sections"], extra={k: v for k, v in flat["m"].items() if k not in vc.Probe.WHERE}, detail=flat["detail"], context=flat["context"])
-        r = vc.run_chain(x, self.sr, rows, role=t["role"], family=self.fam, flat=fl, keys=self.song["stems"], context=self.ctx, frames=fr, raw=self._raw(t["role"]), sections=self.song["sections"],
+        ctx = {**self.ctx, **self.tune["ctx"]} if self.tune and t["id"] == mix_tune.LEAD else self.ctx
+        r = vc.run_chain(x, self.sr, rows, role=t["role"], family=self.fam, flat=fl, keys=self.song["stems"], context=ctx, frames=fr, raw=self._raw(t["role"]), sections=self.song["sections"],
                          relation=lambda names, y, _t=t["id"]: self.scene0.metrics(names, {_t: y}, _t), log=self.say)
         self.steps[t["id"]] = r["steps"]
         return r["y"].astype(np.float32) if r["changed"] else x
@@ -1062,6 +1160,8 @@ class Mixer:
                 if s.get("use") and t["id"] not in self.excluded:
                     jobs.setdefault((s["to"], "vocal" if t["bus"] == "vocal_bus" else "music"), []).append((t["id"], s["level_db"]))
         lead = self.out.get("lead_vocals")
+        off = {s["to"]: why for t in self.tracks for s in t["sends"] if (why := pa.return_skipped(s["to"], self.fam, self.plan["skip"], self.lib))}
+        self.notes += [f"返回 {k}：{why}" for k, why in sorted(off.items())]
 
         def one(job):
             (to, grp), src = job
@@ -1070,7 +1170,7 @@ class Mixer:
                 send += self.out[t] * db2lin(lv)
             top = max(src, key=lambda q: q[1] + (self.rep["tracks"][q[0]]["metrics"].get("lufs_i") or -70))[0]
             sm = {**self.rep["tracks"][top]["metrics"], **{k: v for k, v in ((self.rep.get("relations") or {}).get("per_stem") or {}).get(top, {}).items() if v is None or isinstance(v, (int, float))}}
-            q = vc.run_return(to, send, self.sr, family=self.fam, source=sm, mix=self.relmix, key_lead=lead, context=self.ctx)
+            q = vc.run_return(to, send, self.sr, family=self.fam, source=sm, mix=self.relmix, key_lead=lead, context=self.ctx, skip_ids=self.plan["skip"])
             return to, grp, src, q
 
         with ThreadPoolExecutor(min(4, WORKERS)) as ex:
@@ -1087,8 +1187,9 @@ class Mixer:
     def _throw(self) -> None:
         """点名 SPC.echo.throw：每个副歌（没有副歌就每段）最后一句的句尾，把最后 0.4 秒甩进延迟。放进延迟返回。"""
         fr, x = self.frames.get("lead_vocals"), self.out.get("lead_vocals")
-        if "SPC.echo.throw" not in self.plan["want"] or x is None or not self.song["bpm"]:
-            if "SPC.echo.throw" in self.plan["want"]:
+        named = "SPC.echo.throw" in self.plan["want"] and "SPC.echo.throw" not in self.skip  # 点名跳过的不做
+        if not named or x is None or not self.song["bpm"]:
+            if named:
                 self.notes.append("点名了 SPC.echo.throw，但没有主唱或没有速度，没有做")
             return
         fr = fr or vc.Frames(x, self.sr)
@@ -1135,7 +1236,7 @@ class Mixer:
             else:
                 dur = self.scene.n / self.sr
                 sp = [(max(0.0, a), min(b, dur)) for a, b in vc.pick_sections(song["sections"], h.get("sections") or "chorus")]
-                y, info = vc.make_harmony(self.out["lead_vocals"], self.sr, h.get("kind") or "3rd-above", *song["key"], sp, self.cfg)
+                y, info = vc.make_harmony(self.out["lead_vocals"], self.sr, h.get("kind") or "3rd-above", *(song.get("harmony_key") or song["key"]), sp, self.cfg, a4_hz=song.get("a4_hz") or tune_ref.A440)
                 self.out["harmony"] = y.astype(np.float32)
                 self.scene.update("harmony", self.out["harmony"])
                 self.harmony = info
@@ -1391,7 +1492,7 @@ def session_plan(mx: Mixer, out: Path) -> dict:
     总线上照做不了的，把差值单独放一条轨；anchor 时原整曲比分轨多出来的部分也单独放一条。工程里各轨相加等于混好的那份。"""
     import session_fx as sf
 
-    sr, bpm, d = mx.sr, mx.song["bpm"], out / "session"
+    sr, bpm, d = mx.sr, mx.song["bpm"], Path(os.path.abspath(out)) / "session"  # 计划里的相对路径是从 session/ 算起的，--out 写相对路径就叠错了
     d.mkdir(parents=True, exist_ok=True)
     notes: list[str] = []
 
@@ -1438,14 +1539,14 @@ def session_plan(mx: Mixer, out: Path) -> dict:
         curves = mx.post.get(k, {}).get("curves") or []
         if head or moved:
             if tail and all(s.get("fx") for s in head):       # 后半段在工程里做：重新跑前半段，得到中间的声音
-                y = _replay(x, sr, head, mx)
+                y = _replay(x, sr, head, mx, k)  # mx、k：主唱要照同一份逐音计划修
             else:                                             # 段落推子画成包络，先从存的声音里除掉
                 y, tail = np.asarray(mx.out[k], dtype=np.float64), []
                 for c in curves:
                     y = y / db2lin_a(section_curve(y.shape[0], sr, c["spans"], ramp))[:, None]
             f = save(k, y[:n])
         else:
-            f = next(i["path"] for i in mx.song["inputs"] if i["role"] == k)
+            f = os.path.abspath(next(i["path"] for i in mx.song["inputs"] if i["role"] == k))  # abspath，下面整曲也一样
             if plus or mx.plan["alignment"].get("shifted") or k in (mx.plan["alignment"].get("flipped") or []):
                 f = save(k, x[:n])
         P["tracks"].append({"id": k, "role": k, "name": k, "file": f, "bus": t["bus"], "fx": [as_fx(s) for s in tail]})
@@ -1498,13 +1599,13 @@ def session_plan(mx: Mixer, out: Path) -> dict:
     if any(m["target"] == "mix" for m in mx.moves):
         notes.append("整曲上的时间轴手法没有放进工程，工程渲染出来的没有它们")
     if mx.song["mix_path"]:
-        P["reference"] = {"file": str(mx.song["mix_path"]), "gain_db": 0.0}
+        P["reference"] = {"file": os.path.abspath(mx.song["mix_path"]), "gain_db": 0.0}  # 绝对路径
     clean, errs, warns = sf.check_plan(P, d)
     common.write_json(d / "session-plan.json", P)
     return {"plan": str(d / "session-plan.json"), "errors": errs, "warnings": warns, "notes": notes, "how": f"sp.py session-mix {d / 'session-plan.json'} --out <目录>"}
 
 
-def _replay(x, sr, rows, mx):
+def _replay(x, sr, rows, mx, track=None):
     """按报告里记下的参数把前几步重跑一遍（参数和键控都一样，结果和混音时相同）。"""
     for s in rows:
         if not s.get("fx"):
@@ -1515,6 +1616,8 @@ def _replay(x, sr, rows, mx):
             late = _is_late(s["atom"], mx.cfg)
             have = mx.out if late else mx.song["stems"]
             ctx["sidechain"] = x if key == "dry" else mx._keys([s], have).get(key)
+        if mx.tune and track == mix_tune.LEAD and s["atom"] == mx.tune["atom"]:  # 混音时照哪份逐音计划，这里还照它
+            ctx["tune_plan"] = mx.tune["plan"]
         x, _ = fx_base.run(fx_registry.get(s["fx"]), x, sr, s["params"], {k: v for k, v in ctx.items() if v is not None})
     return x
 
@@ -1537,6 +1640,8 @@ def report_md(rep: dict) -> str:
         L.append(f"- 分轨相加和整曲：波形相关 {a['corr']}，挪齐后还差 {a['rest_lag_ms']} ms，分轨能解释整曲能量的 {format(a['explained'], '.0%') if a['explained'] is not None else '（分轨太少，没有算）'}；建议做法 {a['recommend']}" + ("（" + "；".join(a["why"]) + "）" if a["why"] else ""))
         L.append("- 各轨在整曲里的实际增益（1 = 原样）：" + "，".join(f"{k} {v}" for k, v in a["mix_gain"].items() if v is not None))
     L += [f"- {n}" for n in rep["notes"]]
+    if rep.get("tune_notes"):
+        L += mix_tune.lines(rep["tune_notes"], rep["plan"], "sp.py mix")
     for title, rows in rep["steps"].items():
         rows = _short_steps(rows)
         if rows:
@@ -1546,7 +1651,7 @@ def report_md(rep: dict) -> str:
         for r in rep["automation"]:
             L.append(f"| {vc.ZH.get(r.get('status'), r.get('status'))} | {r['target']} | {'、'.join(s['name'] + ' ' + format(s['value'], '+g') for s in r['spans'])} | {r['why']} | {r.get('result', '')} |")
     if rep["returns"]:
-        L += ["", "## 混响和延迟返回", ""] + [f"- {r['return']}（{r['group']}）：来自 " + "、".join(f"{s['track']} {s['level_db']:+g} dB" for s in r["from"]) + (f"；{r['lufs']} LUFS" if r["used"] and r.get("lufs") is not None else f"；没用：{r['why']}" if not r["used"] else "") for r in rep["returns"]]
+        L += ["", "## 混响和延迟返回", ""] + [f"- {r['return']}（{r['group']}）：来自 " + "、".join(f"{s['track']} {s['level_db']:+g} dB" for s in r["from"]) + (f"；{r['lufs']:.1f} LUFS" if r["used"] and r.get("lufs") is not None else f"；没用：{r['why']}" if not r["used"] else "") for r in rep["returns"]]
         L.append(f"- 全部返回比整曲低 {-(rep['return_level'].get('wet_minus_mix_lu') or 0):g} LU（压之前），又压了 {-(rep['return_level'].get('trim_db') or 0):g} dB")
     af = rep["after"]
     L += ["", "## 处理前后", "", "| 指标 | 前 | 后 |", "|---|---|---|"]
@@ -1564,7 +1669,8 @@ def report_md(rep: dict) -> str:
 
 # ====================================================================== 一趟
 def build(song: dict, *, mode: str = "anchor", plan_path: Path | None = None, plan_only: bool = False, out: Path, want=(), skip=(), auto: bool = True, session: bool = False, log=None, rep: dict | None = None,
-          layers: str | None = None) -> dict:
+          layers: str | None = None, light: bool = False,  # light，和下面这四个
+          notes_table: Path | None = None, melody: Path | None = None, tune_vote: bool = False, key: tuple[str, str] | None = None) -> dict:
     """标准化 → 量 → 计划 → 混 → 写文件。返回 mix-report 的内容，另加 _mixer（内存里的结果）。"""
     say, cfg, t0 = log or (lambda s: None), vc.defaults(), time.perf_counter()
     lib = pa.load_library()
@@ -1573,6 +1679,23 @@ def build(song: dict, *, mode: str = "anchor", plan_path: Path | None = None, pl
         raise MixError(f"没有这些原子: {'、'.join(bad)}")
     timing = {}
     plan = load_plan(plan_path, song) if plan_path else None
+    q = mix_tune.ask(song, plan, plan_path, notes_table, melody, tune_vote, want, skip)
+    named = tuple(want)
+    if q:
+        want = [*want, *([mix_tune.NOTES] if notes_table else [])]
+        song["notes"] += q["say"]
+    if q and q["rows"]:  # 目标音照表里的，调就还是出表时的；--key 只有合成和声还用得上
+        song["key"], song["key_from"] = q["rows"][0]["key"], "逐音表"
+        if key:
+            song["harmony_key"] = key
+            song["notes"] += tt.other_key(q["rows"], key, q["table"].name)
+    elif key:
+        song["key"], song["key_from"] = key, "命令行"
+    if light:
+        off = [i for i in cfg["engine"]["light_comp"] if i not in {*want, *(plan["want"] if plan else ())}]
+        skip = [*skip, *off]
+        song["notes"].append(f"少压缩（--light-comp）：这几个压缩没有自动做：{'、'.join(off)}")
+    fresh = plan is None
     mode = plan["mode"] if plan else mode
     if mode == "anchor" and song["mix"] is None:
         raise MixError("anchor 要有原整曲：用 --mix 指定，或改用 --mode rebuild" + ("（计划里的 mode 是 anchor）" if plan else ""))
@@ -1581,6 +1704,9 @@ def build(song: dict, *, mode: str = "anchor", plan_path: Path | None = None, pl
     for d in fit["duplicate"]:
         if d["track"] in song["unused"]:
             song["notes"].append(f"{d['track']} 在原整曲里的增益只有 {d['mix_gain']:g}，它的声音已经在别的分轨里了：默认不用它，分轨相加和整曲的误差从 {fit['sum_error_db']['all']:g} 降到 {fit['sum_error_db']['used']:g} dB。要用就在计划里把 use 改成 true")
+    if "lead_vocals" in song["stems"] and {"VOC.tune.light", "VOC.tune.hard", "VOC.tune.notes"} & {*want, *(plan["want"] if plan else ())}:
+        from vocal_models import harmony_hint
+        song["notes"] += harmony_hint({"x": song["stems"]["lead_vocals"], "sr": song["sr"], "stems": song["stems"]})
     far = low_gain(fit, cfg) if mode == "anchor" else []
     if plan and layers is None:                     # 改过的计划说了算：顶上的 use: false 是全关，开着就看每一项自己的 use；写计划时没有清单，重跑也不找
         pl = plan["layers"]
@@ -1592,28 +1718,59 @@ def build(song: dict, *, mode: str = "anchor", plan_path: Path | None = None, pl
     rep = rep or measure_song(song, say)
     timing["measure"] = rep["timing_s"]["total"]
     anc = anchor_check(song, rep, align, fit, cfg)
+    mix_tune.base(song, plan, q, want)  # 对着哪个标准音修；没点修音就是 440
     if plan:
         plan["alignment"], plan["anchor"] = align, anc
-        plan["want"], plan["skip"] = sorted(set(plan["want"]) | set(want)), sorted(set(plan["skip"]) | set(skip))
+        plan["want"], plan["skip"] = sorted(set(plan["want"]) - set(skip) | set(want)), sorted(set(plan["skip"]) - set(want) | set(skip))
+        for c in filter(None, (*plan["buses"].values(), plan["mixbus"])):
+            if set(c.get("skip") or []) & set(want):
+                c["skip"] = [i for i in c["skip"] if i not in want]
         plan["auto"] = plan["auto"] and auto
         for t in plan["tracks"]:
             if t["use"] and not t["steps"] and t.get("role") and plan["auto"]:      # 刚从 use: false 改过来的
-                new = plan_track(t["id"], song, rep, cfg, set(plan["want"]), set(plan["skip"]), None)
+                new = plan_track(t["id"], song, rep, cfg, set(plan["want"]), set(plan["skip"]), None, plan["skip"])
                 t.update(steps=new["steps"], sends=t["sends"] or new["sends"])
+            for s in t["steps"]:
+                if s["atom"] in skip and s["status"] in ("run", "recheck", "engine"):
+                    s.update(status="skip", why="这次不做（点名跳过）")
+            for s in t["sends"]:
+                why = s.get("use") and pa.return_skipped(s["to"], song["family"], plan["skip"], lib)
+                if why:
+                    s.update(use=False, why=why)
+        if new := send_shimmer(plan["tracks"], plan["want"], plan["skip"], cfg, song["notes"], mode, anc):  # 旧计划上再点名也接得上
+            plan["returns"]["shimmer"] = {"from": new, "gain_db": 0}
     else:
         plan = make_plan(song, rep, cfg, align, anc, mode, set(want), set(skip), auto)
     plan["layers"] = lay
     sync_layers(plan, song, rep, cfg)
+    more = set() if fresh else set(named) - {*mix_tune.ATOMS, mix_tune.LIGHT}
+    if more:
+        for v in open_named(plan, song, rep, cfg, more):
+            song["notes"] += v
+        ride = {a for a in more if a.startswith("BUS.auto.")} - {r["atom"] for r in plan["automation"]}
+        if ride:
+            plan["automation"] += [r for r in make_plan(song, rep, cfg, align, anc, mode, set(plan["want"]), set(plan["skip"]), plan["auto"])["automation"] if r["atom"] in ride]
+    prep = mix_tune.lead(song, plan, rep, cfg, q, fresh=fresh, named=named, key=key, say=say)
+    song["notes"] += mix_tune.remarks(song, plan, rep, q, fresh)
+    tone = {"tune_reference": {"a4_hz": song["a4_hz"], "measured": song["a4_ref"]}} if song["a4_ref"] else {}
+    doc = copy.deepcopy(plan) if prep else plan  # 混完要把表的来源补进计划文件；下面 apply_local 会改 plan，所以先留一份
     out.mkdir(parents=True, exist_ok=True)
     (out / "mix-plan.yaml").write_text(dump_plan(plan), encoding="utf-8", newline="\n")
     head = {"tool": "sp.py mix", "script": "mix_engine.py", "version": VERSION, "created": common.now_iso(), "name": song["name"], "family": song["family"], "mode": plan["mode"], "sample_rate": song["sr"],
             "bpm": song["bpm"], "key": " ".join(song["key"]) if song["key"] else None, "inputs": song["inputs"], "alignment": align, "anchor": anc, "plan": str(out / "mix-plan.yaml")}
+    def tuned(steps=None) -> dict:
+        if not prep:
+            return {}
+        r = mix_tune.close(prep, doc, song, out, steps)
+        (out / "mix-plan.yaml").write_text(dump_plan(doc), encoding="utf-8", newline="\n")
+        return {"tune_notes": r}
+
     if plan_only:
         common.write_json(out / "mix-measure.json", rep)
-        return {**head, "plan_only": True, "seconds": round(time.perf_counter() - t0, 1), "_rep": rep, "_plan": plan}
+        return {**head, "plan_only": True, "seconds": round(time.perf_counter() - t0, 1), "_rep": rep, "_plan": plan, "notes": song["notes"], **tuned(), **tone}
     apply_local(plan, song, rep, cfg)
     say("处理 …")
-    mx = Mixer(song, rep, plan, cfg, say).run()
+    mx = Mixer(song, rep, plan, cfg, say, tune=prep).run()
     t1 = time.perf_counter()
     n, sr = song["mix_len"], song["sr"]
     files: dict[str, np.ndarray] = {"mix_premaster": mx.premaster[:n], **mx.versions()}
@@ -1651,6 +1808,11 @@ def build(song: dict, *, mode: str = "anchor", plan_path: Path | None = None, pl
         notes.append(f"伴奏加清唱和母带前混音差 {common.db(float(np.sqrt(np.mean(d ** 2)))) - common.db(float(np.sqrt(np.mean(files['mix_premaster'] ** 2)))):.1f} dB（" + ("anchor 以原整曲为底，伴奏和清唱来自分轨，本来就不完全相等" if plan["mode"] == "anchor" else "差在混音总线的处理") + "）")
     res = {**head, "notes": notes, "steps": mx.steps, "automation": mx.auto, "moves": mx.moves, "returns": mx.ret_rows, "return_level": mx.ret_info, "harmony": getattr(mx, "harmony", None),
            "before_mix": (rep.get("mix") or {}).get("metrics"), "after": after, "level_db": pm._r(mx.level_db), "timing_s": {**timing, **mx.time}, "outputs": outputs, "groups": plan["groups"], "layers": lay}
+    res.update({**tuned(mx.steps), **tone})
+    notes += tt.aside(mx.steps)
+    if prep:
+        outputs["tune_notes"] = {"file": res["tune_notes"]["file"]}
+        notes.append(f"主唱逐音修音：{mix_tune.brief(res['tune_notes'])}")
     if session:
         t1 = time.perf_counter()
         res["session"] = session_plan(mx, out)
@@ -1671,6 +1833,8 @@ def print_summary(res: dict, say) -> None:
         for t in res["_plan"]["tracks"]:
             say(f"  {t['id']}: " + ("、".join(f"{s['name']}{'（到时再量）' if s['status'] == 'recheck' else ''}" for s in t["steps"] if s["status"] in ("run", "recheck", "engine")) or "不动"))
         say(f"  做法建议：{res['anchor']['recommend']}")
+        for n in [*res.get("notes", []), *([f"主唱逐音修音：{mix_tune.brief(res['tune_notes'])}"] if res.get("tune_notes") else [])]:  # 只写计划时也说一声
+            say("  注意：" + n)
         return
     for k, rows in res["steps"].items():
         live = _short_steps(rows)
@@ -1690,22 +1854,25 @@ def main(argv=None) -> int:
     ap.add_argument("--plan", help="改过的 mix-plan.yaml")
     ap.add_argument("--write-plan-only", action="store_true", help="只量、只写计划，不处理")
     ap.add_argument("--want", default="", help="点名要做的后期原子，逗号分开")
-    ap.add_argument("--skip", default="", help="点名不做的后期原子，逗号分开")
+    ap.add_argument("--skip", default="", help="点名不做的后期原子，逗号分开；'SPC.*' 是全部空间原子（混响和延迟都不要）")
+    ap.add_argument("--light-comp", action="store_true", help="少压缩：六个层层叠加的压缩（乐器、总线、混音总线）不自动做，底噪抬得少、限幅压得少；--want 点名的照做")
     ap.add_argument("--no-auto", action="store_true", help="不自动处理：只做点名的原子和计划里手写的推子、声像、手法。anchor 时什么都没写就逐样本等于原整曲")
     ap.add_argument("--layers", help="伴奏升级的层：auto（默认，项目里有 06_mix/upgrade/upgrade-layers.yaml 就用）、none（不用），或清单的路径")
+    mix_tune.options(ap)  # --notes-table、--melody、--tune-vote、--key
     ap.add_argument("--out", help="输出目录")
     ap.add_argument("--session", action="store_true", help="另外写一份 REAPER 工程的计划和要用的音频（sp.py session-mix 用）")
     ap.add_argument("--json", action="store_true", help="把报告打印成 JSON")
     a = ap.parse_args(argv)
     say = (lambda s: print(s, file=sys.stderr)) if a.json else print
-    ids = lambda t: [w.strip() for w in re.split(r"[,，]", t) if w.strip()]  # noqa: E731
+    ids = pa.id_list  # 认 SPC.* 这种写法
     try:
         if a.plan and a.mode:
             raise MixError("用 --plan 时做法写在计划的 mode 里，不要再写 --mode")
+        tune = mix_tune.given(a)
         song = load_song(a.target, a.mix, a.family)
         out = Path(a.out) if a.out else (song["project"] / "06_mix" / "post" if song["project"] else Path(a.target) / "mix-out")
-        res = build(song, mode=a.mode or "anchor", plan_path=Path(a.plan) if a.plan else None, plan_only=a.write_plan_only, out=out, want=ids(a.want), skip=ids(a.skip), auto=not a.no_auto, session=a.session, layers=a.layers, log=say)
-    except (MixError, vc.VocalError, pa.PostAtomError, FileNotFoundError) as e:
+        res = build(song, mode=a.mode or "anchor", plan_path=Path(a.plan) if a.plan else None, plan_only=a.write_plan_only, out=out, want=ids(a.want), skip=ids(a.skip), auto=not a.no_auto, session=a.session, layers=a.layers, log=say, light=a.light_comp, **tune)
+    except (MixError, vc.VocalError, pa.PostAtomError, FileNotFoundError, mix_tune.TuneError) as e:
         print(f"错误：{e}", file=sys.stderr)
         return 2
     except SystemExit as e:

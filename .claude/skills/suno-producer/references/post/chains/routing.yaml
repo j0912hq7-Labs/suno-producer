@@ -181,6 +181,16 @@ returns:
           - SPC.send.deess
           - {atom: SPC.long.cathedral, when: always}
           - SPC.return.duck
+  shimmer:
+    name: 闪光混响
+    to: mixbus
+    return_db: 0
+    families:
+      default:
+        steps:
+          - SPC.send.deess
+          - {atom: SPC.shimmer.octave, when: always}
+          - SPC.return.duck
   dub:
     name: 磁带回声
     to: mixbus

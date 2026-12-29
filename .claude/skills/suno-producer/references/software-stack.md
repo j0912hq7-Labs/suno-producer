@@ -8,7 +8,7 @@
 | Python | 3.12（`<工作区>\.venv`） | 安装器先找本机的 3.12；没有时，经你同意后装官方便携版到 `<工作区>\tools\python` |
 | 必需包 | numpy 2.5.4 · scipy 1.18.1 · soundfile 0.14.0 · pyloudnorm 0.2.0 · PyYAML 6.0.3 | `sp.py env` 逐个真实导入 |
 | 推荐 | soxr 1.1.0 | 高质量重采样；不能用时自动改用 scipy |
-| 可选 | matchering 2.0.6（`--reference` 母带对标）、faster-whisper 1.2.1（`sp.py transcribe`，模型另外下载） | matchering 会顺带装上 statsmodels、pandas、resampy、numba，但脚本经 `sac_compat` 导入，不加载 pandas、resampy、numba |
+| 可选 | matchering 2.0.6（`--reference` 母带对标的退路，只能做 44.1 kHz；平时用独立环境里的 2.1.0，见文末“2026-12-28”一节）、faster-whisper 1.2.1（`sp.py transcribe`，模型另外下载） | matchering 会顺带装上 statsmodels、pandas、resampy、numba，但脚本经 `sac_compat` 导入，不加载 pandas、resampy、numba |
 | FFmpeg / ffprobe | 9.0.2 full build 上测过（`<工作区>\tools\ffmpeg\bin` 或 PATH） | 响度、真峰值、LRA（ebur128）、MP3 编码 |
 | REAPER | 不自动安装；7.84 上测过 | 可选，只用来打开工程。评估版，长期使用需自行购买授权 |
 
@@ -29,7 +29,7 @@
 |---|---|---|
 | 限幅释放用 numba 编译逐点循环 | 精确的向量化解法（对数域累积最大值） | 没变：和逐点循环的最大差 3.6e-15 |
 | 母带 EQ 用 `pedalboard.PeakFilter` | 同一个 RBJ 双二阶公式（JUCE `makePeakFilter`），用 scipy 运行 | 没变：和 pedalboard 输出的残差约 −89 dB（白噪声，3500 Hz −1 dB 与 120 Hz +2.5 dB 两段） |
-| Matchering 经 statsmodels.api 拉入 pandas、经 resampy 拉入 numba | 跳过 statsmodels 的包初始化，直接用它自己的 lowess 编译模块；resampy 换成 soxr（被拦时用 scipy） | 算法没变；只有参考曲需要重采样时，重采样器从 resampy 换成了 soxr |
+| Matchering 经 statsmodels.api 拉入 pandas、经 resampy 拉入 numba | 跳过 statsmodels 的包初始化，直接用它自己的 lowess 编译模块；resampy 换成 soxr（被拦时用 scipy） | 算法没变；只有参考曲需要重采样时，重采样器从 resampy 换成了 soxr。2.1 起它自带这两样，不需要这一步（2026-12-28） |
 | 色度、节拍、调性用 librosa | 自写：STFT 色度、起音包络自相关测速 | **变了**，属于同类估计，见下面的校准 |
 
 规则：新脚本不得依赖 librosa、numba、pandas、pedalboard、resampy。不要关闭智能应用控制，也不要给被拦的文件自签名或替换它们。
@@ -67,7 +67,7 @@
 | 4 | 本地算力：32GB+ 内存、NVIDIA 显卡（12–16GB 显存以上） | 加速 Demucs/Whisper | — |
 
 ## 开源可选项
-- **Demucs / MelBand Roformer**（2026-11-21 起接入）：自己装在独立环境 `.venv-sep`（audio-separator + torch），模型放 `.models-sep`，由 `sp.py separate` 用子进程调用，见 `local-studio.md`。主环境 `.venv` 仍不装 torch。
+- **Demucs / MelBand Roformer**（2026-11-21 起接入）：自己装在独立环境 `.venv-sep`（audio-separator 0.49.2 以上 + torch；低于 0.49.2 会留接缝），模型放 `.models-sep`，由 `sp.py separate` 用子进程调用，见 `local-studio.md`。主环境 `.venv` 仍不装 torch。
 - **basic-pitch**（音频转 MIDI）：在 Python 3.12 上装不上（TensorFlow 没有 cp312 轮子，2026-11-21 调研）；`sp.py audio2midi` 只认独立的 Python 3.10 环境 `.venv-bp`（用 ONNX 模型，不用 TensorFlow）。
 
 ## 内置限幅器的定位
@@ -76,7 +76,7 @@
 ## 后期和扒谱用的工具（都能从官方发布页免费下载，不用账号；下面是测过的版本）
 | 工具 | 版本 | 许可 | 用在哪 |
 |---|---|---|---|
-| audio-separator（显卡版环境 `.venv-sep-gpu`） | 0.49.1，torch 2.9.1+cu128 | MIT | `sp.py separate` 优先用；177 秒的歌 51 秒拆完 |
+| audio-separator（显卡版环境 `.venv-sep-gpu`） | 0.49.2（2026-12-28 升级），torch 2.9.1+cu128 | MIT | `sp.py separate` 优先用；177–227 秒的歌 30–40 秒拆完（2026-12-28） |
 | MuseScore Studio | 4.7.8 | GPL-3.0 | 五线谱 PDF |
 | LilyPond + jianpu-ly | 2.24.4、1.891 | GPL、Apache-2.0 | 简谱 PDF |
 | FluidSynth + MuseScore_General.sf3 | 2.6.4 | LGPL-2.1、MIT | MIDI 渲染 |
@@ -85,7 +85,24 @@
 | Dragonfly Reverb（VST3） | 3.2.10 | GPL-3.0 | REAPER 工程里的混响（Plate 实测能加载） |
 
 没有接的：TDR Nova、Kotelnikov、Valhalla Supermassive、Melda 免费包（要点同意条款或注册，由使用者自己决定）；权重非商用的转写、唱法模型（只能分析，不进成品）。REAPER 7.84 渲染 24-bit 的抖动有缺陷，本 skill 一律渲染 32-bit float 再自己转，不受影响。
-**效果器不再依赖商业插件**：均衡、动态均衡、压缩、多段压缩、去齿音、门、瞬态、饱和、混响、延迟、合唱、立体声、共振抑制、去嗡声、降噪、修音、限幅、抖动都有自写版本（`sp.py fx list`，61 个，只用 numpy 和 scipy）。它们是量过数的工程实现，没有和商业插件盲听对比过。
+**效果器不再依赖商业插件**：均衡、动态均衡、压缩、多段压缩、去齿音、门、瞬态、饱和、混响、延迟、合唱、立体声、共振抑制、去嗡声、降噪、修音、限幅、抖动都有自写版本（`sp.py fx list`，66 个，只用 numpy 和 scipy）。它们是量过数的工程实现，没有和商业插件盲听对比过。
+
+## 2026-12-28 新装的独立环境（用户同意后从 PyPI 装）
+| 工具 | 版本 | 许可 | 用在哪 |
+|---|---|---|---|
+| Matchering（`.venv-mg`） | 2.1.0 | GPL-3.0-or-later | `master` / `finish` / `post` 的 `--reference`。按歌自己的采样率做，不用它的限幅和归一化；一首 3 分钟的歌 1–2 秒 |
+| Zimtohrli（`.venv-post`） | 0.2.1.post1 | Apache-2.0 | `sp.py post` 报告里多一个听感距离，只量不处理；没装就少这一个数 |
+
+两样都只由脚本起子进程调用（`matchering_runner.py`、`zimtohrli_worker.py`），主环境不导入，也不随 skill 分发。Matchering 是 GPL，没有抄它的代码。
+
+## 2026-12-28 新装：分离、扒带、和弦的开源模型
+都在独立环境 `.venv-post` 里，由脚本用子进程调用；权重只读本机文件，跑的时候不联网。
+
+| 工具 | 版本 | 许可（代码 / 权重） | 用在哪 |
+|---|---|---|---|
+| SubRoformer base 4stem | 代码提交 adb2424，权重提交 52aec5e | MIT / MIT | `sp.py separate --mode 4stem` 的默认引擎，原生 48 kHz |
+| dettato | 2.0.1 | Apache-2.0 / Apache-2.0 | `sp.py notes` 的一个来源，装了就先用它 |
+| lv-chordia | 1.1.0（权重在包里） | MIT / MIT | `sp.py chords` 的第二来源，装了就默认一起听 |
 
 ## 商业插件的使用方式
 Claude 无法直接设定商业插件的内部参数，所以：① 你买好后，在 REAPER 里和 Claude 一起做一次“模板校准会话”（用参考曲目 A/B 到满意）；② 把效果链保存为 `.RfxChain`/预设；③ 之后 `finish` 的工程包自动套用。pedalboard 能否离线加载这些 VST3 需要逐个实测，不能的就留在 REAPER 里手动一步。

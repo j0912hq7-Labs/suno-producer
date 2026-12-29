@@ -26,7 +26,7 @@ A、B 由 `qc_gate` 判定；C 需要用户。`qc_gate` 通过只代表技术项
 | 采样率 / 位深 | **以 ffprobe 实测为准，记录进 `source-spec.json`** | 记录 | 本项目约定 |
 
 ## B. 对标参考曲目
-先 `sp.py analyze <参考.wav> --out 参考.json`，再 `sp.py finish <歌> --ref-analysis 参考.json`：100 Hz–10 kHz 的 1/3 倍频程平均曲线差 ≤ ±3 dB，<100 Hz ≤ ±4 dB（均先按 100 Hz–10 kHz 平均电平归一）。参考曲目由用户提供合法持有的音频；只记歌名。`--reference` 会让 Matchering 向参考曲目对标：只有 Matchering **真的运行了**，这项才显示 SKIP（不再是独立检验）。Matchering 内部固定 44.1 kHz，源不是 44.1 kHz 时会被跳过以免重采样，此时母带没有对标，这项照常判定。Studio 导出是 48 kHz，用不了 `--reference`，请用 `--ref-analysis`。
+先 `sp.py analyze <参考.wav> --out 参考.json`，再 `sp.py finish <歌> --ref-analysis 参考.json`：100 Hz–10 kHz 的 1/3 倍频程平均曲线差 ≤ ±3 dB，<100 Hz ≤ ±4 dB（均先按 100 Hz–10 kHz 平均电平归一）。参考曲目由用户提供合法持有的音频；只记歌名。`--reference` 会让 Matchering 向参考曲目对标：只有 Matchering **真的运行了**，这项才显示 SKIP（不再是独立检验）。装了独立环境 `.venv-mg`（Matchering 2.1.0）时，44.1 和 48 kHz 的歌都按自己的采样率做；没装时只有 44.1 kHz 的歌能做，48 kHz（官方 WAV、Studio 导出都是）会跳过，此时母带没有对标，这项照常判定。要让这项当独立检验，用 `--ref-analysis`，不用 `--reference`。
 
 ## C. 盲听与人声（用户参与）
 见 `taste-rubric.md`、`templates/scorecard.md`。人声音准（中位偏差 ≤20 cents）与咬字（字错率 ≤8% / 词错率 ≤12%）为拟定阈值。`sp.py measure` 2026-12-22 起会量音准偏差，只报告；咬字还没有自动检测，两样都以用户听为准。
@@ -36,7 +36,7 @@ A、B 由 `qc_gate` 判定；C 需要用户。`qc_gate` 通过只代表技术项
 |---|---|
 | 最终音乐 | WAV 24-bit，采样率=Suno 源实测值；另有 16-bit TPDF 抖动兼容版、320 kbps MP3 试听版 |
 | Hi-Res 版（可选） | 24-bit/96 kHz。这是对实测采样率更低的源做升采样，只满足平台徽章的采样率门槛，不增加信息；仅在用户明确要求时生成 |
-| 伴奏 | 优先用分轨重建（分轨相加与伴奏文件差异足够小、且没有未归类分轨时）；否则用 Suno 的伴奏文件。Suno 的分轨可能是重新生成的，**可能与主版本不完全一致**，要对照通听。走同一条母带链路，同为 −14 LUFS。用 `--reference` 时伴奏**没有**做 Matchering |
+| 伴奏 | 优先用分轨重建（分轨相加与伴奏文件差异足够小、且没有未归类分轨时）；否则用 Suno 的伴奏文件。Suno 的分轨可能是重新生成的，**可能与主版本不完全一致**，要对照通听。走同一条母带链路，同为 −14 LUFS。用 `--reference` 或 `--match-reference` 时，伴奏**没有**向参考曲靠 |
 | 人声 | 主唱、和声分轨（可能是重新生成的）；清唱合成（峰值 ≤−1 dBFS，不做响度母带） |
 | 分轨 | Suno 原分轨原样复制（不重采样，无声的占位轨也保留）+ Drums/Bass/Music/Vocals 总线分轨 24-bit |
 | 工程 | REAPER `project.rpp` + media + markers.csv + manifest；已用 REAPER 7.84 命令行渲染验证 |

@@ -1,0 +1,119 @@
+# 逐音修音的阈值（sp.py vocal --tune）。读这份文件的是 scripts/tune_notes.py；三档修音的强度、容差在 mix-defaults.yaml 的 tune。
+# 每个数都是待确认假设（status: assumption），没有盲听过。改数改这里，不改代码；改完跑 sp.py selftest-post --only tune。
+schema: suno-tune-notes/1
+version: 2026-12-28
+
+# ---- 伴奏的标准音：整首歌都偏的时候，人声对着伴奏修，不往 440 拉
+reference:
+  min_offset_cents: {value: 8.0, unit: cent, what: 伴奏离 440 这么远才换标准音；更近就当 440，和不量一样, source: 2026-12-28 量过 8 个 Suno take，都在 ±1.5 以内；别人的录音 7 首，最远 −4.2；故意变过速的读得出 1 音分的差, status: assumption}
+  min_strength: {value: 0.25, unit: 无, what: 谱峰有多朝一边（0 到 1），低于它当没量到, source: 同上：有音高的伴奏 0.27–0.79，只有鼓 0.01–0.06，白噪声 0.01；一首老录音的整曲 0.06，只会说量不准, status: assumption}
+  max_spread_cents: {value: 4.0, unit: cent, what: 各段和整首差这么多（中位数）就当没量到, source: 同上：量得准的都在 2 以内, status: assumption}
+  no_ref_warn_cents: {value: 15.0, unit: cent, what: 没有伴奏可对、人声整条又偏这么多，报告里提醒一句, source: 和 VOC.tune.global-offset 的触发线一样, status: assumption}
+  segment_s: {value: 20.0, unit: s, what: 每段多长, source: 推定, status: assumption}
+  window_s: {value: 0.34, unit: s, what: 看谱峰用多长的窗, source: 要分得开 100 Hz 附近的两个半音, status: assumption}
+  low_hz: {value: 100.0, unit: Hz, what: 看这个频率以上的谱峰, source: 再低一个半音不到 6 Hz，读不准, status: assumption}
+  high_hz: {value: 1200.0, unit: Hz, what: 看这个频率以下的谱峰, source: 再高多半是泛音，会偏离十二平均律, status: assumption}
+  peak_share: {value: 0.05, unit: 无, what: 比这一帧最强的峰小到这个比例以下的不看, source: 推定, status: assumption}
+
+# ---- 八度核对：基频跟踪在有底噪的人声上会认成真基频的几分之一，先改正再切音
+octave:
+  window_s: {value: 0.05, unit: s, what: 看谐波用多长的窗, source: 要分开 65 Hz 的谐波, status: assumption}
+  top_hz: {value: 2600.0, unit: Hz, what: 只看这个频率以下的谐波, source: 推定, status: assumption}
+  max_multiple: {value: 6, unit: 倍, what: 最多认低到几分之一, source: 开发集上见过 1/2 到 1/6, status: assumption}
+  absent_db: {value: 7.0, unit: dB, what: 该有的谐波平均只高出底噪这么多，算没有, source: 开发集：认对时 95% 的帧在 11 dB 以上，认错时中位数 1–4 dB, status: assumption}
+  contrast_db: {value: 6.0, unit: dB, what: 每隔 m 个的谐波至少比别的谐波多高这么多, source: 开发集, status: assumption}
+  half_db: {value: 10.0, unit: dB, what: 两个谐波正中间的峰高过这么多，算认高了一倍, source: 开发集：认对时 95% 的帧在 4 dB 以下, status: assumption}
+  recheck_db: {value: 5.0, unit: dB, what: 往上改过的段用这条更严的线再查一遍有没有改过头, source: 开发集：认对时 95% 的帧在 4 dB 以下, status: assumption}
+  min_hz: {value: 65.0, unit: Hz, what: 改完不能低于它, source: 男低音最低音, status: assumption}
+  max_hz: {value: 1100.0, unit: Hz, what: 改完不能高于它, source: 女高音常用音域, status: assumption}
+
+# ---- 切音
+segment:
+  smooth_s: {value: 0.08, unit: s, what: 切音之前先平滑多宽，压低颤音, source: 开发集上挑的, status: assumption}
+  step_semitone: {value: 0.25, unit: 半音, what: 动态规划的音高格, source: 推定, status: assumption}
+  sigma_semitone: {value: 0.5, unit: 半音, what: 离状态多远算一个标准差；越小越容易切开, source: synkopa 用 0.8（一格一个半音）；格子更细所以收紧, status: assumption}
+  change_cost: {value: 8.0, unit: 无, what: 换一次音的代价, source: synkopa, status: assumption}
+  min_note_s: {value: 0.08, unit: s, what: 比它短的不算一个音, source: synkopa, status: assumption}
+  merge_short_s: {value: 0.16, unit: s, what: 比它短、又没站稳的并进旁边的音, source: synkopa, status: assumption}
+  stable_s: {value: 0.05, unit: s, what: 站住多久算稳, source: synkopa, status: assumption}
+  stable_band: {value: 0.3, unit: 半音, what: 上下多少以内算站住, source: synkopa, status: assumption}
+  slide_semitone_per_s: {value: 45.0, unit: 半音每秒, what: 变得比它快的帧是在滑，几乎不算数, source: synkopa, status: assumption}
+  bridge_s: {value: 0.03, unit: s, what: 基频断了这么短、两边又接得上，当成没断, source: 推定, status: assumption}
+  onset_split_z: {value: 6.0, unit: 倍, what: 字头强到这个程度，允许把同一个音高切成两个音, source: synkopa, status: assumption}
+  onset_split_cents: {value: 15.0, unit: cent, what: 切开以后两边至少差这么多才真的切, source: 推定, status: assumption}
+  onset_snap_z: {value: 3.0, unit: 倍, what: 分界附近有这么强的字头就挪过去, source: synkopa, status: assumption}
+  onset_snap_s: {value: 0.06, unit: s, what: 分界最多挪多远, source: synkopa, status: assumption}
+  onset_discount: {value: 0.5, unit: 无, what: 字头处换音的代价最多打几折, source: 推定, status: assumption}
+
+# ---- 目标音：每个候选半音的代价，单位都是音分，加起来最小的赢
+target:
+  reach_semitone: {value: 1.5, unit: 半音, what: 候选音离实唱多远以内, source: MIDIBack；推定, status: assumption}
+  out_of_key_cents: {value: 40.0, unit: cent, what: 不在调里的音多付多少；唱准了的调外音照样留着, source: 推定, status: assumption}
+  chord_note_s: {value: 0.4, unit: s, what: 比它长的音才看和弦, source: MIDIBack；推定, status: assumption}
+  off_chord_cents: {value: 45.0, unit: cent, what: 长音不在和弦上多付多少，再乘和弦的可信度, source: 2026-12-28 只量过一首（12 组注入）：偏 50 音分的 60 个长音，不看和弦修对 51 个，25 时 53 个，45 时 56 个，都没有修错的, status: assumption}
+  chord_min_confidence: {value: 0.45, unit: 无, what: 和弦识别的可信度低于它就不看, source: 同上；乘上面的 45 刚好过“拿不准”那条线, status: assumption}
+  leap_scale: {value: 1.0, unit: 倍, what: 跳进代价的倍数；0 = 不看前后音, source: MIDIBack 有这一项；各音程的数是推定, status: assumption}
+  off_key_warn_share: {value: 0.25, unit: 无, what: 唱准了的音有这么多不在调里，提醒调可能给错, source: 推定, status: assumption}
+  phrase_gap_s: {value: 1.0, unit: s, what: 隔这么久就不算前后音, source: 推定, status: assumption}
+  change_notes: {value: 12, unit: 个, what: 连着看这么多个唱准的音，来判断这一段是不是转了调, source: "2026-12-28 量过：七条不转调的主唱里，连着 12 个最多有 42% 不在调里，8 个时到 50%", status: assumption}
+  change_share: {value: 0.5, unit: 无, what: 上面那些音里，不在给的调里的超过这么多，这一段就不按调选目标, source: "同上；七条主唱的后 40 到 60 秒整段挪过：挪一个半音的 42 次里 39 次过线，三个半音的 32 次，两个半音的 15 次", status: assumption}
+  change_note_s: {value: 0.15, unit: s, what: 判断转调只看比它长的音, source: 同上；放到 0.12 就有一条不转调的到了 50%, status: assumption}
+  change_fit: {value: 0.8, unit: 无, what: 把调整个移几个半音，能装下这一段这么多的音，才算转调, source: "同上；七条主唱各挪 ±1、±2、±3 个半音，报出来的每一段都装得下 0.86 以上；故意把很多音各挪一整个半音的，最多 0.75", status: assumption}
+  change_near_cents: {value: 20.0, unit: cent, what: 判断转调只看离半音这么近的音，跑了调的不算, source: 推定, status: assumption}
+
+# ---- 修不修
+decide:
+  min_note_s: {value: 0.12, unit: s, what: 比它短的音不修，也不进逐音表, source: 开发集：真人声从 0.10 抬到 0.12，修好率不变，标注以外的改动少四分之一；到 0.15 修好率就掉了, status: assumption}
+  unsure_cents: {value: 20.0, unit: cent, what: 第二名只比第一名多付这么多，就是拿不准，不修, source: 开发集, status: assumption}
+  doubt_share: {value: 0.5, unit: 无, what: 一个音里两个检测器对不上的帧超过这么多，整个音不修, source: 总指挥定的, status: assumption}
+  hole_s: {value: 0.035, unit: s, what: 音中间两个检测器对不上的一截超过这么长，整个音不修；更短的一闪照整音走, source: SwiftF0 两帧, status: assumption}
+  bend_max_cents: {value: 35.0, unit: cent, what: 偏差在它以内才看是不是弯音, source: Mahogany 的 flex；数是推定, status: assumption}
+  bend_cents: {value: 40.0, unit: cent, what: 整个音朝一个方向走这么多才算弯音, source: 推定, status: assumption}
+  bend_straight: {value: 0.7, unit: 无, what: 净走的路占总路程多少才算有方向, source: 推定, status: assumption}
+  bend_landing_cents: {value: 12.0, unit: cent, what: 落点离目标音多近算准, source: 推定, status: assumption}
+  bend_smooth_s: {value: 0.18, unit: s, what: 看弯音前先平滑多宽，去掉颤音, source: 颤音 5.5 Hz 的一个周期, status: assumption}
+  short_s: {value: 0.3, unit: s, what: 比它短、里面又有颤音的，音中心要换一种量法核对, source: "唱准的颤音（上下 35 音分）合成了 1200 个短音：0.25 秒以下，两头少算的中位数最多偏 27 音分", status: assumption}
+  short_low_hz: {value: 4.5, unit: Hz, what: 颤音最慢多快, source: 常见的颤音 5 到 7 Hz, status: assumption}
+  short_high_hz: {value: 7.0, unit: Hz, what: 颤音最快多快, source: 同上, status: assumption}
+  short_deep_cents: {value: 12.0, unit: cent, what: 起伏至少这么深才当颤音, source: 推定, status: assumption}
+  short_fit: {value: 0.25, unit: 倍, what: 拿一个起伏去合，剩下合不上的不超过起伏的这么多，才当颤音, source: "2026-12-28 量过：0.16 到 0.3 秒、上下 25 到 50 音分的颤音，唱准的一个都不再当跑调；带一点抖的 1664 个里漏 5 个。10 段开发集的修好率没有掉；七条真主唱上，natural 要修的 223 个音里拦下 70 个，看过音高走势，63 个整个在滑或在颤", status: assumption}
+  short_seen: {value: 1.6, unit: 倍, what: 音里最高到最低至少是起伏的这么多倍（整个一上一下是 2），才当颤音；只看得到半个起伏的定不出中心, source: 同上, status: assumption}
+  short_agree_cents: {value: 10.0, unit: cent, what: 短音的两种量法差这么多，就算量不准，不修；按颤音绕着转的那个音高算已经够准的，也不修, source: 推定, status: assumption}
+  melody_max_cents: {value: 150.0, unit: cent, what: 给了旋律 MIDI 时，最多修这么多, source: 推定, status: assumption}
+
+# ---- 重做要修的音
+render:
+  fade_s: {value: 0.01, unit: s, what: 修的那一段两头各用多久和原声交叉, source: synkopa, status: assumption}
+  glide_s: {value: 0.035, unit: s, what: 接到没修的音之前，用多久把修正收回到零, source: synkopa 的平滑, status: assumption}
+  min_glide_s: {value: 0.005, unit: s, what: 最短的过渡，硬修音也留这么多, source: synkopa, status: assumption}
+  glide_share: {value: 0.2, unit: 无, what: 短音的过渡最多占这个音的几成, source: 开发集, status: assumption}
+  early_s: {value: 0.08, unit: s, what: 接连音时最多提前多久收尾，好让波形对上, source: 推定, status: assumption}
+  early_weight: {value: 0.5, unit: 周期, what: 早收尾的代价：少修整个音那么长，等于差这么多个周期, source: 推定, status: assumption}
+  lean_weight: {value: 0.12, unit: 周期, what: 只拉七成的档，零头朝“少拉”那边放要多付这么多, source: 推定, status: assumption}
+  tail_s: {value: 0.07, unit: s, what: 相位的零头放在最后多长一段里, source: 推定, status: assumption}
+  body_cents: {value: 2.0, unit: cent, what: 相位的零头摊到整个音时，最多改音高这么多, source: 推定；听不出来的量, status: assumption}
+  body_max_cents: {value: 5.0, unit: cent, what: 过渡里放不下时，整个音最多一共改这么多, source: 推定, status: assumption}
+  tail_cents: {value: 40.0, unit: cent, what: 接连音时，相位的零头在过渡里最多改音高这么多, source: 推定, status: assumption}
+  tail_end_cents: {value: 15.0, unit: cent, what: 后面是断开的地方时，相位的零头最多改音高这么多, source: 推定, status: assumption}
+  keep_hz: {value: 2500.0, unit: Hz, what: 要修的音中间，能量重心高过它、又和前后的周期都不像的一小截，当作齿音、送气、爆破，留原声, source: 和 fit 里分齿音与元音的线一样, status: assumption}
+  keep_max_like: {value: 0.5, unit: 无, what: 和前后一两个周期的相关低于它才算不像, source: "2026-12-28 量过：合成的 6–28 毫秒齿音 432 个都在 0.48 以下；七条主唱里亮的元音 0.55 以上。natural 要修的 157 个音里一处都没有，polished 293 个里 1 个，hard 2948 个里 13 个", status: assumption}
+  keep_min_s: {value: 0.005, unit: s, what: 齿音至少这么长才留, source: 推定, status: assumption}
+  keep_window_s: {value: 0.003, unit: s, what: 找齿音从哪到哪时，每一小截看多宽, source: 推定, status: assumption}
+  keep_edge_s: {value: 0.002, unit: s, what: 在齿音里面用多久交叉回原声, source: 推定, status: assumption}
+
+# ---- 两个检测器投票（SwiftF0，装在 .venv-post；没装就跳过，照样能修）
+vote:
+  max_cents: {value: 50.0, unit: cent, what: 两个检测器差这么多算对不上；差八度当然也算, source: 总指挥定的, status: assumption}
+  min_confidence: {value: 0.5, unit: 无, what: 第二个检测器的把握低于它，也算对不上, source: SwiftF0 自己的门限, status: assumption}
+
+# ---- 修之前核对、修之后复测（频谱法，pitch_probe.py）
+check:
+  agree_cents: {value: 25.0, unit: cent, what: 修之前频谱法和自己的检测器差这么多，不修, source: 推定, status: assumption}
+  redo_cents: {value: 12.0, unit: cent, what: 修完实际挪的和打算挪的差这么多，退回, source: 推定, status: assumption}
+
+# ---- 这条轨能不能修
+fit:
+  min_voiced_share: {value: 0.5, unit: 无, what: 唱元音的地方有几成量得到单独一个音高；低于它当成和声、整曲, source: 2026-12-28 量过（每条前 120 秒）：七条主唱 0.55–0.97，和声叠轨 0.27，两首整曲 0.26 和 0.44；说唱和气声多的主唱靠近这条线, status: assumption}
+  min_agree: {value: 0.85, unit: 无, what: 基频跟踪和频谱法有几成对得上；低于它当成几个声部叠着, source: 2026-12-28 量过：七条主唱 0.91–0.98；合成的和声叠轨 0.2–0.5；主唱里混着低 10 dB 的伴奏 0.70 和 0.74, status: assumption}
+  max_tail_db: {value: -18.0, unit: dB, what: 换音以后 0.11 秒上一个音还剩多响；高过它就是混响太重, source: 2026-12-28 量过：六条主唱 −26 到 −35；合成人声加混响：低 6 dB 的 −19 到 −24，一样响的 −13 到 −19（八段拦下五段），响 4 dB 的女声都拦下、男声看不到 8 处换音所以拦不下, status: assumption}
+  min_places: {value: 8, unit: 处, what: 至少看到这么多处换音，上一条才算数, source: 推定；一条混响不重的说唱主唱只有 6 处，读成 −18，不能算数, status: assumption}

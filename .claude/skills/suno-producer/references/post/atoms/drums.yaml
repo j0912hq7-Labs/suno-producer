@@ -549,10 +549,10 @@
   stage: drums
   roles: [drums]
   adapter: none
-  tool: 没有命令：在 REAPER 里把那几下鼓复制一份提前 15–30 毫秒、压低 8 dB
+  tool: sp.py moves apply（flam）：at 写哪几拍，或写 from、to 自动挑最重的几下军鼓；默认早 20 毫秒、轻 8 dB
   params: {}
   when: request
-  verify: {metric: onset_density_hz, op: ">=", value: 0.2, basis: delta}
+  verify: {check: 报告的 hits 里每一处都是要的那几下，skipped 是空的或说得通；没点到的地方和原轨逐样本一样}
   fallback: revert
   order: 90
   conflicts: []

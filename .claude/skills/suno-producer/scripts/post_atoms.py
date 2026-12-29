@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import fnmatch
 import functools
 import json
 import re
@@ -584,8 +585,33 @@ def resolve(chain: dict | list, metrics: dict, family: str | None = None, want=(
     return out
 
 
-def resolve_sends(chain: dict, metrics: dict, context: dict | None = None, lib: dict | None = None) -> list[dict]:
-    """这条轨往哪几个返回送、送多少。返回 {to, level_db, run, reason}。level_db 是相对这条轨推子之后的电平。"""
+def id_list(text: str, lib: dict | None = None) -> list[str]:
+    """逗号分开的原子号。带星号的换成库里对得上的全部，例如 SPC.* 是全部空间原子；对不上或写错的原样留着，由后面报“没有这些原子”。"""
+    ids = (lib or load_library())["atoms"]
+    out: list[str] = []
+    for w in (w.strip() for w in re.split(r"[,，]", text)):
+        if w:
+            out += [i for i in ids if fnmatch.fnmatchcase(i, w)] or [w] if "*" in w else [w]
+    return out
+
+
+def space_atoms(chain: dict, lib: dict | None = None) -> list[str]:
+    """一条返回里真正出混响、延迟的那几步。按 fx_registry 的 stage: space 认（reverb、delay、slapback、tape_echo、ir_reverb），以后加的自动算进来。"""
+    import fx_registry
+
+    lib = _lib(lib)
+    return [s["atom"] for s in chain["steps"] if (a := lib["atoms"][s["atom"]]["adapter"]) != "none" and fx_registry.get(a).stage == "space"]
+
+
+def return_skipped(name: str, family: str | None, skip_ids, lib: dict | None = None) -> str | None:
+    """这条返回的混响、延迟是不是全被点名跳过了。是就给原因，不是给 None；只跳过返回里别的步骤（比如发送前去齿音）不算。"""
+    space = space_atoms(load_chain(name, family, lib), lib)
+    return f"点名跳过了 {'、'.join(space)}，这条返回不做，也不往里送" if space and set(space) <= set(skip_ids or ()) else None
+
+
+def resolve_sends(chain: dict, metrics: dict, context: dict | None = None, lib: dict | None = None, skip_ids=()) -> list[dict]:
+    """这条轨往哪几个返回送、送多少。返回 {to, level_db, run, reason}。level_db 是相对这条轨推子之后的电平。
+    skip_ids 只放点名跳过的原子（2026-12-28）。"""
     lib = _lib(lib)
     ms = metrics_for(metrics, chain["role"], lib=lib)
     out = []
@@ -602,6 +628,9 @@ def resolve_sends(chain: dict, metrics: dict, context: dict | None = None, lib: 
         lack = sorted({k for t in ret["steps"] for k in lib["atoms"][t["atom"]].get("needs") or []} - set(context or {}) - {k for k in ("key", "scale")})
         if lack and row["run"]:
             row.update(run=False, reason=f"这个返回要 {'、'.join(lack)}")
+        why = return_skipped(s["to"], chain["family"], skip_ids, lib)
+        if why:
+            row.update(run=False, reason=why)
         out.append(row)
     return out
 

@@ -358,7 +358,7 @@ FX_MAP = {  # 名字: (落到哪, 换算说明)
     "mono_below": ("JS loser/stereoEnhancer", "一阶分频，比 fx 的 24 dB 缓"), "time_shift": ("JS delay/time_adjustment", "取整样本"),
     "dc_remove": ("JS filters/dc_remove", ""), "polarity": ("JS IX/StereoPhaseInvert", ""), "chorus": ("JS sstillwell/chorus_stereo", "近似，没有标定"),
     "flanger": ("JS guitar/flanger", "近似，没有标定"), "phaser": ("JS guitar/phaser", "固定 4 级"), "tremolo": ("JS guitar/tremolo", "只有正弦"),
-    "js": ("JSFX 直写", "{fx: js, path: …, values: […]}，只能用 REAPER 自带的"),
+    "js": ("JSFX 直写", "{fx: js, path: …, values: […]}，REAPER 自带的，或 studio-tools.yaml 里 jsfx_dir 那个目录里的"),
     "vst3": ("VST3 可选", "{fx: vst3, name: 'VST3: …', params: {显示名: 显示值}}，要有 REAPER，走 ReaScript；默认计划不用"),
 }
 OFFLINE_HINT = "先用 sp.py fx apply 在分轨上做好，再把结果当分轨放进计划"
@@ -508,10 +508,19 @@ def map_fx(step: dict, sr: int, bpm: float | None = None) -> Mapped:
 
     wet = step["wet"]
     if name == "js":
+        if _js_outside(step["path"]):
+            m.skipped = f"js 的 path 要写 Effects 文件夹里面的相对路径，不能带 ..，也不能写完整路径：{step['path']} 当作没有"
+            return m
         root = reaper_dir()
-        if root and not (root / "Effects" / step["path"]).is_file():
+        more = jsfx_extra(step["path"])  # 第二个 JSFX 目录
+        if root and not more and not (root / "Effects" / step["path"]).is_file():
             m.skipped = f"REAPER 自带的 Effects 里没有 {step['path']}（工程换台电脑也会缺）"
             return m
+        if more and more["missing"]:
+            m.skipped = f"第二个 JSFX 目录里有 {step['path']}，但它要用的 {'、'.join(more['missing'])} 没找到，写进工程也不会有声音变化"
+            return m
+        if more:
+            m.notes.append(f"来自第二个 JSFX 目录。读回和渲染时会自动拷进私有配置；你自己打开工程之前，要把 {'、'.join(more['files'])} 拷进你的 REAPER 的 Effects 文件夹，不然这一步没有声音变化")
         m.nodes.append(js_node(step["path"], step["values"]))
     elif name == "vst3":
         m.nodes.append(Node(step["name"], "vst3", "vst3", route="api", api_ok=False, params3=[[k, float(v)] for k, v in p.items()]))
@@ -1248,6 +1257,59 @@ def reaper_dir() -> Path | None:
     return r.parent if r else None
 
 
+_JSFX_NEEDS = re.compile(r"^[ \t]*(import[ \t]|filename:[ \t]*\d+[ \t]*,)[ \t]*(.+?)[ \t]*$", re.M | re.I)
+
+
+def _js_outside(path: str) -> bool:
+    """js 的 path 是不是指到 Effects 文件夹外面去了：带 .. 的、带盘符的、从根开始的都算。Windows 会把“.. ”这类尾巴上的空格和点去掉，所以只有点和空格的一层也算。"""
+    p = str(path).replace("\\", "/")
+    return p.startswith("/") or ":" in p or any(c not in ("", ".") and not c.strip(" .") for c in p.split("/"))
+
+
+def jsfx_extra(path: str) -> dict | None:
+    """REAPER 自带的里没有、第二个目录里有的 JSFX：{files: {相对路径: 文件}, missing: [要用但没找到的]}。别的情况返回 None。
+
+    files 包括它 import 的文件（一层层找下去）和同目录的 png。import 先找它自己旁边，再找目录顶上，再在整个目录里找。
+    filename 点名的别的数据文件，REAPER 从自己的 Data 文件夹读，这里拷不了，算没找到。只认目录里面的路径，.. 出去的不认。
+    """
+    import studio_tools as st
+
+    r, root = reaper_dir(), st.extra_dir("jsfx_dir")
+    if not root or _js_outside(path) or (r and (r / "Effects" / path).is_file()):
+        return None
+    root = root.resolve()
+
+    def inside(p: Path) -> Path | None:
+        p = p.resolve()
+        return p if p.is_file() and root in p.parents else None
+
+    first = inside(root / path)
+    if not first:
+        return None
+    files, missing, todo = {}, [], [first]
+    while todo:
+        f = todo.pop()
+        rel = f.relative_to(root).as_posix()
+        if rel in files:
+            continue
+        files[rel] = f
+        if f.suffix.lower() == ".png":
+            continue
+        for kind, name in _JSFX_NEEDS.findall(f.read_text(encoding="utf-8", errors="replace")):
+            name = name.replace("\\", "/")
+            if kind.lower().startswith("import"):
+                hit = inside(f.parent / name) or inside(root / name) or next((h for q in sorted(root.rglob("*")) if q.as_posix().lower().endswith("/" + name.lower()) and (h := inside(q))), None)
+            else:
+                hit = inside(f.parent / name) if name.lower().endswith(".png") else None
+                if name.lower().endswith(".png") and not hit:
+                    continue                                                 # 只是界面图，缺了不影响声音
+            if hit:
+                todo.append(hit)
+            elif name not in missing:
+                missing.append(name)
+    return {"files": files, "missing": missing}
+
+
 def running_reapers() -> list[int]:
     """现在开着的 reaper.exe 的进程号（不动它们，只写进报告）。"""
     if sys.platform != "win32":
@@ -1256,40 +1318,7 @@ def running_reapers() -> list[int]:
     return [int(x) for x in re.findall(rb'"reaper\.exe","(\d+)"', p.stdout, re.I)]
 
 
-def window_titles(pid: int) -> list[str]:
-    """这个进程现在开着的窗口标题：超时时用来说明卡在哪个弹窗上。"""
-    if sys.platform != "win32":
-        return []
-    import ctypes
-    from ctypes import wintypes
-
-    u, out = ctypes.windll.user32, []
-
-    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
-    def each(h, _):
-        got = wintypes.DWORD()
-        u.GetWindowThreadProcessId(h, ctypes.byref(got))
-        if got.value == pid and u.IsWindowVisible(h):
-            buf = ctypes.create_unicode_buffer(512)
-            u.GetWindowTextW(h, buf, 512)
-            if buf.value.strip():
-                out.append(buf.value.strip())
-        return True
-
-    u.EnumWindows(each, 0)
-    return out
-
-
-def kill_pid(pid: int) -> None:
-    if sys.platform == "win32":
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True)
-    else:
-        import os
-        import signal
-
-        os.kill(pid, signal.SIGKILL)
-
-
+# 开窗口、数窗口、超时结束进程，都搬到 quiet_desktop.py
 def lua_value(v) -> str:
     if v is None:
         return "nil"
@@ -1321,10 +1350,22 @@ class Reaper:
         for p in sorted(jsfx):  # 私有配置里没有 Effects，用到的 JSFX 要拷进去，不然会静默变直通
             src = self.exe.parent / "Effects" / p
             if src.is_file():
-                dst = self.dir / "Effects" / p
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dst)
+                self._put_effect(src, p)
+            for rel, f in ((jsfx_extra(p) or {}).get("files") or {}).items():
+                if common.sha256_file(self._put_effect(f, rel)) != common.sha256_file(f):
+                    raise ReaperError(f"JSFX 拷进私有配置以后对不上: {rel}")
         self.log: list[dict] = []
+
+    def _put_effect(self, f: Path, rel: str) -> Path:
+        """把一个 JSFX 拷进私有配置的 Effects。拷之前再核一次：目标不在 Effects 里面的不拷，私有目录也收掉。"""
+        base = (self.dir / "Effects").resolve()
+        dst = (base / rel).resolve()
+        if _js_outside(rel) or base not in dst.parents:
+            shutil.rmtree(self.dir, ignore_errors=True)
+            raise ReaperError(f"JSFX 的路径指到私有配置外面去了，没有拷: {rel}")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dst)
+        return dst
 
     def __enter__(self):
         return self
@@ -1336,24 +1377,21 @@ class Reaper:
                 break
             time.sleep(0.3)
 
-    def run(self, args: list, what: str) -> str:
+    def run(self, args: list, what: str) -> None:
         cmd = [str(self.exe), "-cfgfile", str(self.dir / "reaper.ini"), "-nosplash", "-newinst", "-ignoreerrors", *map(str, args)]
         t0 = time.monotonic()
-        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, cwd=str(self.dir))
-        try:
-            out, _ = p.communicate(timeout=self.timeout)
-        except subprocess.TimeoutExpired:
-            titles = window_titles(p.pid)
-            kill_pid(p.pid)
-            p.communicate()
-            self.log.append({"what": what, "seconds": round(time.monotonic() - t0, 2), "timeout": True, "windows": titles})
-            stuck = "停在窗口: " + "；".join(titles[:4]) if titles else "没有看到弹窗"
-            raise ReaperError(f"REAPER {what}超过 {self.timeout:g} 秒没结束，{stuck}。已经结束自己启动的进程 {p.pid}。"
-                              "常见原因：评估期或许可提示、缺插件的提问、工程太长（加大 --timeout）。") from None
-        self.log.append({"what": what, "seconds": round(time.monotonic() - t0, 2), "returncode": p.returncode})
-        if p.returncode != 0:
-            raise ReaperError(f"REAPER {what}返回 {p.returncode}")
-        return out.decode("utf-8", "replace")
+        import quiet_desktop
+
+        p = quiet_desktop.run(cmd, self.timeout, cwd=self.dir)
+        took = {"what": what, "seconds": round(time.monotonic() - t0, 2), "hidden": p["hidden"]}
+        if p["timed_out"]:
+            self.log.append({**took, "timeout": True, "windows": p["windows"]})
+            stuck = "停在窗口: " + "；".join(p["windows"][:4]) if p["windows"] else "没有看到弹窗"
+            raise ReaperError(f"REAPER {what}超过 {self.timeout:g} 秒没结束，{stuck}。已经结束自己启动的进程 {p['pid']}。"
+                              "常见原因：评估期或许可提示、缺插件的提问、工程太长（加大 --timeout）。")
+        self.log.append({**took, "returncode": p["returncode"]})
+        if p["returncode"] != 0:
+            raise ReaperError(f"REAPER {what}返回 {p['returncode']}")
 
     def lua(self, job: dict, what: str) -> str:
         out, mark, scr = self.dir / "job.tsv", self.dir / "job.marker", self.dir / "job.lua"

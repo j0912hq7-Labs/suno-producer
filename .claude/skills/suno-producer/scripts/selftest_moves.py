@@ -204,6 +204,7 @@ def test_place_and_cli(tmp: Path) -> None:
     names = {(n.module or "").split(".")[0] if isinstance(n, ast.ImportFrom) else a.name.split(".")[0]
              for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
     extra = names - set(sys.stdlib_module_names) - {"numpy", "scipy", "yaml", "common", "fx_base", "fx_space", "fx_registry", "cut_audio"}
+    extra -= {"instrument_upgrade", "versions"}  # flam 找击打、slowed 变速；这两个也只用主环境的库
     expect("只用主环境允许的库", not extra, extra)
 
 

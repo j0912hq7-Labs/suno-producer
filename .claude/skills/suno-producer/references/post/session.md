@@ -96,7 +96,7 @@ JSON 或 YAML，`schema` 写 `suno-session-plan/1`。除 `tracks` 外都可以�
 | saturate exciter transient_shaper | 自带 JSFX | saturate 按三次谐波对齐，不过采样；后两个是近似换算 |
 | ms_width mono_below time_shift dc_remove polarity tremolo | 自带 JSFX | ms_width、tremolo 残差 −128 dB 以下；mono_below 的分频更缓 |
 | chorus flanger phaser | 自带 JSFX | 近似，没有标定，电平差 1 dB 以内 |
-| js | 自带的任意 JSFX | `{fx: js, path: "loser/Saturation", values: [20]}` |
+| js | 自带的任意 JSFX，或第二个目录里的 | `{fx: js, path: "loser/Saturation", values: [20]}`；第二个目录见下面 |
 | vst3 | 可选的 VST3 | 见下面 Dragonfly 一节 |
 
 没有映射的：match_eq、dynamic_eq、clipper、denoise、dehum、音高类等。先用 `sp.py fx apply` 离线做好，再把结果当作轨的 `file`。骑行、淡入淡出写成包络。
@@ -120,7 +120,23 @@ REAPER 渲染返回 0 不代表效果生效：缺插件、缺 JSFX 时它会静�
 - 默认每次最多等 300 秒，超时就按进程号结束自己启动的那个，把停在哪个窗口写进错误，返回 3。
 - **波形缓存**写到私有目录，不在分轨旁边留 `peaks` 文件夹。用户自己双击打开工程时，按用户自己的 REAPER 设置来，那时可能会在分轨旁边生成。
 - 私有配置里关了启动时的新版本检查。
+- **不出窗口**：REAPER 开在一个看不见的桌面上（`scripts/quiet_desktop.py`），不出现在屏幕上，也不抢焦点。`sp.py session --render` 也一样；只有加了 `--reaper-config user`、用你自己的配置时照旧开窗口，因为可能要你点对话框。
 - **抖动缺陷**：REAPER 7.83–7.85 渲染时加抖动有缺陷，7.86 修了。这里一律渲染成 32-bit float、不加抖动；24-bit 由本脚本自己转并加抖动。手工在 REAPER 里渲染时也选 32-bit float，不勾 Dither。
+
+## 第二个 JSFX 目录
+
+想用 REAPER 没自带的 JSFX（自己写的，或者自己下载、看过许可的），在工作区根目录的 `studio-tools.yaml` 里写一行。默认没有：
+
+```yaml
+jsfx_dir: tools/jsfx        # 相对路径从工作区根目录算，也可以写完整路径
+```
+
+计划里和自带的一样写：`{fx: js, path: "mine/gain.jsfx", values: [-6]}`，`path` 是在那个目录里面的路径。只能写相对路径：带 `..` 的、完整路径的一律算找不到，跳过并说明（自带的也一样）。
+
+- 先找 REAPER 自带的，没有才找这个目录；两边都有就用自带的。没写，或者目录不在，和以前一样。
+- 读回和渲染时，用到的文件连它 `import` 的一起拷进私有配置，拷完逐字节核对。`import` 的文件找不到就跳过这一步，原因写进报告。`import` 那一行后面带 `//` 注释的也算找不到：REAPER 自己就不认这种写法，渲染出来是静音，把注释挪到别的行就好。
+- 自己打开工程之前，要把报告里列的那几个文件拷进自己 REAPER 的 `Effects` 文件夹，不然这一步是直通，没有声音变化。
+- 不下载任何 JSFX。用一个自己写的增益脚本测过查找、拷贝、写进工程；2026-12-28 在 REAPER 里也跑过一次：加载、读回都对，设 −6 dB，渲染出来量到 −6.000 dB。
 
 ## Dragonfly VST3
 

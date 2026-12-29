@@ -7,22 +7,25 @@ version: 2026-12-22
 
 # ---------------------------------------------------------------- 修音三档（sp.py vocal --tune）
 # 前三项是 pitch_correct 的参数。off 是默认：量出来再偏也不自动修，只在报告里写偏了多少。
+#   natural   speed_ms 从 60（追过去的时间常数）改成 35（接进修正量用多久），keep_slides 从 0.7 改成 1（滑音全留）
+#   polished  六个数没变，但只作用在偏差超过容差的音上（以前连唱准的音也收颤音、收滑音）
+#   hard      六个数没变，还是每个音都压平；切音换成新的
 tune:
   natural:
-    atom: VOC.tune.light
-    params: {strength: 0.7, speed_ms: 60, keep_vibrato: 1.0, max_shift_cents: 80, tolerance_cents: 20, keep_slides: 0.7}
-    what: 只拉偏差超过 20 音分、并且站住的音；颤音不动，滑音留七成
-    source: r12 第 2.3 节（时间常数 40–80 ms、强度 0.6–0.8、容差 15–30 音分）
+    atom: VOC.tune.notes
+    params: {strength: 0.7, speed_ms: 35, keep_vibrato: 1.0, max_shift_cents: 80, tolerance_cents: 20, keep_slides: 1.0, method: note}
+    what: 只拉偏差超过 20 音分、并且站住的音，一个音一个修正量；颤音和滑音原样留着
+    source: r12 第 2.3 节（强度 0.6–0.8、容差 15–30 音分）；整音平移见 tune-notes.yaml
     status: assumption
   polished:
-    atom: VOC.tune.light
-    params: {strength: 0.95, speed_ms: 30, keep_vibrato: 0.85, max_shift_cents: 100, tolerance_cents: 12, keep_slides: 0.4}
+    atom: VOC.tune.notes
+    params: {strength: 0.95, speed_ms: 30, keep_vibrato: 0.85, max_shift_cents: 100, tolerance_cents: 12, keep_slides: 0.4, method: track}
     what: 流行唱片那种收得比较紧的修音
     source: r12 第 2.3 节（时间常数 20–40 ms、强度 0.9–1、容差 10–15 音分）
     status: assumption
   hard:
     atom: VOC.tune.hard
-    params: {strength: 1.0, speed_ms: 0, keep_vibrato: 0, max_shift_cents: 200, tolerance_cents: 0, keep_slides: 0}
+    params: {strength: 1.0, speed_ms: 0, keep_vibrato: 0, max_shift_cents: 200, tolerance_cents: 0, keep_slides: 0, method: snap}
     what: 音高直接跳到最近的音，台阶感就是效果
     source: r12 第 2.3 节（时间常数 0–10 ms、颤音 0、容差 0）
     status: assumption
@@ -50,6 +53,8 @@ engine:
   # 分轨链里先做本轨的处理，再做时间轴手法，然后才动电平和按别的轨闪避；这两组按原子号认
   late_atoms: ['\.level\.', '\.duck\.', '\.ride\.follow']
   never_auto: [PRE.time.all-stems, PRE.time.stem-align, PRE.polarity.stem]   # 在标准化阶段统一做，链里不再做一次
+  # 它们一层叠一层：乐器轨压一次、总线压一次、混音总线再压一次。同样到 −14 LUFS，底噪会抬高，母带限幅器也要多压（四首歌的实测表见 mixing.md）。
+  light_comp: [MUS.comp.even, MUS.comp.guitar-acoustic, BUS.music.glue, BUS.vocal.glue, BUS.drum.glue, MIX.comp.glue]
 
 # ---------------------------------------------------------------- 以原整曲为底（anchor）能不能用
 # 量法：把整曲写成各条分轨的线性组合，用互谱求最小二乘增益。增益接近 1，说明这条分轨在整曲里就是原样，叠差值等于真的处理了它；
@@ -89,6 +94,8 @@ returns:
   # Suno 的分轨多半已经带着混响。量到的混响电平高于这条线，这条轨的混响返回再减 extra_db（anchor 和 rebuild 都一样）。
   already_wet: {reverb_level_db: -12, extra_db: -6, source: targets 规则 vocal_wet（−6）往前留一档；推定, status: assumption}
   delays: [echo, slap, dub]     # 这些返回算“延迟”，其余算“混响”
+  # 点名 SPC.shimmer.octave 时才用：一组一组找，哪一组里有轨就送那一组，后面的不送；level_db 和 from 一组对一个。主唱本来就响，送 −10 时返回只比整曲低 9 LU，所以少送
+  shimmer: {from: [[synth, guitar], [keyboard], [lead_vocals]], level_db: [-10, -10, -18], source: 旁表 P.space.shimmer（合成器、吉他）；电平在一首真歌上量过，返回比整曲低 17–21 LU, status: assumption}
 
 # ---------------------------------------------------------------- sp.py post：重混版和原整曲母带版比，哪些数算倒退
 # metric 前面写 delta. 的取等响以后“重混版 − 原整曲版”；cmp. 取两版对比的那一组；其余是重混版自己的数（value 是绝对线）。

@@ -73,6 +73,18 @@ map:
     how: 整首降速降调，再把几个字切出来重复。
     stems: [master, lead_vocals]
     post: [{atom: DLV.version.slowed}, {atom: MUS.fx.chop, roles: [lead_vocals]}]
+  P.edit.slowed-reverb:
+    how: 整首降到 0.85 倍左右，音高一起降，再加长混响，另存成派生版本，不替代主版本。
+    stems: [master]
+    post: [{atom: DLV.version.slowed}]
+  P.edit.sped-up-pitched:
+    how: 整首加速到 1.25 倍左右，音高一起升，另存成派生版本，不替代主版本。
+    stems: [master]
+    post: [{atom: DLV.version.sped-up}]
+  P.edit.sped-up-nightcore:
+    how: 同加速版：先出正常速度的歌，再用命令加速，比在 Suno 里要这种质感稳。
+    stems: [master]
+    post: [{atom: DLV.version.sped-up}]
   P.edit.tape-collage:
     how: 从分轨里切素材、改速度，拼接时每段至少 1 秒、按小节切，接点做交叉淡化。
     stems: [mixbus]
@@ -206,10 +218,10 @@ map:
     post: [{atom: SPC.spring.retro}]
     sends: [{to: spring, level_db: -10, from: [guitar]}, {to: spring, level_db: -16, from: [lead_vocals]}]
   P.space.shimmer:
-    how: 混响里叠一层高八度再返回。渲染器还没有这条反馈路径，在那之前先多送大厅，得到的只有尾巴，没有八度的光。
+    how: 合成器和吉他送闪光混响，尾巴里一层层叠高八度。  # 有返回了，不再拿大厅顶替
     stems: [synth, guitar]
     post: [{atom: SPC.shimmer.octave}]
-    sends: [{to: hall, level_db: -9, from: [synth, guitar]}]
+    sends: [{to: shimmer, level_db: -10, from: [synth, guitar]}]
   P.space.reverb-drenched:
     how: 除低频和鼓以外都往大厅多送，返回稍微加饱和。
     stems: [lead_vocals, synth, guitar, keys]
@@ -459,7 +471,7 @@ map:
     stems: [guitar]
     post: [{atom: MUS.mod.chorus, roles: [guitar], preset: 80s}]
   T.proc.wah-guitar:
-    how: 要跟着拍子扫的带通，渲染器没有，先在 REAPER 里做。
+    how: 吉他轨过哇音：默认弹得越重峰越高；要跟着拍子扫用 beat 预设。
     stems: [guitar]
     post: [{atom: MUS.fx.wah, roles: [guitar]}]
   T.proc.dotted-eighth-delay-guitar:

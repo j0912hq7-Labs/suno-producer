@@ -304,7 +304,7 @@
   stage: prep
   roles: [lead_vocals, rap_vocal, backing_vocals]
   adapter: none
-  tool: 没有命令：本机没装能用在成品里的主唱和声分离模型；和声单独的分轨在 Suno 里取
+  tool: sp.py vocal-models split <人声轨>（点名才跑）；Suno 官方分轨里和声是单独一条时先用那条
   params: {}
   when: {metric: shared_db, op: ">", value: -6}
   verify: {metric: shared_db, op: <=, value: -3, basis: delta}

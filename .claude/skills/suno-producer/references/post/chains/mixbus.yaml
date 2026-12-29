@@ -17,10 +17,13 @@ families:
       - REP.clip.new-take
       - REP.clip.declip
       - REP.click.isolated
+      - REP.ring.whistle  # 点名才做；下面 REP.shimmer.dynamic、REP.side.hf-fill 一样，三个的顺序不能换
       - REP.ring.notch
       - REP.ring.comb
+      - REP.shimmer.dynamic
       - REP.stereo.comb-narrow
       - REP.stereo.fold-narrow
+      - REP.side.hf-fill
       - REP.hf.extend
       - REP.model.bandwidth
       - REP.tail.rebuild

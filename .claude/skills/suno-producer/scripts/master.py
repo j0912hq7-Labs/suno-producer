@@ -615,18 +615,31 @@ def _write_suggested(path: Path, auto_rep: dict, src: str) -> Path:
     return path
 
 
+def would_overwrite(sources, out_dir: Path, name: str) -> str | None:
+    """成品会不会盖到输入、参考曲自己身上。会就返回要告诉用户的话。"""
+    outs = [f"{name}_master_24bit.wav", f"{name}_master_16bit_dither.wav", f"{name}_preview_320k.mp3", f"default-chain/{name}_default-chain_24bit.wav", f"chain-version/{name}_with-chain_24bit.wav"]
+    for s in sources:
+        for o in outs:
+            f = Path(out_dir) / o
+            if s and f.exists() and Path(s).exists() and f.samefile(s):
+                return f"成品会写成 {f.name}，正好是你给的 {Path(s)}，会把它盖掉。换一个 --name，或者换一个 --out 目录"
+    return None
+
+
 def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, target: float | None = None,
             tp_ceiling: float | None = None, reference: Path | None = None, *, limiter_mode: str | None = None, chain=None,
             auto: bool = False, apply_auto: bool = False, match_reference: Path | None = None, sections=None,
-            family: str | None = None, keep_default: bool = False, force_chain: bool = False) -> dict:
+            family: str | None = None, keep_default: bool = False, force_chain: bool = False, match_engine: str = "auto", save_profile: Path | None = None) -> dict:
     """做一版母带，返回报告（也写成 {name}_master-report.json）。前七个参数和以前一样，后面的都可以不给。
 
     chain: None = 用模板的 master.chain（没有就不启用）；"none" = 不启用；路径或列表 = 用它。
     match_reference 没配 match_eq 时，等于在链尾（削波之前）加一步 match_eq。
-    用了可选链、和默认链比有越线的倒退时，正式输出回到默认链那版，带链的另存一份给人比；force_chain=True 照样用带链的。"""
+    用了可选链、和默认链比有越线的倒退时，正式输出回到默认链那版，带链的另存一份给人比；force_chain=True 照样用带链的。
+    reference 可以是一首、几首，或存好的 .mgprofile；match_engine、save_profile 见 matchering_bridge.match。"""
     from scipy.signal import butter, sosfilt
 
-    from sac_compat import apply_peaking_eq, import_matchering, is_blocked_message
+    import matchering_bridge
+    from sac_compat import apply_peaking_eq
 
     from ingest_audio import probe
 
@@ -650,6 +663,9 @@ def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, 
         raise SystemExit(f"母带设置有误：{e}") from None
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    hit = would_overwrite([in_path, *matchering_bridge.as_list(reference), match_reference], out_dir, name)
+    if hit:
+        raise SystemExit(hit)
     notes: list[str] = []
 
     x0, sr0 = read_audio(Path(in_path))
@@ -663,28 +679,13 @@ def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, 
     if codec and not is_lossless_codec(codec):
         notes.append(f"输入是有损格式 {codec}：这个母带只能试听，请从 Suno 下载 WAV")
 
-    x, sr, tmp = x0, sr0, None
-    matchering_applied = False
-    matchering_skip_reason = None
-    if reference:
-        if sr0 != 44100:
-            matchering_skip_reason = f"源是 {sr0} Hz，Matchering 只在 44.1 kHz 上运行（不静默重采样）"
-            notes.append(f"Matchering 内部固定 44.1 kHz，而源是 {sr0} Hz：已跳过 Matchering，避免静默重采样（铁律 11）")
-        else:
-            try:
-                mg = import_matchering()  # 不经过 pandas / numba，见 sac_compat
-
-                tmp = out_dir / f"{name}_matchering_tmp.wav"
-                # 不用 Matchering 自带的限幅：下面的限幅器做全部限幅，报告里的数才是真的
-                mg.process(target=str(in_path), reference=str(reference), results=[mg.Result(str(tmp), "FLOAT", use_limiter=False, normalize=False)])
-                x, sr = read_audio(tmp)
-                matchering_applied = True
-                notes.append(f"已用 Matchering 向参考曲目对标频谱: {Path(reference).name}（响度仍由下面的目标决定）")
-            except Exception as e:  # noqa: BLE001
-                why = f"被 Windows 智能应用控制拦截（{e}）" if is_blocked_message(str(e)) else f"运行出错（{type(e).__name__}: {e}）"
-                matchering_skip_reason = "Matchering " + why
-                notes.append(f"Matchering 失败，已跳过：{why}")
-                x, sr = x0, sr0
+    x, sr, mrep = x0, sr0, None
+    refs_in = matchering_bridge.as_list(reference)
+    if refs_in:
+        x, mrep, said = matchering_bridge.match(x0, sr0, Path(in_path), refs_in, out_dir, name, match_engine, save_profile)
+        notes += said
+    matchering_applied = bool(mrep and mrep["route"] != "none")
+    matchering_skip_reason = "；".join(mrep["why"]) if mrep and not matchering_applied else None
 
     sos = butter(4, float(mcfg.get("hpf_hz", 20.0)), "highpass", fs=sr, output="sos")
     hp = sosfilt(sos, x.astype(np.float64), axis=0).astype(np.float32)
@@ -740,6 +741,7 @@ def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, 
             raise SystemExit(f"可选链没有跑成：{e}") from None
 
     rn: list[str] = []
+    (out_dir / f"{name}_master-report.json").unlink(missing_ok=True)      # : 写到一半被停掉时，旧报告不能还在给半个文件作证
     r = render(y, sr, target, tp_ceiling, lim, f24, rn)
     if post:
         cmp = compare_masters(default, r, sr, tp_ceiling, st, project)
@@ -795,7 +797,7 @@ def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, 
     if not legacy:
         lim_rep.update(hold_ms=lim["hold_ms"], slow_mix=lim["slow_mix"], avg_gain_reduction_db=r["info"].get("avg_gr_db"),
                        time_over_1db_pct=r["info"].get("gr_over_1db_pct"), passes=r["info"].get("passes"))
-    refs = [_ref_info(Path(reference), "matchering" if matchering_applied else "matchering（没有运行）")] if reference else []
+    refs = [_ref_info(r, mrep["used_by"]) for r in refs_in]   # : used_by 里写清是哪个引擎
     if match_reference:
         refs.append(_ref_info(Path(match_reference), "match_eq"))
     rep = {
@@ -812,11 +814,12 @@ def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, 
         "pre_gain_db": round(pre_gain, 2),
         "limiter": lim_rep,
         "matchering_applied": matchering_applied,
-        "matchering_requested": bool(reference),
+        "matchering_requested": bool(refs_in),
         "matchering_skip_reason": matchering_skip_reason,
+        "matchering": mrep,   # : 走了哪条路、为什么、引擎版本、内部采样率、EQ 动了多少
         "converged": bool(converged),
         "iterations": r["attempts"],
-        "chain": {"hpf_hz": mcfg.get("hpf_hz", 20.0), "hpf_order": 4, "eq": mcfg.get("eq", []), "reference": str(reference) if matchering_applied else None},
+        "chain": {"hpf_hz": mcfg.get("hpf_hz", 20.0), "hpf_order": 4, "eq": mcfg.get("eq", []), "reference": "；".join(map(str, refs_in)) if matchering_applied else None},
         "post_chain": post,
         "auto": auto_rep,
         "references": refs,
@@ -830,11 +833,6 @@ def process(in_path: Path, out_dir: Path, name: str, genre: dict | None = None, 
     elif post and post["default_version"]["file"]:
         rep["outputs"]["default_chain_24bit"] = post["default_version"]["file"]
     write_json(out_dir / f"{name}_master-report.json", rep)
-    if tmp is not None:
-        try:
-            tmp.unlink()
-        except OSError:
-            pass
     return rep
 
 
@@ -845,7 +843,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True, help="输出目录")
     ap.add_argument("--name", help="输出文件名前缀（默认取输入文件名）")
     ap.add_argument("--genre", help="流派模板 id")
-    ap.add_argument("--reference", help="参考曲目音频（Matchering 向它对标；须为你合法持有；仅 44.1 kHz 源可用）")
+    ap.add_argument("--reference", action="append", help="参考曲目音频（须为你合法持有），或存好的 .mgprofile；可以重复写几次给几首。Matchering 向它对标，按歌自己的采样率做；没装新引擎（.venv-mg）时只有 44.1 kHz 的歌能做")
+    ap.add_argument("--save-profile", metavar="档案.mgprofile", help="把这次 --reference 的分析另存成对标档案，下一首歌拿它当 --reference（里面没有音频；采样率一样的歌才能用）")
     ap.add_argument("--target", type=float, help="目标响度 LUFS（默认取模板，-14）")
     ap.add_argument("--tp", type=float, help="真峰值上限 dBTP（默认取模板，-1.0）")
     ap.add_argument("--limiter-mode", choices=LIMITER_MODES, help="tp = 真峰值限幅带保持段（默认）；legacy = 以前的算法，逐样本一致")
@@ -861,9 +860,17 @@ def main(argv=None) -> int:
     try:
         if not Path(args.input).is_file():
             raise ValueError(f"找不到输入: {args.input}")
-        for label, p in (("参考曲", args.reference), ("参考曲", args.match_reference), ("段落文件", args.sections)):
+        for label, p in (*(("参考曲", r) for r in args.reference or []), ("参考曲", args.match_reference), ("段落文件", args.sections)):
             if p and not Path(p).is_file():
                 raise ValueError(f"找不到{label}: {p}")
+        hit = would_overwrite([args.input, *(args.reference or []), args.match_reference], Path(args.out), args.name or Path(args.input).stem)
+        if hit:
+            raise ValueError(hit)
+        if args.save_profile:
+            if not args.reference or any(str(r).lower().endswith(".mgprofile") for r in args.reference):
+                raise ValueError("--save-profile 要配合音频的 --reference 用（已经是 .mgprofile 的不用再存）")
+            if not args.save_profile.lower().endswith(".mgprofile"):
+                raise ValueError("--save-profile 的文件名要以 .mgprofile 结尾")
         genre, st = load_genre(args.genre), settings()
         limiter_params(genre["master"], st, args.limiter_mode)
         steps = load_chain(genre["master"].get("chain") if args.chain is None else args.chain, st)
@@ -877,9 +884,9 @@ def main(argv=None) -> int:
         print(f"⛔ {e}")
         return 2
     rep = process(Path(args.input), Path(args.out), args.name or Path(args.input).stem, genre, args.target, args.tp,
-                  Path(args.reference) if args.reference else None, limiter_mode=args.limiter_mode, chain="none" if args.apply_auto else args.chain,
+                  [Path(r) for r in args.reference] if args.reference else None, limiter_mode=args.limiter_mode, chain="none" if args.apply_auto else args.chain,
                   auto=args.auto, apply_auto=args.apply_auto, match_reference=Path(args.match_reference) if args.match_reference else None,
-                  sections=args.sections, family=args.family, keep_default=args.keep_default, force_chain=args.force_chain)
+                  sections=args.sections, family=args.family, keep_default=args.keep_default, force_chain=args.force_chain, save_profile=Path(args.save_profile) if args.save_profile else None)
     print(f"响度 {rep['before']['integrated_lufs']} → {rep['after']['integrated_lufs']} LUFS | 真峰值 {rep['before']['true_peak_dbtp']} → {rep['after']['true_peak_dbtp']} dBTP（{rep['after']['true_peak_meter']}）"
           f" | 最大增益衰减 {rep['limiter']['max_gain_reduction_db']} dB | {'已收敛' if rep['converged'] else '未收敛'}")
     if rep["auto"]:

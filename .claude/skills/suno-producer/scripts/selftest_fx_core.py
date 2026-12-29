@@ -190,7 +190,7 @@ def group_contract() -> None:
             ctx = {"sidechain": np.roll(x, 7, axis=0) * 0.8, "reference": r.standard_normal((n, 2)) * 0.1}
             for name, a in fc.ADAPTERS.items():
                 keep = x.copy()
-                t0 = time.perf_counter()
+                t0, c0 = time.perf_counter(), time.process_time()
                 try:
                     with warnings.catch_warnings():
                         warnings.simplefilter("error")
@@ -198,7 +198,7 @@ def group_contract() -> None:
                 except Exception as e:  # noqa: BLE001
                     fails.append(f"{name}/{cname}/{sr}: {type(e).__name__} {e}")
                     continue
-                if time.perf_counter() - t0 > 3.0:
+                if min(time.perf_counter() - t0, time.process_time() - c0) > 3.0:  # 电脑忙时墙上时间会超，两样都超才算慢
                     slow.append(f"{name}/{cname}/{sr}")
                 if not np.array_equal(x, keep):
                     mutated.append(f"{name}/{cname}")

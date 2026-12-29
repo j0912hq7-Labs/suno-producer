@@ -158,9 +158,25 @@ def read_json(path: Path, default=None):
         return json.load(f)
 
 
+def same_file(a: Path, b: Path) -> bool:
+    """Do two paths name one file? Windows answers for upper and lower case, short names and hard links; a path that is not there yet is compared by name."""
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return os.path.normcase(Path(a).resolve()) == os.path.normcase(Path(b).resolve())
+
+
+class NotAReport(OSError):
+    """报告的路径给成了声音文件的名字，或者一个文件夹。sp.py 接住它，说一句就停。"""
+
+
 def write_json(path: Path, obj) -> None:
-    """In one move: a full disk or a killed process leaves the old file, never half a new one."""
+    """In one move: a full disk or a killed process leaves the old file, never half a new one. A sound file's name is refused: that is somebody's recording."""
     path = Path(path)
+    if path.suffix.lower() in AUDIO_EXTS | {".mid", ".midi"}:
+        raise NotAReport(f"要写的是报告（JSON），却给了声音文件的名字，没写: {path}")
+    if path.is_dir():
+        raise NotAReport(f"报告要写成一个 .json 文件，给的是一个文件夹，没写: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(obj, ensure_ascii=False, indent=2, default=_json_default)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")

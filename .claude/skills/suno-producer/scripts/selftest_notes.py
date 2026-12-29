@@ -224,6 +224,237 @@ def t_clean():
     ok("英文音节：holding hol-ding，every ev-ery，light 不拆", sb.syllables("holding,") == ["hol", "ding,"] and sb.syllables("Every") == ["Ev", "ery"] and sb.syllables("light") == ["light"] and sb.syllables("爱") == ["爱"], sb.syllables("holding,"))
 
 
+def t_dettato():
+    """补法一样一样来，都不要模型。"""
+    import notes_dettato as nd
+
+    n, sr = nt.note, SR
+    # 低音弦：E1 的二次谐波比基频响，会被听成 E2；真的 E2 不动
+    low = tone(28, 0.8, (0.35, 1.0, 0.45, 0.3, 0.2, 0.1), 0.006, 0.5)
+    high = tone(40, 0.8, (1.0, 0.6, 0.3, 0.15, 0.1, 0.05), 0.006, 0.5)
+    hum = high + 0.25 * tone(28, 0.8, (1.0,), 0.006, 0.5)  # 真的 E2，低八度漏进来一点别的声音（轻 12 分贝），也不能动
+    m = np.concatenate([0.3 * low, np.zeros(sr // 5), 0.3 * high, np.zeros(sr // 5), 0.3 * hum])
+    got, moved = nd.fix_octave([n(0.0, 0.8, 40, 80), n(1.0, 1.8, 40, 80), n(2.0, 2.8, 40, 80)], m, sr, 23)
+    ok("dettato 贝斯：高八度的移下来，本来就对的不动", [x["pitch"] for x in got] == [28, 40, 40] and moved == 1 and type(moved) is int, f"{[x['pitch'] for x in got]} 移 {moved!r}")
+    # 力度：同一个音轻 12 分贝，力度该是一半
+    y = np.concatenate([g * tone(p, 0.5, (1, 0.5, 0.3, 0.2, 0.1, 0.05), 0.005, 0.3) for g, p in ((0.4, 60), (0.1, 60), (0.4, 64), (0.1, 64))])
+    v = [x["vel"] for x in nd.velocity([n(i * 0.5, i * 0.5 + 0.45, p, 80) for i, p in enumerate((60, 60, 64, 64))], y, sr)]
+    ok("dettato 力度：轻 12 分贝的音，力度是响的一半上下", all(0.4 < a / b < 0.6 for a, b in ((v[1], v[0]), (v[3], v[2]))) and max(v) > 100, v)
+    s = nd.snap_hits([n(1.02, 1.1, 36, 90), n(2.05, 2.1, 38, 90)], np.array([1.0, 2.0]))
+    ok("dettato 鼓：离起音 20 毫秒的贴过去，50 毫秒的不动", [round(x["on"], 3) for x in s] == [1.0, 2.05], [x["on"] for x in s])
+    c, k = nd.one_cymbal([n(1.0, 1.1, 51, 90), n(1.01, 1.1, 42, 60), n(2.0, 2.1, 42, 90), n(1.0, 1.1, 36, 90)])
+    ok("dettato 鼓：叮叮镲带出来的踩镲去掉，单独的踩镲留着", sorted((x["pitch"], x["on"]) for x in c) == [(36, 1.0), (42, 2.0), (51, 1.0)] and k == 1)
+    # 低八度的音按住不放，上面弹八度（八度跳的贝斯）：奇次谐波是低音的，八度不能移下来
+    for name, long in (("拖 50 毫秒", 0.3), ("拖 200 毫秒", 0.45), ("一直按着", 0.5)):
+        y, ns = np.zeros(8 * sr), []
+        for i in range(16):
+            for p, on, dur, g in ((28, i * 0.5, long, 0.3), (40, i * 0.5 + 0.25, 0.24, 0.2)):
+                z = g * tone(p, dur, (1.0, 0.6, 0.5, 0.3, 0.3, 0.15), 0.006)
+                y[int(on * sr):int(on * sr) + z.size] += z[:y.size - int(on * sr)]
+                ns.append(n(on, on + dur, p, 80))
+        got, moved = nd.fix_octave(ns, y, sr, 23)
+        ok(f"dettato 贝斯：低音{name}，上面 16 个八度一个都不移", moved == 0 and [x["pitch"] for x in got] == [28, 40] * 16, f"移了 {moved} 个")
+    ns = [n(0, 2, 33, 100), n(0.5, 1.0, 45, 70, 0.6), n(1.0, 1.5, 52, 90, 0.6), n(2.0, 2.4, 33, 30), n(2.42, 2.9, 33, 95)]
+    c, st = nd.tidy(ns, "bass")
+    ok("dettato 贝斯：泛音去掉，留最低的；轻音不删，挨着的同音不合并，力度还是原来的", [(x["on"], x["pitch"], x["vel"]) for x in c] == [(0, 33, 100), (2.0, 33, 30), (2.42, 33, 95)], [(x["on"], x["pitch"], x["vel"]) for x in c])
+    c, st = nd.tidy([n(i, i + 0.8, 33, 80, 0.9) for i in range(10)] + [n(i - 0.1, i + 0.95, 45, 60, 0.5) for i in range(1, 10)], "bass")
+    ok("dettato 贝斯：泛音早 100 毫秒、晚停 150 毫秒，露出来的头尾不当新音，报告写去掉几个", [x["pitch"] for x in c] == [33] * 10 and 9 in st.values(), f"{[x['pitch'] for x in c]} {st}")
+    c, _ = nd.tidy([n(i, i + 0.1, 60 + i, 20 if i == 3 else 90) for i in range(12)], "keyboard")
+    ok("dettato 键盘：又轻又短的真音也留着（旧的清理会删）", len(c) == 12 and len(nt.clean([n(i, i + 0.1, 60 + i, 20 if i == 3 else 90) for i in range(12)], "keyboard")[0]) == 11, len(c))
+    ok("dettato 优先：别的来源高出 LEAD 才换", nd.rank("dettato", 0.5) > nd.rank("pesto", 0.5 + nd.LEAD - 0.01) and nd.rank("dettato", 0.5) < nd.rank("pesto", 0.5 + nd.LEAD + 0.01))
+    # 低音还在响时来了个高的：真弹的（音频里有新起音，或者模型很有把握）留住，低的停在那里、不再接回来；都没有就是泛音
+    two = lambda onsets, conf=0.6: [(x["on"], x["off"], x["pitch"]) for x in nd.one_voice([n(0, 2.0, 33, 100, 0.9), n(1.0, 1.5, 45, 90, conf)], onsets)[0]]  # noqa: E731
+    got = [two([0.0, 1.01]), two([0.0], 0.99), two([0.0])]
+    ok("dettato 贝斯：低音还在响时真弹的高八度留住，低的就停在那里；没有起音、把握也不高的是泛音", got == [[(0, 1.0, 33), (1.0, 1.5, 45)]] * 2 + [[(0, 2.0, 33)]], got)
+    fast = nd.one_voice([n(0, 0.2, 33, 100, 0.6), n(0.1, 0.3, 38, 90, 0.6)], [0.0, 0.1])[0]
+    ok("dettato 贝斯：100 毫秒一个的快音，前一个拖着没停，也不当泛音", [x["pitch"] for x in fast] == [33, 38], [x["pitch"] for x in fast])
+    last = (3.0, 4.0, 38, 0.9)
+    for name, rows, onsets, want in (
+            ("底鼓漏进来的 40 毫秒低音，不带走同时弹的真音，也不留下", [(1.0, 1.04, 31, 0.6), (1.0, 2.0, 40, 0.99)], [1.0], [(1.0, 2.0, 40)]),
+            ("碎片正好低一个八度也一样", [(1.0, 1.04, 36, 0.6), (1.0, 2.0, 48, 0.99)], [1.0], [(1.0, 2.0, 48)]),
+            ("长音里冒出来的碎片，不截断长音", [(1.0, 2.0, 40, 0.9), (1.5, 1.54, 31, 0.6)], [1.0, 1.5], [(1.0, 2.0, 40)]),
+            ("同音高、晚 10 毫秒的碎片，长音还在", [(1.0, 2.0, 36, 0.9), (1.01, 1.05, 36, 0.5)], [1.0], [(1.0, 2.0, 36)]),
+            ("同音高、落在长音中间、没有新起音的碎片，后半截还在", [(1.0, 2.0, 36, 0.9), (1.4, 1.5, 36, 0.5)], [1.0], [(1.0, 2.0, 36)]),
+            ("同音高又弹了一下，是两个音，后一个响到原来停的地方", [(1.0, 2.0, 36, 0.9), (1.5, 1.7, 36, 0.9)], [1.0, 1.5], [(1.0, 1.5, 36), (1.5, 2.0, 36)]),
+            ("同音高接着弹、前一个的尾巴多报了一点，没有新起音也还是两个音", [(1.0, 1.6, 36, 0.9), (1.55, 2.2, 36, 0.9)], [1.0], [(1.0, 1.55, 36), (1.55, 2.2, 36)])):
+        got = [(x["on"], x["off"], x["pitch"]) for x in nd.tidy([n(a, b, p, 80, v) for a, b, p, v in (*rows, last)], "bass", np.array([*onsets, 3.0]))[0]]
+        ok(f"dettato 贝斯：{name}", got == [*want, last[:3]], got)
+
+
+@contextlib.contextmanager
+def _worker(notes: dict, say=lambda: None):
+    """dettato 换成假的小工人（notes: {轨: [[起, 止, 音高, 把握], …]}，值写成字符串就原样写进文件），别的独立环境当作没装。"""
+    import notes_dettato as nd
+    import studio_tools
+
+    keep = (nd.ready, nt.run_worker, studio_tools.tool)
+
+    def fake(py, script, job, logs, name, timeout=0):
+        for f in job["files"]:
+            x = notes[f["name"]]
+            Path(f["out"]).write_text(x if isinstance(x, str) else json.dumps({"notes": x}), encoding="utf-8")
+        say()
+        return {"device": "fake", "seconds": 0}
+
+    studio_tools.tool = lambda k: None if k in ("notes_python", "bp_python") else keep[2](k)
+    nt.run_worker, nd.ready = fake, lambda: (Path("x"), Path("w"), None)
+    try:
+        yield
+    finally:
+        nd.ready, nt.run_worker, studio_tools.tool = keep
+
+
+def _bass(tmp: Path, name: str, notes: list) -> Path:
+    """写一条贝斯轨，notes: [(起秒, 时长, 音高)]。返回分轨目录。"""
+    y = np.zeros(int((max(a + d for a, d, _ in notes) + 1) * SR))
+    for a, d, p in notes:
+        z = 0.3 * tone(p, d, (1.0, 0.6, 0.5, 0.3, 0.3, 0.15), 0.006, 1.5)
+        y[int(a * SR):int(a * SR) + z.size] += z
+    (tmp / name).mkdir()
+    write_wav(tmp / name / "bass.wav", np.stack([y, y], 1).astype(np.float32), SR)
+    return tmp / name
+
+
+def t_dettato_bass(tmp: Path):
+    """整条命令走贝斯：八度跳留得住，泛音去得掉，改了几个写在表里；音太少的来源不参加评选；一条轨坏了就都不用。"""
+    def go(d, out, *args):
+        code, txt = run(nt.main, [d, "--mix", d / "bass.wav", "--out", tmp / out, "--bpm", BPM, "--first-downbeat", T0, "--no-preview", *args])
+        md = tmp / out / "notes-report.md"
+        return code, txt, read_json(tmp / out / "notes.json", {}), read_json(tmp / out / "notes-report.json", {}), md.read_text(encoding="utf-8") if md.is_file() else ""
+
+    lands = lambda nj, want: sum(any(x["pitch"] == p and abs(x["on"] - a) < 0.04 for x in nj.get("tracks", {}).get("bass", [])) for a, _, p in want)  # noqa: E731
+    roots = [28, 33, 31, 29]
+    octs = [(at(b + h), d * BEAT, roots[b // 4 % 4] + u) for b in range(32) for h, d, u in ((0, 0.9, 0), (0.5, 0.4, 12))]
+    long = [(at(32 + 2 * i), 1.8 * BEAT, roots[i % 4]) for i in range(16)]
+    true = octs + long
+    fake = [(a - 0.1, d + 0.25, p + 12) for a, d, p in long[1:]] + [(a + 0.35, 0.4, p + 19) for a, d, p in long]
+    d = _bass(tmp, "oct-stems", true)
+    with _worker({"bass": [[a, a + x, p, 0.99] for a, x, p in true] + [[a, a + x, p, 0.5] for a, x, p in fake]}):
+        code, txt, nj, rj, md = go(d, "oct-out")
+    got = nj.get("tracks", {}).get("bass", [])
+    ok("dettato 贝斯：八度跳的 64 个音都留住，高的没被移下来", code == 0 and lands(nj, octs) == 64, txt[-300:] if code else f"{lands(nj, octs)}/64")
+    ok("dettato 贝斯：和低音一起起来的泛音、低音响着时冒出来的泛音都去掉，不多出音", len(got) == len(true) and lands(nj, long) == 16, f"{len(got)} 个音，该是 {len(true)}")
+    ok("报告的表里写出改了什么", f"贝斯的泛音去掉 {len(fake)}" in "".join(x for x in md.splitlines() if x.startswith("| 贝斯")), "".join(x for x in md.splitlines() if x.startswith("| 贝斯")))
+
+    few = [(at(4 * i), 3.6 * BEAT, roots[i % 4]) for i in range(10)]
+    d = _bass(tmp, "few-stems", few)
+    with _worker({"bass": [[a, a + x, p, 0.9] for a, x, p in few[:7]]}):
+        code, txt, nj, rj, md = go(d, "few-out")
+        t = rj.get("tracks", {}).get("bass", {})
+        ok("dettato 只转出 7 个音、别家转出 10 个：用别家的，照样出谱", code == 0 and t.get("status") == "ok" and t.get("engine") != "dettato" and lands(nj, few) == 10, f"{t.get('status')} {t.get('engine')} {t.get('reason', '')}{txt[-200:] if code else ''}")
+        code, txt, *_ = go(d, "few-none", "--engine", "bass=dettato")
+        ok("点了名的来源音太少：听点名的，说清楚太少", code not in (0, None) and "太少" in txt, f"{code} {txt[-200:]}")
+
+    y = np.zeros(int(44 * BEAT * SR))
+    for a, x, p in few:
+        z = 0.2 * sum(tone(p + k, x, (1, 0.4, 0.2, 0.1), 0.004, 1.2) for k in (24, 28, 31))
+        y[int(a * SR):int(a * SR) + z.size] += z
+    write_wav(d / "keyboard.wav", np.stack([y, y], 1).astype(np.float32), SR)
+    with _worker({"bass": [[a, a + x, p, 0.9] for a, x, p in few], "keyboard": '{"notes": [[0.5, 1.0'}):
+        code, txt, nj, rj, md = go(d, "half-out")
+    t = rj.get("tracks", {}).get("bass", {})
+    ok("dettato 中途坏了一条：都不用它，提醒和结果对得上", code == 0 and "dettato 没跑通，用别的来源" in txt and t.get("engine") not in (None, "dettato") and "dettato" not in t["candidates"] and not (tmp / "half-out/raw/bass.dettato.json").exists(), f"{t.get('engine')} {list(t.get('candidates', {}))} {txt[-300:] if code else ''}")
+
+
+def t_ready(tmp: Path):
+    """装没装好，主程序和小工人点的是同一批文件；小工人超时，说人话。"""
+    import subprocess
+
+    import chords_lv
+    import dettato_worker
+    import lv_chordia_worker
+    import notes_dettato as nd
+    import studio_tools
+
+    env, w = tmp / "env", tmp / "models" / "dettato"
+    for x in ("Lib/site-packages/dettato", "Lib/site-packages/lv_chordia", "Scripts"):
+        (env / x).mkdir(parents=True)
+    py = env / "Scripts/python.exe"
+    py.write_bytes(b"")
+    for k in ("dettato", "dettato-evidence", "dettato-drums"):
+        (w / k).mkdir(parents=True)
+        for f in ("config.json", "model.safetensors"):
+            (w / k / f).write_bytes(b"x")
+    data = env / "share/lv-chordia/cache_data"
+    data.mkdir(parents=True)
+    names = [f"joint_chord_net_ismir_naive_v1.0_reweight(0.0,10.0)_s{i}.best.sdict" for i in range(5)]
+    for x in names:
+        (data / x).write_bytes(b"x")
+    keep, slow = studio_tools.tool, studio_tools.run_restart
+    studio_tools.tool = lambda k: {"post_python": py, "post_models": tmp / "models"}.get(k) or keep(k)
+    try:
+        ok("文件都在：两个都说能用", nd.ready()[2] is None and chords_lv.ready()[1] is None, f"{nd.ready()[2]} {chords_lv.ready()[1]}")
+        (w / "dettato/config.json").unlink()
+        (data / names[4]).rename(data / "别的名字.best.sdict")
+        ok("dettato 缺 config.json：不等小工人报错，先说缺哪个", "config.json" in (nd.ready()[2] or ""), nd.ready()[2])
+        ok("lv-chordia 权重有五个、名字不对：先说缺哪个", names[4] in (chords_lv.ready()[1] or ""), chords_lv.ready()[1])
+        ok("主程序和小工人点的是同一批", bool(nd.ready()[2]) == bool(dettato_worker.lacking(w, ("drums", "tonal"))) and bool(chords_lv.ready()[1]) == bool(lv_chordia_worker.lacking(env)))
+
+        def late(*_a, **_k):
+            raise subprocess.TimeoutExpired(["x"], 7)
+
+        studio_tools.run_restart = late
+        try:
+            nt.run_worker(py, "x.py", {}, tmp, "慢", timeout=7)
+            said = "没报错"
+        except Exception as e:  # noqa: BLE001
+            said = str(e)
+        ok("小工人超时：说几秒没跑完、日志在哪", "7 秒还没跑完" in said and "慢.log" in said, said)
+    finally:
+        studio_tools.tool, studio_tools.run_restart = keep, slow
+
+
+def t_dettato_flow(tmp: Path):
+    """整条命令：dettato 用假的小工人，别的独立环境当作没装。分轨用 t_flow 写好的那几条。"""
+    import notes_dettato as nd
+    import studio_tools
+
+    s, d, jobs, wrong = song(np.random.default_rng(11)), tmp / "stems", [], []  # wrong 里的轨，假的小工人整条转错六个半音
+    truth = {"bass": s["bass"], "keyboard": s["keys"], "drums": [(b, 0.1, p) for b, p in s["drums"]]}
+    keep = (nd.ready, nt.run_worker, studio_tools.tool)
+
+    def fake(py, script, job, logs, name, timeout=0):
+        jobs.append((script, job))
+        for f in job["files"]:
+            Path(f["out"]).write_text(json.dumps({"notes": [[at(b), at(b + dd) - 0.02, p + 6 * (f["name"] in wrong), 0.9] for b, dd, p in truth[f["name"]]]}), encoding="utf-8")
+        return {"device": "fake", "seconds": 0}
+
+    def go(tag, *args):
+        code, txt = run(nt.main, [d, "--mix", tmp / "mix.wav", "--out", tmp / tag, "--roles", "bass,keyboard,drums", "--first-downbeat", T0, "--no-preview", *args])
+        return code, txt, read_json(tmp / tag / "notes-report.json", {})
+
+    def same(a, b):  # notes.json 里有生成时间，去掉再比
+        x, y = ({k: v for k, v in read_json(tmp / q / "notes.json").items() if k != "created"} for q in (a, b))
+        return x == y and all((tmp / a / f).read_bytes() == (tmp / b / f).read_bytes() for f in ("daw.mid", "score.mid"))
+
+    try:
+        studio_tools.tool = lambda k: None if k in ("notes_python", "bp_python") else keep[2](k)
+        nt.run_worker, nd.ready = fake, lambda: (None, None, "假装没装")
+        a, b = go("det-none"), go("det-off", "--no-dettato")
+        ok("dettato 没装：一字不提，MIDI 和加了 --no-dettato 逐字节相同", a[0] == b[0] == 0 and not jobs and "dettato" not in a[1] and same("det-none", "det-off"), a[1][-300:] if a[0] else "")
+        c = go("det-ask", "--engine", "bass=dettato")
+        ok("dettato 没装而点了名：照样出结果，说清楚为什么没用", c[0] == 0 and "假装没装" in c[1] and c[2]["tracks"]["bass"]["engine"] != "dettato")
+        nd.ready = lambda: (Path("x"), Path("w"), None)
+        e = go("det-on", "--engine", "drums=onset")
+        kinds = {f["name"]: f["kind"] for f in jobs[0][1]["files"]} if jobs else {}
+        ok("dettato 装了：三条轨都转，先用它，点了名的听点名的，报告写了为什么先用它", e[0] == 0 and kinds == {"bass": "mono", "keyboard": "poly", "drums": "drums"} and {k: t["engine"] for k, t in e[2]["tracks"].items()} == {"bass": "dettato", "keyboard": "dettato", "drums": "onset"} and nd.WHY in (tmp / "det-on/notes-report.md").read_text(encoding="utf-8"), f"{kinds} { {k: (t['engine'], t['picked']) for k, t in e[2].get('tracks', {}).items()} }{e[1][-300:] if e[0] else ''}")
+        wrong.append("bass")
+        g = go("det-bad", "--roles", "bass")
+        t = g[2].get("tracks", {}).get("bass", {})
+        ok("dettato 整条转错时：别的来源高出 LEAD，换别的", g[0] == 0 and t.get("engine") not in (None, "dettato") and "dettato" in t["candidates"], {k: v["score"] for k, v in t.get("candidates", {}).items()} or g[1][-300:])
+
+        def broken(*_a, **_k):
+            raise RuntimeError("显存不够")
+
+        nt.run_worker = broken
+        f = go("det-broken")
+        ok("dettato 跑挂了：用别的来源，提醒一条，MIDI 和没装时一样", f[0] == 0 and "dettato 没跑通" in f[1] and same("det-none", "det-broken"), f[1][-300:] if f[0] else "")
+    finally:
+        nd.ready, nt.run_worker, studio_tools.tool = keep
+    why = nd.ready()[2]
+    ok("dettato 的状态说得清：能用，或者说出缺什么", why is None or len(why) > 4, why or "能用")
+
+
 def t_flow(tmp: Path, fast: bool):
     rng = np.random.default_rng(11)
     s = song(rng)
@@ -330,7 +561,7 @@ def t_flow(tmp: Path, fast: bool):
     for f in d.glob("*.mid"):
         f.unlink()
     out2 = tmp / "out2"
-    code, txt = run(nt.main, [d, "--mix", tmp / "mix.wav", "--out", out2, "--no-preview"])
+    code, txt = run(nt.main, [d, "--mix", tmp / "mix.wav", "--out", out2, "--no-preview", "--no-dettato"])  # dettato 另测，见下面
     ok("用独立环境、没有 Suno MIDI：返回 0，没有跑挂的引擎", code == 0 and "没跑通" not in txt, txt[-500:] if code or "没跑通" in txt else "")
     if code:
         return
@@ -339,6 +570,16 @@ def t_flow(tmp: Path, fast: bool):
     ok("beat_this：速度误差小于 0.5 BPM，拍子落在真拍上 25 毫秒以内", abs(bj["bpm"] - BPM) < 0.5 and abs(ph - round(ph)) * BEAT < 0.025, f"{bj['bpm']} BPM，第 1 小节 {bj['first_downbeat_s']} 秒")
     acc = {k: note_hits(nj["tracks"][r], s[k]) for k, r in (("lead", "lead_vocals"), ("bass", "bass"), ("keys", "keyboard"))}
     ok("音符准确率（PESTO、YIN、basic-pitch）：主唱、贝斯不低于 90%，键盘不低于 75%", acc["lead"] >= 0.9 and acc["bass"] >= 0.9 and acc["keys"] >= 0.75, " ".join(f"{k} {v:.1%}（{rj['tracks'][r]['engine']}）" for (k, v), r in zip(acc.items(), ("lead_vocals", "bass", "keyboard"))))
+    import notes_dettato
+
+    why = notes_dettato.ready()[2]
+    if why:
+        skip("来源 dettato 真跑一次", why)
+        return
+    code, txt = run(nt.main, [d, "--mix", tmp / "mix.wav", "--out", tmp / "out3", "--no-preview"])
+    nj, rj = (read_json(tmp / "out3" / f, {}) for f in ("notes.json", "notes-report.json"))
+    acc = {k: note_hits(nj["tracks"][r], s[k]) for k, r in (("lead", "lead_vocals"), ("bass", "bass"), ("keys", "keyboard"))} if code == 0 else {}
+    ok("来源 dettato 真跑一次：没跑挂，主唱、贝斯、键盘都不低于 90%", code == 0 and "没跑通" not in txt and min(acc.values()) >= 0.9, " ".join(f"{k} {v:.1%}（{rj['tracks'][r]['engine']}）" for (k, v), r in zip(acc.items(), ("lead_vocals", "bass", "keyboard"))) if acc else txt[-500:])
 
 
 def t_cli(tmp: Path):
@@ -363,7 +604,7 @@ def main(argv=None) -> int:
     R.clear()
     rng = np.random.default_rng(5)
     with tempfile.TemporaryDirectory(prefix="sp-notes-test-") as td:
-        for fn, args in ((t_offset, (rng,)), (t_grid, ()), (t_values, ()), (t_clean, ()), (t_flow, (Path(td), a.fast)), (t_cli, (Path(td),))):
+        for fn, args in ((t_offset, (rng,)), (t_grid, ()), (t_values, ()), (t_clean, ()), (t_dettato, ()), (t_dettato_bass, (Path(td),)), (t_ready, (Path(td),)), (t_flow, (Path(td), a.fast)), (t_dettato_flow, (Path(td),)), (t_cli, (Path(td),))):
             try:
                 fn(*args)
             except Exception as e:  # noqa: BLE001

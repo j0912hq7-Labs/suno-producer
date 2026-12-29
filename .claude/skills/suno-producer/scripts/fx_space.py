@@ -1994,7 +1994,7 @@ def pitch_curve(t, f0, key: str = "C", scale: str = "chromatic", strength: float
 
 @_adapter
 def pitch_correct(x, sr, ctx, key="C", scale="chromatic", strength=1.0, speed_ms=40.0, keep_vibrato=1.0, max_shift_cents=100.0,
-                  tolerance_cents=8.0, keep_slides=0.5, a4_hz=440.0, min_confidence=0.75, fmin_hz=65.0, fmax_hz=1000.0):
+                  tolerance_cents=8.0, keep_slides=0.5, a4_hz=440.0, min_confidence=0.75, fmin_hz=65.0, fmax_hz=1000.0, method="frame"):
     """修音：把单声部人声的音高拉向调内音。曲线见 pitch_curve，变调用 TD-PSOLA，共振峰不动。
 
     可信度低于 min_confidence 的帧当没有基频，原样通过。立体声两边用同一组基音标记，声像不变。
@@ -2002,6 +2002,11 @@ def pitch_correct(x, sr, ctx, key="C", scale="chromatic", strength=1.0, speed_ms
     """
     if x.shape[0] < int(0.1 * sr):
         return _unchanged(x, "信号太短")
+    if method != "frame":
+        from tune_notes import correct
+
+        prm = dict(method=method, strength=strength, speed_ms=speed_ms, keep_vibrato=keep_vibrato, keep_slides=keep_slides, max_shift_cents=max_shift_cents, tolerance_cents=tolerance_cents)
+        return correct(x, sr, ctx, prm, pcs={(KEYS[key] + s) % 12 for s in SCALES[scale]}, a4_hz=a4_hz, min_confidence=min_confidence, fmin_hz=fmin_hz, fmax_hz=fmax_hz)
     m = _mid(x)
     t, f0, conf = _f0_from(ctx, m, sr) if ctx.get("f0") is not None else track_f0(m, sr, fmin_hz, fmax_hz)
     f0 = np.where(conf >= min_confidence, f0, np.nan)
@@ -2307,7 +2312,8 @@ ADAPTERS: dict[str, Adapter] = {a.name: a for a in [
         "tolerance_cents": Param(8.0, 0.0, 50.0, "cent", doc="偏差小于这么多不平移"),
         "keep_slides": Param(0.5, 0.0, 1.0, "", doc="音内滑动保留几成；1 = 整个音只平移"),
         "a4_hz": Param(440.0, 400.0, 480.0, "Hz", doc="标准音"), "min_confidence": Param(0.75, 0.3, 0.99, "", doc="可信度低于它的帧不碰"),
-        "fmin_hz": Param(65.0, 40.0, 400.0, "Hz", doc="基频下限"), "fmax_hz": Param(1000.0, 200.0, 1600.0, "Hz", doc="基频上限")},
+        "fmin_hz": Param(65.0, 40.0, 400.0, "Hz", doc="基频下限"), "fmax_hz": Param(1000.0, 200.0, 1600.0, "Hz", doc="基频上限"),
+        "method": Param("frame", choices=("frame", "note", "track", "snap"), doc="frame = 逐帧追（老做法）；note = 只修不准的音，一个音一个修正量；track = 只修不准的音，音里慢慢追；snap = 每个音都压平（硬修音）")},
         "pitch", "修音：把单声部人声拉向调内音，共振峰不动"),
     Adapter("pitch_shift", pitch_shift, {
         "semitones": Param(0.0, -7.0, 7.0, "半音", doc="移多少"),

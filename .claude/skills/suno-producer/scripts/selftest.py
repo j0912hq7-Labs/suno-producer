@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import shutil
 import sys
@@ -65,6 +66,16 @@ def tone_share(path: Path, hz: float, bw: float = 15.0) -> float:
     spec = np.abs(np.fft.rfft(m)) ** 2
     f = np.fft.rfftfreq(len(m), 1 / sr)
     return float(spec[(f > hz - bw) & (f < hz + bw)].sum() / max(spec.sum(), 1e-12))
+
+
+@contextlib.contextmanager
+def old_matchering_only():
+    keep = os.environ.get("SUNO_STUDIO_MG_PYTHON")
+    os.environ["SUNO_STUDIO_MG_PYTHON"] = str(Path(tempfile.gettempdir()) / "suno-no-such-env" / "python.exe")
+    try:
+        yield
+    finally:
+        os.environ.pop("SUNO_STUDIO_MG_PYTHON", None) if keep is None else os.environ.__setitem__("SUNO_STUDIO_MG_PYTHON", keep)
 
 
 def clear_dir(d: Path) -> None:
@@ -226,8 +237,9 @@ def regression(expect, tmp: Path) -> None:
             ok = True
         expect(f"母带: {label}的输入被拒绝", ok, "")
     write_wav(tmp / "dyn48.wav", dyn(8, 48000), 48000, "PCM_24")
-    rep48 = master.process(tmp / "dyn48.wav", tmp / "m3", "dyn48", reference=tmp / "dyn48.wav")
-    expect("母带: 48 kHz 源 + --reference 不会被静默重采样到 44.1 kHz", rep48["sample_rate"] == 48000 and any("Matchering" in n and "跳过" in n for n in rep48["notes"]), str(rep48["notes"]))
+    with old_matchering_only():
+        rep48 = master.process(tmp / "dyn48.wav", tmp / "m3", "dyn48", reference=tmp / "dyn48.wav")
+    expect("母带: 48 kHz 源 + --reference、只有老引擎时不会被静默重采样到 44.1 kHz", rep48["sample_rate"] == 48000 and any("Matchering" in n and "跳过" in n for n in rep48["notes"]), str(rep48["notes"]))
 
     # --- Suno input checker
     def doc(style="Mandarin female vocal, warm. Pop, piano, 96 BPM", exclude="", lyrics="[Verse 1 - soft]\nhello\n[Outro - fade]\nbye", extra=""):
@@ -491,16 +503,18 @@ def regression2(expect, tmp: Path) -> None:
     p = new_project.create_project("l-48", None, "B", tmp)
     write_wav(p / "inbox" / "Song.wav", dyn(8, 48000), 48000, "PCM_24")
     write_wav(tmp / "ref48.wav", dyn(8, 48000, 0.3, 0.2), 48000, "PCM_24")
-    finish.finish(p, None, None, tmp / "ref48.wav", None)
+    with old_matchering_only():
+        finish.finish(p, None, None, tmp / "ref48.wav", None)
     rep = read_json(p / "07_master" / "main" / "l-48_master-report.json")
     qc = read_json(p / "07_master" / "qc" / "l-48_main_qc-report.json")
     readme = (p / "08_delivery" / "README.md").read_text(encoding="utf-8")
     st = {c["name"]: c["status"] for c in qc["checks"]}
-    expect("48 kHz + --reference: 如实记录 Matchering 没运行，频谱对标照常检验", rep["matchering_applied"] is False and st["spectral_vs_reference"] != "SKIP" and "没有运行" in readme, st["spectral_vs_reference"])
+    expect("48 kHz + --reference、只有老引擎: 如实记录 Matchering 没运行，频谱对标照常检验", rep["matchering_applied"] is False and st["spectral_vs_reference"] != "SKIP" and "没有运行" in readme, st["spectral_vs_reference"])
     write_wav(tmp / "t44.wav", dyn(12, SR), SR, "PCM_24")
     write_wav(tmp / "r44.wav", dyn(12, SR, 0.3, 0.2), SR, "PCM_24")
-    rep = master.process(tmp / "t44.wav", tmp / "m44", "t44", reference=tmp / "r44.wav")
-    expect("44.1 kHz 的 Matchering 路径真实跑通，且限幅由内置限幅器完成", rep["matchering_applied"] is True and rep["converged"] and not (tmp / "m44" / "t44_matchering_tmp.wav").exists(), f"增益衰减 {rep['limiter']['max_gain_reduction_db']} dB")
+    with old_matchering_only():
+        rep = master.process(tmp / "t44.wav", tmp / "m44", "t44", reference=tmp / "r44.wav")
+    expect("44.1 kHz 的老 Matchering 路径真实跑通，且限幅由内置限幅器完成", rep["matchering_applied"] is True and rep["matchering"]["route"] == "legacy" and rep["converged"] and not list((tmp / "m44").glob("*matchering_tmp*")), f"增益衰减 {rep['limiter']['max_gain_reduction_db']} dB")
     expect("母带报告写明 4 阶高通", rep["chain"]["hpf_order"] == 4, "")
     calls = iter([-1.0, 0.2, 0.25])  # g=0, g=1, then a lower gain that measured louder: the BS.1770 gate jump
     g, e, ok = master.solve_gain(lambda g: next(calls), 0.0)
@@ -870,7 +884,8 @@ print(json.dumps({"seen": sorted(seen), "matchering_applied": rep["matchering_ap
             return {"error": p.stderr[-400:]}
         return json.loads(p.stdout.strip().splitlines()[-1])
 
-    res = run("")
+    with old_matchering_only():   # : 要测的是主环境里导入的那个老引擎
+        res = run("")
     bad = sorted(set(res.get("seen", [])) & set(sac_compat.AVOID))
     expect("导入记录: 母带(含 Matchering)、分析、分轨比对都不去加载 numba/pandas/librosa/pedalboard/resampy", "error" not in res and not bad
            and res.get("matchering_applied") is True and "error" not in res.get("musical", {}), res.get("error") or (f"尝试导入了 {bad}" if bad else "无"))

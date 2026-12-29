@@ -690,18 +690,31 @@
 
 - id: MUS.fx.wah
   name: 哇音
-  what: 一个窄峰随脚踏或包络上下扫，像在说话
+  what: 一个窄峰随包络或拍子上下扫，像在说话
   stage: music
   roles: [guitar, keys, synth]
-  adapter: none
-  tool: 没有命令：在 REAPER 里挂 JS 的哇音
-  params: {}
+  adapter: wah
+  params:
+    mode: {value: auto, choices: [auto, beat]}
+    freq_lo_hz: {value: 400, unit: Hz, range: [250, 800]}
+    freq_hi_hz: {value: 1800, unit: Hz, range: [1200, 3500]}
+    q: {value: 5, unit: 无, range: [2, 9]}
+    range_db: {value: 18, unit: dB, range: [9, 30]}
+    attack_ms: {value: 10, unit: ms, range: [3, 40]}
+    release_ms: {value: 150, unit: ms, range: [60, 500]}
+    note: {value: ""}
+    offset_s: {value: 0, unit: s, range: [0, 60]}
+    mix: {value: 0.8, unit: 无, range: [0.5, 1]}
+  presets:
+    beat: {mode: beat, note: 1/2}
+    slow: {mode: beat, note: 1/1}
   when: request
   verify: {metric: null_residual_db, op: ">", value: -15}
   fallback: revert
   order: 91
   conflicts: []
   ear: {question: 哇音, options: [像真的, 不像, 太抢]}
+  notes: 默认弹得越重峰越高。beat、slow 按拍走，offset_s 写第 1 小节在第几秒。只要某几小节有，用 sp.py moves apply 的 fx 手法挂 wah，每段从最低处开始。
   source: r15 第 6 节
   status: assumption
 
@@ -711,7 +724,7 @@
   stage: music
   roles: [any]
   adapter: none
-  tool: sp.py cut --slices（切片）；重排没有命令，在 REAPER 里排，规则见 sp.py suno-prep 的切片说明
+  tool: sp.py cut --slices（切片），再用 sp.py versions splice 按新顺序对拍接起来；规则见 sp.py suno-prep 的切片说明
   params: {}
   needs: [bpm]
   when: request

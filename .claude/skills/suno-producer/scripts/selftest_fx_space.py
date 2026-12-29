@@ -143,7 +143,7 @@ def test_registry():
     tree = ast.parse(Path(fx.__file__).read_text(encoding="utf-8"))
     mods = {(n.module if isinstance(n, ast.ImportFrom) else a.name).split(".")[0]
             for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
-    extra = mods - {"numpy", "scipy", "soundfile", "fx_base", "sac_compat"} - set(sys.stdlib_module_names)
+    extra = mods - {"numpy", "scipy", "soundfile", "fx_base", "sac_compat", "tune_notes"} - set(sys.stdlib_module_names)  # 加了 tune_notes
     check("只用标准库、numpy、scipy、soundfile 和本 skill 的模块", not extra, extra)
 
 

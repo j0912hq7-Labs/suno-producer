@@ -31,7 +31,7 @@ moves:
 | L7 | 宽度按时间变 | `move: width`，`start`、`end` 是侧声道倍数，0 = 单声道 | 落点前收窄、落点放开，比一直很宽有用 |
 | L8 | 削波、饱和 | 整轨：`sp.py fx apply --fx saturate` 或 `clipper`；只一段：`move: fx` 加链 | `clipper` 后面要接限幅 |
 | L9 | 降位深、降采样 | `--fx bitcrush` | 当效果用在一层或一段，不动主版本格式 |
-| L10 | 变速变调 | `sp.py stretch`（保音高变速、只移调）；整条轨移调 `--fx pitch_shift` | 降速同时降调的 slowed 版另存成版本，不替代主版本 |
+| L10 | 变速变调 | `sp.py stretch`（保音高变速、只移调）；整条轨移调 `--fx pitch_shift`；整首速度和音高一起变 `sp.py versions sped-up` / `slowed` | 降速同时降调的 slowed 版另存成版本，不替代主版本 |
 | L11 | 侧链闪避 | `--fx ducker`，`--sidechain` 给底鼓或主唱分轨 | 可以只压某个频段 |
 | L12 | 推远一件 | 链：`hpf` 约 180 Hz → `lpf` 约 5 kHz → `reverb`（多给一些） | 主唱往前靠，靠的是别的件往后退 |
 | L13 | 卷积（空间或设备的脉冲响应） | `--fx ir_reverb`，`path` 写脉冲响应文件；没有文件就用合成的 `reverb` | 脉冲响应文件要逐个看许可，本机没有自带 |
@@ -44,6 +44,18 @@ moves:
 | L20 | 拓宽 | `--fx haas`、`chorus`、`doubler`、`stereoize` | 做完看 `sp.py qc` 的单声道折叠；haas 在单声道里会有梳状滤波 |
 
 另有一个没给编号的：停带 `move: tape_stop`，放在段落最后半拍到两拍。
+
+又加了两个，也没给编号：
+
+- 鼓的装饰音 `move: flam`：在重音前补一下轻的，默认早 20 毫秒、轻 8 dB。`at` 写哪几拍（可以写一列），或写 `from`、`to` 让它自己挑这一段里最重的几下，`piece` 选 snare、kick、any，`count` 最多几下。做在鼓分轨上。30 毫秒以上听得出是两下。自动挑的时候跳过滚奏；点到的位置附近没有鼓，报告的 `skipped` 会写。
+- 一句放慢降调垫在后面 `move: slowed`：`from`、`to` 写那一句，`rate` 默认 0.8 倍（低 3.9 个半音），`gain_db` 默认低 9 dB，`delay_s` 是晚多久进。后面留得出空当才好用：放慢以后会比原句长。
+
+```yaml
+moves:
+  - {move: flam, at: [b17, b19, b21.3]}                      # 只在这三下前面补
+  - {move: flam, from: b25, to: b33, piece: snare, count: 4} # 这八小节里最重的四下军鼓
+  - {move: slowed, from: b15.3, to: b16.4, rate: 0.8}        # 句尾那几个字放慢，垫在后面
+```
 
 ## 和自动后期链的先后
 时间轴手法属于编曲，在混音之前做在分轨上；人声的修音、齿音、压缩在它之前。甩延迟、倒放涌入从处理过的干声取料，不从已经带混响的声音取。

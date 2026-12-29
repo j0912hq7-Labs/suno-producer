@@ -158,7 +158,7 @@ def test_chords_cut(tmp: Path) -> None:
     wav = tmp / "进行 C G Am F.wav"
     truth = synth_progression(wav, ["C", "G", "Am", "F"], bpm=96.0, repeats=3)
     out = tmp / "chords"
-    rc, log = call("chords", [wav, "--bpm", "96", "--out", out, "--harmony-plan", tmp / "plan.yaml"])
+    rc, log = call("chords", [wav, "--bpm", "96", "--engine", "own", "--out", out, "--harmony-plan", tmp / "plan.yaml"])  # 点名 own：上面的门槛是拿它量的，默认已经改成 both
     expect("chords: 合成进行 rc=0", rc == 0, f"rc={rc}")
     cj = out / "chords.json"
     if not cj.is_file():
@@ -310,14 +310,231 @@ def test_separate(tmp: Path) -> None:
            f"rc={rc}")
 
 
+def _music(n: int, sr: int, seed: int = 11) -> np.ndarray:
+    """像音乐的底子：低频多、高频少的噪声，几个长音，每 0.47 秒一下鼓。高频的量照真的分轨配（三阶差分的中位数约 0.003）。"""
+    rng = np.random.default_rng(seed)
+    f = np.fft.rfftfreq(n, 1 / sr)
+    x = np.stack([np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) / np.maximum(f, 40.0) ** 1.5, n) for _ in range(2)], 1)
+    x *= 0.05 / np.sqrt(np.mean(x ** 2))
+    t = np.arange(n) / sr
+    x += 0.05 * sum(np.sin(2 * np.pi * h * t) for h in (110.0, 220.5, 331.0))[:, None]
+    k = int(0.05 * sr)
+    hit = (rng.standard_normal(k) * np.exp(-np.arange(k) / (0.008 * sr)))[:, None] * 0.08
+    for i in range(int(0.31 * sr), n - k, int(0.47 * sr)):
+        x[i:i + k] += hit
+    return x
+
+
+def _chunked(x: np.ndarray, size: int, overlap: int, window: np.ndarray) -> np.ndarray:
+    """照分离模型的做法拼：每块单独算（各有一点偏差），乘窗，相加，除以窗的和。"""
+    rng, n = np.random.default_rng(5), x.shape[0]
+    y, w = np.zeros_like(x), np.zeros((n, 1))
+    starts = [i for i in range(0, n, size // overlap) if i + size <= n]
+    for i in starts if starts[-1] + size == n else [*starts, n - size]:
+        g, d = 1 + rng.uniform(-0.05, 0.05), rng.uniform(-0.02, 0.02)
+        y[i:i + size] += (x[i:i + size] * g + d) * window[:, None]
+        w[i:i + size] += window[:, None]
+    return y / np.maximum(w, 1e-10)
+
+
+def test_seams(tmp: Path) -> None:
+    import separate as sp
+
+    sr, size = 44100, sp.MELBAND_CHUNK
+    n = 6 * size
+    x, seams = _music(n, sr), sp.melband_seams(n)
+    expect("接缝: 分块边界每 5.5 秒一处，11 秒一条的也在里面", size == 485100 and seams == [size // 2 * k for k in range(1, 12)] and sp.melband_seams(n + 1000)[-3:] == [n - size + 1000, n - size // 2, n] and sp.melband_seams(size) == [], str(seams[:3]))
+    k = np.arange(size)
+    hann, hamming = 0.5 - 0.5 * np.cos(2 * np.pi * k / size) + 1e-5, 0.54 - 0.46 * np.cos(2 * np.pi * k / (size - 1))
+    hard = sp.seam_check(_chunked(x, size, 1, np.ones(size)), sr, seams, x)
+    expect("接缝: 每 11 秒一条台阶，要报，位置也对", hard["seam"] is True and 3 <= hard["steps"] <= 5 and all(abs(v / 11 - round(v / 11)) < 0.01 for v in hard["at_s"]), str(hard))
+    old = sp.seam_check(_chunked(x, size, 2, hamming), sr, seams, x)
+    expect("接缝: 只加重叠、还用老窗，要报", old["seam"] is True, str(old))
+    for name, y in (("重叠两份加新窗", _chunked(x, size, 2, hann)), ("没有分块的原声", x)):
+        r = sp.seam_check(y, sr, seams, x)
+        expect(f"接缝: {name}，不报", r["seam"] is False and r["steps"] == 0 and r["seams"] == 11, str(r))
+    beat = x.copy()
+    for i in seams:                                                  # 120 BPM：鼓点正好压在边界上，原曲里就有
+        beat[i:i + 200] += 0.6 * np.exp(-np.arange(200) / 40)[:, None]
+    expect("接缝: 鼓点正好落在边界上，原曲里也有，不报；不给原曲就分不出来", sp.seam_check(beat, sr, seams, beat)["seam"] is False and sp.seam_check(beat, sr, seams)["seam"] is True)
+    still, sung = np.full((n, 2), 0.2), 0.05 * np.sin(2 * np.pi * 110 * np.arange(n) / sr)[:, None].repeat(2, axis=1)
+    for j, i in enumerate(seams):                                    # 原曲在这些地方一动不动，台阶只能是分轨自己的
+        sung[i:] += 0.01 * (-1) ** j
+    expect("接缝: 原曲一动不动的地方有台阶，要报", all(sp.seam_check(sung, sr, seams, o)["seam"] is True for o in (still, still * 0)))
+    expect("接缝: 边界太少或者没声音，不下结论", sp.seam_check(x[:size * 2], sr, sp.melband_seams(size * 2), x)["seam"] is None and sp.seam_check(np.zeros((n, 2)), sr, seams)["seam"] is None)
+
+
+def test_speed(tmp: Path) -> None:
+    """预计时间分显卡和 CPU；超时一律按 CPU 留足。"""
+    import separate as sp
+    import studio_tools as st
+
+    keep, p = st.sep_python_best, st.studio_paths()
+    say, limit = {}, {}
+    try:
+        for k in ("sep_gpu_python", "sep_python"):
+            st.sep_python_best = lambda k=k: p[k]
+            say[k], limit[k] = sp.estimate_text("full", 200.0), sp.default_timeout("vocals", 200.0)
+    finally:
+        st.sep_python_best = keep
+    lo, hi = (sum(sp.SPEED_GPU[k][i] for k in ("vocals", "6stem")) * 200 / 60 for i in (0, 1))
+    expect("separate: 有显卡环境时按显卡的实测报时间", say["sep_gpu_python"].startswith(f"预计 {lo:.1f}–{hi:.1f} 分钟") and "RTX 5080" in say["sep_gpu_python"] and "RTX" not in say["sep_python"] and say["sep_python"] != say["sep_gpu_python"], str(say))
+    expect("separate: 超时不跟着显卡变短，至少是 CPU 慢的那头的 3 倍", limit["sep_gpu_python"] == limit["sep_python"] >= sp.SPEED["vocals"][1] * 200 * 3, str(limit))
+
+
+def test_restart(tmp: Path) -> None:
+    """分离进程刚启动就被 OpenMP 的错退掉时再起一次；别的错不重来；平时不关核心绑定（关了 CPU 上会慢）。"""
+    import separate as sp
+    import studio_tools as st
+
+    keep, envs = (st.run_external, sp.sep_base_cmd), []
+
+    def go(error: str | None) -> tuple:
+        def fake(cmd, log_path=None, timeout=None, cwd=None, env=None):
+            envs.append(env)
+            if error and len(envs) == 1:  # 只有第一次出错
+                raise RuntimeError(error)
+
+        envs.clear()
+        st.run_external = fake
+        try:
+            sp.run_stage("x", "m", tmp / "a.wav", tmp / "stage", SR, {}, tmp / "x.log", 10)
+            said = "ok"
+        except RuntimeError as e:
+            said = str(e)
+        return said, list(envs)
+
+    sp.sep_base_cmd = lambda: ["fake"]
+    try:
+        got = [go(e) for e in (None, "外部工具失败（3）：python\nOMP: Error #135: Cannot set thread affinity mask.", "CUDA out of memory")]
+        crash = [go(f"外部工具失败（{n}）：python") for n in (3221227274, -11, 1)]
+    finally:
+        st.run_external, sp.sep_base_cmd = keep
+    expect("separate: 刚启动就被 OpenMP 退掉，关掉核心绑定再起一次；平时不关，别的错不重来",
+           got == [("ok", [None]), ("ok", [None, {"KMP_AFFINITY": "disabled"}]), ("CUDA out of memory", [None])], str(got))
+    expect("separate: 进程崩溃（0xC… 或者被信号杀掉）原样再起一次，普通报错不重来",
+           crash == [("ok", [None, None]), ("ok", [None, None]), ("外部工具失败（1）：python", [None])], str(crash))
+
+
+def _wav_with_comment(path: Path, x: np.ndarray, text: str) -> None:
+    sf.write(path, x, SR, subtype="PCM_16")
+    b = text.encode("ascii") + b"\0"
+    b += b"\0" * (len(b) % 2)
+    body = b"INFO" + b"ICMT" + len(b).to_bytes(4, "little") + b
+    raw = path.read_bytes() + b"LIST" + len(body).to_bytes(4, "little") + body
+    path.write_bytes(raw[:4] + (len(raw) - 8).to_bytes(4, "little") + raw[8:])
+
+
+def test_stem_license(tmp: Path) -> None:
+    """separate 写许可 → ingest 带来源 → deliver 提醒。分离用假的外部命令，不跑模型。"""
+    import common
+    import deliver as dl
+    import selftest_master2 as m2
+    import separate as sp
+    import studio_tools as st
+
+    # 版本
+    says = {v: sp.old_window_note(v) for v in ("0.48", "0.49.1", "0.49.2", "0.50.0", "1.0", None)}
+    expect("separate: 低于 0.49.2 提醒会留接缝，够新不提醒，认不出也说一声", all("台阶" in (says[v] or "") for v in ("0.48", "0.49.1", None)) and not any(says[v] for v in ("0.49.2", "0.50.0", "1.0")), str(says))
+
+    # 登记
+    need = {"yes", "no", "unknown"}
+    expect("许可: 每个分离模型都写了代码许可、权重许可、能不能进成品、网址", all(m["release_ok"] in need and m["code_license"] and m["weights_license"] and all(u.startswith("https://") for u in m["license_urls"]) and m["sha256"] for m in st.SEP_MODELS.values()))
+    expect("许可: MelBand、SubRoformer 能进成品，两个 Demucs 不能", {k: m["release_ok"] for k, m in st.SEP_MODELS.items()} == {"vocals": "yes", "6stem": "no", "4stem": "no", "4stem-sub": "yes"})
+
+    models = tmp / "sep-models"
+    models.mkdir()
+    ckpt = models / "vocals_mel_band_roformer.ckpt"
+    ckpt.write_bytes(b"weights")
+    cmds = []
+
+    def fake(cmd, log_path=None, timeout=None, cwd=None, env=None):
+        cmds.append([str(c) for c in cmd])
+        x, sr = sf.read(cmd[1], always_2d=True)
+        names = json.loads(cmd[cmd.index("--custom_output_names") + 1])
+        parts = sorted(set(names.values()))
+        for i, t in enumerate(parts):
+            sf.write(Path(cwd) / f"{t}.wav", x / len(parts) * (1 + 0.001 * i), sr, subtype="FLOAT")
+        Path(log_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(log_path).write_text("Separator version 0.49.2", encoding="utf-8")
+
+    keep = (sp.sep_base_cmd, sp.installed_version, st.sep_model_ready, st.run_external, st.SEP_MODELS["vocals"]["sha256"])
+    sp.sep_base_cmd, sp.installed_version = lambda: ["fake"], lambda: "0.49.2"
+    st.sep_model_ready, st.run_external = lambda k: (True, ""), fake
+    st.SEP_MODELS["vocals"]["sha256"] = {ckpt.name: common.sha256_file(ckpt)}
+    os.environ["SUNO_STUDIO_SEP_MODELS"] = str(models)
+    try:
+        proj = m2.make_project(tmp / "deliver-demucs")
+        take = proj / "inbox" / "take.wav"
+        out = proj / "inbox" / "take stems"
+        rc, log = call("separate", [take, "--out", out, "--mode", "full", "--sep-rate", "source"])
+        rep, man = (json.loads((out / f).read_text(encoding="utf-8")) if (out / f).is_file() else {} for f in ("separation.json", "manifest.json"))
+        mel, dem = cmds[:1], cmds[1:]
+        flag = lambda c: c[c.index("--mdxc_overlap") + 1] if "--mdxc_overlap" in c else None  # noqa: E731
+        expect("separate: MelBand 重叠 2 份，Demucs 不加这个参数", rc == 0 and [flag(c) for c in mel] == ["2"] and [flag(c) for c in dem] == [None], f"rc={rc} {[flag(c) for c in cmds]}")
+        eng = rep.get("engine", {})
+        expect("separation.json: 记了 audio-separator 版本和重叠份数，manifest 同一份", eng.get("audio_separator") == "0.49.2" and any("--mdxc_overlap 2" in f for f in eng.get("flags", [])) and man.get("engine") == eng, str(eng))
+        ok = {t: v.get("release_ok") for t, v in rep.get("tracks", {}).items()}
+        expect("separation.json: 人声、伴奏能进成品，Demucs 分的五件不能，写了依据", ok == {**dict.fromkeys(("vocals", "instrumental"), "yes"), **dict.fromkeys(("drums", "bass", "guitar", "piano", "other", "residual_vocals"), "no")}
+               and "327" in str(rep["licenses"]["htdemucs_6s.yaml"]["license_urls"]) and any("不能进要发行的成品" in n for n in rep["notes"]), str(ok))
+        expect("separation.json: 每条轨的 sha256 和文件一致", all(common.sha256_file(o["file"]) == o["sha256"] == rep["tracks"][o["track"]]["sha256"] for o in man["outputs"]))
+        ckpt.write_bytes(b"another model")
+        expect("许可: 权重不是登记时那份，就改成不知道", st.sep_license("vocals")["release_ok"] == "unknown" and st.sep_license("6stem")["release_ok"] == "no")
+    finally:
+        sp.sep_base_cmd, sp.installed_version, st.sep_model_ready, st.run_external, st.SEP_MODELS["vocals"]["sha256"] = keep
+        os.environ.pop("SUNO_STUDIO_SEP_MODELS", None)
+
+    # 导入：对上 sha256 才认；改过一个样本的、说不清来历的写不知道
+    import ingest_audio as ing
+    x, _ = common.read_audio(take)
+    common.write_wav(out / "take_strings.wav", x * 0.1, SR, "PCM_24")          # 不是 separate 写的，混在同一个文件夹里
+    y, _ = common.read_audio(out / "take_guitar.wav")
+    y[1000] += 0.01
+    common.write_wav(out / "take_guitar.wav", y, SR, "PCM_24")                  # 分完以后被改过
+    _wav_with_comment(out / "take_synth.wav", x[:, :2] * 0.1, "made with suno; id=x")
+    spec = ing.ingest(proj)
+    src = {r["role"]: r.get("stem_origin") or {} for r in spec["files"]}
+    expect("ingest: 本机分的轨记下模型和许可（按 sha256 对）", src["drums"].get("release_ok") == "no" and "htdemucs_6s.yaml" in src["drums"]["models"] and src["lead_vocals"].get("release_ok") == "yes" and src["drums"]["record"].endswith("take stems/manifest.json"), str(src.get("drums")))
+    expect("ingest: 对不上的写不知道，不看文件名猜；Suno 官方下载认得出来；整曲不写", src["guitar"] == src["strings"] == {"from": "不知道"} and src["synth"] == {"from": "Suno 官方下载"} and src["mix"] == {}, str({k: src[k] for k in ("guitar", "strings", "synth", "mix")}))
+
+    # 交付
+    common.write_json(proj / "06_mix" / "stems-report.json", {"instrumental_source": "stems", "all_stems_sha256": {p.stem: common.sha256_file(p) for p in (proj / "05_stems").glob("*.wav")}})
+    rep = m2.quiet(dl.deliver, proj, groups=("lyrics",), log=lambda *_: None)
+    tip = [p for p in rep["problems"] if "不能进要发行的成品" in p]
+    md = (proj / rep["release_dir"] / "delivery-manifest.md").read_text(encoding="utf-8")
+    expect("deliver: Demucs 分的轨提醒一条，说清哪几条、为什么、怎么换，写进清单", len(tip) == 1 and all(w in tip[0] for w in ("鼓", "贝斯", "键盘", "Demucs", "科研", "issues/327", "官方分轨", "伴奏", "分轨包", "主版本是整曲做的")) and not any(w in tip[0] for w in ("主唱", "吉他", "弦乐", "合成器")) and tip[0] in md, str(tip))
+    expect("deliver: 只提醒，不拦（没有失败项）", not rep["failed"] and {r["role"]: r.get("release_ok") for r in rep["stem_origin"]}["drums"] == "no")
+    pj = common.read_json(proj / "project.json")
+    common.write_json(proj / "project.json", {**pj, "post_promoted": {"version": "post"}})
+    import stem_origin
+    expect("deliver: 主版本换成重混版以后，提醒里写主版本也用到了", "主版本（选的是重混版）" in (stem_origin.delivery_check(proj, dl.originals(proj))[1] or ""))
+
+    clean = m2.make_project(tmp / "deliver-suno")
+    v, _ = common.read_audio(clean / "05_stems" / "lead_vocals.wav")
+    for role in ("lead_vocals", "drums", "bass"):
+        _wav_with_comment(clean / "05_stems" / f"{role}.wav", v, "made with suno; created=2026-12-28T00:00:00Z; id=x")
+    common.write_wav(clean / "05_stems" / "keyboard.wav", v * 0.5, SR, "PCM_24")  # 来历不明的也不乱提醒
+    (clean / "04_takes" / "audition").mkdir()
+    shutil.copytree(out, clean / "04_takes" / "audition" / "sep-take")             # 试听时分过一遍，但没有用进来
+    r2 = m2.quiet(dl.deliver, clean, groups=("lyrics",), log=lambda *_: None)
+    expect("deliver: 用 Suno 官方分轨的项目没有这条提醒，来历不明的只记不知道", not [p for p in r2["problems"] if "不能进要发行" in p] and {r["role"]: r["from"] for r in r2["stem_origin"]} == {"lead_vocals": "Suno 官方下载", "drums": "Suno 官方下载", "bass": "Suno 官方下载", "keyboard": "不知道"}, str(r2["stem_origin"]))
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     with_reaper = "--with-reaper" in argv
     tmp = Path(tempfile.mkdtemp(prefix="sp-studio-selftest-"))
     try:
-        for fn in (test_tools, test_chords_cut, test_stretch, test_prep_midi, test_separate):
+        for fn in (test_tools, test_chords_cut, test_stretch, test_prep_midi, test_separate, test_seams, test_speed, test_restart, test_stem_license):  # 后四个
             try:
                 fn(tmp)
+            except Exception as e:  # noqa: BLE001
+                expect(f"{fn.__name__} 没有抛异常", False, repr(e)[:300])
+        import selftest_engines
+
+        for fn in selftest_engines.TESTS:
+            try:
+                fn(tmp, expect, call, lambda name, why: print(f"[SKIP] {name}  {why}"))
             except Exception as e:  # noqa: BLE001
                 expect(f"{fn.__name__} 没有抛异常", False, repr(e)[:300])
         try:

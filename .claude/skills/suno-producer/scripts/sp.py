@@ -88,6 +88,7 @@ COMMANDS = {
     "post-atoms": ("post_atoms", "后期原子库：check / stats / query / show / chain（链预设）/ resolve（按测量结果展开）/ for-atoms（音乐原子没做到时本地怎么补）"),
     "gates": ("post_gates", "母带后检查：编码后真峰值、头尾、和母带前比的损伤、折单声道、小喇叭、各平台回放推算（只报告）"),
     "deliver": ("deliver", "补交付物：带标签的 WAV/FLAC/MP3/M4A、歌词时间轴、TV 版、30/60 秒剪辑、交付清单（写新目录，不覆盖）"),
+    "versions": ("versions", "派生版本（点名才做）：sped-up 加速版、slowed 放慢加混响版、tail 补尾巴、splice 几段对拍拼接"),
     "session-mix": ("session_fx", "带效果链的 REAPER 混音工程（自带插件；参数读回核对；--render 无界面渲染，--bypass-fx 核对接线）"),
     "vocal": ("vocal_chain", "人声链：修音（默认关）、骑行、压缩、去齿音、共振、EQ、混响延迟返回、合成和声（逐步验收，没过就退回）"),
     "mix": ("mix_engine", "分轨混音：以原整曲为底叠差值（anchor，默认）或全部重混（rebuild）；先写 mix-plan.yaml，可以改了再跑"),
@@ -95,6 +96,7 @@ COMMANDS = {
     "notes": ("notes", "扒带：分轨转成干净的 MIDI（定拍、挑来源、清理、量化、渲染核对；只能当草稿）"),
     "score": ("score_build", "扒谱：主旋律谱、鼓谱、贝斯谱、键盘谱、六线谱、和弦谱、简谱、总谱（MusicXML，--pdf 出 PDF）"),
     "upgrade": ("instrument_upgrade", "伴奏升级：低音加固、鼓叠层、采样乐器重演、补高频、修音质；写成新层，sp.py mix 会接上"),
+    "vocal-models": ("vocal_models", "人声模型（点名才做）：split 主唱与和声拆分、dereverb 去混响、restore 人声修复、status 装没装"),
     # post end 2026-12-22
 }
 
@@ -120,7 +122,13 @@ def main() -> int:
     spec = COMMANDS[cmd]
     mod = importlib.import_module(spec[0])
     func = getattr(mod, spec[2] if len(spec) > 2 else "main")
-    return int(func(sys.argv[2:]) or 0)
+    from common import NotAReport
+
+    try:
+        return int(func(sys.argv[2:]) or 0)
+    except NotAReport as e:
+        print(f"⛔ {e}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

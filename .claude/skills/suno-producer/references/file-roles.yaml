@@ -59,7 +59,10 @@ entries:
   stage: 项目介绍（英文）
 - path: docs/
   role: M
-  stage: 官网（GitHub Pages）和 README 的配图
+  stage: 官网（GitHub Pages）
+- path: readme/
+  role: M
+  stage: README 的配图
 - path: LICENSE
   role: C
   stage: 本项目的许可证（MIT）
@@ -414,9 +417,27 @@ entries:
 - path: .claude/skills/suno-producer/scripts/separate.py
   role: R
   stage: 本地工作室 sp.py separate（整曲拆成人声和各乐器）
+- path: .claude/skills/suno-producer/scripts/sep_engines.py
+  role: R
+  stage: sp.py separate 四轨的 SubRoformer 引擎，和分轨换回源采样率（只搬差值）
+- path: .claude/skills/suno-producer/scripts/subroformer_worker.py
+  role: R
+  stage: SubRoformer 的推理程序，在 .venv-post 里跑，由 separate.py 调
+- path: .claude/skills/suno-producer/scripts/sep_files.py
+  role: R
+  stage: sp.py separate 的文件进出：认自己的中间文件夹，新分轨先写在旁边、整套换上去，换到一半能还原
+- path: .claude/skills/suno-producer/scripts/stem_origin.py
+  role: R
+  stage: 分轨来源和许可：sp.py separate 写、ingest 带进 source-spec.json、deliver 提醒
 - path: .claude/skills/suno-producer/scripts/chords.py
   role: R
   stage: 本地工作室 sp.py chords（和弦时间轴、MIDI、和声计划草稿）
+- path: .claude/skills/suno-producer/scripts/chords_lv.py
+  role: R
+  stage: sp.py chords 默认用（--engine both）：和弦识别的第二来源，两家合成一份
+- path: .claude/skills/suno-producer/scripts/lv_chordia_worker.py
+  role: R
+  stage: lv-chordia 的推理程序，在 .venv-post 里跑，由 chords.py 调
 - path: .claude/skills/suno-producer/scripts/cut_audio.py
   role: R
   stage: 本地工作室 sp.py cut（截取片段、切采样、循环）
@@ -435,6 +456,9 @@ entries:
 - path: .claude/skills/suno-producer/scripts/selftest_studio.py
   role: M
   stage: 本地工作室新命令自测 sp.py selftest-studio
+- path: .claude/skills/suno-producer/scripts/selftest_engines.py
+  role: M
+  stage: 新引擎的自测，由 sp.py selftest-studio 调
 - path: .claude/skills/suno-producer/references/local-studio.md
   role: S
   stage: 本地拆歌、和弦、切片、变速、多轨工程、上传 Suno 前（trigger：用户要本地改编或调用本地音乐软件）
@@ -513,6 +537,27 @@ entries:
 - path: .claude/skills/suno-producer/scripts/post_measure.py
   role: R
   stage: 后期层 sp.py measure；后期原子的 when / verify 引用它的指标名
+- path: .claude/skills/suno-producer/scripts/fidelity_gate.py
+  role: R
+  stage: 后期层：公用保真门，修复类效果拿处理前后两条信号来问能用几成，过不了就还原声
+- path: .claude/skills/suno-producer/scripts/hf_defects.py
+  role: R
+  stage: 后期层：高频毛病的检测（两侧缺块、闪烁、不跟音乐走、固定细线）；post_measure.py 出指标、fx_repair.py 定修哪里都用它
+- path: .claude/skills/suno-producer/scripts/fx_repair.py
+  role: R
+  stage: 后期层：高频修复的 3 个适配器（补两侧、压闪烁、去哨音），点名才做
+- path: .claude/skills/suno-producer/scripts/selftest_repair.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 fidelity_gate.py、hf_defects.py、fx_repair.py 后跑
+- path: .claude/skills/suno-producer/scripts/fx_extra.py
+  role: R
+  stage: 后期层：闪光混响、哇音两个适配器，点名才做
+- path: .claude/skills/suno-producer/scripts/versions.py
+  role: R
+  stage: 后期层 sp.py versions：加速版、放慢加混响版、补尾巴、几段拼接；deliver.py 的 --sped-up、--slowed 和 moves.py 的 slowed 也用它
+- path: .claude/skills/suno-producer/scripts/selftest_extra.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 fx_extra.py、versions.py、moves.py 的 flam 和 slowed、session_fx.py 的第二个 JSFX 目录后跑
 - path: .claude/skills/suno-producer/scripts/selftest_post.py
   role: M
   stage: sp.py selftest-post（后期层自测总入口）
@@ -522,6 +567,21 @@ entries:
 - path: .claude/skills/suno-producer/scripts/selftest_fx_space.py
   role: M
   stage: 由 selftest_post.py 调用；改过 fx_space.py 后跑
+- path: .claude/skills/suno-producer/scripts/spectral_distance.py  # （以下 5 项）
+  role: R
+  stage: post_measure.py 的 compare_versions 和 post_run.py 调用；两版差多少、差值文件、听感距离
+- path: .claude/skills/suno-producer/scripts/zimtohrli_worker.py
+  role: R
+  stage: 由 spectral_distance.py 放进独立环境 .venv-post 里跑；没装就跳过
+- path: .claude/skills/suno-producer/scripts/matchering_bridge.py
+  role: R
+  stage: master / finish / post 的 --reference：选引擎、退回、核对结果
+- path: .claude/skills/suno-producer/scripts/matchering_runner.py
+  role: R
+  stage: 由 matchering_bridge.py 放进独立环境 .venv-mg 里跑（GPL 的 Matchering 只在那边导入）
+- path: .claude/skills/suno-producer/scripts/selftest_refmatch.py
+  role: M
+  stage: 由 selftest_post.py 调用（--only refmaster）；改过上面四个文件、master.py 的参考曲部分或 post_run.py 的对比后跑
 - path: .claude/skills/suno-producer/scripts/selftest_measure.py
   role: M
   stage: 由 selftest_post.py 调用；改过 post_measure.py 或 targets 后跑
@@ -541,6 +601,9 @@ entries:
 - path: .claude/skills/suno-producer/scripts/deliver.py
   role: R
   stage: 后期层 sp.py deliver（标签、歌词时间轴、TV 版、剪辑、交付清单）；最后一次 finish 之后跑
+- path: .claude/skills/suno-producer/scripts/quiet_desktop.py
+  role: R
+  stage: session_fx.py、session_build.py 调用：让 REAPER 在看不见的桌面上跑，不出窗口
 - path: .claude/skills/suno-producer/scripts/session_fx.py
   role: R
   stage: 后期层 sp.py session-mix（带效果器链的 REAPER 工程）
@@ -589,6 +652,27 @@ entries:
 - path: .claude/skills/suno-producer/scripts/vocal_chain.py
   role: R
   stage: 后期层 sp.py vocal；post_run.py 也调用
+- path: .claude/skills/suno-producer/scripts/tune_notes.py
+  role: R
+  stage: 后期层 sp.py vocal --tune（切音、定目标、修不修、重做要修的音）；fx_space.pitch_correct 也调用
+- path: .claude/skills/suno-producer/scripts/tune_table.py
+  role: R
+  stage: 后期层 sp.py vocal、mix、post 的逐音表（导出、--notes-table 读回）和旋律、和弦、歌词的旁证
+- path: .claude/skills/suno-producer/scripts/mix_tune.py
+  role: R
+  stage: 后期层 sp.py mix、sp.py post 里的修音：照哪张逐音表、出表、报告；mix_engine.py 和 post_run.py 调用
+- path: .claude/skills/suno-producer/scripts/tune_ref.py
+  role: R
+  stage: 量伴奏的标准音（离 440 多远）；vocal_chain.py、mix_tune.py、mix_engine.py 点名修音时调用
+- path: .claude/skills/suno-producer/scripts/pitch_probe.py
+  role: R
+  stage: 频谱法量音高；tune_notes.py 修前核对、修后复测，selftest_tune.py 验收
+- path: .claude/skills/suno-producer/scripts/tune_worker.py
+  role: R
+  stage: tune_notes.py 用 studio_tools 在 .venv-post 里启动（SwiftF0，--tune-vote 才用）
+- path: .claude/skills/suno-producer/scripts/selftest_tune.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 tune_notes.py、tune_table.py、tune_ref.py、mix_tune.py、pitch_probe.py、tune-notes.yaml 后跑
 - path: .claude/skills/suno-producer/scripts/mix_engine.py
   role: R
   stage: 后期层 sp.py mix；post_run.py 也调用
@@ -598,6 +682,12 @@ entries:
 - path: .claude/skills/suno-producer/scripts/notes.py
   role: R
   stage: 后期层 sp.py notes（扒带）
+- path: .claude/skills/suno-producer/scripts/notes_dettato.py
+  role: R
+  stage: sp.py notes 的来源 dettato：八度、力度、起音的补法和收拾
+- path: .claude/skills/suno-producer/scripts/dettato_worker.py
+  role: R
+  stage: dettato 的推理程序，在 .venv-post 里跑，由 notes.py 调
 - path: .claude/skills/suno-producer/scripts/notes_worker.py
   role: R
   stage: notes.py 用 studio_tools 在 .venv-notes 里启动
@@ -626,3 +716,15 @@ entries:
   role: S
   stage: 文档里的几个说法
   trigger: 看到“设计稿”“r01–r18 调研”“本机实测”不知道指什么时
+- path: .claude/skills/suno-producer/scripts/vocal_models.py
+  role: R
+  stage: 后期层 sp.py vocal-models（主唱与和声拆分、去混响、人声修复）；点名才跑
+- path: .claude/skills/suno-producer/scripts/post_models_worker.py
+  role: R
+  stage: vocal_models.py 用 studio_tools 在分离环境里启动，跑一个模型
+- path: .claude/skills/suno-producer/scripts/selftest_vocal_models.py
+  role: M
+  stage: 由 selftest_post.py 调用；改过 vocal_models.py、post_models_worker.py 后跑
+- path: .claude/skills/suno-producer/references/post/vocal-models.yaml
+  role: R
+  stage: vocal_models.py 读：人声模型的线

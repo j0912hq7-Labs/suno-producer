@@ -29,6 +29,7 @@ families:
       - REP.hf.extend
       - VOC.tune.global-offset
       - VOC.tune.light
+      - VOC.tune.notes  # ：点名才做；放在这里，sp.py mix 点名时才会先修音再压缩
       - VOC.hpf.body
       - VOC.eq.mud
       - VOC.eq.box

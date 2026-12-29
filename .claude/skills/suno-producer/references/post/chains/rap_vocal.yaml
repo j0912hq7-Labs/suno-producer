@@ -24,6 +24,7 @@ families:
       - REP.room.light
       - REP.stereo.comb-narrow
       - REP.stereo.fold-narrow
+      - VOC.tune.notes  # ：点名才做；放在这里，sp.py mix 点名时才会先修音再压缩
       - {atom: VOC.hpf.body, preset: steep}
       - VOC.eq.mud
       - VOC.eq.box

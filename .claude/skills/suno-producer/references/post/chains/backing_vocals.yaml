@@ -24,6 +24,7 @@ families:
       - {atom: REP.stereo.fold-narrow, when: {metric: mono_fold_loss_db, op: ">", value: 3, rule: stem_fold}, why: 和声本来就该宽，放松到 3 dB}
       - VOC.tune.global-offset
       - {atom: VOC.tune.light, preset: backing}
+      - VOC.tune.notes  # ：点名才做；放在这里，sp.py mix 点名时才会先修音再压缩
       - VOC.hpf.backing
       - VOC.eq.backing-mud
       - VOC.deess.backing

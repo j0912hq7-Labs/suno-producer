@@ -499,6 +499,9 @@ def t_compare() -> None:
     q = r["metrics"]
     near("前后 只降 4 dB：等响增益", q["gain_match_db"], 4.0, 0.02, "dB")
     check("前后 只降 4 dB：等响后几乎没有差别", q["null_residual_db"] < -80, f"{q['null_residual_db']} dB")
+    same = pm.compare_versions(x, x, sr, "lead_vocals")["metrics"]
+    check("前后 同一个文件：频谱距离正好是 0，起音相关没有数", same["spectral_distance"] == 0.0 and same["delta_onset_corr"] is None, f"{same['spectral_distance']}，{same['delta_onset_corr']}")
+    check("前后 只降 4 dB：频谱距离几乎是 0", q["spectral_distance"] < 0.001, q["spectral_distance"])
     drift = {k: v for k, v in r["delta"].items() if v is not None and abs(v) > (30 if pm.METRICS[k].unit == "Hz" else 0.15)}
     check("前后 只降 4 dB：各指标的差接近 0", not drift, str(drift or ""))
     d = np.vstack([np.zeros((100, 2)), x[:-100]])
@@ -539,6 +542,7 @@ def t_compare() -> None:
     g = 10 ** (r["metrics"]["gain_match_db"] / 20) - 1
     near("前后 只动 8 kHz 以上：8 kHz 以下只剩等响补的增益", r["metrics"]["below8k_diff_db"], 20 * math.log10(max(g, 1e-8)), 1.5, "dB")
     r = pm.compare_versions(st(p), st(np.clip(p * 4, -0.3, 0.3)), sr)
+    check("前后 削波会体现在频谱距离里", r["metrics"]["spectral_distance"] > 0.1, r["metrics"]["spectral_distance"])
     check("前后 削波会体现在 delta 里", r["delta"]["clip_runs"] > 100 and r["delta"]["crest_db"] < -3, f"削波 +{r['delta']['clip_runs']:g} 段，峰均比 {r['delta']['crest_db']} dB")
     ev = pm.evaluate(r, pm.load_targets("default"))
     check("前后 触发里有削波这一条", any(t["id"] == "cmp_clip" for t in ev), str([t["id"] for t in ev]))

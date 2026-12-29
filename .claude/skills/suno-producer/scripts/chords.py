@@ -2,12 +2,12 @@
 
 用法:
   sp.py chords <音频> [--stems <分离输出目录>] [--bpm N] [--out <目录>] [--harmony-plan <输出 yaml>]
-                [--min-beats 2]
+                [--min-beats 2] [--engine both|lv|own]
 
 做法（只用 numpy / scipy / sac_compat，不用 librosa 等被拦截的库，铁律 15）:
   节拍    form_audit.tempo_block（sac_compat 的起音包络 + 自相关，恒定速度网格）；--bpm 强制速度，只对相位。
           小节线（强拍）按“和弦多在第 1 拍换”+ 低频起音推断，只能当提示。
-  色度    按拍取色度（拍同步）：高音区 120–2500 Hz 的对数压缩色度认和弦音，低音区 35–220 Hz 的色度认根音。
+  色度    按拍取色度（拍同步）：高音区 120–2500 Hz 的对数压缩色度认和弦音，低音区 30–220 Hz 的色度认根音。
           有 --stems 时高音区用 bass+piano+guitar+keyboard+synth+strings+brass+woodwinds+other 的和（不含人声、鼓、
           打击乐、fx），根音用 bass 轨，比直接用混音准。
   模板    12 个根音 × maj、min、7、maj7、m7、sus2、sus4、dim、aug（含泛音衰减的模板），外加 N（无和弦 / 静音）。
@@ -15,9 +15,15 @@
   平滑    Viterbi（换和弦罚分、自转移不罚），合并成段；短于 --min-beats 拍的段并入相邻段里得分更高的那个。
   调性    analyze_audio.estimate_key（Krumhansl 调性轮廓），每个和弦标罗马级数（大写 = 大三，小写 = 小三）。
 
+第二来源（--engine；不写时，装了 lv-chordia 就是 both，没装就是 own，屏幕上说一句）:
+  both    两家合成一份；两家不一样的小节，把两家的候选都列在 chords.txt 末尾和 chords.json 的 disagree 里
+  lv      和弦听 lv-chordia（.venv-post，装了才有）：认 7sus4、9、11、13、dim7、m7b5 和转位；拍子、小节、调仍是自己的
+  own     只用上面这套，不认转位
+          点名 both、lv 而没装，返回 3；它没跑通，点名的返回 1、什么都不写，没点名的退回 own。规则在 chords_lv.py
+
 输出（--out，默认 <音频所在目录>/<音频名>_chords/）:
-  chords.json   key、bpm、beats、bar_starts、segments（start、end、bar、beat_in_bar、chord、root、quality、roman、
-                confidence），以及 manifest 字段（工具、参数、输入 sha256、时间、输出）
+  chords.json   key、bpm、beats、bar_starts、segments（start、end、bar、beat_in_bar、chord、root、quality、roman，
+                confidence 是什么看 confidence_note，两种来源不一样；both、lv 另有 bass、agree，带转位的有 symbol），以及 manifest 字段（工具、参数、输入 sha256、时间、输出）
   chords.txt    人读时间轴：mm:ss.s  小节  和弦  级数（第一行写明“自动识别，只能当提示”）
   chords.mid    每段一个块和弦（钢琴轨 + 贝斯轨），时间与音频 0 秒对齐，可拖进 REAPER，或交给你本人做 Suno MIDI 起歌
   --harmony-plan 另写 midi_sketch 能读的和声计划 YAML（按小节网格、每 8 小节一段、罗马级数；不写 melody）
@@ -37,7 +43,7 @@ _HERE = str(Path(__file__).resolve().parent)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-from common import AUDIO_EXTS, now_iso, read_audio, sha256_file, write_json  # noqa: E402
+from common import AUDIO_EXTS, now_iso, read_audio, same_file, sha256_file, write_json  # noqa: E402
 
 TOOL = "chords"
 VERSION = "1.0"
@@ -48,7 +54,7 @@ HINT = "自动识别，只能当提示"
 # 高音区分两段：低于 400 Hz 用长窗（频率分辨率 2.7 Hz，半音只有 7–24 Hz 宽，短窗会把 C3 漏进 B2），高于 400 Hz 用短窗（时间准）
 TREBLE_BANDS = ((8192, 1024, 120.0, 400.0, 1.0), (4096, 512, 400.0, 2500.0, 0.4))   # (n_fft, hop, 下限 Hz, 上限 Hz, 权重)
 BASS_NFFT, BASS_HOP = 8192, 1024
-BASS_HZ = (35.0, 220.0)
+BASS_HZ = (30.0, 220.0)      # 35 → 30：C1、Db1 的基频是 32.7、34.6 Hz，35 起步听不到，会把它们的五音当根音（B0 再低一点，频率分不开，还是听不准）
 LOG_GAMMA = 5.0              # 对数压缩 log(1 + γ·|X|/参考)
 HARMONICS = 6                # 模板里每个和弦音算几个泛音
 HARMONIC_DECAY = 0.4         # 第 h 个泛音的权重 = decay^(h-1)
@@ -85,6 +91,14 @@ ROMAN_CASE = {  # 质量: (大写?, 罗马后缀)
     "maj": (True, ""), "min": (False, ""), "7": (True, "7"), "maj7": (True, "maj7"), "m7": (False, "7"),
     "sus2": (True, "sus2"), "sus4": (True, "sus4"), "dim": (False, "°"), "aug": (True, "+"),
 }
+NONE_SAY = 0.1               # 写成没有和弦的拍超过这么多就提醒一句（status: assumption）
+MORE_QUALITIES = {
+    "7sus4": ((0, 5, 7, 10), "7sus4"), "9": ((0, 4, 7, 10, 14), "9"), "maj9": ((0, 4, 7, 11, 14), "maj9"), "m9": ((0, 3, 7, 10, 14), "m9"),
+    "11": ((0, 7, 10, 14, 17), "11"), "13": ((0, 4, 7, 10, 14, 21), "13"), "dim7": ((0, 3, 6, 9), "dim7"), "m7b5": ((0, 3, 6, 10), "m7b5"),
+}
+SHAPES = {**QUALITIES, **MORE_QUALITIES}
+ROMAN_CASE.update({"7sus4": (True, "7sus4"), "9": (True, "9"), "maj9": (True, "maj9"), "m9": (False, "9"), "11": (True, "11"), "13": (True, "13"),
+                   "dim7": (False, "°7"), "m7b5": (False, "ø")})
 
 # 分轨角色（文件名里含这些词）。Suno 的分轨叫 lead_vocals、backing_vocals、keyboard、synth、strings、brass、woodwinds、
 # percussion、fx；Demucs 6 轨叫 vocals、drums、bass、guitar、piano、other。
@@ -124,7 +138,7 @@ def _respell_key(text: str) -> str:
 
 
 def chord_name(root: int, quality: str, names=SHARP) -> str:
-    return names[root % 12] + QUALITIES[quality][1]
+    return names[root % 12] + SHAPES[quality][1]
 
 
 def roman_conventional(root: int, quality: str, tonic: int, mode: str) -> str:
@@ -149,7 +163,7 @@ def plan_token(root: int, quality: str, tonic: int, mode: str, names) -> str:
     """midi_sketch 能读、读回来根音与和弦音都对的写法：先试罗马级数（不带、带 b、带 #），都不行用和弦名。"""
     from midi_sketch import PlanError, resolve_chord  # noqa: PLC0415
 
-    want = sorted(set(QUALITIES[quality][0]))
+    want = sorted({i % 12 for i in SHAPES[quality][0]})
     upper, suf = ROMAN_CASE[quality]
     conv = roman_conventional(root, quality, tonic, mode)
     cands = [conv]
@@ -546,7 +560,7 @@ def analyze(audio: Path, stems_dir: Path | None = None, bpm: float | None = None
         "stems_used": stems_used,
         "notes": notes,
         "_path": path, "_labels": labels, "_n_state": N_STATE, "_names": names, "_tonic": tonic, "_mode": mode,
-        "_edges": edges,
+        "_edges": edges, "_bass": bass_sig if stems_used.get("bass") else None, "_harm": None if harm is mix else harm,
     }
 
 
@@ -555,9 +569,15 @@ def write_txt(res: dict, path: Path) -> None:
     lines = [f"# {HINT}（sp.py chords，{now_iso()}）",
              f"# 调: {res['key']['name'] if res['key'] else '未知'}   速度: {res['bpm']} BPM   拍号: {res['meter']}",
              "# 时间      小节  和弦      级数      置信度"]
+    two = "disagree" in res
+    if two:
+        lines[-1] = "# 时间      小节  和弦      级数      两家一致的拍"
     for s in res["segments"]:
         bar = f"{s['bar']}.{s['beat_in_bar']}"
-        lines.append(f"{mmss(s['start'])}  {bar:>6}  {s['chord']:<8}  {(s['roman'] or '-'):<8}  {s['confidence']:.2f}")
+        lines.append(f"{mmss(s['start'])}  {bar:>6}  {s.get('symbol', s['chord']):<8}  {(s['roman'] or '-'):<8}  {s['agree' if two else 'confidence']:.2f}")
+    if two:
+        lines += ["", f"# 两家不一样的小节（{len(res['disagree'])} 个）：时间  小节  自己的 | lv-chordia | 用了"]
+        lines += [f"{mmss(d['start'])}  {d['bar']:>4}  {d['own']} | {d['lv']} | {d['used']}" for d in res["disagree"]]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -581,12 +601,12 @@ def write_mid(res: dict, path: Path) -> dict:
         end_tick = max(end_tick, t1)
         if s["chord"] == "N":
             continue
-        txt = s["chord"].encode("utf-8")
+        txt = s.get("symbol", s["chord"]).encode("utf-8")
         meta.append((t0, b"\xff\x01" + _vlq(len(txt)) + txt))
         r = s["root_pc"]
-        for p in [48 + r + iv for iv in QUALITIES[s["quality"]][0]]:
+        for p in [48 + r + iv for iv in SHAPES[s["quality"]][0]]:
             notes.append({"ch": 0, "pitch": p, "vel": 72, "t0": t0, "t1": t1})
-        notes.append({"ch": 1, "pitch": 36 + r, "vel": 90, "t0": t0, "t1": t1})
+        notes.append({"ch": 1, "pitch": 36 + s.get("bass_pc", r), "vel": 90, "t0": t0, "t1": t1})
     info = write_midi({"title": "chords (auto, hint only)", "meta": meta, "end_tick": end_tick, "notes": notes}, path)
     return {"tracks": info["tracks"], "notes": info["notes"], "tempo_bpm": bpm, "time_origin": "音频 0 秒"}
 
@@ -607,11 +627,11 @@ def harmony_plan_text(res: dict, title: str) -> tuple[str, dict]:
             if p == NS:
                 toks.append("-")
             else:
-                r, q = labels[p]
+                r, q, *low = labels[p]
                 t = plan_token(r, q, tonic, mode, names)
                 if t == chord_name(r, q, names):
                     letter_fallback.add(t)
-                toks.append(t)
+                toks.append(t + (f"/{names[low[0]]}" if low and low[0] != r else ""))
         if all(t == toks[0] for t in toks):
             bars.append(toks[0])
         elif toks[0] == toks[1] and toks[2] == toks[3]:
@@ -669,6 +689,7 @@ def main(argv=None) -> int:
     ap.add_argument("--min-beats", type=int, default=2, help="短于这么多拍的段并入相邻段（默认 2）")
     ap.add_argument("--bass-weight", type=float, default=BASS_WEIGHT, help=f"根音权重（默认 {BASS_WEIGHT}）")
     ap.add_argument("--switch-penalty", type=float, default=SWITCH_PENALTY, help=f"Viterbi 换和弦罚分（默认 {SWITCH_PENALTY}）")
+    ap.add_argument("--engine", choices=["own", "lv", "both"], help="和弦听谁的：both 两家合成并列出不一样的小节（默认），lv 用 lv-chordia，own 只用自己的模板（没装 lv-chordia 时的默认）")
     a = ap.parse_args(argv)
 
     audio = Path(a.audio)
@@ -685,12 +706,45 @@ def main(argv=None) -> int:
     if a.min_beats < 1:
         print("⛔ --min-beats 至少是 1")
         return 2
+    if a.harmony_plan and any(same_file(Path(a.harmony_plan), f) for f in (audio, *(stems.iterdir() if stems else []))):
+        print(f"⛔ --harmony-plan 不能和原曲、分轨是同一个文件: {a.harmony_plan}。换一个 .yaml 的名字")
+        return 2
     out = Path(a.out) if a.out else audio.parent / f"{audio.stem}_chords"
+    asked, spare = a.engine, None  # 没点名时缺了、没跑通就退回 own，不当错误
+    if a.engine != "own":
+        import chords_lv  # noqa: PLC0415
+
+        why = chords_lv.ready()[1]
+        if why and not asked:
+            spare = f"没装 lv-chordia（{why}），只用了自己的模板：不认转位、9、11、13。装法见 references/local-studio.md"
+        elif why:
+            print(f"⛔ --engine {a.engine} 要用 lv-chordia：{why}。装法见 references/local-studio.md（要先经用户同意）；不装就用 --engine own")
+            return 3
     try:
         res = analyze(audio, stems, a.bpm, a.min_beats, a.bass_weight, a.switch_penalty)
     except ValueError as e:
         print(f"⛔ {e}")
         return 1
+    a.engine = asked or ("own" if spare else "both")
+    if a.engine != "own":
+        try:
+            rows, ran = chords_lv.recognise(audio, out / "logs", res["_harm"])
+            merged = chords_lv.apply(res, rows, a.engine)  # 它换了版本、吐出不认识的标签，也算没跑通
+        except Exception as e:  # noqa: BLE001
+            why = f"lv-chordia 没跑通（日志 {out / 'logs' / 'lv-chordia.log'}）: {str(e)[-300:]}"
+            if asked:
+                print(f"⛔ {why}")
+                return 1
+            a.engine, spare = "own", why + "。只用了自己的模板"
+    if spare:
+        res["notes"].append(spare)
+    if a.engine != "own":
+        res = merged
+        res["notes"].append(f"和弦来源 --engine {a.engine}（lv-chordia，{ran.get('device')}，{ran.get('seconds')} 秒）；拍子、小节、调是自己的；和贝斯轨对过转位" if res["stems_used"].get("bass")
+                            else f"和弦来源 --engine {a.engine}（lv-chordia，{ran.get('device')}，{ran.get('seconds')} 秒）；拍子、小节、调是自己的；没有贝斯轨，转位听 lv-chordia 的")
+        none = sum(s["beats"] for s in res["segments"] if s["chord"] == "N")
+        if none > NONE_SAY * len(res["beats"]):
+            res["notes"].append(f"有 {none} 拍（全曲的 {100 * none / len(res['beats']):.0f}%）写成没有和弦（N）：lv-chordia 听着只有鼓、说唱或静音。不对就看“不一样的小节”里自己的候选，或者用 --engine own 再跑一遍")
 
     out.mkdir(parents=True, exist_ok=True)
     jpath, tpath, mpath = out / "chords.json", out / "chords.txt", out / "chords.mid"
@@ -723,7 +777,7 @@ def main(argv=None) -> int:
     manifest = {
         "tool": TOOL, "version": VERSION, "created": now_iso(), "hint": HINT,
         "params": {"stems": str(stems) if stems else None, "bpm": a.bpm, "min_beats": a.min_beats, "bass_weight": a.bass_weight,
-                   "switch_penalty": a.switch_penalty, "harmony_plan": a.harmony_plan},
+                   "switch_penalty": a.switch_penalty, "harmony_plan": a.harmony_plan, **({"engine": a.engine} if a.engine != "own" else {})},
         "inputs": inputs,
         **public,
         "midi": mid_info, "harmony_plan": plan_info,
@@ -739,9 +793,11 @@ def main(argv=None) -> int:
     real = [s for s in segs if s["chord"] != "N"]
     print(f"拍数 {len(res['beats'])}，和弦段 {len(real)}（另有 N 段 {len(segs) - len(real)}），第一个强拍是第 {res['first_downbeat_index'] + 1} 拍")
     for s in segs[:16]:
-        print(f"  {mmss(s['start'])}  {s['bar']:>3}.{s['beat_in_bar']}  {s['chord']:<8} {(s['roman'] or '-'):<8} {s['confidence']:.2f}")
+        print(f"  {mmss(s['start'])}  {s['bar']:>3}.{s['beat_in_bar']}  {s.get('symbol', s['chord']):<8} {(s['roman'] or '-'):<8} {s['confidence' if a.engine == 'own' else 'agree']:.2f}")
     if len(segs) > 16:
         print(f"  …… 共 {len(segs)} 段，全部见 chords.txt")
+    if a.engine != "own":
+        print(f"  两家不一样的小节 {len(res['disagree'])} 个，候选列在 chords.txt 末尾")
     for n in res["notes"]:
         print("  · " + n)
     if plan_info:

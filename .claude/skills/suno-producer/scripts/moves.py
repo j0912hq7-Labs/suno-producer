@@ -15,6 +15,7 @@
     - {move: mute, from: b9.3, to: b10}                  # b小节.拍（拍可以是小数）；也可以写秒数或 1:23.5
     - {move: filter, from: b1, to: b5, hpf_hz: 300, lpf_hz: 3400}
     - {move: throw, from: b16.4, to: b17, gain_db: -6, chain: [{fx: delay, params: {note: 1/8d, feedback: 0.4, mix: 1}}]}
+    - {move: flam, at: [b9.2, b13.4]}                    # 装饰音：点几个位置，或写 from + to 自动挑最重的几下
 
 位置  数字 = 秒；"1:23.5" = 分:秒；"b9.3" = 第 9 小节第 3 拍，"b9.3.5" = 第 3.5 拍。长度可以写 length_s 或 length_beats。
 输出  新的 WAV（32-bit float，采样率、长度和输入相同；原文件不动）和同名 .moves.json（每个动作解析后的秒数、输入 sha256、
@@ -74,6 +75,12 @@ MOVES: dict[str, tuple[str, dict, str]] = {
                         "end_hz": (None, 20.0, 20000.0, "Hz", "结束频率，不写按种类取"), "seed": (SEED, 0, 2**31 - 1, "", "噪声种子")}, "point"),
     "place": ("把一个音频文件放到某个位置", {"file": ("", None, None, "路径", "一次性音效或采样"), "gain_db": (0.0, -60.0, 12.0, "dB", "增益"), "pan": (0.0, -1.0, 1.0, "", "−1 左 … 1 右"),
                                   "resample": (False, None, None, (True, False), "采样率不同时允许转成本轨的采样率")}, "point"),
+    "flam": ("装饰音：重音前补一下轻的", {"ahead_ms": (20.0, 10.0, 60.0, "ms", "轻的那一下早多少；30 以上听得出是两下"), "gain_db": (-8.0, -30.0, 0.0, "dB", "轻的那一下的峰值比重音低多少"),
+                              "piece": ("snare", None, None, ("snare", "kick", "any"), "补在哪一件上；any = 不分件"),
+                              "count": (8, 1, 200, "下", "自动挑的时候最多几下，从最重的挑起")}, "hits"),
+    "slowed": ("截一句放慢、音高一起降，垫在原句后面", {"rate": (0.8, 0.5, 0.98, "倍", "放慢到几倍，音高跟着降"), "gain_db": (-9.0, -40.0, 6.0, "dB", "垫的那份比原句低多少"),
+                                     "delay_s": (0.0, 0.0, 10.0, "s", "晚多久进来"), "lpf_hz": (4000.0, 0.0, 22000.0, "Hz", "垫的那份只留多少 Hz 以下，0 = 不切"),
+                                     "edge_ms": (15.0, 0.0, 500.0, "ms", "截出来的那一句两头的淡变")}, "window"),
 }
 COMMON_KEYS = {"move", "from", "to", "at", "end_at", "length_beats", "note", "atom"}
 THROW_CHAIN = [{"fx": "delay", "params": {"note": "1/8d", "feedback": 0.4, "mix": 1.0}}]
@@ -162,6 +169,16 @@ def normalize(plan) -> tuple[Clock, list[dict]]:
             lo, hi = spec["length_s"][1], spec["length_s"][2]
             if not lo <= p["length_s"] <= hi:
                 raise PlanError(f"第 {i} 个动作（{name}）的长度换算成 {p['length_s']:.3f} 秒，要在 {lo:g} 到 {hi:g} 秒之间")
+        if where == "hits":
+            if ("at" in mv) == ("from" in mv) or "end_at" in mv:
+                raise PlanError(f"第 {i} 个动作（{name}）要写 at（一个或几个位置），或者 from + to（在这一段里从最重的挑起），二选一")
+            where = "window"
+            if "at" in mv:
+                ats = mv["at"] if isinstance(mv["at"], list) else [mv["at"]]
+                if not ats:
+                    raise PlanError(f"第 {i} 个动作（{name}）的 at 是空的")
+                p["at_s"] = [clock.seconds(v, f"第 {i} 个动作的 at ") for v in ats]
+                p["t0"], where = min(p["at_s"]), ""
         if where == "window":
             a = clock.seconds(mv.get("from"), f"第 {i} 个动作的 from ")
             if "to" in mv:
@@ -173,7 +190,7 @@ def normalize(plan) -> tuple[Clock, list[dict]]:
             if b <= a:
                 raise PlanError(f"第 {i} 个动作（{name}）的结束不晚于开始")
             p["t0"], p["t1"] = a, b
-        else:
+        elif where:  # 空的 = 上面已经定好位置了
             if ("at" in mv) == ("end_at" in mv):
                 raise PlanError(f"第 {i} 个动作（{name}）要写 at（end_at 是“在这里结束”，二选一）")
             if "end_at" in mv:
@@ -381,6 +398,96 @@ def _wobble(x: np.ndarray, sr: int, p: dict) -> np.ndarray:
     return np.stack([fx_space._mod_read(xx[:, c], [lag], 2 * shift)[0] for c in range(x.shape[1])], axis=1)[shift:]
 
 
+def _hits_near(y: np.ndarray, sr: int, p: dict, a: int, b: int) -> tuple[list[dict], list[int]]:
+    """[a, b) 里这一件的击打（位置精确到样本、峰值），和这里所有起音的位置。"""
+    from cut_audio import detect_onsets, refine_onset
+    from instrument_upgrade import detect_hits
+
+    s = max(a - int(0.5 * sr), 0)
+    seg = y[s:min(b + int(0.5 * sr), y.shape[0])]
+    mono = seg.mean(axis=1)
+    every = sorted({refine_onset(mono, sr, float(t)) for t in detect_onsets(mono, sr, 0.05, 3.0)})
+    if p["piece"] == "any":
+        hits = [{"i": i, "peak": _peak(mono[i:i + int(0.03 * sr)])} for i in every]
+    else:
+        hits = detect_hits(seg, sr, (p["piece"],))[p["piece"]]
+    return [{"i": h["i"] + s, "peak": h["peak"]} for h in hits], [i + s for i in every]
+
+
+def _flam(y: np.ndarray, sr: int, p: dict, b: int | None) -> dict:
+    """把重音开头的一小段复制到它前面 ahead_ms 处，压低 gain_db，在重音响起来之前收掉。
+
+    只往重音前面那几十毫秒里加东西：重音本身、别的地方，一个样本都不改。写了 at 就在那一点前后 80 毫秒里找最近的一击；
+    写了 from + to 就把这一段里这一件的击打按轻重排，取最重的 count 下，前面 ahead_ms + 100 毫秒内还有同一件的（滚奏）跳过。
+    """
+    x, n, ahead = y.copy(), y.shape[0], int(round(p["ahead_ms"] * sr / 1000))
+    pre, near, skipped = int(0.001 * sr), int(0.08 * sr), []
+    if "at_s" in p:
+        pts = [int(round(t * sr)) for t in p["at_s"]]
+        hits, every = _hits_near(x, sr, p, min(pts), min(max(pts), n))
+        take = []
+        for t, c in zip(p["at_s"], pts):
+            i = min((h["i"] for h in hits), key=lambda v: abs(v - c), default=None)
+            if i is None or abs(i - c) > near:
+                i = min(every, key=lambda v: abs(v - c), default=None)      # 这一件没有，就用最近的起音
+            if i is None or abs(i - c) > near:
+                skipped.append(f"{t:.3f} 秒附近没有起音")
+            else:
+                take.append(i)
+    else:
+        a = int(round(p["t0"] * sr))
+        hits, _ = _hits_near(x, sr, p, a, b)
+        at = [h["i"] for h in hits]
+        ok = [h for h in hits if a <= h["i"] < b and not any(0 < h["i"] - v < ahead + int(0.1 * sr) for v in at)]
+        take = [h["i"] for h in sorted(ok, key=lambda h: -h["peak"])[: p["count"]]]
+        if not ok:
+            skipped.append("这一段里没有找到能补的击打")
+    done = []
+    for i in sorted(set(take)):
+        s = i - pre                                                          # 重音从这里开始算，这以后不动
+        if s - ahead < 0 or s + ahead > n:
+            skipped.append(f"{i / sr:.3f} 秒太靠近文件头尾")
+            continue
+        z = x[s:s + ahead].copy()
+        z[:pre] *= _cos_ramp(pre)[:, None]
+        k = int(0.4 * ahead)
+        z[ahead - k:] *= _cos_ramp(k)[::-1][:, None]
+        top, own = _peak(x[s:min(s + int(0.03 * sr), n)]), _peak(z)
+        if own <= 1e-9:
+            skipped.append(f"{i / sr:.3f} 秒没有声音")
+            continue
+        y[s - ahead:s] += z * min(fx_base.db2lin(p["gain_db"]) * top / own, 2.0)
+        done.append({"hit_s": round(i / sr, 4), "grace_s": round((i - ahead) / sr, 4)})
+    return {"hits": done, "skipped": skipped, "end_s": round(max([d["hit_s"] for d in done], default=p["t0"]), 4),
+            **({"warning": "；".join(skipped[:4]) + (f" 等 {len(skipped)} 处" if len(skipped) > 4 else "")} if skipped else {})}
+
+
+def _slowed(y: np.ndarray, sr: int, p: dict, a: int, b: int, edge: int) -> dict:
+    """截出 [a, b) 这一句，用 versions.speed 放慢（音高一起降），低 gain_db 垫回去。原句不动，放慢的那份会比原句晚收。"""
+    from scipy import signal
+
+    from versions import semitones, speed
+
+    n = y.shape[0]
+    s, e, w = _window(n, a, b, edge, inside=True)
+    z = speed(y[s:e] * w[:, None], sr, p["rate"])
+    if 0 < p["lpf_hz"] < 0.45 * sr:
+        z = signal.sosfilt(signal.butter(2, p["lpf_hz"], fs=sr, output="sos"), z, axis=0)
+    c = s + int(round(p["delay_s"] * sr))
+    m = min(len(z), n - c)
+    rec = {"rate": p["rate"], "semitones": round(semitones(p["rate"]), 2), "added_from_s": round(c / sr, 4), "added_to_s": round((c + max(m, 0)) / sr, 4)}
+    if m < int(0.1 * sr):
+        return {**rec, "warning": "放慢的那份放不下（太靠近文件末尾），跳过"}
+    if m < len(z):
+        k = min(int(0.1 * sr), m)
+        z[m - k:m] *= _cos_ramp(k)[::-1][:, None]
+        rec["warning"] = "放慢的那份超出文件末尾，截掉并淡出"
+    y[c:c + m] += z[:m] * fx_base.db2lin(p["gain_db"])
+    return rec
+
+
+
+
 # ------------------------------------------------------------------ 执行
 def apply_moves(x, sr: int, plan, base: Path | None = None) -> tuple[np.ndarray, list[dict]]:
     """按顺序做完计划里的动作。返回 (新信号, 每个动作的记录)。长度、声道、采样率不变。"""
@@ -438,7 +545,7 @@ def apply_moves(x, sr: int, plan, base: Path | None = None) -> tuple[np.ndarray,
             elif name == "wobble":
                 z = _wobble(seg, sr, p)[s - gs:e - gs]
             else:
-                z, steps = fx_registry.apply_chain(seg, sr, p["chain"], ctx)
+                z, steps = fx_registry.apply_chain(seg, sr, p["chain"], {**ctx, "beat_offset_s": (a - gs) / sr})  # 前面有一段预热，按拍扫的哇音要知道窗口从哪开始
                 z = z[s - gs:e - gs]
                 rec["chain"] = [{"fx": st["fx"], "info": st.get("info")} for st in steps]
                 w = w * p["wet"]
@@ -529,6 +636,10 @@ def apply_moves(x, sr: int, plan, base: Path | None = None) -> tuple[np.ndarray,
             y[a:a + m] += z[:m] * fx_base.db2lin(p["gain_db"])
             rec.update(info)
             rec["end_s"] = round((a + m) / sr, 4)
+        elif name == "flam":
+            rec.update(_flam(y, sr, p, min(int(round(p["t1"] * sr)), n) if "t1" in p else None))
+        elif name == "slowed":
+            rec.update(_slowed(y, sr, p, a, b, edge))
         if before is not None:
             rec["added_peak_db"] = round(float(fx_base.lin2db(_peak(y - before))), 2)
         recs.append(rec)
@@ -542,7 +653,8 @@ def apply_moves(x, sr: int, plan, base: Path | None = None) -> tuple[np.ndarray,
 
 # ------------------------------------------------------------------ 命令行
 def _table() -> list[dict]:
-    where = {"window": "from + to（或 length_beats）", "point": "at（带长度的也可写 end_at）", "end": "at = 落点"}
+    where = {"window": "from + to（或 length_beats）", "point": "at（带长度的也可写 end_at）", "end": "at = 落点",
+             "hits": "at（一个或几个位置），或 from + to（在里面自动挑）"}
     return [{"move": k, "doc": d, "position": where[w], "params": {q: {"default": v[0], "lo": v[1], "hi": v[2], "unit": v[3], "doc": v[4]} for q, v in s.items()}}
             for k, (d, s, w) in MOVES.items()]
 

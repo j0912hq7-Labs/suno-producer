@@ -8,6 +8,7 @@
                                             没有就按 --bpm 和 --offset（第 1 小节起点，秒）算，--beats-per-bar 默认 4
     --chord Am [--chords chords.json] [--nth 2 | --all] [--max N]
                                             把 chords.json 里和弦名等于 Am 的段截出来（等音写法算同一个：A#m = Bbm）；
+                                            写 C/E 只找低音是 E 的，只写 C 时 C/E 也算；C9、Bm7b5（Bø）、Bdim7（B°7）、G7sus4 都认；
                                             默认第 1 个，--all 每个出现都导出（文件名带序号和时间）
     --section Chorus --project <项目> [--nth 2 | --all]
                                             按 project.json 的 sections 截（名字完全相同优先，否则按包含匹配）
@@ -43,7 +44,7 @@ _HERE = str(Path(__file__).resolve().parent)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
-from common import now_iso, read_audio, read_json, sha256_file, slugify, write_json, write_wav  # noqa: E402
+from common import now_iso, read_audio, read_json, same_file, sha256_file, slugify, write_json, write_wav  # noqa: E402same_file
 
 TOOL = "cut"
 VERSION = "1.0"
@@ -253,6 +254,18 @@ _NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 _QUAL_ALIAS = {"": "maj", "maj": "maj", "M": "maj", "m": "min", "min": "min", "-": "min", "7": "7", "dom7": "7",
                "maj7": "maj7", "M7": "maj7", "Δ": "maj7", "Δ7": "maj7", "m7": "m7", "min7": "m7", "-7": "m7",
                "sus2": "sus2", "sus4": "sus4", "sus": "sus4", "dim": "dim", "°": "dim", "o": "dim", "aug": "aug", "+": "aug", "N": "N"}
+_QUAL_ALIAS.update({k: q for q, ks in {
+    "9": "9 dom9", "maj9": "maj9 M9 Δ9", "m9": "m9 min9 -9", "11": "11 dom11", "13": "13 dom13", "7sus4": "7sus4 7sus", "dim7": "dim7 °7 o7",
+    "m7b5": "m7b5 min7b5 -7b5 m7-5 min7-5 ø ø7 hdim7 hdim"}.items() for k in ks.split()})
+
+
+def split_bass(name: str) -> tuple[str, int | None] | None:
+    """'C/E' → ('C', 4)；没写低音是 ('C', None)；斜杠后面不是音名就 None。"""
+    head, slash, low = str(name).strip().partition("/")
+    m = re.match(r"^([A-Ga-g])([#b♯♭]?)$", low.strip())
+    if slash and not m:
+        return None
+    return head, (_NOTE[m[1].upper()] + {"#": 1, "♯": 1, "b": -1, "♭": -1}.get(m[2], 0)) % 12 if m else None
 
 
 def norm_chord(name: str) -> tuple[int | None, str] | None:
@@ -263,7 +276,9 @@ def norm_chord(name: str) -> tuple[int | None, str] | None:
     if not m:
         return None
     pc = (_NOTE[m.group(1).upper()] + {"#": 1, "♯": 1, "b": -1, "♭": -1}.get(m.group(2), 0)) % 12
-    q = _QUAL_ALIAS.get(m.group(3).strip())
+    # Maj7、m7(♭5)、CØ、Cº7 也认；M7 和 m7 大小写不同，不能一起变小写
+    q = re.sub(r"(?i)maj|min|dim|aug|sus|dom", lambda w: w[0].lower(), re.sub(r"[\s()]", "", m.group(3))).replace("♭", "b").replace("♯", "#").replace("Ø", "ø").replace("º", "°")
+    q = _QUAL_ALIAS.get(q)
     return (pc, q) if q else None
 
 
@@ -579,14 +594,15 @@ def main(argv=None) -> int:
         elif mode == "chord":
             if not chords_path:
                 raise ValueError("--chord 需要 chords.json：先跑 sp.py chords，或用 --chords 指定")
-            want = norm_chord(a.chord)
+            head, low = split_bass(a.chord) or ("", None)
+            want = norm_chord(head)
             if not want:
-                raise ValueError(f"看不懂的和弦名: {a.chord!r}（例如 C、Am、F#m7、Bbmaj7、Gsus4、Bdim、Caug、N）")
+                raise ValueError(f"看不懂的和弦名: {a.chord!r}（例如 C、Am、F#m7、Bbmaj7、Gsus4、Bdim、Caug、C9、Bm7b5、C/E、N）")
             cj = read_json(chords_path, {}) or {}
-            hits = [sg for sg in cj.get("segments") or [] if norm_chord(sg.get("chord", "")) == want]
+            hits = [sg for sg in cj.get("segments") or [] if norm_chord(sg.get("chord", "")) == want and (low is None or sg.get("bass_pc", sg.get("root_pc")) == low)]
             if not hits:
-                found = sorted({sg.get("chord") for sg in cj.get("segments") or []})
-                raise ValueError(f"chords.json 里没有 {a.chord}。有的和弦: {', '.join(found[:40])}")
+                found = sorted({sg.get("symbol", sg.get("chord")) for sg in cj.get("segments") or []})
+                raise ValueError(f"chords.json 里没有 {a.chord}。有的和弦: {', '.join(found[:40])}" + ("。这份是 --engine own 做的，不认转位；用 sp.py chords --engine both 重做一份" if low is not None and not any("bass_pc" in sg for sg in cj.get("segments") or []) else ""))
             sel = _select(hits, a.nth, a.all, a.max)
             if sel is None:
                 raise ValueError(f"{a.chord} 只出现了 {len(hits)} 次，没有第 {a.nth} 个")
@@ -642,6 +658,11 @@ def main(argv=None) -> int:
     except ValueError as e:
         print(f"⛔ {e}")
         return 2
+    paths = [single or out_dir / f"{slugify(audio.stem)}_{label}.wav" for *_, label in regions]
+    if any(same_file(p, audio) for p in paths):
+        print(f"⛔ --out 不能和源文件是同一个文件: {audio}")
+        return 2
+    held: list[tuple[Path, np.ndarray]] = []  # 切采样的名字要切完才知道：先留着，查过重名再写
     out_dir.mkdir(parents=True, exist_ok=True)
 
     src_sha = sha256_file(audio)
@@ -657,7 +678,10 @@ def main(argv=None) -> int:
             ops.append(f"峰值归一到 {a.normalize:g} dBFS（增益 {gain:+.2f} dB）")
         if float(np.max(np.abs(y))) > 1.0 and a.subtype != "FLOAT":
             notes.append(f"{path.name}: 峰值超过 0 dBFS，写 PCM 会削波；加 --normalize -1 或用 --subtype FLOAT")
-        write_wav(path, y.astype(np.float32), sr, a.subtype)
+        if mode == "slices":
+            held.append((path, y.astype(np.float32)))
+        else:
+            write_wav(path, y.astype(np.float32), sr, a.subtype)
         it = {"file": path.name, "path": str(path.resolve()), "source": str(audio.resolve()), "source_sha256": src_sha,
               "start_s": round(s_samp / sr, 6), "end_s": round(e_samp / sr, 6), "start_sample": int(s_samp), "end_sample": int(e_samp),
               "duration_s": round(y.shape[0] / sr, 6), "sample_rate": sr, "channels": ch, "subtype": a.subtype,
@@ -702,7 +726,7 @@ def main(argv=None) -> int:
             y = apply_fades(y, sr, a.fade_ms, a.fade_ms)
             if a.fade_ms > 0:
                 ops.append(f"首尾半余弦淡入淡出 {a.fade_ms:g} ms")
-            path = single or out_dir / f"{slugify(audio.stem)}_{label}{ext}"
+            path = paths[seg_idx]
             if mode == "smart":
                 extra.update(smart_meta[seg_idx])
                 extra["timeline_start_s"] = extra["nominal_start_s"]
@@ -756,6 +780,11 @@ def main(argv=None) -> int:
         if not rows:
             print("⛔ 起音之间都太短，没有切出采样")
             return 1
+        if any(same_file(p, audio) for p, _ in held):
+            print(f"⛔ --out 不能和源文件是同一个文件: 切出来的正好也叫 {audio.name}。换一个目录")
+            return 2
+        for p, y in held:
+            write_wav(p, y, sr, a.subtype)
         write_json(out_dir / "slices.json", {
             "tool": TOOL, "created": created, "hint": CLASS_HINT, "source": str(audio.resolve()), "source_sha256": src_sha,
             "sample_rate": sr, "params": {"min_gap": a.min_gap, "max_len": a.max_len, "onset_k": a.onset_k, "fade_ms": a.fade_ms},

@@ -29,6 +29,7 @@ from analyze_audio import analyze_file
 from common import AUDIO_EXTS, archive_dir, is_lossless_codec, load_genre, now_iso, read_audio, read_json, resolve_project, sha256_file, utf8_stdio, write_json, write_wav
 import ingest_audio
 import master as master_mod
+import matchering_bridge
 import pack_project
 import qc_gate
 import stems_build
@@ -125,7 +126,7 @@ def waiver_line(kind: str, c: dict, w: dict) -> str:
     return f"{kind}未通过、用户已豁免（{w.get('date') or '没写日期'}）：{c['name']} = {c['value']}（要求 {c['limit']}{was}）。{w['decision']}"
 
 
-def _run(project: Path, pj: dict, spec: dict, src: Path, genre: dict, genre_id: str | None, name: str, reference: Path | None, ref_analysis: Path | None, results: dict) -> dict:
+def _run(project: Path, pj: dict, spec: dict, src: Path, genre: dict, genre_id: str | None, name: str, reference: Path | None, ref_analysis: Path | None, results: dict, match_reference: Path | None = None) -> dict:
     D = project / "08_delivery"
     s = spec["summary"]
     problems: list[str] = results["problems"]  # these fail the run (status MASTERED)
@@ -179,15 +180,18 @@ def _run(project: Path, pj: dict, spec: dict, src: Path, genre: dict, genre_id: 
     m_dir = project / "07_master"
     qc_dir = m_dir / "qc"
     ref_a = ref_analysis
-    if reference and not ref_a:
+    refs = matchering_bridge.as_list(reference)
+    if len(refs) == 1 and refs[0].suffix.lower() != matchering_bridge.PROFILE and not ref_a:
         ref_a = m_dir / "reference-analysis.json"
-        write_json(ref_a, analyze_file(reference))
-        log(f"已分析参考曲目: {reference.name}")
+        write_json(ref_a, analyze_file(refs[0]))
+        log(f"已分析参考曲目: {refs[0].name}")
+    elif refs and not ref_a:
+        log("参考曲不止一首，或者给的是对标档案：不自动做“和参考曲频谱对标”那一项验收，要做就加 --ref-analysis")
 
     audit_path = run_audit(project, src, has_stems, results, warnings)
 
     log("母带: 完整版 …")
-    main_rep = master_mod.process(src, m_dir / "main", f"{name}", genre, reference=reference)
+    main_rep = master_mod.process(src, m_dir / "main", f"{name}", genre, reference=reference, match_reference=match_reference)
     log(f"  {main_rep['before']['integrated_lufs']} → {main_rep['after']['integrated_lufs']} LUFS, TP {main_rep['after']['true_peak_dbtp']} dBTP")
     for n in main_rep["notes"]:
         log("⚠ " + n)
@@ -217,6 +221,8 @@ def _run(project: Path, pj: dict, spec: dict, src: Path, genre: dict, genre_id: 
         waived += [waiver_line("伴奏版", c, w) for c, w in split_fails(qc_inst, pj)[1]]
         if matched:
             warnings.append("伴奏版没有做 Matchering 对标，音色可能与完整版不同")
+        elif matchering_bridge.state(main_rep)[1]:
+            warnings.append("伴奏版没有做匹配 EQ（--match-reference），音色可能与完整版不同")
     for t in waived:
         log("  " + t)
     if waived:
@@ -329,11 +335,14 @@ def _run(project: Path, pj: dict, spec: dict, src: Path, genre: dict, genre_id: 
     )
     write_json(rep_dir / "finish-summary.json", results)
     if reference and matched:
-        ref_note = "\n> 本次用了 `--reference`（Matchering 向该参考曲目对标），所以“与参考曲目频谱对标”不是独立检验。\n"
+        ref_note = f"\n> 本次用了 `--reference`（{main_rep['matchering']['engine']}，向该参考曲目对标），所以“与参考曲目频谱对标”不是独立检验。\n"   # : 写明引擎
     elif reference:
         ref_note = f"\n> 给了 `--reference`，但 Matchering **没有运行**（{main_rep.get('matchering_skip_reason') or '原因见下方提示'}），母带没有向参考曲目对标；频谱对标照常独立检验。\n"
     else:
         ref_note = ""
+    if match_reference:
+        kept = matchering_bridge.state(main_rep)[1]
+        ref_note += f"\n> 给了 `--match-reference`（{Path(match_reference).name}）：" + ("主版本用了匹配 EQ，音色向它靠近了一些。这只说明更像它，不等于更好听。\n" if kept else "匹配 EQ 和默认链比有倒退，主版本**没有用它**（原因见下方提示）。\n")
     vetoes = [f"完整版未通过：{c['name']} = {c['value']}（要求 {c['limit']}）" for c in split_fails(qc_main, pj)[0]]
     warns = [f"完整版警告：{c['name']} = {c['value']}（要求 {c['limit']}）" for c in qc_main["checks"] if c["status"] == "WARN"]
     if qc_inst:
@@ -410,14 +419,14 @@ def keep_upgrade(arc: Path, mix_dir: Path, warnings: list[str]) -> None:
         warnings.append(f"上一轮后期重混的计划在 {plan}。改过它、要接着用，就跑 sp.py post <项目> --plan <那个文件>；finish --post 每次都重新算计划")
 
 
-def run_post(project: Path, name: str, results: dict, cfg: dict, genre_id: str | None = None, reference: Path | None = None) -> None:
+def run_post(project: Path, name: str, results: dict, cfg: dict, genre_id: str | None = None, reference: Path | None = None, match_reference: Path | None = None) -> None:
     """在做完的交付包旁边再出一版重混，母带的模板、参考曲和这次 finish 用的一样。失败只记一条提示，不影响已经做好的交付包。"""
     D, warn = project / "08_delivery", None
     log(f"后期重混（{cfg['mode']}）…")
     try:
         import post_run
 
-        r = post_run.run(str(project), mode=cfg["mode"], family=cfg["family"], upgrade=cfg.get("upgrade", False), original_master=project / "07_master" / "main" / f"{name}_master_24bit.wav", genre_id=genre_id, reference=reference, log=lambda t: log("  " + str(t)))
+        r = post_run.run(str(project), mode=cfg["mode"], family=cfg["family"], upgrade=cfg.get("upgrade", False), original_master=project / "07_master" / "main" / f"{name}_master_24bit.wav", genre_id=genre_id, reference=reference, match_reference=match_reference, log=lambda t: log("  " + str(t)))
         results["post"] = {"mode": r["mode"], "remix": r["remix"], "recommend": r["recommend"], "why": r["recommend_why"], "regressions": [b["what"] for b in r["regressions"]], "report": r["report"], "seconds": r["seconds"]}
         for f in ("post-report.md", "post-report.json"):
             shutil.copy2(project / "07_master" / "post" / f, D / "06_reports" / f)
@@ -493,9 +502,9 @@ def promote(project: Path, version: str, choice: str, by: str = "用户") -> dic
 
 def finish(project: Path, genre_id: str | None, take: str | None, reference: Path | None, ref_analysis: Path | None,
            assign: dict[str, str] | None = None, stem_take: int | None = None, post: bool | None = None, post_mode: str | None = None,
-           post_upgrade: bool | None = None) -> dict:
+           post_upgrade: bool | None = None, match_reference: Path | None = None) -> dict:
     LOG.clear()
-    for label, p in (("--reference", reference), ("--ref-analysis", ref_analysis)):
+    for label, p in (*(("--reference", r) for r in matchering_bridge.as_list(reference)), ("--ref-analysis", ref_analysis), ("--match-reference", match_reference)):
         if p and not Path(p).is_file():
             raise SystemExit(f"{label} 指向的文件不存在: {p}")
     pj = read_json(project / "project.json", {})
@@ -533,10 +542,10 @@ def finish(project: Path, genre_id: str | None, take: str | None, reference: Pat
                 log(f"上一轮的 {d} 已归档到 {arc}")
                 if d == "06_mix":
                     keep_upgrade(arc, project / d, results["warnings"])
-        res = _run(project, pj, spec, src, genre, genre_id, name, reference, ref_analysis, results)
+        res = _run(project, pj, spec, src, genre, genre_id, name, reference, ref_analysis, results, match_reference)
         cfg = post_settings(pj, post, post_mode, post_upgrade)
         if cfg:
-            run_post(project, name, res, cfg, genre_id, reference)
+            run_post(project, name, res, cfg, genre_id, reference, match_reference)
         return res
     except BaseException as e:
         if moved:
@@ -568,7 +577,8 @@ def main(argv=None) -> int:
     ap.add_argument("--take", help="04_takes 里选定的整曲文件名（会记入 project.json 的 selected_take）")
     ap.add_argument("--assign", action="append", default=[], metavar="文件=角色", help="手动指定分轨角色并记住；可重复。有效值见 ingest --help")
     ap.add_argument("--stem-take", type=int, choices=[1, 2], help="双套 24 轨分轨只保留 Take 1 或 Take 2（与 ingest 相同并写入 project.json）")
-    ap.add_argument("--reference", help="参考曲目音频（你合法持有）：Matchering 向它对标，只在 44.1 kHz 源上运行。运行后频谱对标不再是独立检验")
+    ap.add_argument("--reference", action="append", help="参考曲目音频（你合法持有），或存好的 .mgprofile；可以重复写几次给几首。Matchering 向它对标，按歌自己的采样率做；没装新引擎（.venv-mg）时只有 44.1 kHz 的歌能做。运行后频谱对标不再是独立检验")
+    ap.add_argument("--match-reference", help="参考曲目音频：用本机的匹配 EQ 向它的频谱靠一半、单点不超过 2 dB，只对音色；有倒退就自动不用。伴奏版不做")
     ap.add_argument("--ref-analysis", help="analyze 对参考曲目生成的 JSON：只做独立的频谱对标验收，不改母带")
     ap.add_argument("--post", action=argparse.BooleanOptionalAction, default=None, help="做完以后再出一版重混（sp.py post），不替换主版本；--no-post 这次不做")
     ap.add_argument("--post-mode", choices=["anchor", "rebuild", "master-only"], help="重混的做法，写了就等于加 --post；默认 anchor")
@@ -583,8 +593,8 @@ def main(argv=None) -> int:
         assign = dict(a.rsplit("=", 1) for a in args.assign)
     except ValueError:
         raise SystemExit("--assign 格式应为 文件=角色")
-    res = finish(resolve_project(args.project), args.genre, args.take, Path(args.reference) if args.reference else None,
-                 Path(args.ref_analysis) if args.ref_analysis else None, assign, stem_take=args.stem_take, post=args.post, post_mode=args.post_mode, post_upgrade=args.post_upgrade)
+    res = finish(resolve_project(args.project), args.genre, args.take, [Path(r) for r in args.reference] if args.reference else None,
+                 Path(args.ref_analysis) if args.ref_analysis else None, assign, stem_take=args.stem_take, post=args.post, post_mode=args.post_mode, post_upgrade=args.post_upgrade, match_reference=Path(args.match_reference) if args.match_reference else None)
     return 0 if res["technical_pass"] else 1
 
 

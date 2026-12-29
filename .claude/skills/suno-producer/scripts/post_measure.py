@@ -43,6 +43,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 import common  # noqa: E402
+import spectral_distance  # noqa: E402
 from fx_base import as2d, db2lin  # noqa: E402
 
 VERSION = 1
@@ -174,6 +175,18 @@ _LIST = [
     _m("mono_fold_worst_hz", "Hz", "track", "立体声", "掉得最多的倍频程带", "同上"),
     _m("lr_lag_ms", "ms", "track", "立体声", "左右声道的时间差（延迟式展宽的标志）", "左右互相关峰的位置，±30 ms 内；峰不比零延时处高 0.05 以上时记 0。正 = 左声道晚",
        normal=(-0.5, 0.5), source="r18 第 3 节（待确认假设）"),
+    _m("side_hole_ratio", "0–1", "track", "高频毛病", "两侧高频缺块：侧声道一块一块突然没了，中间还在响（5–20 kHz 合计）",
+       "85 ms 一帧、500 Hz 一带。侧/中比低于 3–4.5 kHz 的侧/中比，并且侧声道比自己前后 2 秒该有的电平低 10 dB 上下，这一格算缺；占中间声道在响的格子的几成。有损编码的文件也会有。这一组只量整曲和没写 --role 的文件",
+       source="sidespread（Apache-2.0）的缺损检测，加了“侧声道自己掉下去”这一条"),
+    _m("side_hole_5_10k", "0–1", "track", "高频毛病", "两侧高频缺块，只看 5–10 kHz", "同上"),
+    _m("side_hole_10_16k", "0–1", "track", "高频毛病", "两侧高频缺块，只看 10–16 kHz", "同上"),
+    _m("side_hole_16_20k", "0–1", "track", "高频毛病", "两侧高频缺块，只看 16–20 kHz", "同上；mp3 在这一段经常整段没有，读数会很高"),
+    _m("hf_shimmer_per_s", "个/s", "track", "高频毛病", "会动的闪烁：5–16 kHz 里零点几秒就没的孤立小尖峰，每秒几个",
+       "比左右 9 个频点的中位数高 8 dB 以上，持续 40–150 ms，周围像噪声、不是起音、不是一直在的频率。沙锤、碎镲、气声也会数进来，只和同一首的另一版比",
+       source="Deshimmer（MIT）的三个门，加了时间平滑、“够短”和“不常驻”两道门"),
+    _m("hf_incoherence", "0–1", "track", "高频毛病", "高频不跟音乐走：0 = 和低一个八度一起起伏，1 = 自己响自己的",
+       "5–16 kHz 每 250 Hz 一带的包络和低一个八度的包络做 1 秒滑动相关，1 减平均。单独的鼓轨、打击乐轨不误报（0.1 上下），平的铺底会高（0.6）；实测分不开 Suno 和别的录音，只当参考",
+       source="noslop（MIT）的包络不相关度，按带算"),
     # ---- 瞬态和空间
     _m("onset_density_hz", "个/s", "track", "瞬态", "瞬态密度", "频谱通量的峰（发声段先调到同一电平，突出量超过 99% 分位的四分之一）的个数除以时长"),
     _m("transient_index_db", "dB", "track", "瞬态", "瞬态突出度：起音比后面的主体高多少", "每个起音最响的 5 ms，减它之后 15–115 ms 的均方根，取各起音的中位数；上限 40。持续的声音接近 0，短促的鼓十几到三十几", source="自拟（起音对主体，和瞬态整形的两个旋钮对应）"),
@@ -246,6 +259,8 @@ _LIST = [
     _m("below8k_diff_db", "dB", "compare", "前后", "8 kHz 以下动了多少", "差信号 8 kHz 以下的能量相对处理前；只修高频时应当很低", source="r10 第 8.5 节第 11 条"),
     _m("phrase_spread_change_lu", "LU", "compare", "前后", "一段里句和句、字和字的响度差变了多少（负 = 更平）", "0.4 s 响度减去本段中位数，10–90% 分位差，处理后减处理前；算哪些时刻由处理前定；没有段落时整条当一段", source="自拟"),
     _m("above8k_change_db", "dB", "compare", "前后", "8 kHz 以上的能量变化", "等响后该频段功率之比", source="r10 第 8.5 节第 11 条"),
+    _m("spectral_distance", "无单位", "compare", "前后", "两版的频谱差多少（0 = 一样，越大改得越多）", "三种窗长、和声道与差声道，幅度差的比例加每个听觉频带的平均对数差；只说改动大小，不说哪版好", source="思路 auraloss，公式自写"),
+    _m("delta_onset_corr", "−1 到 1", "compare", "前后", "拿走的东西和鼓头有没有关系", "每帧被拿走的比例和处理前起音强度的相关；接近 0 = 没关系，明显大于 0 = 鼓头被带走，明显小于 0 = 起音被抬了或拿走的是别处", source="思路 Deshimmer，公式自写"),
 ]
 METRICS: dict[str, Metric] = {m.name: m for m in _LIST}
 if len(METRICS) != len(_LIST):
@@ -254,6 +269,8 @@ if len(METRICS) != len(_LIST):
 
 def applies(metric: str, role: str | None) -> bool:
     """这个指标适不适用于这个角色。没说角色时只给通用的。"""
+    if METRICS[metric].group == "高频毛病":
+        return role is None or role in WHOLE
     roles = METRICS[metric].roles
     return not roles or (role in roles)
 
@@ -1196,6 +1213,14 @@ def measure_track(x, sr: int, role: str | None = None, sections=None, targets: d
         detail.update(sd)
     else:
         skip([k for k, d in METRICS.items() if d.group == "立体声"], "单声道文件")
+    if "side_hole_ratio" in m:
+        import hf_defects
+
+        hm, hd, hwhy = hf_defects.measure(ac, sr)
+        m.update(hm)
+        detail.update(hd)
+        for k, why in hwhy.items():
+            skip([k], why)
     if n >= sr:
         m.update(_transients(ac, sr))
         rt = _release_tails(ac, sr)
@@ -1387,7 +1412,7 @@ def measure_mix(stems: dict, mix=None, sr: int | None = None, sections=None, lea
     if sr is not None:
         rates.add(int(sr))
     if len(rates) > 1:
-        raise ValueError(f"采样率不一致 {sorted(rates)}：不重采样，先确认来源。分轨是 sp.py separate 出的，加 --sep-rate source 重分一次")
+        raise ValueError(f"采样率不一致 {sorted(rates)}：不重采样，先确认来源。分轨是 sp.py separate 出的，重分一次就行（2026-12-28 起默认输出源采样率）")
     sr = rates.pop()
     names = list(data)
     n = max(v.shape[0] for v in data.values())
@@ -1557,6 +1582,7 @@ def compare_versions(before, after, sr: int, role: str | None = None, sections=N
         b, a = common.ensure_stereo(b), common.ensure_stereo(a)
     n = min(a.shape[0], b.shape[0])
     note = [] if a.shape[0] == b.shape[0] else [f"两版长度不同（{b.shape[0]} 和 {a.shape[0]} 个样本），按短的比"]
+    more: dict = {}
     b, a = b[:n], a[:n]
     role = str(role).strip().lower() if role else None
     m: dict = {k: None for k, d in METRICS.items() if d.scope == "compare" and applies(k, role)}
@@ -1572,7 +1598,7 @@ def compare_versions(before, after, sr: int, role: str | None = None, sections=N
     else:
         rb, ra = float(np.sqrt(np.mean(b ** 2))) if n else 0.0, float(np.sqrt(np.mean(a ** 2))) if n else 0.0
         g = common.db(rb) - common.db(ra) if rb > 1e-7 and ra > 1e-7 else 0.0
-    m["gain_match_db"] = _r(g, 3)
+    m["gain_match_db"], more["gain_db"] = _r(g, 3), float(g)      # : 差值要用没取整的
     a = a * db2lin(g)
     with ThreadPoolExecutor(max_workers=2) as ex:
         mb, ma = ex.map(lambda v: measure_track(v, sr, role, sections), (b, a))
@@ -1586,6 +1612,8 @@ def compare_versions(before, after, sr: int, role: str | None = None, sections=N
             m["below8k_diff_db"] = _r(max(-160.0, float(_pdb(pd[1][lo].sum(), 1e-30) - _pdb(pb[1][lo].sum(), 1e-30))), 1)
             m["above8k_change_db"] = _r(float(_pdb(pa[1][hi].sum(), 1e-20) - _pdb(pb[1][hi].sum(), 1e-20)), 2)
         m["phrase_spread_change_lu"] = _r(phrase_spread_change(k_power(b - b.mean(axis=0), sr), k_power(a - a.mean(axis=0), sr), _norm_sections(sections, n / sr)))
+        more["spectral"] = spectral_distance.compare(b, a, sr)
+        m["spectral_distance"], m["delta_onset_corr"] = more["spectral"]["distance"], more["spectral"]["onset"]["corr"]
     if n >= sr and rb > 1e-7:
         fb, fa = _band_levels(b, sr), _band_levels(a, sr)
         on = _active(fb["all"])
@@ -1607,7 +1635,7 @@ def compare_versions(before, after, sr: int, role: str | None = None, sections=N
         x0, x1 = mb["metrics"][k], ma["metrics"].get(k)
         delta[k] = _r(x1 - x0, 4) if x0 is not None and x1 is not None else None
     return {"tool": "post_measure.compare_versions", "version": VERSION, "role": role, "sample_rate": int(sr), "duration_s": round(n / sr, 3),
-            "metrics": m, "delta": delta, "before": mb, "after": ma, "detail": {}, "notes": note,
+            "metrics": m, "delta": delta, "before": mb, "after": ma, "detail": more, "notes": note,
             "skipped": {k: "太短、静音，或没有这类帧" for k, v in m.items() if v is None}}
 
 
@@ -1806,6 +1834,7 @@ _COLS = [
     ("频谱", ["spectral_tilt_db_oct", "centroid_hz", "hf_cutoff_hz", "hf_cliff_db", "hf_cliff_db_oct", "resonance_count", "resonance_max_db", "resonance_max_hz", "hf_ring_count", "hf_ring_max_db"]),
     ("频带占比（dB，相对 20 Hz–20 kHz）", ["subsonic_share_db"] + [f"band_{k}_db" for k in BANDS]),
     ("立体声", ["stereo_corr", "stereo_corr_p5", "neg_corr_ratio", "low_corr", "width_db", "balance_db", "mono_fold_loss_db", "mono_fold_worst_db", "mono_fold_worst_hz", "lr_lag_ms"]),
+    ("高频毛病（只量不判，没有合格线）", ["side_hole_ratio", "side_hole_5_10k", "side_hole_10_16k", "side_hole_16_20k", "hf_shimmer_per_s", "hf_incoherence"]),
     ("瞬态和空间", ["onset_density_hz", "transient_index_db", "reverb_tail_s", "reverb_level_db"]),
 ]
 _VCOLS = [k for k, d in METRICS.items() if d.group == "人声"]

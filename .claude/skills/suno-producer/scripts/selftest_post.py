@@ -31,6 +31,7 @@ from common import utf8_stdio  # noqa: E402
 SUITES: dict[str, tuple[str, str]] = {
     "fx-core": ("selftest_fx_core", "EQ、动态、饱和、限幅、抖动"),
     "fx-space": ("selftest_fx_space", "空间、调制、立体声、频谱修复、音高"),
+    "tune": ("selftest_tune", "修音：注入已知的跑调，修完用频谱法复测"),
     "measure": ("selftest_measure", "测量指标、目标和触发"),
     "midi": ("selftest_midi", "和声计划与编配的 MIDI"),
     "moves": ("selftest_moves", "时间轴手法"),
@@ -38,8 +39,12 @@ SUITES: dict[str, tuple[str, str]] = {
     "post-atoms": ("selftest_post_atoms", "后期原子库、链预设、展开和验收"),
     "session-fx": ("selftest_session_fx", "带效果器链的 REAPER 工程"),
     "mix": ("selftest_mix", "人声链、混音引擎、后期一条龙"),
+    "vocal-models": ("selftest_vocal_models", "人声模型：主唱与和声拆分、去混响、人声修复"),
     "notes": ("selftest_notes", "扒带、扒谱"),
     "upgrade-instr": ("selftest_upgrade_instr", "伴奏升级"),
+    "refmaster": ("selftest_refmatch", "参考母带的接线和退回、改前改后的评测"),
+    "repair": ("selftest_repair", "高频毛病的检测和修复、保真门"),
+    "extra": ("selftest_extra", "闪光混响、哇音、装饰音、补尾巴、变速版本、拼接、第二个 JSFX 目录"),
 }
 _LAST = re.compile(r"自测[:：]\s*(\d+)\s*/\s*(\d+)\s*通过")
 

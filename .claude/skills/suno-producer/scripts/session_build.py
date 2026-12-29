@@ -46,7 +46,7 @@ if _HERE not in sys.path:
 
 import numpy as np  # noqa: E402
 
-from common import AUDIO_EXTS, db, now_iso, read_audio, read_json, sha256_file, write_json, write_wav  # noqa: E402
+from common import AUDIO_EXTS, db, now_iso, read_audio, read_json, same_file, sha256_file, write_json, write_wav  # noqa: E402same_file
 from pack_project import build_rpp, esc, guid, parse_time, rgb  # noqa: E402
 from separate import _reconfigure_streams  # noqa: E402
 import studio_tools as st  # noqa: E402
@@ -307,6 +307,15 @@ def private_reaper_cfg() -> Path:
     return ini
 
 
+def _report(path: Path) -> dict:
+    """读一份以前写的报告；没有、坏了都当空的。"""
+    try:
+        r = read_json(path)
+    except (OSError, ValueError):
+        r = None
+    return r if isinstance(r, dict) else {}
+
+
 def render(rpp: Path, render_out: Path, expected_s: float, timeout: float, cfg_mode: str = "private") -> dict:
     rp = st.reaper_path()
     res: dict = {"requested": True, "reaper": str(rp) if rp else None, "file": str(render_out)}
@@ -333,9 +342,20 @@ def render(rpp: Path, render_out: Path, expected_s: float, timeout: float, cfg_m
     res["command"] = cmd
     t0 = time.time()
     print(f"渲染开始 {time.strftime('%H:%M:%S')}（超时 {timeout:.0f} 秒）: {' '.join(cmd)}", flush=True)
-    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if cfg_mode == "private":
+        import quiet_desktop
+
+        p = quiet_desktop.run(cmd, timeout)
+        res["returncode"], res["hidden"] = p["returncode"], p["hidden"]
+        if p["timed_out"]:
+            stuck = "停在窗口: " + "；".join(p["windows"][:4]) if p["windows"] else "没有看到弹窗"
+            res.update(ok=False, timed_out=True, seconds=round(time.time() - t0, 1), windows=p["windows"],
+                       error=f"REAPER {timeout:.0f} 秒没退出，{stuck}。已结束自己启动的进程。常见原因：插件或媒体加载出错、工程太长。仍然卡住时手动打开一次 REAPER 看是什么对话框。")
+            return res
     try:
-        res["returncode"] = proc.wait(timeout=timeout)
+        if cfg_mode != "private":
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            res["returncode"] = proc.wait(timeout=timeout)
     except subprocess.TimeoutExpired:
         # 只结束这次启动的 REAPER（按 PID），不碰用户自己开着的 REAPER
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
@@ -402,6 +422,7 @@ def build(a) -> int:
     media_dir = rpp_dir / "media"
     flags: list[str] = []
 
+    old_render = [f for x in ("session.json", f"{rpp.stem}.session.json") for r in [_report(rpp_dir / x)] for f in (*(r.get("outputs") or [])[1:], (r.get("render") or {}).get("file")) if f]
     entries: list[dict] = []  # 每条: file, name, role, offset, vol_db, kind, origin
     for d in a.from_dirs or []:
         dp = Path(d)
@@ -412,6 +433,9 @@ def build(a) -> int:
         if not files:
             flags.append(f"--from {dp} 里没有音频或 MIDI 文件")
         for p in files:
+            if any(same_file(p, f) for f in old_render):
+                flags.append(f"{p.name} 是上次渲染出来的，没有当成分轨")
+                continue
             kind = "midi" if p.suffix.lower() in MIDI_EXTS else "audio"
             role = "midi" if kind == "midi" else classify(p.stem)
             entries.append({"file": p, "name": None, "role": role, "offset": 0.0, "vol_db": 0.0, "kind": kind, "origin": "from"})
@@ -495,6 +519,19 @@ def build(a) -> int:
     mismatched = [str(e["file"]) for e in entries if e["kind"] == "audio" and e["meta"]["sample_rate"] != project_sr]
     if mismatched:
         flags.append(f"采样率不一致：工程按 {project_sr} Hz，{len(mismatched)} 个文件由 REAPER 实时重采样播放（文件本身没动）")
+
+    render_out = Path(a.render_out).resolve() if a.render_out else rpp_dir / f"{rpp.stem}_render.wav"
+    if render_out.suffix.lower() != ".wav":
+        print(f"[ERROR] --render-out 要是 .wav: {render_out}", file=sys.stderr)
+        return 2
+    songs = [_report(Path(d) / "separation.json").get("input") for d in a.from_dirs or []]
+    hit = next((f for f in [*(e["file"] for e in entries), *filter(None, songs)] if same_file(render_out, f)), None)
+    if (a.render or a.render_out) and (hit or render_out.parent == media_dir):
+        print(f"[ERROR] {'--render-out' if a.render_out else '默认的渲染文件名'} 不能和分轨、原来的整曲是同一个文件: {hit or render_out}。" + ("换一个名字。" if a.render_out else "用 --render-out 另起一个名字。"), file=sys.stderr)
+        return 2
+    if a.render and render_out.exists() and not any(same_file(render_out, f) for f in old_render):
+        print(f"[ERROR] {render_out} 已经有了，又不是这个工程上次渲染出来的，怕盖掉你的文件，没渲染。用 --render-out 换一个名字，或者先把它移走。", file=sys.stderr)
+        return 2
 
     # 媒体：原地引用，或复制 / 解码进 media/
     used_names: set[str] = set()
@@ -604,10 +641,6 @@ def build(a) -> int:
         flags.append(f"有重名轨: {', '.join(dup)}（不影响播放，REAPER 里看文件名区分）")
 
     expected = max(e["position"] + e["length"] for e in entries)
-    render_out = Path(a.render_out).resolve() if a.render_out else rpp_dir / f"{rpp.stem}_render.wav"
-    if render_out.suffix.lower() != ".wav":
-        print(f"[ERROR] --render-out 要是 .wav: {render_out}", file=sys.stderr)
-        return 2
 
     rpp_dir.mkdir(parents=True, exist_ok=True)
     if rpp.exists():

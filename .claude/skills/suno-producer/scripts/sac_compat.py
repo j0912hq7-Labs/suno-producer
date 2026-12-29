@@ -123,6 +123,22 @@ def resample(x, sr_from: int, sr_to: int, axis: int = 0):
 
 
 # --------------------------------------------------------------------------------------------- Matchering
+def matchering_version() -> str | None:
+    """Version of the matchering installed in THIS environment (None = not installed). Does not import it."""
+    from importlib import metadata
+
+    try:
+        return metadata.version("matchering")
+    except metadata.PackageNotFoundError:
+        return None
+
+
+def _bundles_its_own(version: str | None) -> bool:
+    """True from 2.1 on. An unreadable version is treated as old: the shims below are harmless then."""
+    parts = [int(p) for p in (version or "").split(".")[:2] if p.isdigit()]
+    return len(parts) == 2 and tuple(parts) >= (2, 1)
+
+
 def import_matchering():
     """Import matchering without statsmodels.api (which imports pandas) and resampy (which imports numba).
 
@@ -131,6 +147,8 @@ def import_matchering():
     """
     if "matchering" in sys.modules:
         return sys.modules["matchering"]
+    if _bundles_its_own(matchering_version()):   # : nothing to shim, and statsmodels may be absent
+        return importlib.import_module("matchering")
     if "resampy" not in sys.modules:
         shim = types.ModuleType("resampy")
         shim.resample = lambda x, sr_orig, sr_new, axis=-1, **_: resample(x, sr_orig, sr_new, axis=axis)

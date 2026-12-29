@@ -28,15 +28,17 @@ _CACHE: dict | None = None
 
 
 def adapters() -> dict[str, fx_base.Adapter]:
-    """合并 fx_core 和 fx_space 的适配器。重名是写错了，直接报错。"""
+    """合并 fx_core、fx_space、fx_repair 和 fx_extra 的适配器。重名是写错了，直接报错。"""
     global _CACHE
     if _CACHE is not None:
         return _CACHE
     import fx_core
+    import fx_extra  # 闪光混响、哇音
+    import fx_repair  # 高频毛病的三个修复
     import fx_space
 
     table: dict[str, fx_base.Adapter] = {}
-    for mod in (fx_core, fx_space):
+    for mod in (fx_core, fx_space, fx_repair, fx_extra):
         for name, a in mod.ADAPTERS.items():
             if name in table:
                 raise RuntimeError(f"适配器重名: {name}（{mod.__name__}）")
@@ -212,6 +214,12 @@ def main(argv=None) -> int:
               "output": {"path": str(dst), "subtype": "FLOAT", "peak_dbfs": common.db(peak)}, "steps": steps}
     common.write_json(dst.with_suffix(".fx.json"), report)
     print(f"写出 {dst}（{len([s for s in steps if not s['bypass']])} 步，峰值 {common.db(peak):.2f} dBFS）")
+    import fx_repair
+
+    for s in steps:
+        if s["fx"] in fx_repair.ADAPTERS and not s["bypass"]:
+            i = s["info"]
+            print(f"  {s['fx']}：" + (f"做了，用了 {i['gate']['mix']:.0%}" if i.get("applied") else f"没动。{i.get('note', '')}"))
     if peak > 1.0:
         print("提醒: 峰值超过 0 dBFS。文件是 32-bit float，没有削波，但后面要留余量或过限幅。")
     return 0

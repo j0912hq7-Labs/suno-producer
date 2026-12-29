@@ -1,0 +1,34 @@
+# sp.py vocal-models（主唱与和声拆分、去混响、人声修复）的数。都是待确认假设（status: assumption），改这里不用改代码。
+# 用哪个模型、许可、校验值在 scripts/studio_tools.py 的 POST_MODELS。
+
+split:
+  sum_residual_db: {value: -90, unit: dB, what: 主唱加和声对原轨的误差要比它低；和声就是原轨减主唱，正常在 −130 dB 以下, source: 第 3b 期任务书, status: assumption}
+  present_db: {value: -20, unit: dB, what: 和声那条比主唱低不到这么多的时间，算“和声在响”, source: 推定, status: assumption}
+  none_db: {value: -30, unit: dB, what: 和声那条整体比主唱低这么多以上，就说这条轨里几乎没有和声, source: 推定, status: assumption}
+  crowd_db: {value: 12, unit: dB, what: 和声那条比主唱响这么多以上，算整段归到了和声（一群人一起唱）, source: 2026-12-28 一首 Suno 官方分轨：合唱段差 13–32 dB，独唱段反过来, status: assumption}
+  energy_over_db: {value: 3, unit: dB, what: 主唱、和声两条的能量加起来比原轨多过这个数，就是互相抵消出来的，不是拆开的，不用, source: 推定；拆开的两条在 0 dB 上下，一起唱同一个旋律时更低, status: assumption}
+  crowd_s: {value: 4, unit: 秒, what: 连着这么久才列出来, source: 推定, status: assumption}
+
+dereverb:
+  # 超没超标用 targets 里的规则 vocal_wet（reverb_level_db > −6），不另写一条线
+  mix: {value: 1.0, unit: 0–1, what: 拿掉多少混响；1 是模型认出来的全拿掉, source: 推定, status: assumption}
+  max_drop_db: {value: 10, unit: dB, what: 处理后响度掉得比它多，多半是把人声当混响拿走了，整条不用, source: 第 3b 期任务书, status: assumption}
+  max_rise_db: {value: 1, unit: dB, what: 去混响只会变轻；响了这么多以上就是模型的结果不对，不用, source: 推定, status: assumption}
+  same_db: {value: -50, unit: dB, what: 改动的那部分比原轨低这么多以上，报告说一句换不换都听不出来, source: 推定, status: assumption}
+  lost_db: {value: 10, unit: dB, what: 唱着的 0.4 秒里低了这么多以上，记下时间让人去听；可能是和声、尾音被当成混响, source: 推定, status: assumption}
+
+restore:
+  mix: {value: 0.3, unit: 0–1, what: 修复声占多少；超了线先减半，再超就不用, source: 第 3b 期任务书（干湿比从 30% 起）, status: assumption}
+  mid_band_hz: [1000, 4000]
+  mid_change_db: {value: 1.0, unit: dB, what: 1–4 kHz 的电平最多变这么多, source: 第 3b 期任务书, status: assumption}
+  width_loss_db: {value: 0.1, unit: dB, what: 立体声宽度（侧声道比中间声道）最多少这么多；只是给测量误差留的余量, source: 第 3b 期任务书（宽度不缩）；余量是推定, status: assumption}
+  lag_ms: {value: 20, unit: ms, what: 在这个范围里找修复声和原声错开多少, source: 推定, status: assumption}
+  lag_raw_samples: {value: 5, unit: 样本, what: 转相位之前，修复声和原声错开超过这么多就不用, source: 2026-12-28 六条整首的人声 −0.59 到 +0.54，24 秒的片段最多 −1.64（相位偏角造成的）；人为错开 3 个和 10 个样本都能转回来，错开 40 个时 6–12 kHz 还差 2.5–3 个, status: assumption}
+  lag_samples: {value: 0.5, unit: 样本, what: 转完相位、真正混进去的那份，和原声错开超过这么多就不用, source: 第 3b 期任务书（零偏移）；余量是推定，上面量到的都在 0.05 以内, status: assumption}
+
+hint:
+  # sp.py vocal 点了修音（--tune）时，先看这条人声里是不是叠着别的声部
+  rest_db: {value: -12, unit: dB, what: 主唱各次谐波之外剩下的能量，比谐波高过这个数，这一格算叠着别的声部, source: 2026-12-28 两首歌，拿拆分模型的结果分组：和声响 5 dB 以上的格子 −11.1、−12.4，几乎没有和声的 −13.9 到 −17.8；和主唱差不多响的一首 −10.3、一首 −17.0，后一种认不出来, status: assumption}
+  low_db: {value: -25, unit: dB, what: 认出来的那个音，第一、二次谐波比全部谐波低这么多以上，就不是一个人唱出来的（是两个声部的公共低音）, source: 推定, status: assumption}
+  voiced_min: {value: 0.3, unit: 比例, what: 一格里认得出单独一个音高的时间不到这么多，也算, source: 同上：和声响 5 dB 以上的 0.14、0.34，几乎没有和声的 0.57–0.66, status: assumption}
+  share: {value: 0.5, unit: 比例, what: 这么多的格子中了才提示, source: 同上：四首歌的整条人声 0.59–0.84，拆出来的主唱 0.06、0.25、0.43 和 0.36（最后一首没参与定线）, status: assumption}

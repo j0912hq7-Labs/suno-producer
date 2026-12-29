@@ -175,7 +175,7 @@
   stage: mixbus
   roles: [mixbus]
   adapter: none
-  tool: sp.py stretch 和 sp.py cut（对齐速度和小节）；拼接没有命令，在 REAPER 里接
+  tool: sp.py stretch（速度或调不一样先对好），再用 sp.py versions splice（按小节写起止，自动对拍；响度差超过 1.5 dB 会提醒）
   params: {}
   needs: [bpm]
   when: request

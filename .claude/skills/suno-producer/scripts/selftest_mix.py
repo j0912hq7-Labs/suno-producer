@@ -649,7 +649,67 @@ def t_finish(tmp: Path) -> None:
     check("命令行 --promote 能用", code in (0, 1) and common.read_json(proj / "project.json")["post_promoted"]["version"] == "original")
 
 
-SUITES = {"vocal": t_vocal, "mix": t_mix, "layers": t_layers, "review": t_review, "reuse": t_reuse, "post": t_post, "finish": t_finish}
+def t_skip(tmp: Path) -> None:
+    lib = pa.load_library()
+    space = sorted(a for a in lib["atoms"] if a.startswith("SPC."))
+    parts = song_parts()
+    proj = project(tmp, parts)
+    sends = lambda d: [s for t in yaml.safe_load((d / "mix-plan.yaml").read_text(encoding="utf-8"))["tracks"] for s in t["sends"]]  # noqa: E731
+    r0, m0, _ = go(proj, tmp / "s0", mode="rebuild")
+    rep = r0["_rep"]
+    check("跳过：对照这一遍有混响和延迟的返回", any(q["used"] for q in r0["returns"]) and m0.wet_on, [(q["return"], q["why"]) for q in r0["returns"]])
+    r1, m1, _ = go(proj, tmp / "s1", rep=rep, mode="rebuild", skip=space)
+    ss = sends(tmp / "s1")
+    check("跳过全部空间原子：返回列表是空的，不送，计划和报告都写了原因", r1["returns"] == [] and ss and not any(s["use"] for s in ss) and all("点名跳过" in s["why"] for s in ss)
+          and any("点名跳过" in n for n in r1["notes"]), (r1["returns"], ss, r1["notes"]))
+    check("跳过全部空间原子：声音和不跳过时不同，没有湿声文件", not m1.wet_on and not np.array_equal(m0.premaster, m1.premaster) and not any((tmp / "s1" / "buses" / f"{k}.wav").exists() for k in ("reverb", "delay")))
+    six, one = vc.defaults()["engine"]["light_comp"], "VOC.eq.warm-tilt"
+    did = lambda r: {s["atom"] for v in r["steps"].values() for s in v if s["atom"] in six and s["status"] in ("run", "halved")}  # noqa: E731
+    on = lambda r, k: [s["atom"] for s in r["steps"][k] if s["status"] in ("run", "halved")]  # noqa: E731
+    saved = lambda d: yaml.safe_load((d / "mix-plan.yaml").read_text(encoding="utf-8"))  # noqa: E731
+    r2, m2, _ = go(proj, tmp / "s2", rep=rep, plan_path=tmp / "s0" / "mix-plan.yaml", skip=[*space, one], light=True)
+    check("拿以前写好的计划再跳过：一样没有返回", r2["returns"] == [] and not m2.wet_on and not any(s["use"] for s in sends(tmp / "s2")), r2["returns"])
+    check("拿以前写好的计划再跳过一步：轨上写成 run 的那一步也不做了；少压缩对旧计划一样管用", one in on(r0, "lead_vocals") and one not in on(r2, "lead_vocals") and did(r0) and not did(r2), (on(r2, "lead_vocals"), did(r2)))
+    ran = lambda r, a: [(q["return"], s["status"]) for q in r["returns"] for s in q["steps"] if s["atom"] == a and s["status"] in ("run", "halved")]  # noqa: E731
+    one = "SPC.send.deess"
+    r3, m3, _ = go(proj, tmp / "s3", rep=rep, mode="rebuild", skip=[one], light=True, want=["MIX.comp.glue"])
+    same = [q["return"] for q in r3["returns"] if q["used"]] == [q["return"] for q in r0["returns"] if q["used"]]
+    check("只跳过返回里的一步（发送前去齿音）：返回都还在，这一步不做", ran(r0, one) and not ran(r3, one) and same and m3.wet_on, (ran(r0, one), ran(r3, one), same))
+
+    # --no-auto：手写的发送照样送；没写的说明是“不自动处理”，不是“点名跳过”
+    _, _, _ = go(proj, tmp / "s4", rep=rep, mode="rebuild", auto=False, plan_only=True)
+    plan = yaml.safe_load((tmp / "s4" / "mix-plan.yaml").read_text(encoding="utf-8"))
+    row = next(s for t in plan["tracks"] if t["id"] == "lead_vocals" for s in t["sends"] if s["to"] == "plate")
+    auto_why = all("--no-auto" in s["why"] for t in plan["tracks"] for s in t["sends"])
+    row["use"] = True
+    (tmp / "p4.yaml").write_text(yaml.safe_dump(plan, allow_unicode=True), encoding="utf-8")
+    r4, m4, _ = go(proj, tmp / "s5", rep=rep, plan_path=tmp / "p4.yaml")
+    check("--no-auto：计划里手写的发送照样有返回", auto_why and [q["return"] for q in r4["returns"] if q["used"]] == ["plate"] and m4.wet_on, (auto_why, [(q["return"], q["used"], q["why"]) for q in r4["returns"]]))
+
+    # 少压缩（--light-comp）
+    check("少压缩：默认没开，两处总线压缩照做；那六个原子都在库里", did(r0) >= {"BUS.drum.glue", "MIX.comp.glue"} and not saved(tmp / "s0")["skip"] and len(six) == 6 and set(six) <= set(lib["atoms"]), (did(r0), saved(tmp / "s0")["skip"]))
+    check("少压缩：打开以后鼓总线不压，点名要的混音总线照压，各轨别的处理不变，计划和报告都写明", did(r3) == {"MIX.comp.glue"} and all(on(r3, k) == on(r0, k) for k in parts) and set(saved(tmp / "s3")["skip"]) == {*six, one} - {"MIX.comp.glue"}
+          and any("--light-comp" in n and "BUS.drum.glue" in n for n in r3["notes"]), (did(r3), saved(tmp / "s3")["skip"], r3["notes"]))
+    code, _ = quiet(post_run.main, [str(proj), "--dry-run", "--light-comp", "--out", str(tmp / "p")])
+    c2, _ = quiet(me.main, [str(proj), "--write-plan-only", "--light-comp", "--out", str(tmp / "q")])
+    check("命令行 post 和 mix 都认 --light-comp", code == 0 and c2 == 0 and set(saved(tmp / "p" / "mix")["skip"]) == set(saved(tmp / "q")["skip"]) == set(six))
+
+    # 单条人声
+    inp = {"x": parts["lead_vocals"], "sr": SR, "track": "lead_vocals", "stems": {}, "mix": None, "sections": [], "bpm": 120, "notes": []}
+    v0, v1 = vc.process(inp, "lead_vocals", family="pop"), vc.process(inp, "lead_vocals", family="pop", skip=space)
+    back = v1["report"]["returns"]
+    check("vocal --skip：没有混响和延迟，每条返回写了原因；不跳过时有", (np.any(v0["reverb"]) or np.any(v0["delay"])) and not np.any(v1["reverb"]) and not np.any(v1["delay"]) and back and all(not s["run"] and "点名跳过" in s["reason"] for s in back), back)
+    v2 = vc.process(inp, "lead_vocals", family="pop", skip=space, dry_run=True)["report"]["sends"]
+    check("vocal --dry-run --skip：计划里也写不送", v2 and all(not s["run"] and "点名跳过" in s["reason"] for s in v2), v2)
+    w = tmp / "v.wav"
+    common.write_wav(w, parts["lead_vocals"], SR, "PCM_24")
+    code, _ = quiet(vc.main, [str(w), "--out", str(tmp / "vc"), "--skip", "SPC.*"])
+    check("名单里认 SPC.*：是全部空间原子；对不上的不悄悄放过", pa.id_list("SPC.*，BUS.music.glue") == [*(a for a in lib["atoms"] if a.startswith("SPC.")), "BUS.music.glue"] and len(space) > 10
+          and quiet(vc.main, [str(w), "--skip", "SPX.*"])[0] == 2 and quiet(me.main, [str(proj), "--skip", "SPX.*"])[0] == 2 and quiet(post_run.main, [str(proj), "--dry-run", "--out", str(tmp / "z"), "--skip", "SPX.*"])[0] == 2)
+    check("命令行 vocal --skip 'SPC.*'：不写湿声", code == 0 and not [p.name for p in (tmp / "vc").glob("*.wav") if "reverb" in p.name or "delay" in p.name], sorted(p.name for p in (tmp / "vc").glob("*")))
+
+
+SUITES = {"vocal": t_vocal, "mix": t_mix, "layers": t_layers, "review": t_review, "reuse": t_reuse, "post": t_post, "finish": t_finish, "skip": t_skip}
 
 
 def main(argv=None) -> int:

@@ -14,9 +14,12 @@
 |---|---|---|
 | 混音加母带，和原整曲版对比 | `sp.py post` | `mixing.md` |
 | 只处理人声 / 只混音 | `sp.py vocal` / `sp.py mix` | `mixing.md` |
+| 主唱和和声拆开、去混响、修糊掉的人声（点名才做） | `sp.py vocal-models` | `mixing.md` 的“人声模型” |
 | 低频、鼓、音色、音质升级 | `sp.py upgrade` | `instrument-upgrade.md` |
+| 修音、改单个音（2026-12-28） | `sp.py vocal --tune natural`，混音里 `sp.py post --want VOC.tune.notes`；改表后 `--notes-table` | `tuning.md` |
 | 扒成 MIDI / 出谱子 | `sp.py notes` / `sp.py score` | `transcription.md` |
 | 某一拍静音、甩延时、断带 | `sp.py moves` | `local-moves.md` |
+| 加速版、放慢版、补尾巴、几段接起来 | `sp.py versions` | 下面“点名才做的小功能” |
 | 带效果链的 REAPER 工程 | `sp.py session-mix` | `session.md` |
 | 母带后检查 / 发行打包 | `sp.py gates` / `sp.py deliver` | `master/README.md` |
 
@@ -64,7 +67,7 @@ hits = pm.evaluate(t, pm.load_targets("pop"))          # 越过阈值的清单�
 - 量不出来的指标是 `None`，原因在 `skipped`；`when` 遇到 `None` 按“不触发”处理。
 - `delta` 是等响、对齐之后的“处理后减处理前”。电平类指标的 `delta` 已经扣掉了等响增益（`gain_match_db`）。
 
-### 指标分五组
+### 指标分六组
 
 | 组 | 看什么 | 主要指标 |
 |---|---|---|
@@ -72,7 +75,8 @@ hits = pm.evaluate(t, pm.load_targets("pop"))          # 越过阈值的清单�
 | 人声（主唱、和声才量） | 齿音、爆破音、气口、音高 | `sibilance_ratio_db` `ess_to_vowel_db` `plosive_count` `breath_level_db` `pitch_dev_cents` `vibrato_rate_hz` |
 | 分轨之间 | 主唱对伴奏、遮蔽、底鼓和贝斯、串音、和整曲的残差 | `vocal_to_inst_db` `vocal_masked_ratio` `kick_masked_ratio` `bleed_db` `shared_db` `stems_residual_db` |
 | 两条轨 | 时间差、极性 | `pair_lag_samples` `pair_polarity` `pair_corr` |
-| 处理前后 | 有没有伤到不该动的 | `consonant_loss_db` `midband_loss_db` `below8k_diff_db` `null_residual_db` |
+| 处理前后 | 有没有伤到不该动的，一共改了多少 | `consonant_loss_db` `midband_loss_db` `below8k_diff_db` `null_residual_db` `spectral_distance` `delta_onset_corr` |
+| 高频毛病（整曲和没写 `--role` 的文件才量） | 两侧缺块、会动的闪烁、高频不跟音乐走；只量不判，没有合格线 | `side_hole_ratio` `side_hole_5_10k` `side_hole_10_16k` `side_hole_16_20k` `hf_shimmer_per_s` `hf_incoherence` |
 
 ### 看数之前要知道的
 
@@ -84,6 +88,12 @@ hits = pm.evaluate(t, pm.load_targets("pop"))          # 越过阈值的清单�
 - **混响尾** 把乐器自己的余音也算在内，2 秒左右的尾巴会低估一成多。
 - **咔哒** 会把个别很尖的辅音、鼓点算进来，所以规则定在 10 个以上才报；位置在 `detail.click_times_s`，听了再修。
 - **起音** 靠频谱通量，软起音的铺底和贝斯会偏少。
+- **频谱距离** `spectral_distance`：两版对齐、等响以后，频谱一共差多少。同一个文件是 0，越大改得越多。它只说改了多少，不说改好还是改坏。拿一首 Suno 歌量过几个例子，好有个概念：1 kHz 加 2 dB 约 0.12，MP3 192k 约 0.27，鼓头压低 3 dB 约 0.10，换成另一首歌约 2.6。
+- **起音相关** `delta_onset_corr`：改动是不是集中在鼓点、拨弦这些起音上。接近 0 是没关系；明显大于 0（约 0.3 以上）是起音被削掉了，常见于压缩、限幅、降噪过头；明显小于 0 是起音被抬高了，或者拿掉的是起音以外的东西（比如只压了铺底）。两版几乎一样时没有这个数。0.3 是待确认假设。
+- **听感距离**（Zimtohrli，可选）：按人耳模型算的距离，0 是听不出差别。装了 `.venv-post` 才有，只写进 `post` 的报告，不参与判断。
+- **差值文件** `listen/delta.wav`：原整曲版减重混版（对齐、等响以后），听到的就是被拿掉和加进去的东西。里面能清楚听出人声或鼓，说明动到了它们；它本来就很轻，要开大一点听。
+- **高频毛病** 三样的可信度不一样（24 个 Suno 整曲、7 份别的录音实测）。两侧缺块大体分得开：10–16 kHz 一段 Suno 3–28%，别的录音 0–9%，有几首重叠；从 YouTube 转存的也有 20–27%，所以先问清来源。
+  闪烁只分出一部分：Suno 每秒 5–14 个，别的录音 2–9 个，沙锤、碎镲、气声都会数进来，只拿来比同一首的前后两版。不跟音乐走分不开，只当参考。
 
 ### 目标和阈值：`targets/*.yaml`
 
@@ -134,6 +144,48 @@ hits = pm.evaluate(t, pm.load_targets("pop"))          # 越过阈值的清单�
 - `adapter: none` 的那些不会假装能跑：`resolve` 把它们列成“要别的命令”，`tool` 写着用哪个命令（多数由 `sp.py mix`、`upgrade`、`notes` 自己做），没做成命令的写着手工做法。
 
 加一条之前先查有没有：同一件事只留一条，不同的力度写成 `presets`，只适用某些流派的写 `family`。
+
+## 高频修复（点名才做）
+
+整曲高频常见的三种毛病，各有一条修复。默认都不跑，用户点名或听出毛病才做。没量到这个毛病就原样返回，一个样本都不动。
+
+| 听到什么 | 看哪个指标 | 点名 | 单独用的名字 |
+|---|---|---|---|
+| 一根一直响的细声 | `hf_ring_count` `hf_ring_max_db` | `REP.ring.whistle` | `whistle_remove` |
+| 高频像水声，沙沙地闪 | `hf_shimmer_per_s` | `REP.shimmer.dynamic` | `deshimmer` |
+| 左右一会儿宽，一会儿缩到中间（戴耳机才明显） | `side_hole_ratio` 和分频段的三个 | `REP.side.hf-fill` | `side_hf_fill` |
+
+- 跟着混音做：`sp.py mix <歌> --want REP.ring.whistle,REP.shimmer.dynamic,REP.side.hf-fill`，`sp.py post` 一样。
+- 只修一个文件：`sp.py fx apply <输入.wav> --out <新文件.wav> --fx side_hf_fill`。三个一起做就写一个链文件（三行，`- fx: whistle_remove`、`- fx: deshimmer`、`- fx: side_hf_fill`），用 `--chain`。做没做、用了几成，屏幕上会说。
+- 次序固定：先细线，再闪烁，再补两侧，补频宽（`REP.hf.extend`）最后。反过来会把中间的毛刺也复制到两侧。混音链里已经排好。
+- 只挂在整曲上。分轨上不做：补两侧要从整曲的中间声道取材，而且默认的混法是原整曲加差值，分轨上修了，整曲里那一份还在。
+- 每一条改完都过保真门（`scripts/fidelity_gate.py`）：处理频段外的信噪比 50 dB 以上，整首算一遍，每 85 毫秒一小块再各算一遍，所以安静段落里混进来的一声咔嗒也拦得住；高频能量不离谱、真峰值不多出 0.3 dB、处理的那段频率折成单声道不多掉、左右相关不多降、毛病真的变轻。过不了就用 75%、50%、25%，再不过就用原声。写新的修复类效果直接用它：`from fidelity_gate import gate, ADD, CLEAN`。
+- `REP.ring.whistle` 会认音乐：离音符近的、长音的谐波（方波、脉冲波的音色也认得）、镲片和铃的泛音都不碰。先跑过 `sp.py notes` 的歌只避开歌里出现过的音，没跑过就避开每个半音。原来默认会跑的 `REP.ring.notch`、`REP.ring.comb` 不看音符；点名了这一条，那两条让路。
+- `REP.shimmer.dynamic` 左右一起找闪点，压多少各看各的。左边在闪时，右边同一频率上一直响的音基本不跟着变轻（合成信号里多半只低 0.3 dB，最多 3 dB）；0.3 秒以内的短音还是会低几 dB。
+- `REP.side.hf-fill` 只补突然缺掉的块。高频一直偏窄的不算毛病；真要整首补宽，用 `sp.py fx apply … --fx side_hf_fill --set what=narrow` 单独出一版，听了再说。补宽有底线：左右相关不低过 0，折成单声道最多多损失 2 dB，超过就少补一点。用之前先看 `mixing.md` 里关于它的两条提醒。
+- 实测 4 首 Suno 整曲：两侧缺块从 11–20% 降到 2% 以下，闪烁减少约八成，改动比整曲低 35–48 dB。改得很小，听不听得出来、是不是更好听，还没有人听过。
+
+## 点名才做的小功能
+
+默认都不跑。不点名时，`sp.py mix`、`sp.py deliver` 做出来的东西和以前一样。
+
+| 想要 | 怎么做 |
+|---|---|
+| 闪光混响：尾巴里一层层往上叠高八度 | `sp.py mix <歌> --want SPC.shimmer.octave` |
+| 哇音 | `sp.py mix <歌> --want MUS.fx.wah` |
+| 鼓的装饰音：重音前补一下轻的 | `sp.py moves apply` 的 `flam`，写法见 `local-moves.md` |
+| 一句人声放慢降调，垫在原句后面 | `sp.py moves apply` 的 `slowed`，同上 |
+| 结尾断了：最后一个音还响着就没了 | `sp.py versions tail <混音或母带.wav> --out <新文件.wav>` |
+| 加速版、放慢加混响版 | `sp.py deliver <歌> --sped-up --slowed`；只有一个文件时用 `sp.py versions sped-up <母带.wav> --out <目录>`，放慢版把 `sped-up` 换成 `slowed` |
+| 几段接成一首：两个 take 各取一半、剪短、换顺序 | `sp.py versions splice --part "A.wav@-b17" --part "B.wav@b17-" --bpm 98 --offset 0.42 --out <新文件.wav>` |
+
+- **闪光混响**送哪几条轨写在 `mix-defaults.yaml` 的 `returns.shimmer`：先找合成器和吉他，没有就送键盘，再没有才送主唱（主唱响，送得比乐器少 8 dB）。想换轨、换电平，改 `mix-plan.yaml` 里那条轨的 `sends`。只出湿声，走返回，`--skip SPC.shimmer.octave` 就关掉。
+- **哇音**点名以后吉他、键盘、合成器三条轨都会做；只要一条，就把计划里另外两条的这一步改成 `skip`。默认弹得越重峰越高；跟着拍子扫，把这一步的 `params` 写成 `{mode: beat, note: 1/2, offset_s: 第 1 小节在第几秒}`。只要某几小节，用 `sp.py moves apply` 的 `fx`，写 `chain: [{fx: wah}]`。
+- **补尾巴**文件会变长，所以混音里不自动做。硬断的，断点以前逐样本不变。剪断的地方带着一小段淡出（大约 100 毫秒以内）的，那一段已经不是原来的声音，去掉它，从淡出开始的地方接；去掉了多少毫秒、从第几秒开始是新做的，打印出来，也写在 `.versions.json` 的 `fade_ms`、`cut_at_s`，再往前逐样本不变。结尾已经自己收住的、有长淡出的不动，也不写文件；淡出有多长是估的，说是长淡出可你听着确实断了，就先把变轻的那一段剪掉再补。接上的尾巴不会比断点前更响，样本峰和真峰都不超过。
+- **加速版、放慢版**是派生版本，不替代主版本：默认 1.25 倍（升 3.86 个半音）和 0.85 倍（降 2.81 个半音，另加 3 秒混响），文件名和报告里都写倍率。变完重新过响度和真峰值，不再做 EQ 和压缩。只变速不变调用 `sp.py stretch`。
+- **拼接**在接点前后半拍以内找两边最像的位置再淡化，不变速。报告写每个接点挪了几毫秒、有多像、响度差多少；差超过 1.5 dB 会提醒。速度或调不一样的先用 `sp.py stretch` 对好。后一段从文件开头接时，前面没有声音可用，只会往后挪；鼓点对不准会提醒你把起点往后写一拍。前一段到文件结尾、后一段从文件开头的（循环素材首尾相接），两边没有重叠的声音可以比，按原位接，不挪。终点写得比文件长，就接到文件结尾为止，会说一声。淡化的地方不比两边原来更高，淡化以外逐样本不变。
+- 这几个命令都**不盖掉已有的文件**：输出名等于输入就停下；同名的旧文件改名 `.old1`、`.old2` … 留着，它的 `.versions.json` 跟着改名；旧文件正开着、改不了名，就不动它，新的写成 `-2`。先写临时文件，全做完才换成正式名字，中途断掉不会留下半个文件。
+- 参数的线都是推定，好不好听还没有人听过。
 
 ## 链预设
 

@@ -2,7 +2,8 @@
 
 用法
   sp.py post <项目> [--genre 模板] [--family 族] [--reference 参考曲] [--mode anchor|rebuild|master-only] [--plan mix-plan.yaml] [--want 原子,…] [--skip 原子,…]
-             [--upgrade] [--layers auto|none|清单] [--session] [--out 目录] [--dry-run] [--json]
+             [--light-comp] [--upgrade] [--layers auto|none|清单] [--session] [--out 目录] [--dry-run] [--json]
+             [--notes-table 逐音表.csv] [--melody 旋律.mid] [--tune-vote] [--key "G major"]
 
 出两版，都留着
   原整曲版  Suno 原整曲直接做母带（和 finish 现在的主版本同一套默认设置；07_master/main 里已经有对得上的就直接用）
@@ -14,7 +15,7 @@ references/post/mix-defaults.yaml 里 recommend 写的条数，就推荐原整�
 不替换任何已有的交付件；要把重混版设成主版本，听完以后跑 sp.py finish <项目> --promote post --choice "用户的原话"。
 
 输出（默认）
-  <项目>/06_mix/post/      混音文件、mix-plan.yaml、mix-report（见 sp.py mix）
+  <项目>/06_mix/post/      混音文件、mix-plan.yaml、mix-report（见 sp.py mix）；点名修音时还有主唱的逐音表 tune-notes.csv
   <项目>/07_master/post/   original/、remix/ 两版母带，listen/ 等响片段（X、Y 不写是哪版，答案在 ab-key.json）
                            post-report.json、post-report.md、闸门和验收报告
   --out 目录 时改成写 <目录>/mix 和 <目录>/master
@@ -40,10 +41,13 @@ if _HERE not in sys.path:
 
 import common  # noqa: E402
 import master as master_mod  # noqa: E402
+import matchering_bridge  # noqa: E402
 import mix_engine as me  # noqa: E402
+import mix_tune  # noqa: E402
 import post_atoms as pa  # noqa: E402
 import post_gates  # noqa: E402
 import post_measure as pm  # noqa: E402
+import spectral_distance  # noqa: E402
 import vocal_chain as vc  # noqa: E402
 from form_audit import is_pre, section_kind  # noqa: E402
 from fx_base import db2lin  # noqa: E402
@@ -130,23 +134,33 @@ def make_clips(original: Path, remix: Path, sections: list[dict], out: Path, cfg
     return rows
 
 
+def write_delta(a: np.ndarray, b: np.ndarray, sr: int, lag: int, gain_db: float, out: Path) -> dict:
+    """listen/delta.wav = 原整曲版减重混版，先对齐、调到等响，没有放大。拿走的和加进去的都在里面，耳朵分不出是哪一种。"""
+    y, info = spectral_distance.delta(a, b, lag, gain_db)
+    out.mkdir(parents=True, exist_ok=True)
+    common.write_wav(out / "delta.wav", y, sr, "PCM_24" if info["peak_dbfs"] < 0 else "FLOAT")
+    return {"file": "delta.wav", **info}
+
+
 # ====================================================================== 一趟
-def reuse_master(project: Path, name: str, src: Path, genre: dict, reference: Path | None = None) -> tuple[Path | None, dict | None]:
+def reuse_master(project: Path, name: str, src: Path, genre: dict, reference: Path | None = None, match_reference: Path | None = None) -> tuple[Path | None, dict | None]:
     """07_master/main 里的母带能不能直接当“原整曲版”：同一个输入文件（sha256），而且目标响度、天花板、EQ、限幅、参考曲都和重混版要用的一样。
-    差一项，两版比的就不只是混音了。"""
+    差一项，两版比的就不只是混音了。参考曲还要是同一个引擎、同一套设置做的；要用匹配 EQ 时总是重做。"""
     d, mc, qc = project / "07_master" / "main", genre["master"], genre["qc"]
     f, r = d / f"{name}_master_24bit.wav", common.read_json(d / f"{name}_master-report.json", {}) or {}
     if not f.is_file() or r.get("input_sha256") != common.sha256_file(src):
         return None, None
     lim, was, ch = master_mod.limiter_params(mc, master_mod.settings()), r.get("limiter") or {}, r.get("chain") or {}
-    refs = [q.get("sha256") for q in r.get("references") or [] if str(q.get("used_by")).startswith("matchering")]
+    refs = [[q.get("sha256"), q.get("used_by")] for q in r.get("references") or []]
+    sr, mg = r.get("sample_rate") or 0, r.get("matchering") or {}
+    refs_ok = not match_reference and refs == matchering_bridge.expected(sr, reference) and (mg.get("route") != "new" or mg.get("settings") == matchering_bridge.settings(sr))
     same = (r.get("target_lufs") == qc["lufs_target"] and r.get("true_peak_ceiling_dbtp") == qc["true_peak_max_dbtp"] and ch.get("hpf_hz") == mc.get("hpf_hz", 20.0) and ch.get("eq") == mc.get("eq", [])
             and all(was.get(k) == lim[k] for k in (("mode", "release_ms") if lim["mode"] == "legacy" else ("mode", "release_ms", "lookahead_ms", "hold_ms", "slow_mix")))
-            and not mc.get("chain") and not r.get("post_chain") and refs == ([common.sha256_file(reference)] if reference else []))
+            and not mc.get("chain") and not r.get("post_chain") and refs_ok)
     return (f, r) if same else (None, None)
 
 
-def master_only(project: Path, pj: dict, name: str, src: Path, d_mas: Path, genre: dict, genre_id: str | None, reference: Path | None, original_master: Path | None, head: dict, t0: float, say) -> dict:
+def master_only(project: Path, pj: dict, name: str, src: Path, d_mas: Path, genre: dict, genre_id: str | None, reference: Path | None, original_master: Path | None, head: dict, t0: float, say, match_reference: Path | None = None) -> dict:
     """只做母带：不读分轨，没有分轨也能跑。验收没过就照实报没过。"""
     import qc_gate
 
@@ -157,12 +171,12 @@ def master_only(project: Path, pj: dict, name: str, src: Path, d_mas: Path, genr
         f, r = Path(original_master), common.read_json(Path(str(original_master).replace("_24bit.wav", "-report.json")), {}) or {}
         notes.append("原整曲版用的是这次 finish 刚做的母带")
     else:
-        f, r = reuse_master(project, name, src, genre, reference)
+        f, r = reuse_master(project, name, src, genre, reference, match_reference)
         if f:
             notes.append("原整曲版直接用了 07_master/main 里已有的母带")
     if not f:
         say("做母带 …")
-        r = master_mod.process(src, d_mas / "original", f"{name}_original", genre, reference=reference)
+        r = master_mod.process(src, d_mas / "original", f"{name}_original", genre, reference=reference, match_reference=match_reference)
         f = Path(r["outputs"]["master_24bit"])
         notes += ["母带：" + n for n in r["notes"]]
     timing = {"master": round(time.perf_counter() - t1, 1)}
@@ -182,12 +196,16 @@ def _qc_extra(r: dict) -> dict:
 
 
 def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: Path | None = None, out: Path | None = None, want=(), skip=(), session: bool = False, dry_run: bool = False, upgrade: bool = False, layers: str | None = None,
-        original_master: Path | None = None, mix: str | None = None, genre_id: str | None = None, reference: Path | None = None, log=None) -> dict:
-    """整条后期流程。返回 post-report 的内容。genre_id、reference 两版母带都用：设置不一样就比不出混音的差别。"""
+        original_master: Path | None = None, mix: str | None = None, genre_id: str | None = None, reference: Path | None = None, log=None, match_reference: Path | None = None, light: bool = False,  # match_reference、light，和下面这四个
+        notes_table: Path | None = None, melody: Path | None = None, tune_vote: bool = False, key: tuple[str, str] | None = None) -> dict:
+    """整条后期流程。返回 post-report 的内容。genre_id、reference、match_reference 两版母带都用：设置不一样就比不出混音的差别。"""
     say, t0, cfg, timing = log or (lambda s: None), time.perf_counter(), vc.defaults(), {}
     if genre_id and not family:
         family = pm.family_for(genre_id)
+    tune = {"notes_table": notes_table, "melody": melody, "tune_vote": tune_vote, "key": key}
     if mode == "master-only":
+        if any(tune.values()):
+            raise me.MixError("master-only 只做母带，不动人声：修音的几个参数（--notes-table、--melody、--tune-vote、--key）用不上")
         if dry_run:
             raise me.MixError("master-only 只做母带，没有混音计划可写，去掉 --dry-run")
         from stems_build import _resolve_ref_take
@@ -202,7 +220,7 @@ def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: P
         x, sr = common.read_audio(Path(src))
         head = {"tool": "sp.py post", "script": "post_run.py", "version": VERSION, "created": common.now_iso(), "name": name, "family": family or pm.family_for(genre_id), "mode": mode, "sample_rate": sr,
                 "inputs": [{"path": str(src), "role": "mix", "sha256": common.sha256_file(Path(src))}]}
-        return master_only(project, pj, name, Path(src), Path(out) / "master" if out else project / "07_master" / "post", common.load_genre(genre_id), genre_id, reference, original_master, head, t0, say)
+        return master_only(project, pj, name, Path(src), Path(out) / "master" if out else project / "07_master" / "post", common.load_genre(genre_id), genre_id, reference, original_master, head, t0, say, match_reference)
     song = me.load_song(target, mix, family)
     project = song["project"]
     if project is None:
@@ -216,6 +234,7 @@ def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: P
     genre = common.load_genre(genre_id)
     timing["read"] = round(time.perf_counter() - t0, 1)
     head = {"tool": "sp.py post", "script": "post_run.py", "version": VERSION, "created": common.now_iso(), "name": name, "family": song["family"], "mode": mode, "sample_rate": song["sr"], "inputs": song["inputs"]}
+    mix_tune.ask(song, me.load_plan(plan, song) if plan else None, plan, notes_table, melody, tune_vote, want, skip)
     up = None
     if upgrade and not dry_run:
         t1 = time.perf_counter()
@@ -223,27 +242,32 @@ def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: P
         layers = up["manifest"]
         timing["upgrade"] = round(time.perf_counter() - t1, 1)
     if dry_run:
-        r = me.build(song, mode=mode, plan_path=plan, plan_only=True, out=d_mix, want=want, skip=skip, layers=layers, log=say)
-        return {**head, "dry_run": True, "anchor": r["anchor"], "plan": r["plan"], "_plan": r["_plan"], "seconds": round(time.perf_counter() - t0, 1)}
+        r = me.build(song, mode=mode, plan_path=plan, plan_only=True, out=d_mix, want=want, skip=skip, layers=layers, log=say, light=light, **tune)
+        return {**head, "dry_run": True, "anchor": r["anchor"], "plan": r["plan"], "_plan": r["_plan"], "seconds": round(time.perf_counter() - t0, 1), **{k: r[k] for k in ("notes", "tune_notes") if k in r}}
 
+    mix_path = Path(song["mix_path"])
+    if mix_path.resolve() == (d_mas / "listen" / "delta.wav").resolve():
+        raise me.MixError(f"要处理的歌就是这次要写的差值文件（{mix_path}），会被盖掉：换一个 --out，或者把它挪走")
     d_mas.mkdir(parents=True, exist_ok=True)
     notes: list[str] = []
-    mix_path = Path(song["mix_path"])
     mx = None
     with ThreadPoolExecutor(4) as ex:
         def original():
             if original_master:
                 return Path(original_master), "原整曲版用的是这次 finish 刚做的母带", None
-            f, _ = reuse_master(project, name, mix_path, genre, reference)
-            return (f, "原整曲版直接用了 07_master/main 里已有的母带", None) if f else remake()
+            f, r = reuse_master(project, name, mix_path, genre, reference, match_reference)
+            return (f, "原整曲版直接用了 07_master/main 里已有的母带", r) if f else remake()
 
-        def remake():
-            r = master_mod.process(mix_path, d_mas / "original", f"{name}_original", genre, reference=reference)
+        def remake(engine: str = "auto", eq: Path | None = match_reference):
+            r = master_mod.process(mix_path, d_mas / "original", f"{name}_original", genre, reference=reference, match_reference=eq, match_engine=engine)
             return Path(r["outputs"]["master_24bit"]), "", r
+
+        def remix_master(engine: str = "auto", eq: Path | None = match_reference):
+            return master_mod.process(pre, d_mas / "remix", f"{name}_post", genre, reference=reference, match_reference=eq, match_engine=engine)
 
         fo = ex.submit(original)
         t1 = time.perf_counter()
-        mx = me.build(song, mode=mode, plan_path=plan, out=d_mix, want=want, skip=skip, session=session, layers=layers, log=say)
+        mx = me.build(song, mode=mode, plan_path=plan, out=d_mix, want=want, skip=skip, session=session, layers=layers, log=say, light=light, **tune)
         timing["mix"] = round(time.perf_counter() - t1, 1)
         timing["mix_parts"] = mx["timing_s"]
         orig, why, orep = fo.result()
@@ -253,7 +277,23 @@ def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: P
         say("重混版做母带 …")
         t1 = time.perf_counter()
         pre = Path(mx["outputs"]["mix_premaster"]["file"])
-        rrep = master_mod.process(pre, d_mas / "remix", f"{name}_post", genre, reference=reference)
+        rrep = remix_master()
+        orep = orep or common.read_json(Path(str(orig).replace("_24bit.wav", "-report.json")), {}) or {}
+        if not orep and (reference or match_reference):
+            notes.append("原整曲版母带旁边没有报告，看不出它靠没靠过参考曲：重做了一份来比")
+            orig, _, orep = remake()
+        for _ in range(3):
+            fix = matchering_bridge.settle(orep, rrep) if reference or match_reference else None
+            if not fix:
+                break
+            engine, eq = fix[0], match_reference if fix[1] else None
+            notes.append(f"两版母带的参考设置对不上（{fix[2]}）：都改用两版都做得到的那一套重做，这样比的才只是混音")
+            say(notes[-1])
+            want = matchering_bridge.ROUTES if engine == "auto" else (engine,)
+            if matchering_bridge.state(orep)[0] not in want or matchering_bridge.state(orep)[1] and not eq:
+                orig, _, orep = remake(engine, eq)
+            if matchering_bridge.state(rrep)[0] not in want or matchering_bridge.state(rrep)[1] and not eq:
+                rrep = remix_master(engine, eq)
         remix = Path(rrep["outputs"]["master_24bit"])
         notes += ["重混版母带：" + n for n in rrep["notes"]]
         timing["master"] = round(time.perf_counter() - t1, 1)
@@ -272,10 +312,21 @@ def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: P
         spec, plats = post_gates.load_spec()
         import qc_gate
         fc = ex.submit(pm.compare_versions, a, b, sr, "mix")
+        def heard():
+            la, lb = pm.lufs_i(a, sr), pm.lufs_i(b, sr)
+            if la is None or lb is None:
+                return {"distance": None, "why": "太短或太小声，量不到响度，两版调不到一样响，听感距离没有算"}
+            return spectral_distance.zimtohrli(a, b * db2lin(la - lb), sr, d_mas)
+
+        fz = ex.submit(heard)
         fv = ex.submit(vocal_values, a, b, lead, sr)
         fg = ex.submit(post_gates.gate_file, remix, spec, plats, premaster=pre, label="重混版")
         fq = ex.submit(qc_gate.run_gate, remix, genre_id, d_mas, None, _qc_extra(rrep), f"{name}_post", False, False, project)
         cmp_, vv, gate, qc = fc.result(), fv.result(), fg.result(), fq.result()
+        lag, g, z = cmp_["metrics"]["align_lag_samples"], cmp_["detail"]["gain_db"], fz.result()
+        if lag and z["distance"] is not None:
+            z = spectral_distance.zimtohrli(*spectral_distance.align(a, b, lag, g)[:2], sr, d_mas)
+        change = {**cmp_["detail"].get("spectral", {}), "zimtohrli": z, "delta": write_delta(a, b, sr, lag, g, d_mas / "listen")}
         timing["compare"] = round(time.perf_counter() - t1, 1)
 
     rel = mx["after"]["relations"].get("vocal_masked_ratio") or {}
@@ -290,11 +341,11 @@ def run(target: str, *, mode: str = "anchor", family: str | None = None, plan: P
     common.write_json(d_mas / "gates-report.json", gate)
     errs = me.errors_in(mx)
     res = {**head, "notes": notes, "take": mix_path.name, "original": str(orig), "remix": str(remix), "remix_sha256": common.sha256_file(remix), "premaster": str(pre), "mix_report": str(d_mix / "mix-report.md"), "plan": mx["plan"], "anchor": mx["anchor"],
-           "before": cmp_["before"]["metrics"], "after": cmp_["after"]["metrics"], "compare": cmp_["metrics"], "values": {r["metric"]: vals.get(r["metric"]) for r in cfg["regressions"]},
+           "before": cmp_["before"]["metrics"], "after": cmp_["after"]["metrics"], "compare": cmp_["metrics"], "change": change, "values": {r["metric"]: vals.get(r["metric"]) for r in cfg["regressions"]},
            "not_measured": sorted({r["metric"] for r in cfg["regressions"] if vals.get(r["metric"]) is None}), "regressions": bad, "recommend": pick, "recommend_why": pick_why,
            "gates": {"summary": post_gates.summarize([gate]), "warn": [c for c in gate["checks"] if c["status"] == "WARN"]}, "qc": {"technical_pass": qc["verdict"]["technical_pass"], "text": qc["verdict"]["text"],
            "fail": [c["name"] for c in qc["checks"] if c["status"] == "FAIL"]}, "steps": {k: [{q: s.get(q) for q in ("atom", "name", "status", "verdict", "reason_back")} for s in v if s["status"] != "skip"] for k, v in mx["steps"].items()},
-           "automation": mx["automation"], "relations": mx["after"]["relations"], "listen": clips, "errors": errs, "timing_s": timing, "mix_notes": mx["notes"], "session": mx.get("session"), "layers": mx["layers"], "upgrade": up,
+           "automation": mx["automation"], "relations": mx["after"]["relations"], "listen": clips, "errors": errs, "timing_s": timing, "mix_notes": mx["notes"], "session": mx.get("session"), "layers": mx["layers"], "upgrade": up, **{k: mx[k] for k in ("tune_notes",) if k in mx},  # tune_notes：点名修音才有
            "status_ok": not errs and qc["verdict"]["technical_pass"], "seconds": round(time.perf_counter() - t0, 1)}
     return _write(res, d_mas)
 
@@ -319,6 +370,31 @@ def _write(res: dict, d: Path) -> dict:
     return {**res, "report": str(d / "post-report.md")}
 
 
+def change_md(r: dict) -> list[str]:
+    """“改了多少、改在哪”一节。只写大小和位置，不写哪版好。"""
+    q, c = r.get("change") or {}, r["compare"]
+    if not q:
+        return []
+    on, z, d = q.get("onset") or {}, q.get("zimtohrli") or {}, q.get("delta") or {}
+    at = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"  # noqa: E731
+    spots = lambda rows: "、".join(f"{at(w['start_s'])}–{at(w['end_s'])}" for w in rows)  # noqa: E731
+    L = ["", "## 改了多少、改在哪", "", "这几个数只说重混版和原整曲版差多少，不说哪版好听。", ""]
+    if q.get("distance") is not None:
+        L.append(f"- 频谱距离 {q['distance']:g}（0 = 一样；和声道、差声道：{'、'.join(f'{v:g}' for v in q['channels'].values())}）。平均每个听觉频带差 {q['log_db']:g} dB。差得最多的三段：{spots(q['top'])}。对照：1 kHz 提 1 dB 约 0.06，转成 320k MP3 约 0.11，转成 128k 约 0.5。")
+    if on.get("corr") is not None:
+        # ±0.3 只决定用哪句话说，不判好坏（status: assumption）
+        say = "鼓头被带走了一些，听一下鼓还有没有劲" if on["corr"] > 0.3 else "起音反而被抬了，或者拿走的主要是起音以外的部分" if on["corr"] < -0.3 else "改动和鼓头没有明显关系"
+        more = on.get("extra_loss_db")
+        L.append(f"- 起音相关 {on['corr']:+g}：{say}。" + ("" if more is None else f"起音那些时刻比别处{'多出' if more < 0 else '多掉'} {abs(more):g} dB。"))
+    if z.get("distance") is not None:
+        L.append(f"- 听感距离（Zimtohrli {z['version']}）{z['distance']:g}（0 = 听不出差别；左、右、和、差四路里最大的一路）。差得最多的三段：{spots(z['top'])}。")
+    elif z.get("why"):
+        L.append(f"- 听感距离：{z['why']}。")
+    if d:
+        L.append(f"- 想听动了什么：`listen/{d['file']}`，是两版对齐、等响以后相减剩下的，比原曲低 {-(d['below_original_db'] or 0):g} dB，没有放大。拿走的和加进去的都在里面。（等响后的残差 {c.get('null_residual_db')} dB）")
+    return L
+
+
 def render_md(r: dict) -> str:
     c = lambda v: "—" if v is None else f"{v:g}" if isinstance(v, (int, float)) else str(v)  # noqa: E731
     L = [f"# 后期报告：{r['name']}", "", f"- 生成 {r['created']}；流派族 {r['family']}；做法 {r['mode']}；用时 {r['seconds']} 秒", f"- 原整曲版：`{r['original']}`"]
@@ -335,6 +411,7 @@ def render_md(r: dict) -> str:
         d = pm.METRICS.get(k)
         if d and (r["before"].get(k) is not None or r["after"].get(k) is not None):
             L.append(f"| {d.meaning}（{k}） | {c(r['before'].get(k))} | {c(r['after'].get(k))} | {d.unit} |")
+    L += change_md(r)
     L += ["", "## 混音里的关系", "", "| 指标 | 处理前 | 处理后 |", "|---|---|---|"]
     L += [f"| {me.rel_name(k)}（{k}） | {c(v['before'])} | {c(v['after'])} |" for k, v in r["relations"].items() if v["before"] is not None]
     L += ["", "## 每条轨做了什么", ""]
@@ -344,6 +421,8 @@ def render_md(r: dict) -> str:
         if ran or back:
             L.append(f"- {me.BUS_ZH.get(k, {'mixbus': '混音总线', 'returns': '返回'}.get(k, k))}：{'、'.join(ran) or '没有留下的'}" + (f"。退回：{'；'.join(back)}" if back else ""))
     L += [f"- 段落推子 {a['atom']}：{a['target']}，{'、'.join(s['name'] + ' ' + format(s['value'], '+g') for s in a['spans'])}（{vc.ZH.get(a.get('status'), a.get('status'))}，{a.get('result', '')}）" for a in r["automation"]]
+    if r.get("tune_notes"):
+        L += mix_tune.lines(r["tune_notes"], r["plan"], "sp.py post")
     L += [f"\n参数和每一步的前后数在 `{r['mix_report']}`。", "", "## 听题", "", "片段在 `listen/`，已经调到等响。先听先答，再看 `ab-key.json`。", ""]
     for q in r["listen"]:
         m = lambda t: f"{int(t // 60)}:{t % 60:04.1f}"  # noqa: E731
@@ -361,21 +440,24 @@ def main(argv=None) -> int:
     ap.add_argument("project")
     ap.add_argument("--family", help="流派族；不写就按项目的流派模板")
     ap.add_argument("--genre", help="流派模板 id，定母带和验收的数；不写就用项目的")
-    ap.add_argument("--reference", help="参考曲目音频：两版母带都向它对标（Matchering，只在 44.1 kHz 源上运行）")
+    ap.add_argument("--reference", action="append", help="参考曲目音频，或存好的 .mgprofile，可以重复写几次给几首：两版母带都向它对标（Matchering，按歌自己的采样率做；没装新引擎 .venv-mg 时只有 44.1 kHz 的歌能做）")
+    ap.add_argument("--match-reference", help="参考曲目音频：两版母带都用本机的匹配 EQ 向它的频谱靠一半、单点不超过 2 dB，只对音色")
     ap.add_argument("--mode", choices=MODES, help="anchor = 原整曲加差值（默认）；rebuild = 全部从分轨重混；master-only = 只做母带")
     ap.add_argument("--plan", help="改过的 mix-plan.yaml（做法写在里面的 mode）")
     ap.add_argument("--mix", help="指定整曲文件；不写就用选定的 take")
     ap.add_argument("--want", default="", help="点名要做的后期原子，逗号分开")
-    ap.add_argument("--skip", default="", help="点名不做的后期原子，逗号分开")
+    ap.add_argument("--skip", default="", help="点名不做的后期原子，逗号分开；'SPC.*' 是全部空间原子（混响和延迟都不要）")
+    ap.add_argument("--light-comp", action="store_true", help="少压缩：六个层层叠加的压缩（乐器、总线、混音总线）不自动做，底噪抬得少、限幅压得少；--want 点名的照做")
     ap.add_argument("--upgrade", action="store_true", help="先跑伴奏升级（sp.py upgrade），做好的层接进混音；3 分钟的歌多花约 4 分钟")
     ap.add_argument("--layers", help="伴奏升级的层：auto（默认，有就用）、none（不用），或清单的路径")
+    mix_tune.options(ap)  # --notes-table、--melody、--tune-vote、--key
     ap.add_argument("--session", action="store_true", help="另外写一份 REAPER 工程的计划")
     ap.add_argument("--out", help="输出目录；不写就写进项目的 06_mix/post 和 07_master/post")
     ap.add_argument("--dry-run", action="store_true", help="只量、只写混音计划")
     ap.add_argument("--json", action="store_true", help="把报告打印成 JSON")
     a = ap.parse_args(argv)
     say = (lambda s: print(s, file=sys.stderr)) if a.json else print
-    ids = lambda t: [w.strip() for w in re.split(r"[,，]", t) if w.strip()]  # noqa: E731
+    ids = pa.id_list  # 认 SPC.* 这种写法
     try:
         mode = a.mode or "anchor"
         if a.plan:
@@ -383,14 +465,15 @@ def main(argv=None) -> int:
                 raise me.MixError("用 --plan 时做法写在计划的 mode 里，不要再写 --mode")
             import yaml
             mode = (yaml.safe_load(Path(a.plan).read_text(encoding="utf-8-sig")) or {}).get("mode") or "anchor"
-        if a.reference and not Path(a.reference).is_file():
-            raise me.MixError(f"找不到参考曲: {a.reference}")
+        for p in [*(a.reference or []), *([a.match_reference] if a.match_reference else [])]:
+            if not Path(p).is_file():
+                raise me.MixError(f"找不到参考曲: {p}")
         if a.upgrade and a.layers:
             raise me.MixError("--upgrade 会用它自己做的清单，不要再写 --layers")
         if a.upgrade and a.plan:
             raise me.MixError("改过的计划里写着用哪些层，不能和 --upgrade 一起用")
-        r = run(a.project, upgrade=a.upgrade, layers=a.layers, mode=mode, family=a.family, plan=Path(a.plan) if a.plan else None, out=Path(a.out) if a.out else None, want=ids(a.want), skip=ids(a.skip), session=a.session, dry_run=a.dry_run, mix=a.mix, genre_id=a.genre, reference=Path(a.reference) if a.reference else None, log=say)
-    except (me.MixError, vc.VocalError, pa.PostAtomError, FileNotFoundError) as e:
+        r = run(a.project, upgrade=a.upgrade, layers=a.layers, mode=mode, family=a.family, plan=Path(a.plan) if a.plan else None, out=Path(a.out) if a.out else None, want=ids(a.want), skip=ids(a.skip), session=a.session, dry_run=a.dry_run, mix=a.mix, genre_id=a.genre, reference=[Path(p) for p in a.reference] if a.reference else None, log=say, match_reference=Path(a.match_reference) if a.match_reference else None, light=a.light_comp, **mix_tune.given(a))
+    except (me.MixError, vc.VocalError, pa.PostAtomError, FileNotFoundError, mix_tune.TuneError) as e:
         print(f"错误：{e}", file=sys.stderr)
         return 2
     except SystemExit as e:
@@ -401,6 +484,8 @@ def main(argv=None) -> int:
         return 0 if r.get("dry_run") or r["status_ok"] else 1
     if r.get("dry_run"):
         say(f"计划写到 {r['plan']}；做法建议 {r['anchor']['recommend']}（{r['seconds']} 秒，没有处理）")
+        for n in [*r.get("notes", []), *([f"主唱逐音修音：{mix_tune.brief(r['tune_notes'])}"] if r.get("tune_notes") else [])]:
+            say("  注意：" + n)
         return 0
     say(f"推荐：{'原整曲版' if r['recommend'] == 'original' else '听完再定'}。{r['recommend_why']}")
     for b in r["regressions"]:

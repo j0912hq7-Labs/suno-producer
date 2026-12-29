@@ -141,7 +141,7 @@
   stage: deliver
   roles: [master]
   adapter: none
-  tool: sp.py cut（按小节截）；几段接起来没有命令，在 REAPER 里接
+  tool: sp.py versions splice（每段写 文件@起-止，按小节写，自动对拍接起来）
   params: {}
   needs: [bpm]
   when: request
@@ -175,7 +175,7 @@
   stage: deliver
   roles: [master]
   adapter: none
-  tool: 没有命令：在 REAPER 里把播放速率调快、不勾保持音高；只变速不变调用 sp.py stretch
+  tool: sp.py deliver <歌> --sped-up，或 sp.py versions sped-up <母带.wav>；只变速不变调用 sp.py stretch
   params: {}
   when: request
   verify: {metric: lufs_i, op: inside, value: [-14.5, -13.5], also: [{metric: true_peak_dbtp, op: <=, value: -1}]}
@@ -192,7 +192,7 @@
   stage: deliver
   roles: [master]
   adapter: none
-  tool: 没有命令：在 REAPER 里把播放速率调慢、不勾保持音高，再用 sp.py fx apply 加长混响
+  tool: sp.py deliver <歌> --slowed，或 sp.py versions slowed <母带.wav>
   params: {}
   when: request
   verify: {metric: lufs_i, op: inside, value: [-14.5, -13.5], also: [{metric: true_peak_dbtp, op: <=, value: -1}, {metric: tail_rms_dbfs, op: <=, value: -50}]}
@@ -209,7 +209,7 @@
   stage: deliver
   roles: [master]
   adapter: none
-  tool: sp.py cut（从鼓分轨截小节循环）；接到头尾没有命令，在 REAPER 里接
+  tool: sp.py cut（从鼓分轨截小节循环），再用 sp.py versions splice 接到头尾
   params: {}
   needs: [bpm]
   when: request

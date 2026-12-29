@@ -656,6 +656,12 @@ def t_report(lib: dict) -> None:
         check("按段落触发：写出是哪一段", "Chorus" in s["reason"] and "Verse 1" not in s["reason"], f"{sec}: {s['reason']}")
     ch = pa.load_chain("lead_vocals", "pop", lib)
     check("发送：给出送哪几个返回和送多少", all({"to", "level_db", "run", "reason"} <= set(r) for r in pa.resolve_sends(ch, pa.metrics_for(rep, "lead_vocals", lib=lib), CTX, lib)))
+    space = pa.id_list("SPC.*", lib)
+    s0, s1, s2 = (pa.resolve_sends(ch, pa.metrics_for(rep, "lead_vocals", lib=lib), CTX, lib, skip_ids=k) for k in ((), space, ["SPC.send.deess"]))
+    check("发送：空间原子全点名跳过就不送，写明原因；只跳过发送前去齿音，照样送", any(q["run"] for q in s0) and not any(q["run"] for q in s1) and all("点名跳过" in q["reason"] for q in s1) and s2 == s0, str(s1))
+    left = [f"{n}/{f}" for n in lib["routing"]["returns"] for f in lib["schema"]["families"] if not pa.return_skipped(n, f, space, lib) or pa.return_skipped(n, f, [i for i in space if ".send." in i or ".return." in i], lib)]
+    check("每条返回、每个流派族：空间原子全跳过就不做，只跳过去齿音这类就照做", not left and len(space) > 10, str(left[:4]))
+    check("原子名单：带星号的换成全部，写错的原样留着让后面报错", pa.id_list("BUS.music.glue， SPX.*,NO", lib) == ["BUS.music.glue", "SPX.*", "NO"] and pa.id_list("", lib) == [])
     r = pa.for_atoms([next(iter(lib["local"]["map"])), next(iter(lib["local"]["why_none"])), "X.no.such"], lib)
     check("旁表：接得上、做不了、没有，三种分得开", [bool(x["found"]) for x in r] == [True, False, False] and r[1]["why_none"] and r[2]["why_none"] is None)
 

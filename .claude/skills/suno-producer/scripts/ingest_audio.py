@@ -19,6 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import stem_origin
 from common import (
     AUDIO_EXTS,
     archive_dir,
@@ -265,6 +266,7 @@ def ingest(project: Path, inbox: Path | None = None, assign: dict[str, str] | No
     numbered_context = sum(1 for p, c in pre.items() if c[0] and c[1] and not _override(p, inbox, overrides)) >= 2
 
     records, seen, flags, blocking = [], {}, [], []
+    known = stem_origin.separated(project, inbox)  # 本机分出来的轨：sha256 → 模型和许可
     if not files:
         flags.append(f"inbox 里没有可识别的音频文件（有: {[_rel(p, inbox) for p in everything]}）" if everything else "inbox 为空")
     for p in files:
@@ -295,6 +297,8 @@ def ingest(project: Path, inbox: Path | None = None, assign: dict[str, str] | No
         rec.update(lv)
         if rec.get("level_error"):
             blocking.append(f"{rec['rel_path']} 无法解码（损坏或不是音频），请重新下载")
+        if role not in ("mix", "exclude"):
+            rec["stem_origin"] = stem_origin.origin(digest, stem_origin.comment_of(rec.get("format_tags")), known)
         rec["silent_placeholder"] = bool(role not in ("mix", "unknown", "exclude") and rms is not None and is_placeholder(rms, peak))
         if rec["silent_placeholder"]:
             flags.append(f"静音占位分轨 {rec['rel_path']}（峰值 {rec['peak_dbfs']} dBFS，RMS {rec['rms_dbfs']} dBFS）：不参与合成，原样留在交付的分轨里")
@@ -408,6 +412,9 @@ def main(argv=None) -> int:
     if s:
         print(f"导入 {len(spec['files'])} 个文件: 整曲 {s['n_mix']}，分轨 {s['n_stems']}，未确定 {s.get('n_unknown', 0)}，已排除 {s.get('n_excluded', 0)}，静音占位 {s['n_silent_placeholders']}")
         print(f"实测采样率 {s['sample_rates_hz']} Hz | 位深 {s['bit_depths']} | 编码 {s['codecs']}")
+    no = [r["role"] for r in spec["files"] if (r.get("stem_origin") or {}).get("release_ok") == "no"]
+    if no:
+        print(f"分轨来源: {'、'.join(no)} 是本机用 Demucs 分的，权重只供科研，不能进要发行的成品（自己听、扒谱可以）")
     for f in spec["flags"]:
         print("⚠", f)
     for b in spec["blocking"]:
