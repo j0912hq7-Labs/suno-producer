@@ -35,7 +35,7 @@ entries:
   stage: 安装说明的韩文版
 - path: NOTICE.md
   role: C
-  stage: 第三方来源和许可
+  stage: 作者原创部分的授权范围、第三方来源和原有许可
 - path: CONTRIBUTING.md
   role: M
   stage: 怎么参与
@@ -65,7 +65,7 @@ entries:
   stage: README 的配图
 - path: LICENSE
   role: C
-  stage: 本项目的许可证（MIT）
+  stage: MIT 许可证（仅限作者本人享有版权且可单独授权的原创部分）
 - path: .claude/skills/suno-producer/scripts/sp.py
   role: R
   stage: 所有命令的入口
