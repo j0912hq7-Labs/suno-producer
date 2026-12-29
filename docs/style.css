@@ -170,6 +170,7 @@ h1 .ln{padding:0;margin:0}
   .hero .front{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:18px;padding-bottom:max(22px,3svh)}
   .lede{font-size:clamp(16.5px,4.4vw,25px)}.act{justify-items:start;gap:10px}.hint{text-align:left;font-size:14px}
   .btn{min-height:50px;padding:0 24px;font-size:16.5px}
+  .go{column-gap:26px}.go .btn.line{margin-left:-10px}
   .lit .pin{align-items:flex-start;justify-content:space-between;padding-top:12svh}
   .say{font-size:clamp(22px,min(6.6vw,4svh),46px);line-height:1.42}:lang(en) .say{font-size:clamp(20px,min(6vw,3.5svh),42px);line-height:1.2}:lang(ko) .say{font-size:clamp(20px,min(5.9vw,3.4svh),42px)}
   .note{font-size:13px;line-height:1.58}
