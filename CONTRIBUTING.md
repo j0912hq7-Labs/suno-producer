@@ -8,9 +8,9 @@
 
 ### 许可
 
-本项目按 [MIT 许可证](LICENSE)发布，第三方内容各按原来的许可（见 [NOTICE.md](NOTICE.md)）。
+[MIT 许可证](LICENSE) 仅适用于 j0912hq7-Labs 享有版权且可单独授权的原创部分。第三方内容沿用各自的原许可和署名要求。详见 [许可范围与第三方声明](NOTICE.md)。
 
-- **欢迎 pull request。** 你提交的内容也按 MIT 许可证授权，请只提交你有权提交的东西。用了别人的代码或资料，写明来源和许可，并登记进 `NOTICE.md`。
+- **欢迎 pull request。** 请只提交你有权提交的内容。对于你原创且可单独授权的贡献，由你本人按 MIT 授权。已有贡献保留原许可。使用他人的代码或资料时，请保留原许可和署名，并在 `NOTICE.md` 中登记来源和许可。
 - 改动比较大，或者要加新功能，先[开 issue](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) 说说想法，免得白做。
 - **听感反馈、实测数字、报错和建议**同样需要，不会写代码也能帮上忙。
 
@@ -42,9 +42,9 @@ The main path (writing, checks, generation, mastering) has been used on real son
 
 ### Licence
 
-This project is released under the [MIT License](LICENSE). Third-party material keeps its own licence (see [NOTICE.md](NOTICE.md)).
+The [MIT licence](LICENSE) applies only to original work that j0912hq7-Labs owns and can license separately. Third-party materials retain their original licences and attribution requirements. See [scope and third-party notices](NOTICE.md).
 
-- **Pull requests are welcome.** What you contribute is licensed under the MIT License too, so please submit only what you have the right to. If you use someone else’s code or material, name the source and its licence, and add it to `NOTICE.md`.
+- **Pull requests are welcome.** Submit only material you have the right to contribute. You grant an MIT licence for the original contributions you own and can license separately. Existing contributions keep their original terms. Preserve third-party licences and credits, and record each source and licence in `NOTICE.md`.
 - For larger changes or new features, please [open an issue](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) first and tell us your idea, so nobody’s work goes to waste.
 - **Listening feedback, measurements, bug reports and suggestions** help just as much. No code needed.
 
@@ -76,9 +76,9 @@ All `references/` paths above are inside `.claude/skills/suno-producer/`.
 
 ### 라이선스
 
-이 프로젝트는 [MIT 라이선스](LICENSE)로 공개합니다. 제3자 자료는 각자의 라이선스를 따릅니다([NOTICE.md](NOTICE.md) 참고).
+[MIT 라이선스](LICENSE)는 j0912hq7-Labs가 저작권을 보유하고 별도로 허가할 수 있는 창작물에만 적용됩니다. 제3자 자료에는 원래의 라이선스와 저작자 표시 조건이 그대로 적용됩니다. 자세한 내용은 [적용 범위 및 제3자 고지](NOTICE.md)를 참고하세요.
 
-- **pull request를 환영합니다.** 제출한 내용에도 MIT 라이선스가 적용되므로, 제출할 권리가 있는 것만 올려 주세요. 다른 사람의 코드나 자료를 썼다면 출처와 라이선스를 밝히고 `NOTICE.md`에도 적어 주세요.
+- **Pull request를 환영합니다.** 제출할 권리가 있는 자료만 올려 주세요. 기여자가 저작권을 보유하고 별도로 허가할 수 있는 창작 부분은 기여자 본인이 MIT 라이선스로 제공합니다. 기존 기여물에는 원래의 라이선스가 유지됩니다. 제3자의 코드나 자료는 원래의 라이선스와 저작자 표시를 보존하고 출처와 라이선스를 `NOTICE.md`에 적어 주세요.
 - 변경이 크거나 새 기능을 넣고 싶다면 먼저 [이슈를 열어](https://github.com/j0912hq7-Labs/suno-producer/issues/new/choose) 생각을 알려 주세요. 헛수고를 막기 위해서입니다.
 - **들어 본 느낌, 측정 수치, 오류 제보, 제안**도 똑같이 도움이 됩니다. 코드를 몰라도 됩니다.
 

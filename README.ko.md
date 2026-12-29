@@ -6,6 +6,8 @@
 
 <p align="center"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-zh-off-dark.svg"><img height="30" src="readme/lang-zh-off-light.svg" alt="中文"></picture></a>&nbsp;<a href="README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-en-off-dark.svg"><img height="30" src="readme/lang-en-off-light.svg" alt="English"></picture></a>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-ko-on-dark.svg"><img height="30" src="readme/lang-ko-on-light.svg" alt="한국어"></picture></p>
 
+<p align="center"><sub><a href="LICENSE">저자 창작물에만 MIT 적용</a> · <a href="NOTICE.md">적용 범위 및 제3자 고지</a></sub></p>
+
 <p align="center"><sub>‘몇 초’는 Suno가 생성하는 단계를 말하며, 그때그때 대기열에 따라 달라집니다. 후반 작업은 내 컴퓨터에서 따로 걸립니다. 제작자의 컴퓨터에서 2분&nbsp;57초짜리 곡을 마스터링하는 데 1분&nbsp;13초, 반주를 보강해 다시 믹싱하는 데 4분&nbsp;48초가 걸렸습니다. ‘발매급’은 음량과 트루 피크처럼 측정할 수 있는 기준을 뜻합니다. 좋게 들리는지는 여러분의 귀가 정합니다.</sub></p>
 
 <br>
@@ -175,4 +177,8 @@ Suno 연결 방법, 첫 곡을 만드는 순서, 분리와 채보에 필요한 �
 
 <br>
 
-<p align="center"><sub>독립 프로젝트이며 Suno와 소속이나 제휴 관계가 없습니다. 화면 속 금속은 프로그램으로 계산한 것이고, 일곱 개의 파형은 실제 노래에서 가져왔습니다. 이 프로젝트는 <a href="LICENSE">MIT 라이선스</a>로 공개하며, 제3자 자료는 각자의 라이선스를 따릅니다(<a href="NOTICE.md">NOTICE.md</a>).</sub></p>
+## 저작권과 라이선스
+
+[MIT 라이선스](LICENSE)는 j0912hq7-Labs가 저작권을 보유하고 별도로 허가할 수 있는 창작물에만 적용됩니다. 제3자 자료에는 원래의 라이선스와 저작자 표시 조건이 그대로 적용됩니다. Suno로 생성한 곡의 권리는 이용 요금제와 Suno의 약관에 따릅니다. 자세한 내용은 [적용 범위 및 제3자 고지](NOTICE.md)를 참고하세요.
+
+<p align="center"><sub>독립 프로젝트이며 Suno와 소속이나 제휴 관계가 없습니다. 화면 속 금속은 프로그램으로 계산한 것이고, 일곱 개의 파형은 실제 노래에서 가져왔습니다.</sub></p>

@@ -6,6 +6,8 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-zh-on-dark.svg"><img height="30" src="readme/lang-zh-on-light.svg" alt="中文"></picture>&nbsp;<a href="README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-en-off-dark.svg"><img height="30" src="readme/lang-en-off-light.svg" alt="English"></picture></a>&nbsp;<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-ko-off-dark.svg"><img height="30" src="readme/lang-ko-off-light.svg" alt="한국어"></picture></a></p>
 
+<p align="center"><sub><a href="LICENSE">MIT（仅限作者原创部分）</a> · <a href="NOTICE.md">许可范围与第三方声明</a></sub></p>
+
 <p align="center"><sub>“几秒”指 Suno 生成那一步，快慢看它当时的队列。后期在你自己的电脑上做，另外算时间：2&nbsp;分&nbsp;57&nbsp;秒 的歌，在作者的电脑上出母带用了 1&nbsp;分&nbsp;13&nbsp;秒，连伴奏升级一起重混用了 4&nbsp;分&nbsp;48&nbsp;秒。“发行级”指响度、真峰值这些量得出来的指标，好不好听，你的耳朵说了算。</sub></p>
 
 <br>
@@ -175,4 +177,8 @@ Dry front-room vocal, long plate tail on the last word.
 
 <br>
 
-<p align="center"><sub>独立项目，与 Suno 没有从属或合作关系。画面里的金属是用程序算出来的，七条波形取自一首真的歌。本项目按 <a href="LICENSE">MIT 许可证</a>发布，第三方内容各按原来的许可，见 <a href="NOTICE.md">NOTICE.md</a>。</sub></p>
+## 版权与许可
+
+[MIT 许可证](LICENSE) 仅适用于 j0912hq7-Labs 享有版权且可单独授权的原创部分。第三方内容沿用各自的原许可和署名要求。使用 Suno 生成的歌曲时，适用你所选套餐和 Suno 的相关条款。详见 [许可范围与第三方声明](NOTICE.md)。
+
+<p align="center"><sub>独立项目，与 Suno 没有从属或合作关系。画面里的金属是用程序算出来的，七条波形取自一首真的歌。</sub></p>

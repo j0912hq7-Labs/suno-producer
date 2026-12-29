@@ -1,12 +1,13 @@
 # 出处与许可 / Notices / 출처와 라이선스
 
-*English: This project is released under the MIT License (see `LICENSE`). The third-party material listed below is not covered by it and keeps its own licence. This is an independent project, not affiliated with Suno.*
-*한국어: 이 프로젝트는 MIT 라이선스로 공개합니다(`LICENSE` 참고). 아래 제3자 자료는 여기에 포함되지 않으며 각자의 라이선스를 따릅니다. Suno와 관련 없는 독립 프로젝트입니다.*
+The [MIT licence](LICENSE) applies only to original work that j0912hq7-Labs owns and can license separately. Third-party materials retain their original licences and attribution requirements. This MIT grant covers the author’s original contributions to the code, documentation, website and images. The licence does not grant rights to songs generated with Suno. This is an independent project with no affiliation to Suno.
+
+[MIT 라이선스](LICENSE)는 j0912hq7-Labs가 저작권을 보유하고 별도로 허가할 수 있는 창작물에만 적용됩니다. 제3자 자료에는 원래의 라이선스와 저작자 표시 조건이 그대로 적용됩니다. 이 MIT 라이선스는 코드, 문서, 웹사이트와 이미지 중 저자가 직접 만든 부분에 적용됩니다. 이 라이선스는 Suno로 생성한 곡에 대한 권리를 부여하지 않습니다. 이 프로젝트는 Suno와 제휴 관계가 없는 독립 프로젝트입니다.
 
 ## 1. 本仓库
 
-- **本项目自己写的代码、文档、官网和图片按 MIT 许可证发布**，原文在 `LICENSE`。可以使用、修改、再分发和商用，条件是保留版权声明和许可原文。
-- **MIT 不覆盖第 2、3 节列出的第三方内容。** 它们仍按各自的许可（BSD-2-Clause、MIT、Apache-2.0、CC BY 4.0、OFL 1.1），再分发时要一起保留它们的版权声明、许可原文和署名，最省事的做法是带上本文件。
+- [MIT 许可证](LICENSE) 仅适用于 j0912hq7-Labs 享有版权且可单独授权的原创部分。第三方内容沿用各自的原许可和署名要求。授权范围包括代码、文档、官网和图片中由作者独立创作且有权授权的部分。使用、修改、再分发或商用时，应按 MIT 条款在所有副本或实质性部分中保留版权声明和许可声明。
+- **本仓库的 MIT 授权不覆盖第三方内容，包括第 2、3 节列出的代码和资料。** 它们仍按各自的许可（BSD-2-Clause、MIT、Apache-2.0、CC BY 4.0、OFL 1.1），再分发时要一起保留它们的版权声明、许可原文和署名，请一并保留本文件和相应的许可原文。
 - 本项目和 Suno, Inc. 没有关系，也没有得到它的认可。Suno、REAPER、MuseScore、Claude 等名称是各自权利人的商标，这里只用来说明能和什么一起用。
 - 用 Suno 生成的歌能不能商用、归谁，由你的 Suno 套餐和 Suno 当时的条款决定。本仓库不提供法律意见。
 - 仓库里没有音频文件、采样、模型权重，也没有歌曲。官网上的七条波形是从一首真的歌算出来的包络数字，还原不出声音。

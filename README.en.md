@@ -6,6 +6,8 @@
 
 <p align="center"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-zh-off-dark.svg"><img height="30" src="readme/lang-zh-off-light.svg" alt="中文"></picture></a>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-en-on-dark.svg"><img height="30" src="readme/lang-en-on-light.svg" alt="English"></picture>&nbsp;<a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/lang-ko-off-dark.svg"><img height="30" src="readme/lang-ko-off-light.svg" alt="한국어"></picture></a></p>
 
+<p align="center"><sub><a href="LICENSE">MIT (author’s work only)</a> · <a href="NOTICE.md">Scope and third-party notices</a></sub></p>
+
 <p align="center"><sub>“Seconds” is the Suno generation step, and it depends on Suno's queue at the time. Post-production runs on your own computer and takes its own time: on the author's PC, a song of 2&nbsp;min&nbsp;57&nbsp;s took 1&nbsp;min&nbsp;13&nbsp;s to master, and 4&nbsp;min&nbsp;48&nbsp;s to upgrade the backing and remix. “Release-grade” means what can be measured, such as loudness and true peak. Whether it sounds good is up to your ears.</sub></p>
 
 <br>
@@ -175,4 +177,8 @@ How to connect Suno, a walk through your first song, and the extra tools for sep
 
 <br>
 
-<p align="center"><sub>An independent project, not affiliated with or endorsed by Suno. The metal in the pictures is computed by this project; the seven waveforms come from a real song. Released under the <a href="LICENSE">MIT License</a>; third-party material keeps its own licence, see <a href="NOTICE.md">NOTICE.md</a>.</sub></p>
+## Copyright and licences
+
+The [MIT licence](LICENSE) applies only to original work that j0912hq7-Labs owns and can license separately. Third-party materials retain their original licences and attribution requirements. Rights to songs generated with Suno depend on your plan and Suno’s terms. See [scope and third-party notices](NOTICE.md).
+
+<p align="center"><sub>An independent project, not affiliated with or endorsed by Suno. The metal in the pictures is computed by this project; the seven waveforms come from a real song.</sub></p>
